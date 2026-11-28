@@ -1,0 +1,17 @@
+{
+  "sizes": [2097169],
+  "problems": {"minimum-coins": {"solvers": ["coin-first", "amount-first"]}},
+  "phases": ["primary", "repeat"],
+  "ample_ms": 3000,
+  "factors": ["2"],
+  "reference_repeats_before": 5,
+  "reference_repeats_after": 3,
+  "alternative_repeats": 5,
+  "cpu": 1,
+  "population": "Use exactly the two correct static C++ ELFs and beyond input registered in Durante #142. Both algorithms solve unlimited minimum coins for the same six denominations and target. This is a targeted confirmation on one known pair.",
+  "schedule": "Use the frozen paired-reference collector unchanged. On each independent AMD Milan boot collect 5 ample coin-first requests before any alternative. In each of 5 rounds issue one ample and one bounded amount-first request, starting with ample on primary and bounded on repeat. Finish with 3 ample coin-first requests. Retain the exact collector-generated order, including its rotation and reversal.",
+  "threshold": "For each guest independently L = ceil(2 * median(initial reference native CPU ns) / 1e6) milliseconds. Submit this integer limit to the public HTTP endpoint. The generous execution budget applies only to the diagnostic worker.",
+  "prediction": "The public /execute status is native-authoritative. For each bounded request read the original basic v13 shadow's source, status and work estimate. Separately classify the same completed shadow as AC iff estimated_ns * median_initial_native_ns <= L * 1000000 * median_initial_shadow_ns. Only the five initial coin-first receipts enter the two medians.",
+  "criterion": "Confirm the cross-solver false-accept witness only if all five actual bounded public responses per boot are native CPU TLE, all five reference-adjusted diagnostics per boot predict AC, and every ample run on both boots completes with the expected answer. Report the original v13 native-limit diagnostic separately for all bounded requests. A mixed cell, missing response or invalid trace cannot confirm the witness. Retain all attempts and report any missing or censored source.",
+  "scope": "Report per-boot reference ranges before/after, ample candidate native ranges, raw basic v13 and reference-calibrated prediction ranges, and actual cutoff status sources. The ample measurements are separate requests. No timing coefficient or production time-limit policy changes."
+}
