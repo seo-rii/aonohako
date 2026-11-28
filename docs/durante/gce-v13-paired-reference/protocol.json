@@ -1,0 +1,18 @@
+{
+  "sizes": [2097152, 16777216],
+  "problems": {
+    "maxsub-floor": {"seed": 71362147, "solvers": ["kadane", "prefix", "divide"]},
+    "path-mwis": {"seed": 29840173, "solvers": ["roll", "delta", "table"]}
+  },
+  "ample_ms": 3000,
+  "factors": ["1", "3/2"],
+  "phases": ["primary", "repeat"],
+  "reference_repeats_before": 3,
+  "reference_repeats_after": 2,
+  "alternative_repeats": 3,
+  "cpu": 1,
+  "thresholds": "For each problem/size/boot, ceil(factor * median initial native reference CPU ns / 1e6). Keep the reference shadow estimates from the same three HTTP responses. No alternative or after-control enters calibration.",
+  "models": "Compare the sealed v13 instruction+REP estimate with the same estimate multiplied by median initial native reference CPU ns / median initial shadow reference estimate ns. Correction is diagnostic only.",
+  "criteria": "Separately on each boot the adjusted model must strictly lower median absolute relative error across all eight alternative/size pairs at ample limits and introduce no newly incorrect call on any native-determinate bounded cell. Each pair uses medians of its three ample observations. A bounded cell is determinate when the three actual native verdicts agree. Report mixed and any variable prediction as such. Also evaluate each scale separately; do not pool the two boots for qualification.",
+  "observations": "Keep all 92 HTTP responses on each boot, raw CPU, expected output, installed engine identity, bounded and ample shadow data, trace, and before/after references. An incomplete/missing shadow, failed ample native run, or unexplained native source makes qualification unavailable. An ample completion is a separate execution, not the latent duration of a censored individual run."
+}

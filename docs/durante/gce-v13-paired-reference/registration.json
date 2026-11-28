@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "payload": {
+    "bin/delta": "c4114f3f2603f5f14572ac766dca5ace588b7df4fdf9bc39c1c7257b608126c9",
+    "bin/divide": "e9349f3a81ba897d6fecb688d5ecf013ba81b2c12e02f0969f6dd24ea230c7c3",
+    "bin/kadane": "1785a73775e21c01af00db62298610c872428e04afe827f69f0b066505b396bc",
+    "bin/prefix": "5747e3d18620072a0aa9f4a3d75c062b933f36f36995b16e196cd1b56ee4001c",
+    "bin/roll": "7d79bfa2982b35bdd4f2b2bbf0bd43a1047f12929a1807859fce25b830b878be",
+    "bin/table": "5a8ee1f1b2b71de80df393ba605ee016dcc49da3e1a2bc3045065cf88ab10e27",
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "plan.json": "902338279cc562612311bbea7d78cba1b8891ff5bde97957fa101d11531b8601",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "expected_rows": {
+    ".": 92
+  }
+}
