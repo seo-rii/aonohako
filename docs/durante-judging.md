@@ -728,6 +728,36 @@ cohort reports four counts. Divide `native_ac_shadow_tle` by
 `native_tle_shadow_ac` by `native_tle_shadow_ac + native_tle_shadow_tle` for
 the false-AC rate. A zero denominator means the rate is unavailable.
 
+The `observed_verdict_guard` records the smallest lower and upper widths in
+integer nanoseconds that would defer all observed wrong verdicts for that
+problem and CPU cohort. It counts unsampled verified pairs. A native CPU stop
+supplies its actual TLE verdict even when its completion time is censored.
+For a shadow estimate E and nominal deadline L, an AC prediction becomes
+uncertain at an upper width of L − E + 1. A TLE prediction becomes uncertain
+at a lower width of E − L. Each width is the maximum required across errors
+in that direction, or zero when none occurred. Check `eligible_pairs`,
+`false_ac` and `false_tle` alongside the widths.
+
+To evaluate chosen widths on a separate set of receipts, use
+`durante-shadow-summary -guard-ns LOWER,UPPER held-out.jsonl`. The flag
+applies those two fixed nanosecond values to every reported cohort. When
+transferring a fitted pair, select the corresponding problem and cohort.
+The optional `guard_evaluation` reports correct and incorrect issued AC and
+TLE counts, plus `deferred`. An upper endpoint equal to the deadline issues
+AC. A lower endpoint equal to the deadline defers. These are diagnostic
+counts on the supplied records.
+
+On four archived public v13 GCE panels, widths fit on the first boot for
+each panel, problem and model were replayed on its independent repeat. Of
+128 bounded repeat requests, the raw clock falsely timed out 45. The fitted
+widths deferred 43 requests, including 37 of those errors. Among 85 issued
+predictions, 77 agreed with the native verdict and eight were false timeouts.
+This comparison used the raw public v13 estimate for each actual request.
+[Paired reference panel](durante/gce-v13-paired-reference/) ·
+[Original coin cutoff](durante/gce-v13-coin-reference/) ·
+[Coin intervals](durante/gce-v13-coin-interval/) ·
+[Closer limits](durante/gce-v13-coin-midpoints/)
+
 Each cohort also reports `completed_native_time_accuracy`. Its three counts
 show whether the shadow estimate was more than 20% below the native CPU time,
 within ±20% (inclusive), or more than 20% above it. The comparison uses the
