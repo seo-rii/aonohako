@@ -1,0 +1,19 @@
+{
+  "sizes": [3072, 5120],
+  "problems": {
+    "edit-distance": {"solvers": ["two-row", "one-row", "antidiagonal"]},
+    "edit-distance-calibration": {"solvers": ["full-table"]}
+  },
+  "phases": ["primary", "repeat"],
+  "ample_ms": 3000,
+  "factors": ["3/4", "1", "5/4", "3/2", "2"],
+  "reference_repeats_before": 5,
+  "reference_repeats_after": 3,
+  "alternative_repeats": 3,
+  "cpu": 1,
+  "strings": {"seed_first": 917383, "seed_second": 8369851, "alphabet": "abcdefghijkl"},
+  "population": "Levenshtein distance with unit insertion, deletion and substitution. Use two fixed strings of 3072 and 5120 characters, each orientation, and four ordinary correct implementations. Size denotes the length of the first string. Within an orientation both reference roles and both held-out solvers receive byte-identical input and oracle. The second role has a distinct public problem identifier to reuse the frozen collector with an empty case registry.",
+  "schedule": "Use the existing v13 paired-reference guest, controller and operator unchanged. On each boot both references on both orientations run five times before any held-out solver. All deadlines are ceil(factor times median initial two-row native CPU ns / 1e6), submitted in whole milliseconds. Three after controls per reference measure temporal drift and never set model prices.",
+  "rules": "For each orientation and boot compute observed native CPU ns / raw v13 estimate ns for each initial reference request. The point control uses the two-row ratio of medians. The one-reference interval uses the minimum and maximum of the five paired two-row ratios. The two-reference interval takes the minimum and maximum over both correct references (10 ratios). For each bounded held-out request issue AC when score times upper <= nominal deadline, TLE when score times lower > deadline, otherwise defer. Also report raw v13. Freeze all four methods before guest creation.",
+  "criterion": "Score each guest independently. A cell is one solver, orientation and deadline with three actual public native observations. If their verdicts differ mark native-mixed. Mixed predictions, issuance on a native-mixed cell, or any incorrect issued verdict fail qualification. Require at least one actual correct issued AC and one correct issued TLE per guest to qualify for two-sided judging. Report changes in coverage, errors, protected or newly uncovered cells and ample-median coverage by reference range. Report counts at each factor. No pooled qualification or subsequent interval expansion."
+}
