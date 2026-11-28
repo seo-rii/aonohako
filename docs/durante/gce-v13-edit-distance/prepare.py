@@ -66,7 +66,6 @@ def inputs(protocol):
 def build(destination, compiler):
     protocol = json.loads((HERE / "protocol.json").read_bytes())
     cases = inputs(protocol)
-    base = json.loads((PAIR / "registration.json").read_bytes())
     source = json.loads((PAIR / "plan.json").read_bytes())
     payload, binaries = {}, {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -84,6 +83,16 @@ def build(destination, compiler):
                 compiler=subprocess.check_output([compiler, "-dumpfullversion"], text=True).strip(),
                 flags=FLAGS, source_sha256=sha((HERE / "edit.cpp").read_bytes()), binaries=binaries,
                 inputs={p: cases for p in protocol["problems"]})
+    write_overlay(HERE, destination, plan, payload)
+
+
+def write_overlay(study, destination, plan, payload):
+    base = json.loads((PAIR / "registration.json").read_bytes())
+    protocol = plan["protocol"]
+    refs = protocol["reference_repeats_before"] + protocol["reference_repeats_after"]
+    alternatives = (len(protocol["factors"]) + 1) * protocol["alternative_repeats"]
+    rows = len(protocol["sizes"]) * sum(refs + alternatives * (len(p["solvers"]) - 1)
+                                       for p in protocol["problems"].values())
     payload["plan.json"] = encoded(plan)
     with destination.open("xb") as raw, gzip.GzipFile(fileobj=raw, filename="", mtime=0, mode="wb") as gz:
         with tarfile.open(fileobj=gz, mode="w|") as arc:
@@ -95,9 +104,9 @@ def build(destination, compiler):
     files = {f: base["payload"][f] for f in ("bootstrap.sh", "controller", "guest.py", "guest.sh",
                                                "operator.json", "runtime.squashfs", "verify_durante_observation.py")}
     reg = dict(archive_sha256=sha(destination.read_bytes()), payload={k:sha(v) for k,v in payload.items()},
-               base_archive_sha256=base["archive_sha256"], base_files=files, expected_rows={".": 104})
-    (HERE / "plan.json").write_bytes(payload["plan.json"])
-    (HERE / "registration.json").write_bytes(encoded(reg))
+               base_archive_sha256=base["archive_sha256"], base_files=files, expected_rows={".": rows})
+    (study / "plan.json").write_bytes(payload["plan.json"])
+    (study / "registration.json").write_bytes(encoded(reg))
 
 
 if __name__ == "__main__":

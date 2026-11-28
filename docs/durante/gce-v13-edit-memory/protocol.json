@@ -1,0 +1,19 @@
+{
+  "sizes": [2048,4096],
+  "strings": {
+    "2048": {"second":3136,"seed_first":286019,"seed_second":450179,"alphabet":"abcdefghi"},
+    "4096": {"second":6400,"seed_first":981253,"seed_second":1062623,"alphabet":"abcdefghijklmn"}
+  },
+  "problems": {"edit-memory": {"solvers":["two-row","full-table","full16","one-row","antidiagonal"]}},
+  "phases": ["primary","repeat"],
+  "ample_ms": 3000,
+  "factors": ["3/4","1","5/4","3/2","7/4","2"],
+  "reference_repeats_before": 5,
+  "reference_repeats_after": 3,
+  "alternative_repeats": 3,
+  "cpu": 1,
+  "price_work_per_kib":"1175226461307/637514648",
+  "training":"Use only the five initial two-row and five initial full-table receipts of the primary guest at orientation 3072 from Aonohako 4e4ae17519e7c31e3ccbb9ad453cc334927b5644. T is median outer native CPU ns, W median shadow instructions plus REP bytes, M median completed shadow response memory_kb. Apply p=(Tfull*Wtwo-Ttwo*Wfull)/(Ttwo*Mfull-Tfull*Mtwo) if positive. Freeze this value before either new guest.",
+  "models":"For each held-out HTTP request measure W and M from its complete shadow, and score S=W+p*M. Estimate CPU ns as median initial two-row outer native CPU ns on this input/boot times S/(median initial two-row W+p*median initial two-row M). Compare the sealed basic v13 estimate, the same input point with p=0 and the memory-priced score. Native CPU gives all actual verdicts. Other solvers and later controls never enter the fit. Report missing or zero M as unavailable.",
+  "qualification":"For each separate boot, strictly lower median absolute relative error than the W-only point across eight held-out solver/input ample pairs, all eight within 20 percent, and no newly wrong predictions on native-unanimous bounded cells versus W-only. Count each input/solver/deadline once across its three repetitions. Mark native-mixed and model-mixed separately, and require no memory-model issuance on a native-mixed cell and no mixed memory-model predictions. Report both error directions and 1.25x decisions. Report the observed range of M and W over the three ample responses per cell and the five reference responses. M is an OS observation; this qualification is diagnostic."
+}
