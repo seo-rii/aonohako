@@ -1,0 +1,58 @@
+{
+  "primary": {
+    "raw_sha256": "9f71c1617a009dd9627ec2356626ef7199c073afb52970be3351aac9349bce1a",
+    "exit": 0,
+    "boot_sha256": "7e11fe49fb7ccce4a4ac9df72fa24b544fa58a2ae61e376b15e18e7ef049e100",
+    "archive_sha256": "7416fb9b3bb274980575b66a1495dda5aef1edbf055a11042b164539a6bb3948",
+    "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+    "platform": {
+      "zone": "asia-northeast3-a",
+      "machine_type": "n2d-standard-4",
+      "threads_per_core": 1,
+      "cpu_platform": "AMD Milan",
+      "image": "debian-12-bookworm-v20261117",
+      "disk_auto_delete": true,
+      "external_ip": false,
+      "service_account": false,
+      "created_at": "2026-11-28T08:54:48.185-08:00"
+    },
+    "cleanup": {
+      "instance_http": 404,
+      "boot_disk_http": 404,
+      "key_removed": true,
+      "verified_at": "2026-11-28T16:57:34.067737+00:00"
+    },
+    "started_at": "2026-11-28T16:54:36.111767+00:00",
+    "registration_commit": "12d251fe5081318d3e49ce3e0acf49f53ef3a8b6",
+    "instance_id": "363245513487071671",
+    "boot_disk_id": "6628142114333440439"
+  },
+  "repeat": {
+    "raw_sha256": "5f83397dfe371ad72036dc3da4483525f467ae713d1e32a0790972ca1c944e1f",
+    "exit": 0,
+    "boot_sha256": "76ece99bd5658eaf354a6368c37b2f18b24b338c590121be545d349f6acaa3ba",
+    "archive_sha256": "7416fb9b3bb274980575b66a1495dda5aef1edbf055a11042b164539a6bb3948",
+    "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+    "platform": {
+      "zone": "asia-northeast3-a",
+      "machine_type": "n2d-standard-4",
+      "threads_per_core": 1,
+      "cpu_platform": "AMD Milan",
+      "image": "debian-12-bookworm-v20261117",
+      "disk_auto_delete": true,
+      "external_ip": false,
+      "service_account": false,
+      "created_at": "2026-11-28T08:54:47.908-08:00"
+    },
+    "cleanup": {
+      "instance_http": 404,
+      "boot_disk_http": 404,
+      "key_removed": true,
+      "verified_at": "2026-11-28T16:57:37.356366+00:00"
+    },
+    "started_at": "2026-11-28T16:54:36.190283+00:00",
+    "registration_commit": "12d251fe5081318d3e49ce3e0acf49f53ef3a8b6",
+    "instance_id": "6332849398902864312",
+    "boot_disk_id": "2525170044127066552"
+  }
+}
