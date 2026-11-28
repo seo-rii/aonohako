@@ -1,0 +1,18 @@
+{
+  "phase": "primary",
+  "started_at": "2026-11-28T16:31:34.662847+00:00",
+  "registration_commit": "e35a61a75a259c6f0da5f4c619808613dd5bd64c",
+  "archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "boot_sha256": "31db4618ca152a7ce9fc8375bc5b7adf3bac08c8fa48e6e3725ef564cdc4edc2",
+  "instance_id": "8952332936072838916",
+  "boot_disk_id": "1385075068507700996",
+  "guest_exit": 0,
+  "collector_exit": 1,
+  "reason": "returned archive failed the remote/local SHA-256 comparison",
+  "cleanup": {
+    "instance_http": 404,
+    "boot_disk_http": 404,
+    "key_removed": true,
+    "verified_at": "2026-11-28T16:34:47.236917+00:00"
+  }
+}

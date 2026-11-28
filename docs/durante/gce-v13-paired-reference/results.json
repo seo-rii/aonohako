@@ -1,0 +1,765 @@
+{
+  "boots": {
+    "primary": {
+      "groups": {
+        "maxsub-floor/2097152": {
+          "calibration": "1567750/2167597",
+          "reference_before": [
+            {
+              "native_ns": 12967000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            },
+            {
+              "native_ns": 12102000,
+              "estimate_ns": 17340783,
+              "native_ac": true
+            },
+            {
+              "native_ns": 12542000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 11898000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            },
+            {
+              "native_ns": 12667000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "prefix": {
+              "ample_native_ns": 11345000,
+              "ample_estimate_ns": 19351998,
+              "errors": {
+                "v13": "4003499/5672500",
+                "anchored": "11495413799/49182775930"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 13,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 19,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "divide": {
+              "ample_native_ns": 46545000,
+              "ample_estimate_ns": 125946595,
+              "errors": {
+                "v13": "15880319/9309000",
+                "anchored": "77249577557/80712641892"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 13,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 19,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "maxsub-floor/16777216": {
+          "calibration": "81029000/138548207",
+          "reference_before": [
+            {
+              "native_ns": 83161000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            },
+            {
+              "native_ns": 81029000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            },
+            {
+              "native_ns": 79839000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 80116000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            },
+            {
+              "native_ns": 81371000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "prefix": {
+              "ample_native_ns": 76716000,
+              "ample_estimate_ns": 154637962,
+              "errors": {
+                "v13": "38960981/38358000",
+                "anchored": "950647587343/5314432124106"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 82,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 122,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "divide": {
+              "ample_native_ns": 384594000,
+              "ample_estimate_ns": 1091866037,
+              "errors": {
+                "v13": "707272037/384594000",
+                "anchored": "35188003989115/53284809122958"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 82,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 122,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "path-mwis/2097152": {
+          "calibration": "2738750/4460899",
+          "reference_before": [
+            {
+              "native_ns": 10899000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            },
+            {
+              "native_ns": 11205000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            },
+            {
+              "native_ns": 10955000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 11160000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            },
+            {
+              "native_ns": 11230000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "delta": {
+              "ample_native_ns": 11310000,
+              "ample_estimate_ns": 18346401,
+              "errors": {
+                "v13": "2345467/3770000",
+                "anchored": "-55083187/13454071384"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 11,
+                  "native_accepts": 1,
+                  "outcomes": {
+                    "v13": "native_mixed",
+                    "anchored": "native_mixed"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 17,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "table": {
+              "ample_native_ns": 14034000,
+              "ample_estimate_ns": 18283644,
+              "errors": {
+                "v13": "354137/1169500",
+                "anchored": "-4176642187/20868085522"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 11,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 17,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "path-mwis/16777216": {
+          "calibration": "3637300/7128533",
+          "reference_before": [
+            {
+              "native_ns": 71947000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            },
+            {
+              "native_ns": 73680000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            },
+            {
+              "native_ns": 72746000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 74565000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            },
+            {
+              "native_ns": 72711000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "delta": {
+              "ample_native_ns": 73487000,
+              "ample_estimate_ns": 146593105,
+              "errors": {
+                "v13": "14621221/14697400",
+                "anchored": "18697192491/1047709009142"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 73,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 110,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "table": {
+              "ample_native_ns": 87235000,
+              "ample_estimate_ns": 146090388,
+              "errors": {
+                "v13": "14713847/21808750",
+                "anchored": "-452415039913/3109287881275"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 73,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 110,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "counts": {
+        "v13": {
+          "false_timeout": 8,
+          "correct": 7,
+          "native_mixed": 1
+        },
+        "anchored": {
+          "false_timeout": 2,
+          "correct": 13,
+          "native_mixed": 1
+        }
+      },
+      "median_absolute_relative_error": {
+        "v13": "1417799023251/1667420030000",
+        "anchored": "10508669140861457001967/55451012033354062896666"
+      },
+      "by_size": {
+        "2097152": {
+          "v13": "2271828223/3421652000",
+          "anchored": "111326533772829269247/513175187158301542730"
+        },
+        "16777216": {
+          "v13": "5667329586337/5637628692000",
+          "anchored": "5360166044231252336145103/33048198798682685187030300"
+        }
+      },
+      "new_incorrect_cells": [],
+      "passes": true,
+      "steal_ticks": 0
+    },
+    "repeat": {
+      "groups": {
+        "maxsub-floor/2097152": {
+          "calibration": "1529000/2167597",
+          "reference_before": [
+            {
+              "native_ns": 11863000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            },
+            {
+              "native_ns": 12232000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            },
+            {
+              "native_ns": 12406000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 12420000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            },
+            {
+              "native_ns": 12341000,
+              "estimate_ns": 17340776,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "prefix": {
+              "ample_native_ns": 11667000,
+              "ample_estimate_ns": 19352004,
+              "errors": {
+                "v13": "640417/972250",
+                "anchored": "1433286639/8429784733"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 13,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 19,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "divide": {
+              "ample_native_ns": 46560000,
+              "ample_estimate_ns": 125946595,
+              "errors": {
+                "v13": "15877319/9312000",
+                "anchored": "18329805487/20184663264"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 13,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 19,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "maxsub-floor/16777216": {
+          "calibration": "380000/638471",
+          "reference_before": [
+            {
+              "native_ns": 82460000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            },
+            {
+              "native_ns": 83099000,
+              "estimate_ns": 138548214,
+              "native_ac": true
+            },
+            {
+              "native_ns": 81328000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 80467000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            },
+            {
+              "native_ns": 81884000,
+              "estimate_ns": 138548207,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "prefix": {
+              "ample_native_ns": 77336000,
+              "ample_estimate_ns": 154637962,
+              "errors": {
+                "v13": "38650981/38668000",
+                "anchored": "1173204038/6172099157"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 83,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 124,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "divide": {
+              "ample_native_ns": 385450000,
+              "ample_estimate_ns": 1091866037,
+              "errors": {
+                "v13": "706416037/385450000",
+                "anchored": "16881044711/24609864695"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 83,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 124,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "path-mwis/2097152": {
+          "calibration": "2836250/4460899",
+          "reference_before": [
+            {
+              "native_ns": 10703000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            },
+            {
+              "native_ns": 11345000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            },
+            {
+              "native_ns": 11426000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 10758000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            },
+            {
+              "native_ns": 11465000,
+              "estimate_ns": 17843596,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "delta": {
+              "ample_native_ns": 11080000,
+              "ample_estimate_ns": 18346407,
+              "errors": {
+                "v13": "7266407/11080000",
+                "anchored": "2086588747/39541408736"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 12,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 18,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "table": {
+              "ample_native_ns": 13525000,
+              "ample_estimate_ns": 18283644,
+              "errors": {
+                "v13": "1189661/3381250",
+                "anchored": "-1695334736/12066731795"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 12,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "false_accept"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 18,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "path-mwis/16777216": {
+          "calibration": "3620700/7128533",
+          "reference_before": [
+            {
+              "native_ns": 74600000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            },
+            {
+              "native_ns": 72414000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            },
+            {
+              "native_ns": 72389000,
+              "estimate_ns": 142570667,
+              "native_ac": true
+            }
+          ],
+          "reference_after": [
+            {
+              "native_ns": 71733000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            },
+            {
+              "native_ns": 73134000,
+              "estimate_ns": 142570660,
+              "native_ac": true
+            }
+          ],
+          "cases": {
+            "delta": {
+              "ample_native_ns": 74128000,
+              "ample_estimate_ns": 146593099,
+              "errors": {
+                "v13": "72465099/74128000",
+                "anchored": "23457393253/5284238942240"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 73,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 109,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            },
+            "table": {
+              "ample_native_ns": 88917000,
+              "ample_estimate_ns": 146090388,
+              "errors": {
+                "v13": "4764449/7409750",
+                "anchored": "-174830501549/1056412947935"
+              },
+              "limits": {
+                "1": {
+                  "limit_ms": 73,
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct",
+                    "anchored": "correct"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 109,
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "anchored": "correct"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "counts": {
+        "v13": {
+          "false_timeout": 9,
+          "correct": 7
+        },
+        "anchored": {
+          "false_timeout": 2,
+          "correct": 13,
+          "false_accept": 1
+        }
+      },
+      "median_absolute_relative_error": {
+        "v13": "94341619103/115313516800",
+        "anchored": "1493963028181165595941/8905333740245986876355"
+      },
+      "by_size": {
+        "2097152": {
+          "v13": "56642338263/86180240000",
+          "anchored": "31586392333027372493/203439902925393371470"
+        },
+        "16777216": {
+          "v13": "56672003677/57327630080",
+          "anchored": "2318459127541295855723/13040570930786996781590"
+        }
+      },
+      "new_incorrect_cells": [
+        [
+          "path-mwis",
+          2097152,
+          "table",
+          "1"
+        ]
+      ],
+      "passes": false,
+      "steal_ticks": 0
+    }
+  },
+  "passes_both": false
+}
