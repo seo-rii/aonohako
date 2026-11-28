@@ -89,10 +89,10 @@ def check_request(row, data, binaries):
     require(sha(json.dumps(req).encode()) == row["request_sha256"], "different submitted request")
 
 
-def read_boot(phase, host, plan, reg, binaries):
-    path = HERE / "evidence" / (phase + ".tar.gz")
+def read_boot(phase, host, plan, reg, binaries, *, evidence=HERE / "evidence", registration_commit=FREEZE):
+    path = evidence / (phase + ".tar.gz")
     require(host["raw_sha256"] == sha(path.read_bytes()) and host["exit"] == 0 and
-            host["registration_commit"] == FREEZE and host["archive_sha256"] == reg["archive_sha256"],
+            host["registration_commit"] == registration_commit and host["archive_sha256"] == reg["archive_sha256"],
             "different registered evidence")
     plat, clean = host["platform"], host["cleanup"]
     require(plat["cpu_platform"] == "AMD Milan" and plat["machine_type"] == "n2d-standard-4" and
@@ -105,7 +105,7 @@ def read_boot(phase, host, plan, reg, binaries):
         trace = list(map(json.loads, archive.extractfile("output/exec-trace.txt")))
     require(platform["phase"] == phase and platform["cpus"] == [1] and platform["siblings"] == platform["cpuset"] == "1"
             and platform["boot_sha256"] == host["boot_sha256"] and platform["plan_sha256"] == reg["payload"]["plan.json"]
-            and len(rows) == len(trace) == 92, "incorrect guest placement or row count")
+            and len(rows) == len(trace) == reg["expected_rows"]["."], "incorrect guest placement or row count")
     samples = defaultdict(list)
     for i, (cell, row, events) in enumerate(zip(guest["schedule"](plan, phase), rows, trace, strict=True)):
         stage, rep, problem, size, solver, factor = cell

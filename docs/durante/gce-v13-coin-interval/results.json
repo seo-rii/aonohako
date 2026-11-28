@@ -1,0 +1,799 @@
+{
+  "bounds": [
+    "80712641892/157962219449",
+    "20868085522/16691443335"
+  ],
+  "boots": {
+    "primary": {
+      "groups": {
+        "base2-coins": {
+          "scale": "2908000/5837897",
+          "reference_native_ns": 14540000,
+          "ample_native_ns": 36456000,
+          "ample_raw_ns": 50810244,
+          "native_over_scaled": "8867765543/6156507898",
+          "inside_training_range": false,
+          "limits": {
+            "1": {
+              "deadline_ns": 15000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 15573000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 16082000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 16309000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810251
+                }
+              ]
+            },
+            "3/2": {
+              "deadline_ns": 22000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 22948000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 23351000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 23135000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                }
+              ]
+            },
+            "2": {
+              "deadline_ns": 30000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 30545000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 30761000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 31159000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                }
+              ]
+            },
+            "3": {
+              "deadline_ns": 44000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 36440000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 36794000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 37189000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                }
+              ]
+            },
+            "4": {
+              "deadline_ns": 59000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "AC",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 36292000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 36772000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810251
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 35622000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                }
+              ]
+            }
+          }
+        },
+        "base17-coins": {
+          "scale": "11464000/25935087",
+          "reference_native_ns": 11464000,
+          "ample_native_ns": 33930000,
+          "ample_raw_ns": 47555846,
+          "native_over_scaled": "33845288535/20968469944",
+          "inside_training_range": false,
+          "limits": {
+            "1": {
+              "deadline_ns": 12000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 12659000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555853
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 12492000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555853
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 12631000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                }
+              ]
+            },
+            "3/2": {
+              "deadline_ns": 18000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 18612000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555850
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 18564000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 19378000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                }
+              ]
+            },
+            "2": {
+              "deadline_ns": 23000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 23418000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 47555853
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 23533000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 23605000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 47555853
+                }
+              ]
+            },
+            "3": {
+              "deadline_ns": 35000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 34049000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 34046000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 34571000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                }
+              ]
+            },
+            "4": {
+              "deadline_ns": 46000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 33861000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 34010000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555853
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 33616000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                }
+              ]
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "raw": {
+          "correct_TLE": 6,
+          "incorrect_TLE": 3,
+          "correct_AC": 1
+        },
+        "scaled": {
+          "correct_TLE": 4,
+          "incorrect_AC": 2,
+          "correct_AC": 4
+        },
+        "interval": {
+          "defer": 6,
+          "correct_AC": 4
+        }
+      },
+      "wrong_scaled_cells_deferred": 2,
+      "new_wrong_cells": 0,
+      "covers_both": false,
+      "passes": true,
+      "steal_ticks": 0
+    },
+    "repeat": {
+      "groups": {
+        "base2-coins": {
+          "scale": "2952800/5837897",
+          "reference_native_ns": 14764000,
+          "ample_native_ns": 37170000,
+          "ample_raw_ns": 50810244,
+          "native_over_scaled": "180828859575/125027073736",
+          "inside_training_range": false,
+          "limits": {
+            "1": {
+              "deadline_ns": 15000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 15455000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 15505000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810251
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 16439000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                }
+              ]
+            },
+            "3/2": {
+              "deadline_ns": 23000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 23632000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 23506000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 23828000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                }
+              ]
+            },
+            "2": {
+              "deadline_ns": 30000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 30638000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 30994000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 30920000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 50810244
+                }
+              ]
+            },
+            "3": {
+              "deadline_ns": 45000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 37067000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 37277000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 36835000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                }
+              ]
+            },
+            "4": {
+              "deadline_ns": 60000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "AC",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 38744000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 37012000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810244
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 37267000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 50810251
+                }
+              ]
+            }
+          }
+        },
+        "base17-coins": {
+          "scale": "12625000/25935087",
+          "reference_native_ns": 12625000,
+          "ample_native_ns": 34478000,
+          "ample_raw_ns": 47555846,
+          "native_over_scaled": "447094964793/300196277875",
+          "inside_training_range": false,
+          "limits": {
+            "1": {
+              "deadline_ns": 13000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 14224000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 14340000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 14195000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                }
+              ]
+            },
+            "3/2": {
+              "deadline_ns": 19000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "TLE",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 19607000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555853
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 19739000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 20197000,
+                  "raw": "TLE",
+                  "scaled": "TLE",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                }
+              ]
+            },
+            "2": {
+              "deadline_ns": 26000000,
+              "verdicts": {
+                "native": "TLE",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "defer"
+              },
+              "repeats": [
+                {
+                  "native": "TLE",
+                  "native_ns": 27244000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 47555853
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 26935000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 47555853
+                },
+                {
+                  "native": "TLE",
+                  "native_ns": 27101000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "defer",
+                  "raw_ns": 47555846
+                }
+              ]
+            },
+            "3": {
+              "deadline_ns": 38000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "TLE",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 34028000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 34548000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 33445000,
+                  "raw": "TLE",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                }
+              ]
+            },
+            "4": {
+              "deadline_ns": 51000000,
+              "verdicts": {
+                "native": "AC",
+                "raw": "AC",
+                "scaled": "AC",
+                "interval": "AC"
+              },
+              "repeats": [
+                {
+                  "native": "AC",
+                  "native_ns": 33747000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 33970000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                },
+                {
+                  "native": "AC",
+                  "native_ns": 34568000,
+                  "raw": "AC",
+                  "scaled": "AC",
+                  "interval": "AC",
+                  "raw_ns": 47555846
+                }
+              ]
+            }
+          }
+        }
+      },
+      "outcomes": {
+        "raw": {
+          "correct_TLE": 6,
+          "incorrect_TLE": 2,
+          "correct_AC": 2
+        },
+        "scaled": {
+          "correct_TLE": 4,
+          "incorrect_AC": 2,
+          "correct_AC": 4
+        },
+        "interval": {
+          "defer": 6,
+          "correct_AC": 4
+        }
+      },
+      "wrong_scaled_cells_deferred": 2,
+      "new_wrong_cells": 0,
+      "covers_both": false,
+      "passes": true,
+      "steal_ticks": 0
+    }
+  },
+  "passes_both": true
+}
