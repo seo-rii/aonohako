@@ -1,0 +1,2368 @@
+{
+  "price": "40361374906/5404048881",
+  "training": {
+    "coin-first": {
+      "native_us": 4126,
+      "W": 30481474,
+      "R": 1214
+    },
+    "amount-first": {
+      "native_us": 9826,
+      "W": 53026712,
+      "R": 2622401
+    }
+  },
+  "boots": {
+    "primary": {
+      "inputs": {
+        "larger": {
+          "native_reference_ns": 13659000,
+          "raw_reference_work": 121744368,
+          "reference_R": 1225,
+          "solvers": {
+            "amount-first": {
+              "native_ample_median_ns": 36922000,
+              "estimate_ample_median_ns": {
+                "v13": "50809696",
+                "point": "120610404764125/5072682",
+                "reuse": "369381226491035546191500/11344171695564001"
+              },
+              "signed_errors": {
+                "v13": "867981/2307625",
+                "point": "-533465280319/1498348518432",
+                "reuse": "-98936561705156997461/837699014687228089844"
+              },
+              "R": 10486712,
+              "limits": {
+                "1": {
+                  "deadline_ns": 14000000,
+                  "samples": [
+                    {
+                      "native_ns": 14654000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 14625000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 15065000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 18000000,
+                  "samples": [
+                    {
+                      "native_ns": 19107000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 19407000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    },
+                    {
+                      "native_ns": 19381000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 21000000,
+                  "samples": [
+                    {
+                      "native_ns": 21630000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    },
+                    {
+                      "native_ns": 21445000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 22298000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 28000000,
+                  "samples": [
+                    {
+                      "native_ns": 28549000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    },
+                    {
+                      "native_ns": 28958000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 28640000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 35000000,
+                  "samples": [
+                    {
+                      "native_ns": 36426000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 36039000,
+                      "estimate_ns": 50809706,
+                      "native_ac": false,
+                      "W": 211922563
+                    },
+                    {
+                      "native_ns": 36169000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "false_accept"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 41000000,
+                  "samples": [
+                    {
+                      "native_ns": 36948000,
+                      "estimate_ns": 50809696,
+                      "native_ac": true,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 36967000,
+                      "estimate_ns": 50809696,
+                      "native_ac": true,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 36591000,
+                      "estimate_ns": 50809696,
+                      "native_ac": true,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            },
+            "accumulator": {
+              "native_ample_median_ns": 13718000,
+              "estimate_ample_median_ns": {
+                "v13": "46284588",
+                "point": "109868849924375/5072682",
+                "reuse": "35099395540389460522500/1620595956509143"
+              },
+              "signed_errors": {
+                "v13": "8141647/3429500",
+                "point": "322254385987/556696413408",
+                "reuse": "25736120417994073697/44462670662784847348"
+              },
+              "R": 1225,
+              "limits": {
+                "1": {
+                  "deadline_ns": 14000000,
+                  "samples": [
+                    {
+                      "native_ns": 13400000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13349000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13514000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 18000000,
+                  "samples": [
+                    {
+                      "native_ns": 13519000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13512000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13627000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 21000000,
+                  "samples": [
+                    {
+                      "native_ns": 13244000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13291000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 14147000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 28000000,
+                  "samples": [
+                    {
+                      "native_ns": 13547000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    },
+                    {
+                      "native_ns": 13700000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    },
+                    {
+                      "native_ns": 13877000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 35000000,
+                  "samples": [
+                    {
+                      "native_ns": 13905000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    },
+                    {
+                      "native_ns": 13388000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13741000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 41000000,
+                  "samples": [
+                    {
+                      "native_ns": 13607000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13629000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    },
+                    {
+                      "native_ns": 13425000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dense": {
+          "native_reference_ns": 15043000,
+          "raw_reference_work": 121746630,
+          "reference_R": 1203,
+          "solvers": {
+            "amount-first": {
+              "native_ample_median_ns": 36845000,
+              "estimate_ample_median_ns": {
+                "v13": "50810244",
+                "point": "106266163392900/4058221",
+                "reuse": "5898816863772821099431250/164493323587758237"
+              },
+              "signed_errors": {
+                "v13": "3491311/9211250",
+                "point": "-432589893521/1495251527450",
+                "reuse": "-129551715054504914267/4848605206072761793812"
+              },
+              "R": 10486991,
+              "limits": {
+                "1": {
+                  "deadline_ns": 16000000,
+                  "samples": [
+                    {
+                      "native_ns": 17354000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 17060000,
+                      "estimate_ns": 50810251,
+                      "native_ac": false,
+                      "W": 211924835
+                    },
+                    {
+                      "native_ns": 17366000,
+                      "estimate_ns": 50810251,
+                      "native_ac": false,
+                      "W": 211924835
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 19000000,
+                  "samples": [
+                    {
+                      "native_ns": 19453000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 19912000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 19576000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 23000000,
+                  "samples": [
+                    {
+                      "native_ns": 24384000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 23611000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 24041000,
+                      "estimate_ns": 50810248,
+                      "native_ac": false,
+                      "W": 211924825
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 31000000,
+                  "samples": [
+                    {
+                      "native_ns": 32295000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 31604000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 31787000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 38000000,
+                  "samples": [
+                    {
+                      "native_ns": 36892000,
+                      "estimate_ns": 50810244,
+                      "native_ac": true,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 36828000,
+                      "estimate_ns": 50810251,
+                      "native_ac": true,
+                      "W": 211924835
+                    },
+                    {
+                      "native_ns": 36660000,
+                      "estimate_ns": 50810244,
+                      "native_ac": true,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 46000000,
+                  "samples": [
+                    {
+                      "native_ns": 37348000,
+                      "estimate_ns": 50810251,
+                      "native_ac": true,
+                      "W": 211924835
+                    },
+                    {
+                      "native_ns": 36751000,
+                      "estimate_ns": 50810244,
+                      "native_ac": true,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 36662000,
+                      "estimate_ns": 50810244,
+                      "native_ac": true,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            },
+            "accumulator": {
+              "native_ample_median_ns": 14352000,
+              "estimate_ample_median_ns": {
+                "v13": "46284992",
+                "point": "290405718224300/12174663",
+                "reuse": "1307866447910336541879750/54831107862586079"
+              },
+              "signed_errors": {
+                "v13": "38381/17250",
+                "point": "1156749548483/1747307633760",
+                "reuse": "694573850488668181429/1049248080058447207744"
+              },
+              "R": 1203,
+              "limits": {
+                "1": {
+                  "deadline_ns": 16000000,
+                  "samples": [
+                    {
+                      "native_ns": 14516000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14534000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14716000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 19000000,
+                  "samples": [
+                    {
+                      "native_ns": 14397000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14477000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14338000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 23000000,
+                  "samples": [
+                    {
+                      "native_ns": 14392000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14241000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    },
+                    {
+                      "native_ns": 14560000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 31000000,
+                  "samples": [
+                    {
+                      "native_ns": 14587000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    },
+                    {
+                      "native_ns": 14387000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 13951000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 38000000,
+                  "samples": [
+                    {
+                      "native_ns": 14287000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14440000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    },
+                    {
+                      "native_ns": 14425000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 46000000,
+                  "samples": [
+                    {
+                      "native_ns": 14188000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14346000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14895000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "native_reference_ns": 11768000,
+          "raw_reference_work": 108172838,
+          "reference_R": 1357,
+          "solvers": {
+            "amount-first": {
+              "native_ample_median_ns": 34122000,
+              "estimate_ample_median_ns": {
+                "v13": "47555846",
+                "point": "1167097384028000/54086419",
+                "reuse": "421967422454955619805400/14615651863356043"
+              },
+              "signed_errors": {
+                "v13": "6716923/17061000",
+                "point": "-339219702545/922768394559",
+                "reuse": "-127913084044132132401/831192121469058165410"
+              },
+              "R": 8978610,
+              "limits": {
+                "1": {
+                  "deadline_ns": 12000000,
+                  "samples": [
+                    {
+                      "native_ns": 12713000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 12444000,
+                      "estimate_ns": 47555853,
+                      "native_ac": false,
+                      "W": 198351043
+                    },
+                    {
+                      "native_ns": 13191000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 15000000,
+                  "samples": [
+                    {
+                      "native_ns": 15515000,
+                      "estimate_ns": 47555853,
+                      "native_ac": false,
+                      "W": 198351043
+                    },
+                    {
+                      "native_ns": 16329000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 16337000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 18000000,
+                  "samples": [
+                    {
+                      "native_ns": 19100000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 18526000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 18702000,
+                      "estimate_ns": 47555853,
+                      "native_ac": false,
+                      "W": 198351043
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 24000000,
+                  "samples": [
+                    {
+                      "native_ns": 24881000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 25438000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 24450000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 30000000,
+                  "samples": [
+                    {
+                      "native_ns": 30465000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 31117000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 30696000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "false_accept"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 36000000,
+                  "samples": [
+                    {
+                      "native_ns": 34521000,
+                      "estimate_ns": 47555846,
+                      "native_ac": true,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 34266000,
+                      "estimate_ns": 47555846,
+                      "native_ac": true,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 34043000,
+                      "estimate_ns": 47555846,
+                      "native_ac": true,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            },
+            "accumulator": {
+              "native_ample_median_ns": 12927000,
+              "estimate_ample_median_ns": {
+                "v13": "43753954",
+                "point": "1073792807236000/54086419",
+                "reuse": "12615545841998461851400/635463124493741"
+              },
+              "signed_errors": {
+                "v13": "15413477/6463500",
+                "point": "374617668823/699175138413",
+                "reuse": "22004570158339359722/41073159051652949535"
+              },
+              "R": 1357,
+              "limits": {
+                "1": {
+                  "deadline_ns": 12000000,
+                  "samples": [
+                    {
+                      "native_ns": 12826000,
+                      "estimate_ns": 43753961,
+                      "native_ac": false,
+                      "W": 182493705
+                    },
+                    {
+                      "native_ns": 12511000,
+                      "estimate_ns": 43753954,
+                      "native_ac": false,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12530000,
+                      "estimate_ns": 43753954,
+                      "native_ac": false,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 15000000,
+                  "samples": [
+                    {
+                      "native_ns": 12977000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12433000,
+                      "estimate_ns": 43753961,
+                      "native_ac": true,
+                      "W": 182493705
+                    },
+                    {
+                      "native_ns": 12298000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 18000000,
+                  "samples": [
+                    {
+                      "native_ns": 13091000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12807000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 13017000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 24000000,
+                  "samples": [
+                    {
+                      "native_ns": 12417000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12739000,
+                      "estimate_ns": 43753961,
+                      "native_ac": true,
+                      "W": 182493705
+                    },
+                    {
+                      "native_ns": 12232000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 30000000,
+                  "samples": [
+                    {
+                      "native_ns": 12616000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 13074000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 13097000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 36000000,
+                  "samples": [
+                    {
+                      "native_ns": 12494000,
+                      "estimate_ns": 43753961,
+                      "native_ac": true,
+                      "W": 182493705
+                    },
+                    {
+                      "native_ns": 12865000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12749000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "counts": {
+        "v13": {
+          "correct": 15,
+          "false_timeout": 21
+        },
+        "point": {
+          "correct": 23,
+          "false_accept": 5,
+          "false_timeout": 8
+        },
+        "reuse": {
+          "correct": 26,
+          "false_accept": 2,
+          "false_timeout": 8
+        }
+      },
+      "median_absolute_relative_error": {
+        "v13": "342526739/261602000",
+        "point": "1796074190431403/3976209012154731",
+        "reuse": "7409972000000389257542371/21489641108461029808510140"
+      },
+      "within_twenty_percent": {
+        "v13": 0,
+        "point": 0,
+        "reuse": 3
+      },
+      "recovered": [
+        [
+          "larger",
+          "amount-first",
+          "2"
+        ],
+        [
+          "dense",
+          "amount-first",
+          "2"
+        ],
+        [
+          "sparse",
+          "amount-first",
+          "2"
+        ]
+      ],
+      "new_errors": [],
+      "passes": false,
+      "steal_ticks": 0
+    },
+    "repeat": {
+      "inputs": {
+        "larger": {
+          "native_reference_ns": 13402000,
+          "raw_reference_work": 121744342,
+          "reference_R": 1225,
+          "solvers": {
+            "amount-first": {
+              "native_ample_median_ns": 36581000,
+              "estimate_ample_median_ns": {
+                "v13": "50809696",
+                "point": "1420092813221000/60872171",
+                "reuse": "1313812950486427385896625/41122613614840072"
+              },
+              "signed_errors": {
+                "v13": "1778587/4572625",
+                "point": "-806672074130/2226764887351",
+                "reuse": "-1523947025264298303483/12034450629155717390656"
+              },
+              "R": 10486712,
+              "limits": {
+                "1": {
+                  "deadline_ns": 14000000,
+                  "samples": [
+                    {
+                      "native_ns": 15108000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 15007000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 15025000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 17000000,
+                  "samples": [
+                    {
+                      "native_ns": 18313000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 17663000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 18274000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 21000000,
+                  "samples": [
+                    {
+                      "native_ns": 21367000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    },
+                    {
+                      "native_ns": 21504000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 22422000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 27000000,
+                  "samples": [
+                    {
+                      "native_ns": 27861000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    },
+                    {
+                      "native_ns": 27640000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 28387000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 34000000,
+                  "samples": [
+                    {
+                      "native_ns": 34698000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 35416000,
+                      "estimate_ns": 50809702,
+                      "native_ac": false,
+                      "W": 211922547
+                    },
+                    {
+                      "native_ns": 34901000,
+                      "estimate_ns": 50809696,
+                      "native_ac": false,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "false_accept"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 41000000,
+                  "samples": [
+                    {
+                      "native_ns": 36752000,
+                      "estimate_ns": 50809696,
+                      "native_ac": true,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 36631000,
+                      "estimate_ns": 50809696,
+                      "native_ac": true,
+                      "W": 211922521
+                    },
+                    {
+                      "native_ns": 36561000,
+                      "estimate_ns": 50809696,
+                      "native_ac": true,
+                      "W": 211922521
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            },
+            "accumulator": {
+              "native_ample_median_ns": 13310000,
+              "estimate_ample_median_ns": {
+                "v13": "46284588",
+                "point": "1293619439215000/60872171",
+                "reuse": "124841321399230241486875/5874659087834296"
+              },
+              "signed_errors": {
+                "v13": "8243647/3327500",
+                "point": "96682168641/162041719202",
+                "reuse": "74639374304249218763/125106739934519167616"
+              },
+              "R": 1225,
+              "limits": {
+                "1": {
+                  "deadline_ns": 14000000,
+                  "samples": [
+                    {
+                      "native_ns": 13223000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13372000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13615000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 17000000,
+                  "samples": [
+                    {
+                      "native_ns": 13261000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13632000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13234000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 21000000,
+                  "samples": [
+                    {
+                      "native_ns": 13145000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13349000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13338000,
+                      "estimate_ns": 46284594,
+                      "native_ac": true,
+                      "W": 193048741
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 27000000,
+                  "samples": [
+                    {
+                      "native_ns": 13906000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13160000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13424000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 34000000,
+                  "samples": [
+                    {
+                      "native_ns": 13033000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13536000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13239000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 41000000,
+                  "samples": [
+                    {
+                      "native_ns": 13320000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 12909000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    },
+                    {
+                      "native_ns": 13701000,
+                      "estimate_ns": 46284588,
+                      "native_ac": true,
+                      "W": 193048715
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dense": {
+          "native_reference_ns": 14497000,
+          "raw_reference_work": 121746630,
+          "reference_R": 1203,
+          "solvers": {
+            "amount-first": {
+              "native_ample_median_ns": 36454000,
+              "estimate_ample_median_ns": {
+                "v13": "50810244",
+                "point": "102409131869100/4058221",
+                "reuse": "5684713692356218006943750/164493323587758237"
+              },
+              "signed_errors": {
+                "v13": "3589061/9113500",
+                "point": "-455292564649/1479383883340",
+                "reuse": "-1246903702847683058617/23985758472272555086392"
+              },
+              "R": 10486991,
+              "limits": {
+                "1": {
+                  "deadline_ns": 15000000,
+                  "samples": [
+                    {
+                      "native_ns": 15790000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 15358000,
+                      "estimate_ns": 50810251,
+                      "native_ac": false,
+                      "W": 211924835
+                    },
+                    {
+                      "native_ns": 15482000,
+                      "estimate_ns": 50810251,
+                      "native_ac": false,
+                      "W": 211924835
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 19000000,
+                  "samples": [
+                    {
+                      "native_ns": 19816000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 19780000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 19814000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 22000000,
+                  "samples": [
+                    {
+                      "native_ns": 22610000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 22742000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 22452000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 29000000,
+                  "samples": [
+                    {
+                      "native_ns": 29681000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 29533000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 29955000,
+                      "estimate_ns": 50810244,
+                      "native_ac": false,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 37000000,
+                  "samples": [
+                    {
+                      "native_ns": 36333000,
+                      "estimate_ns": 50810251,
+                      "native_ac": true,
+                      "W": 211924835
+                    },
+                    {
+                      "native_ns": 36596000,
+                      "estimate_ns": 50810244,
+                      "native_ac": true,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 36552000,
+                      "estimate_ns": 50810251,
+                      "native_ac": true,
+                      "W": 211924835
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 44000000,
+                  "samples": [
+                    {
+                      "native_ns": 37030000,
+                      "estimate_ns": 50810244,
+                      "native_ac": true,
+                      "W": 211924809
+                    },
+                    {
+                      "native_ns": 36408000,
+                      "estimate_ns": 50810251,
+                      "native_ac": true,
+                      "W": 211924835
+                    },
+                    {
+                      "native_ns": 36646000,
+                      "estimate_ns": 50810244,
+                      "native_ac": true,
+                      "W": 211924809
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            },
+            "accumulator": {
+              "native_ample_median_ns": 14122000,
+              "estimate_ample_median_ns": {
+                "v13": "46284992",
+                "point": "279865166329700/12174663",
+                "reuse": "1260396190610659366325250/54831107862586079"
+              },
+              "signed_errors": {
+                "v13": "2010187/882625",
+                "point": "1079345754437/1719305908860",
+                "reuse": "1944285141500875034749/3097299620941762430552"
+              },
+              "R": 1203,
+              "limits": {
+                "1": {
+                  "deadline_ns": 15000000,
+                  "samples": [
+                    {
+                      "native_ns": 14145000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 13996000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    },
+                    {
+                      "native_ns": 14088000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 19000000,
+                  "samples": [
+                    {
+                      "native_ns": 14115000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14001000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14062000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 22000000,
+                  "samples": [
+                    {
+                      "native_ns": 13932000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    },
+                    {
+                      "native_ns": 14063000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14227000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 29000000,
+                  "samples": [
+                    {
+                      "native_ns": 13695000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14157000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14097000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 37000000,
+                  "samples": [
+                    {
+                      "native_ns": 14174000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 13942000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14178000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 44000000,
+                  "samples": [
+                    {
+                      "native_ns": 14234000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    },
+                    {
+                      "native_ns": 14024000,
+                      "estimate_ns": 46284992,
+                      "native_ac": true,
+                      "W": 193050401
+                    },
+                    {
+                      "native_ns": 14055000,
+                      "estimate_ns": 46284998,
+                      "native_ac": true,
+                      "W": 193050427
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "native_reference_ns": 11152000,
+          "raw_reference_work": 108172838,
+          "reference_R": 1357,
+          "solvers": {
+            "amount-first": {
+              "native_ample_median_ns": 33790000,
+              "estimate_ample_median_ns": {
+                "v13": "47555846",
+                "point": "1106005270792000/54086419",
+                "reuse": "399879392863499751195600/14615651863356043"
+              },
+              "signed_errors": {
+                "v13": "6882923/16895000",
+                "point": "-360787413609/913790049005",
+                "reuse": "-234958708998252354436/1234657191157001732425"
+              },
+              "R": 8978610,
+              "limits": {
+                "1": {
+                  "deadline_ns": 12000000,
+                  "samples": [
+                    {
+                      "native_ns": 13045000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 12648000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 12450000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 14000000,
+                  "samples": [
+                    {
+                      "native_ns": 15218000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 15306000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 14984000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 17000000,
+                  "samples": [
+                    {
+                      "native_ns": 18216000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 18314000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 18217000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 23000000,
+                  "samples": [
+                    {
+                      "native_ns": 24035000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 23549000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 23487000,
+                      "estimate_ns": 47555853,
+                      "native_ac": false,
+                      "W": 198351043
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 28000000,
+                  "samples": [
+                    {
+                      "native_ns": 28649000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 28749000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 28724000,
+                      "estimate_ns": 47555846,
+                      "native_ac": false,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "false_accept",
+                    "reuse": "false_accept"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 34000000,
+                  "samples": [
+                    {
+                      "native_ns": 33898000,
+                      "estimate_ns": 47555853,
+                      "native_ac": true,
+                      "W": 198351043
+                    },
+                    {
+                      "native_ns": 33997000,
+                      "estimate_ns": 47555846,
+                      "native_ac": true,
+                      "W": 198351017
+                    },
+                    {
+                      "native_ns": 33715000,
+                      "estimate_ns": 47555846,
+                      "native_ac": true,
+                      "W": 198351017
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            },
+            "accumulator": {
+              "native_ample_median_ns": 12365000,
+              "estimate_ample_median_ns": {
+                "v13": "43753954",
+                "point": "1017584754104000/54086419",
+                "reuse": "11955180763933280639600/635463124493741"
+              },
+              "signed_errors": {
+                "v13": "15694477/6182500",
+                "point": "348806183169/668778570935",
+                "reuse": "20488396147840865873/39287507671825537325"
+              },
+              "R": 1357,
+              "limits": {
+                "1": {
+                  "deadline_ns": 12000000,
+                  "samples": [
+                    {
+                      "native_ns": 12536000,
+                      "estimate_ns": 43753961,
+                      "native_ac": false,
+                      "W": 182493705
+                    },
+                    {
+                      "native_ns": 12419000,
+                      "estimate_ns": 43753954,
+                      "native_ac": false,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 13018000,
+                      "estimate_ns": 43753961,
+                      "native_ac": false,
+                      "W": 182493705
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "correct",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/4": {
+                  "deadline_ns": 14000000,
+                  "samples": [
+                    {
+                      "native_ns": 12808000,
+                      "estimate_ns": 43753961,
+                      "native_ac": true,
+                      "W": 182493705
+                    },
+                    {
+                      "native_ns": 12629000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12865000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "3/2": {
+                  "deadline_ns": 17000000,
+                  "samples": [
+                    {
+                      "native_ns": 13016000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 13147000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 13328000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "false_timeout",
+                    "reuse": "false_timeout"
+                  }
+                },
+                "2": {
+                  "deadline_ns": 23000000,
+                  "samples": [
+                    {
+                      "native_ns": 13242000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12398000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12782000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "5/2": {
+                  "deadline_ns": 28000000,
+                  "samples": [
+                    {
+                      "native_ns": 13134000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12600000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 13089000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                },
+                "3": {
+                  "deadline_ns": 34000000,
+                  "samples": [
+                    {
+                      "native_ns": 12027000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    },
+                    {
+                      "native_ns": 12650000,
+                      "estimate_ns": 43753961,
+                      "native_ac": true,
+                      "W": 182493705
+                    },
+                    {
+                      "native_ns": 12794000,
+                      "estimate_ns": 43753954,
+                      "native_ac": true,
+                      "W": 182493679
+                    }
+                  ],
+                  "outcomes": {
+                    "v13": "false_timeout",
+                    "point": "correct",
+                    "reuse": "correct"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "counts": {
+        "v13": {
+          "correct": 15,
+          "false_timeout": 21
+        },
+        "point": {
+          "correct": 23,
+          "false_accept": 5,
+          "false_timeout": 8
+        },
+        "reuse": {
+          "correct": 26,
+          "false_accept": 2,
+          "false_timeout": 8
+        }
+      },
+      "median_absolute_relative_error": {
+        "v13": "320297194223/238591190000",
+        "point": "1035421683391554/2259802791189365",
+        "reuse": "2173349570774426645572169/6106614467462530568574050"
+      },
+      "within_twenty_percent": {
+        "v13": 0,
+        "point": 0,
+        "reuse": 3
+      },
+      "recovered": [
+        [
+          "larger",
+          "amount-first",
+          "2"
+        ],
+        [
+          "dense",
+          "amount-first",
+          "2"
+        ],
+        [
+          "sparse",
+          "amount-first",
+          "2"
+        ]
+      ],
+      "new_errors": [],
+      "passes": false,
+      "steal_ticks": 0
+    }
+  },
+  "passes_both": false
+}
