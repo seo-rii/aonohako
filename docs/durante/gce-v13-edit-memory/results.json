@@ -1,0 +1,1622 @@
+{
+  "price_work_per_kib": "1175226461307/637514648",
+  "training": {
+    "two-row": {
+      "native_ns": 21608000,
+      "work": 284456146,
+      "memory_kib": 5552
+    },
+    "full-table": {
+      "native_ns": 30391000,
+      "work": 291302009,
+      "memory_kib": 66816
+    }
+  },
+  "boots": {
+    "primary": {
+      "groups": {
+        "2048": {
+          "reference": {
+            "native_ns": 9601000,
+            "work": 116494905,
+            "memory_kib": 5400
+          },
+          "before": {
+            "work": [
+              116494905,
+              116494931
+            ],
+            "memory_kib": [
+              5380,
+              5544
+            ],
+            "native_ns": [
+              9284000,
+              9798000
+            ]
+          },
+          "after": {
+            "work": [
+              116494905,
+              116494905
+            ],
+            "memory_kib": [
+              5404,
+              5484
+            ],
+            "native_ns": [
+              9616000,
+              9721000
+            ]
+          },
+          "solvers": {
+            "full-table": {
+              "native_median_ns": 13908000,
+              "ample_ranges": {
+                "work": [
+                  119281431,
+                  119281457
+                ],
+                "memory_kib": [
+                  30504,
+                  30612
+                ],
+                "native_ns": [
+                  13578000,
+                  14063000
+                ]
+              },
+              "errors": {
+                "v13": "979363/927200",
+                "work": "-474989870083/1620211138740",
+                "memory": "-383972834312106415/9343096681402851216"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 13,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "full16": {
+              "native_median_ns": 31653000,
+              "ample_ranges": {
+                "work": [
+                  124297886,
+                  124297912
+                ],
+                "memory_kib": [
+                  18048,
+                  18268
+                ],
+                "native_ns": [
+                  31113000,
+                  31717000
+                ]
+              },
+              "errors": {
+                "v13": "-185183/3165300",
+                "work": "-2494028974853/3687413227965",
+                "memory": "-396747360709092496417/637914234806825818680"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 13,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                }
+              }
+            },
+            "one-row": {
+              "native_median_ns": 9525000,
+              "ample_ranges": {
+                "work": [
+                  122882900,
+                  122882900
+                ],
+                "memory_kib": [
+                  5404,
+                  5544
+                ],
+                "native_ns": [
+                  9424000,
+                  9947000
+                ]
+              },
+              "errors": {
+                "v13": "19936913/9525000",
+                "work": "2807390111/44384558805",
+                "memory": "1438703813950067297/23995091644295232375"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "wrong_TLE",
+                    "memory": "wrong_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 13,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "antidiagonal": {
+              "native_median_ns": 11096000,
+              "ample_ranges": {
+                "work": [
+                  123057941,
+                  123057967
+                ],
+                "memory_kib": [
+                  5396,
+                  5484
+                ],
+                "native_ns": [
+                  10881000,
+                  11296000
+                ]
+              },
+              "errors": {
+                "v13": "460197/277400",
+                "work": "-111148174339/1292627465880",
+                "memory": "-313852314303521987/3494088410565615465"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 13,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "4096": {
+          "reference": {
+            "native_ns": 34836000,
+            "work": 473550328,
+            "memory_kib": 5608
+          },
+          "before": {
+            "work": [
+              473550328,
+              473550354
+            ],
+            "memory_kib": [
+              5576,
+              5652
+            ],
+            "native_ns": [
+              34654000,
+              34908000
+            ]
+          },
+          "after": {
+            "work": [
+              473550328,
+              473550354
+            ],
+            "memory_kib": [
+              5584,
+              5608
+            ],
+            "native_ns": [
+              34700000,
+              34860000
+            ]
+          },
+          "solvers": {
+            "full-table": {
+              "native_median_ns": 47337000,
+              "ample_ranges": {
+                "work": [
+                  484972079,
+                  484972105
+                ],
+                "memory_kib": [
+                  107912,
+                  108212
+                ],
+                "native_ns": [
+                  45535000,
+                  50024000
+                ]
+              },
+              "errors": {
+                "v13": "68937971/47337000",
+                "work": "-460163635563/1868037656378",
+                "memory": "4911569605499339581/121689991441937996545"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 27,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 53,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "full16": {
+              "native_median_ns": 119479000,
+              "ample_ranges": {
+                "work": [
+                  505449772,
+                  505449772
+                ],
+                "memory_kib": [
+                  56572,
+                  56640
+                ],
+                "native_ns": [
+                  119441000,
+                  119681000
+                ]
+              },
+              "errors": {
+                "v13": "341123/23895800",
+                "work": "-4871433922715/7072414954889",
+                "memory": "-2914307597440528721269/4607198963017716550225"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 27,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 53,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                }
+              }
+            },
+            "one-row": {
+              "native_median_ns": 34695000,
+              "ample_ranges": {
+                "work": [
+                  499695344,
+                  499695344
+                ],
+                "memory_kib": [
+                  5380,
+                  5432
+                ],
+                "native_ns": [
+                  34441000,
+                  34812000
+                ]
+              },
+              "errors": {
+                "v13": "21277489/8673750",
+                "work": "40731598901/684576192915",
+                "memory": "25644072785848416151/445954987966922152875"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 27,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "wrong_TLE",
+                    "memory": "wrong_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 53,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "antidiagonal": {
+              "native_median_ns": 40620000,
+              "ample_ranges": {
+                "work": [
+                  500049237,
+                  500049237
+                ],
+                "memory_kib": [
+                  5604,
+                  5884
+                ],
+                "native_ns": [
+                  40509000,
+                  41374000
+                ]
+              },
+              "errors": {
+                "v13": "6605817/3385000",
+                "work": "-151324925269/1602967860280",
+                "memory": "-24888258074101654079/261056227283706266750"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 27,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 53,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "v13": {
+          "median_absolute_error": "102269346361/65656419000",
+          "within_20": 2,
+          "available": 8
+        },
+        "work": {
+          "median_absolute_error": "8618371621342571/50586459734716240",
+          "within_20": 4,
+          "available": 8
+        },
+        "memory": {
+          "median_absolute_error": "2492462741844895133557/33281192110637487304125",
+          "within_20": 6,
+          "available": 8
+        }
+      },
+      "counts": {
+        "v13": {
+          "correct_TLE": 24,
+          "wrong_TLE": 24
+        },
+        "work": {
+          "correct_TLE": 13,
+          "wrong_AC": 11,
+          "correct_AC": 22,
+          "wrong_TLE": 2
+        },
+        "memory": {
+          "correct_TLE": 16,
+          "correct_AC": 22,
+          "wrong_AC": 8,
+          "wrong_TLE": 2
+        }
+      },
+      "new_wrong_cells": [],
+      "passes": false,
+      "posthoc_full16_over_full_table": {
+        "2048": {
+          "native_ratio_lower": "31113/14063",
+          "score_ratio_upper": "124297912/119281431",
+          "required_for_20pct": "20742/14063",
+          "both_within_20_impossible": true
+        },
+        "4096": {
+          "native_ratio_lower": "119441/50024",
+          "score_ratio_upper": "505449772/484972079",
+          "required_for_20pct": "119441/75036",
+          "both_within_20_impossible": true
+        }
+      },
+      "steal_ticks": 0
+    },
+    "repeat": {
+      "groups": {
+        "2048": {
+          "reference": {
+            "native_ns": 9590000,
+            "work": 116494905,
+            "memory_kib": 5428
+          },
+          "before": {
+            "work": [
+              116494905,
+              116494931
+            ],
+            "memory_kib": [
+              5396,
+              5672
+            ],
+            "native_ns": [
+              9219000,
+              9841000
+            ]
+          },
+          "after": {
+            "work": [
+              116494905,
+              116494905
+            ],
+            "memory_kib": [
+              5396,
+              5404
+            ],
+            "native_ns": [
+              9217000,
+              9628000
+            ]
+          },
+          "solvers": {
+            "full-table": {
+              "native_median_ns": 12909000,
+              "ample_ranges": {
+                "work": [
+                  119281431,
+                  119281457
+                ],
+                "memory_kib": [
+                  30432,
+                  30608
+                ],
+                "native_ns": [
+                  12779000,
+                  13842000
+                ]
+              },
+              "errors": {
+                "v13": "5229813/4303000",
+                "work": "-23994920357/100255515243",
+                "memory": "2729538069476950363/86755297659046180827"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 12,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "full16": {
+              "native_median_ns": 31129000,
+              "ample_ranges": {
+                "work": [
+                  124297886,
+                  124297912
+                ],
+                "memory_kib": [
+                  17908,
+                  18092
+                ],
+                "native_ns": [
+                  30659000,
+                  31250000
+                ]
+              },
+              "errors": {
+                "v13": "-331959/7782250",
+                "work": "-466798307/695372943",
+                "memory": "-55303595681654000293/89658565812172522923"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 12,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                }
+              }
+            },
+            "one-row": {
+              "native_median_ns": 9438000,
+              "ample_ranges": {
+                "work": [
+                  122882900,
+                  122882900
+                ],
+                "memory_kib": [
+                  5376,
+                  5484
+                ],
+                "native_ns": [
+                  9292000,
+                  9528000
+                ]
+              },
+              "errors": {
+                "v13": "1540301/726000",
+                "work": "7896809761/109947891339",
+                "memory": "6442294378700947759/95142516768077835771"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "wrong_TLE",
+                    "memory": "wrong_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 12,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "antidiagonal": {
+              "native_median_ns": 10877000,
+              "ample_ranges": {
+                "work": [
+                  123057941,
+                  123057967
+                ],
+                "memory_kib": [
+                  5380,
+                  5432
+                ],
+                "native_ns": [
+                  10875000,
+                  11412000
+                ]
+              },
+              "errors": {
+                "v13": "465672/271925",
+                "work": "-17397885499/253423016337",
+                "memory": "-15995636345034412513/219297553483022381793"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 8,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 10,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 12,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 15,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 17,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 20,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "4096": {
+          "reference": {
+            "native_ns": 34573000,
+            "work": 473550328,
+            "memory_kib": 5656
+          },
+          "before": {
+            "work": [
+              473550328,
+              473550354
+            ],
+            "memory_kib": [
+              5604,
+              5712
+            ],
+            "native_ns": [
+              34513000,
+              34682000
+            ]
+          },
+          "after": {
+            "work": [
+              473550328,
+              473550328
+            ],
+            "memory_kib": [
+              5584,
+              5636
+            ],
+            "native_ns": [
+              34636000,
+              34827000
+            ]
+          },
+          "solvers": {
+            "full-table": {
+              "native_median_ns": 46859000,
+              "ample_ranges": {
+                "work": [
+                  484972079,
+                  484972079
+                ],
+                "memory_kib": [
+                  107912,
+                  108020
+                ],
+                "native_ns": [
+                  46366000,
+                  46994000
+                ]
+              },
+              "errors": {
+                "v13": "13883193/9371800",
+                "work": "-5423155132485/22190094819752",
+                "memory": "77499122540778822696/1807248256295124458003"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 26,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 52,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "full16": {
+              "native_median_ns": 119677000,
+              "ample_ranges": {
+                "work": [
+                  505449772,
+                  505449798
+                ],
+                "memory_kib": [
+                  56572,
+                  56712
+                ],
+                "native_ns": [
+                  118844000,
+                  119805000
+                ]
+              },
+              "errors": {
+                "v13": "301523/23935400",
+                "work": "-9799541909175/14168270651014",
+                "memory": "-5870687590475205505431/9231355751024631757418"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 26,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 52,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "wrong_AC",
+                    "memory": "wrong_AC"
+                  }
+                }
+              }
+            },
+            "one-row": {
+              "native_median_ns": 34514000,
+              "ample_ranges": {
+                "work": [
+                  499695344,
+                  499695344
+                ],
+                "memory_kib": [
+                  5464,
+                  5680
+                ],
+                "native_ns": [
+                  34502000,
+                  34676000
+                ]
+              },
+              "errors": {
+                "v13": "21322739/8628500",
+                "work": "58240694220/1021507251287",
+                "memory": "36686549084491364529/665564420044921205569"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 26,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "wrong_TLE",
+                    "memory": "wrong_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 52,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            },
+            "antidiagonal": {
+              "native_median_ns": 41240000,
+              "ample_ranges": {
+                "work": [
+                  500049237,
+                  500049263
+                ],
+                "memory_kib": [
+                  5580,
+                  5656
+                ],
+                "native_ns": [
+                  40582000,
+                  41585000
+                ]
+              },
+              "errors": {
+                "v13": "19662451/10310000",
+                "work": "-2241013255919/19529215526720",
+                "memory": "-23015544767789159359/198816977767373750635"
+              },
+              "limits": {
+                "3/4": {
+                  "limit_ms": 26,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "1": {
+                  "limit_ms": 35,
+                  "native": "TLE",
+                  "native_accepts": 0,
+                  "outcomes": {
+                    "v13": "correct_TLE",
+                    "work": "correct_TLE",
+                    "memory": "correct_TLE"
+                  }
+                },
+                "5/4": {
+                  "limit_ms": 44,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "3/2": {
+                  "limit_ms": 52,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "7/4": {
+                  "limit_ms": 61,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                },
+                "2": {
+                  "limit_ms": 70,
+                  "native": "AC",
+                  "native_accepts": 3,
+                  "outcomes": {
+                    "v13": "wrong_TLE",
+                    "work": "correct_AC",
+                    "memory": "correct_AC"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "v13": {
+          "median_absolute_error": "65114976849/40774827440",
+          "within_20": 2,
+          "available": 8
+        },
+        "work": {
+          "median_absolute_error": "693275909836886569912357/3915823129845818467585920",
+          "within_20": 4,
+          "available": 8
+        },
+        "memory": {
+          "median_absolute_error": "72778121934673800711745/1034865154886382619681167",
+          "within_20": 6,
+          "available": 8
+        }
+      },
+      "counts": {
+        "v13": {
+          "correct_TLE": 24,
+          "wrong_TLE": 24
+        },
+        "work": {
+          "correct_TLE": 13,
+          "wrong_AC": 11,
+          "correct_AC": 22,
+          "wrong_TLE": 2
+        },
+        "memory": {
+          "correct_TLE": 16,
+          "correct_AC": 22,
+          "wrong_AC": 8,
+          "wrong_TLE": 2
+        }
+      },
+      "new_wrong_cells": [],
+      "passes": false,
+      "posthoc_full16_over_full_table": {
+        "2048": {
+          "native_ratio_lower": "30659/13842",
+          "score_ratio_upper": "124297912/119281431",
+          "required_for_20pct": "30659/20763",
+          "both_within_20_impossible": true
+        },
+        "4096": {
+          "native_ratio_lower": "59422/23497",
+          "score_ratio_upper": "505449798/484972079",
+          "required_for_20pct": "118844/70491",
+          "both_within_20_impossible": true
+        }
+      },
+      "steal_ticks": 0
+    }
+  },
+  "passes_both": false
+}
