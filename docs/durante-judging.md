@@ -748,6 +748,18 @@ finished within the limit. The three counts sum to `native_tle_shadow_ac +
 native_tle_shadow_tle`. Full completion time and variability between attempts
 remain unknown for a stopped run.
 
+Use `within_20_percent_bounds` to include censored CPU timeouts when
+reporting accuracy for a cohort. The counts give the minimum and maximum
+number of eligible estimates that could be within ±20%. Divide each endpoint
+by `eligible_pairs` to bound the fraction for this sample. A zero denominator
+means that no accuracy fraction is available. The minimum counts completed
+native AC times within tolerance. The maximum also includes every inconclusive
+unsampled native TLE. A proven underestimate counts in the denominator and
+contributes to neither numerator. An accepted short-case median provides a
+completed native reference. A sampled TLE provides no completed median and
+is counted separately in `native_tle_time_bound.sampled`. Runs without a
+verified completed shadow estimate stay in `cpu_comparison.excluded`.
+
 A native AC needs a normal exit, the same output comparison as the shadow
 and positive measured CPU nanoseconds within the limit. A native TLE needs
 a measured CPU stop and a reading strictly over the limit. A native output AC

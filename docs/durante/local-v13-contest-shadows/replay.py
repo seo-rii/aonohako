@@ -143,7 +143,10 @@ def panel(archive, name, runtime, public_rows):
                       "under_by_more_than_20_percent" if ns <= 800_000 * limit else "inconclusive")
             bounds[bucket] += 1
         public_rows.append({"problem_id": name, "stdin_source": "inline", "response": response})
-    return dict(requests=len(rows), controls_ns=controls, limits_ms=meta["limits"], cells=cells,
+    within = completed["within_20_percent"]
+    interval = dict(minimum=within, maximum=within + bounds["inconclusive"],
+                    eligible_pairs=sum(decisions.values()) - bounds["sampled"])
+    return dict(within_20_percent_bounds=interval, requests=len(rows), controls_ns=controls, limits_ms=meta["limits"], cells=cells,
                 decisions=decisions, completed_native_time_accuracy=completed, native_tle_time_bound=bounds)
 
 
@@ -164,7 +167,8 @@ def replay():
                 "public summary excluded a paired response or used a different cohort")
         cohort, = block["cohorts"].values()
         actual = Counter({k: v for k, v in cohort.items() if k.startswith(("native_ac_shadow_", "native_tle_shadow_"))})
-        require(actual == result["decisions"] and all(Counter(cohort[k]) == result[k] for k in
+        require(cohort["within_20_percent_bounds"] == result["within_20_percent_bounds"] and
+                actual == result["decisions"] and all(Counter(cohort[k]) == result[k] for k in
                 ("completed_native_time_accuracy", "native_tle_time_bound")), "public summary accounting differs")
     return results
 
