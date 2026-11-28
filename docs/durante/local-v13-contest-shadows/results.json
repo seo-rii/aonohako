@@ -75,7 +75,12 @@
       "inconclusive": 12,
       "under_by_more_than_20_percent": 11
     },
-    "requests": 36
+    "requests": 36,
+    "within_20_percent_bounds": {
+      "eligible_pairs": 24,
+      "maximum": 12,
+      "minimum": 0
+    }
   },
   "maxsub-floor": {
     "cells": {
@@ -156,7 +161,12 @@
       "inconclusive": 9,
       "under_by_more_than_20_percent": 1
     },
-    "requests": 36
+    "requests": 36,
+    "within_20_percent_bounds": {
+      "eligible_pairs": 24,
+      "maximum": 11,
+      "minimum": 2
+    }
   },
   "path-mwis": {
     "cells": {
@@ -237,6 +247,11 @@
       "inconclusive": 4,
       "under_by_more_than_20_percent": 3
     },
-    "requests": 36
+    "requests": 36,
+    "within_20_percent_bounds": {
+      "eligible_pairs": 24,
+      "maximum": 8,
+      "minimum": 4
+    }
   }
 }

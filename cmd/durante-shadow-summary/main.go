@@ -65,10 +65,18 @@ type nativeTLETimeBound struct {
 	Sampled                  int `json:"sampled"`
 }
 
+// Bounds on the number of eligible pairs with estimates within ±20%.
+type within20PercentBounds struct {
+	Minimum       int `json:"minimum"`
+	Maximum       int `json:"maximum"`
+	EligiblePairs int `json:"eligible_pairs"`
+}
+
 type cpuCohort struct {
 	cpuCohortIdentity
 	CompletedTimeAccuracy completedTimeAccuracy `json:"completed_native_time_accuracy"`
 	NativeTLETimeBound    nativeTLETimeBound    `json:"native_tle_time_bound"`
+	Within20PercentBounds within20PercentBounds `json:"within_20_percent_bounds"`
 	NativeACShadowAC      int                   `json:"native_ac_shadow_ac"`
 	NativeACShadowTLE     int                   `json:"native_ac_shadow_tle"`
 	NativeTLEShadowAC     int                   `json:"native_tle_shadow_ac"`
@@ -523,6 +531,17 @@ func summarize(in io.Reader, out io.Writer) error {
 	}
 	if err := scanner.Err(); err != nil {
 		return err
+	}
+	for _, problem := range problems {
+		for _, cohort := range problem.CPUComparison.Cohorts {
+			within := cohort.CompletedTimeAccuracy.Within20Percent
+			censored := cohort.NativeTLETimeBound
+			cohort.Within20PercentBounds = within20PercentBounds{
+				Minimum:       within,
+				Maximum:       within + censored.Inconclusive,
+				EligiblePairs: cohort.NativeACShadowAC + cohort.NativeACShadowTLE + censored.UnderByMoreThan20Percent + censored.Inconclusive,
+			}
+		}
 	}
 	return json.NewEncoder(out).Encode(struct {
 		Problems map[string]*counts `json:"problems"`

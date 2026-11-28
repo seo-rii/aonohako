@@ -361,6 +361,53 @@ func TestNativeTLETimeBound(t *testing.T) {
 	}
 }
 
+func TestSummaryWithin20PercentBounds(t *testing.T) {
+	const ac, tle = model.RunStatusAccepted, model.RunStatusTLE
+	var input, output bytes.Buffer
+	add := func(problem string, r model.RunResponse) {
+		t.Helper()
+		if err := json.NewEncoder(&input).Encode(map[string]any{"problem_id": problem, "stdin_source": "inline", "response": r}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	add("mixed", cpuTimedResponse(t, ac, 900_000, 720_000))    // inclusive -20%
+	add("mixed", cpuTimedResponse(t, ac, 900_000, 1_080_001))  // outside
+	add("mixed", cpuTimedResponse(t, tle, 1_000_001, 800_000)) // provably outside
+	add("mixed", cpuTimedResponse(t, tle, 1_000_001, 800_001)) // either outcome
+	sampled := cpuTimedResponse(t, tle, 1_000_001, 1)
+	sampled.CPUTimeSampling = &model.CPUTimeSampling{Method: "short-case-median-v1", Samples: []model.CPUTimeSample{
+		{Status: ac, CPUTimeNs: 900_000, CPUTimeMs: 1}, {Status: tle, CPUTimeNs: 1_000_001, CPUTimeMs: 2},
+	}}
+	add("mixed", sampled)
+	add("sampled-only", sampled)
+	add("mixed", rawStop(t, "durante_work_clock", model.RunStatusInitFail))
+	if err := summarize(&input, &output); err != nil {
+		t.Fatal(err)
+	}
+	var report struct {
+		Problems map[string]counts `json:"problems"`
+	}
+	if err := json.Unmarshal(output.Bytes(), &report); err != nil {
+		t.Fatal(err)
+	}
+	for problem, want := range map[string]within20PercentBounds{
+		"mixed": {Minimum: 1, Maximum: 2, EligiblePairs: 4}, "sampled-only": {},
+	} {
+		comparison := report.Problems[problem].CPUComparison
+		if len(comparison.Cohorts) != 1 {
+			t.Fatal(problem, comparison)
+		}
+		for _, cohort := range comparison.Cohorts {
+			if cohort.Within20PercentBounds != want || cohort.NativeTLETimeBound.Sampled != 1 {
+				t.Fatal(problem, cohort)
+			}
+		}
+	}
+	if report.Problems["mixed"].CPUComparison.Excluded["no_comparable_shadow"] != 1 {
+		t.Fatal(report.Problems["mixed"].CPUComparison)
+	}
+}
+
 func TestNativeTLEBoundAtLargestCrossedLimit(t *testing.T) {
 	maxNative := ^uint64(0)
 	limit := int(ceilMillis(maxNative) - 1)

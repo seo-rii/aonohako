@@ -10,6 +10,13 @@ The public v13 shadow agreed with the native verdict in 49 of 72 paired HTTP req
 
 Native TLE censors completion CPU time. For 15 of the 40 native CPU timeouts, the verified completed shadow estimate was at most 80% of a deadline strictly crossed by this native execution. Its underestimate therefore exceeds 20%. The other 25 do not establish a bound of that size. All 72 shadow executions completed and checked the expected output. All 108 requests used unsampled native CPU time.
 
+Including the censored timeouts, between **6 and 31 of the 72** reported
+estimates could be within ±20% of native completion time. The six known
+matches come from completed native requests. The 25 inconclusive timeouts
+can increase only the upper endpoint. Per problem the bounds were 0 to 12 of 24
+for LCS, 2 to 11 of 24 for maximum subarray and 4 to 8 of 24 for the
+weighted path.
+
 ## Reference limits
 
 Each problem had two inputs, one reference solver and two alternative solvers. Three plain native reference requests preceded the 24 shadow comparisons and three followed them **for each input**. With a 500 ms limit, all 36 references completed. Each alternative ran three times at 1× and 2× the median of the preceding reference CPU times, rounded up once to whole milliseconds after multiplication. Later references measure changes during collection. They do not set the limit. Each shadow request carried inline input, the expected stdout and an explicit diagnostic request. The controller returned the native verdict at the top level.
