@@ -1,0 +1,115 @@
+{
+  "boots": {
+    "primary": {
+      "initial_reference_native_ns": [
+        15199000,
+        13928000,
+        14706000,
+        13767000,
+        14264000
+      ],
+      "initial_reference_basic_ns": [
+        29188937,
+        29188937,
+        29188937,
+        29188937,
+        29188937
+      ],
+      "after_reference_native_ns": [
+        13720000,
+        13941000,
+        12998000
+      ],
+      "initial_native_median_ns": 14264000,
+      "initial_basic_median_ns": 29188937,
+      "ample_alternative_native_ns": [
+        37020000,
+        37481000,
+        37248000,
+        37005000,
+        36906000
+      ],
+      "limit_ms": 29,
+      "bounded_basic_range_ns": [
+        50809696,
+        50809702
+      ],
+      "bounded_adjusted_range_ns": [
+        "724749503744000/29188937",
+        "724749589328000/29188937"
+      ],
+      "verdict_counts": {
+        "native": {
+          "Time Limit Exceeded": 5
+        },
+        "source": {
+          "cpu_time": 5
+        },
+        "raw": {
+          "Time Limit Exceeded": 5
+        },
+        "adjusted": {
+          "Accepted": 5
+        }
+      },
+      "confirmed": true,
+      "steal_ticks": 0
+    },
+    "repeat": {
+      "initial_reference_native_ns": [
+        14240000,
+        13385000,
+        13659000,
+        13509000,
+        13223000
+      ],
+      "initial_reference_basic_ns": [
+        29188937,
+        29188937,
+        29188937,
+        29188937,
+        29188937
+      ],
+      "after_reference_native_ns": [
+        13316000,
+        13596000,
+        13345000
+      ],
+      "initial_native_median_ns": 13509000,
+      "initial_basic_median_ns": 29188937,
+      "ample_alternative_native_ns": [
+        36393000,
+        36536000,
+        36493000,
+        36320000,
+        36401000
+      ],
+      "limit_ms": 28,
+      "bounded_basic_range_ns": [
+        50809696,
+        50809702
+      ],
+      "bounded_adjusted_range_ns": [
+        "686388183264000/29188937",
+        "686388264318000/29188937"
+      ],
+      "verdict_counts": {
+        "native": {
+          "Time Limit Exceeded": 5
+        },
+        "source": {
+          "cpu_time": 5
+        },
+        "raw": {
+          "Time Limit Exceeded": 5
+        },
+        "adjusted": {
+          "Accepted": 5
+        }
+      },
+      "confirmed": true,
+      "steal_ticks": 0
+    }
+  },
+  "confirmed_on_both": true
+}
