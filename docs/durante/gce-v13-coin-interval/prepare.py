@@ -40,10 +40,14 @@ def build(source, destination, study=HERE):
         payload = {"bin/" + solver: archive.extractfile("bin/" + solver).read() for solver in ELFS}
     if any(sha(payload["bin/" + solver]) != value for solver, value in ELFS.items()):
         raise ValueError("unexpected coin executable")
+    write_study(study, destination, payload, ELFS, {"coin_overlay_sha256": COIN_OVERLAY})
+
+
+def write_study(study, destination, payload, binary_hashes, provenance):
     proto = json.loads((study / "protocol.json").read_bytes())
     source_plan = json.loads((PAIR / "plan.json").read_bytes())
     registration = json.loads((PAIR / "registration.json").read_bytes())
-    plan = dict(protocol=proto, controller=source_plan["controller"], runtime=source_plan["runtime"], binaries=ELFS,
+    plan = dict(protocol=proto, controller=source_plan["controller"], runtime=source_plan["runtime"], binaries=binary_hashes,
                 inputs={name: {str(size): coin_input(size, problem["base"]) for size in proto["sizes"]}
                         for name, problem in proto["problems"].items()})
     payload["plan.json"] = json_bytes(plan)
@@ -61,7 +65,7 @@ def build(source, destination, study=HERE):
     n_rows = len(proto["sizes"]) * sum(n_refs + n_alts * (len(p["solvers"]) - 1) for p in proto["problems"].values())
     reg = dict(archive_sha256=sha(destination.read_bytes()), payload={k:sha(v) for k,v in payload.items()},
                base_archive_sha256=registration["archive_sha256"], base_files={k:registration["payload"][k] for k in required},
-               coin_overlay_sha256=COIN_OVERLAY, expected_rows={".": n_rows})
+               **provenance, expected_rows={".": n_rows})
     (study / "plan.json").write_bytes(payload["plan.json"])
     (study / "registration.json").write_bytes(json_bytes(reg))
 

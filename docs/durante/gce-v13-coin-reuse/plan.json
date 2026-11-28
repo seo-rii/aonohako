@@ -1,0 +1,96 @@
+{
+  "protocol": {
+    "sizes": [
+      2097169
+    ],
+    "problems": {
+      "larger": {
+        "base": 3,
+        "solvers": [
+          "coin-first",
+          "amount-first",
+          "accumulator"
+        ]
+      },
+      "dense": {
+        "base": 2,
+        "solvers": [
+          "coin-first",
+          "amount-first",
+          "accumulator"
+        ]
+      },
+      "sparse": {
+        "base": 17,
+        "solvers": [
+          "coin-first",
+          "amount-first",
+          "accumulator"
+        ]
+      }
+    },
+    "phases": [
+      "primary",
+      "repeat"
+    ],
+    "ample_ms": 3000,
+    "factors": [
+      "1",
+      "5/4",
+      "3/2",
+      "2",
+      "5/2",
+      "3"
+    ],
+    "reference_repeats_before": 5,
+    "reference_repeats_after": 3,
+    "alternative_repeats": 3,
+    "cpu": 1,
+    "feature_registration": "ecebbedf93cdb02a44c099fd181d4ee770dd0dd0",
+    "population": "Exact three static minimum-coin programs, stdin and answers from the registered Durante two-boot study. Target 2097169 is held out of its price fit. External counts are diagnostic inputs for these fixed executable/input pairs. The sealed public worker measures W itself.",
+    "price": "Reconstruct W=instructions+REP bytes and R=total repeated store destinations from the independent Durante study. Use its positive price p=(r*Wcoin-Wamount)/(Ramount-r*Rcoin), r=primary train amount-first median native CPU / primary train coin-first median native CPU, using only target 524309, base 3. Require a repeatable R across both external guests and duplicate joint runs for every transferred input/ELF. A nonpositive/unavailable price or an inconsistent count makes transfer unavailable.",
+    "models": "Compare basic v13, its same-input reference-calibrated point, and a point using S=W+p*R. For each HTTP request use that receipt's raw unrounded public W and the exact transferred R for that input/ELF. The corrected prediction is median(initial five coin-first public native times) * S_alt / median(initial five coin-first public S_ref). The point control uses the same equation with p=0. No public alternative data set any weight. Deadline = ceil(factor times median initial native reference CPU / 1e6), as issued by the public guest.",
+    "qualification": "Independently on each public guest require a strictly lower median absolute relative error across six ample alternative/input pairs than the p=0 control, all six corrected errors within 20 percent, and zero new incorrect calls on native-unanimous bounded cells compared with the p=0 control. Report all cells with mixed native or model verdicts, all wrong and corrected calls, both false verdict directions and per-solver errors. Keep public W and independent R attribution explicit. A passing result qualifies only diagnostic transfer on these known binaries and inputs."
+  },
+  "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+  "runtime": {
+    "binding": "work-clock-v1:sha256:45bbdab9d7b82b05a27bc55cae38ab7811e6699542f792634f374e2036aecb69",
+    "engine": "dynamorio-11.3-durante-v13-vm32m",
+    "files": {
+      "UPSTREAM.json": "2254e2db54f71ca6e31492b1effb497c944383f0dee717db3c2a6f320477b55b",
+      "dynamorio/.durante-runtime.json": "da8ed212cbc485d30886397d4710f29c6f639eef2e5592f8b297a7b61c19a025",
+      "dynamorio/bin64/drrun": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b",
+      "dynamorio/lib64/release/libdynamorio.so": "621b4ac63d0b2641574e42dba1cbd0bf71f4ec102d22fe1a2cc5305405ff6b0f",
+      "lib/libdurante.so": "a7098cd6b5fa0da85ca1ef5659a1a0af61191e3aefcad8b09b18ab6ad8933c99",
+      "reference": "08b53f97be394693c2444ce6f9c9ded17e1291747e67ac7f9540e4d475f1310a",
+      "server": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c"
+    },
+    "image": "sha256:5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "upstream": "6b4d74f248235f8f616aa5b8e151ca0db5a029de"
+  },
+  "binaries": {
+    "coin-first": "975978ea3b5530fd01b5daf3de232274aac5a50e1c7a620a7cde0a934926dcf0",
+    "amount-first": "066a8e9ddbf033919dd676cfd983d8b249d82aa39fe8881f92ce10cf1e13fb8d",
+    "accumulator": "9e108b0d141214314af8425125d2f238625aef08d756bf7321478100395979de"
+  },
+  "inputs": {
+    "larger": {
+      "2097169": {
+        "stdin": "2097169 6\n1 3 9 27 81 243\n",
+        "expected_stdout": "8637\n"
+      }
+    },
+    "dense": {
+      "2097169": {
+        "stdin": "2097169 6\n1 2 4 8 16 32\n",
+        "expected_stdout": "65538\n"
+      }
+    },
+    "sparse": {
+      "2097169": {
+        "stdin": "2097169 6\n1 17 289 4913 83521 1419857\n",
+        "expected_stdout": "49\n"
+      }
+    }
+  }
+}

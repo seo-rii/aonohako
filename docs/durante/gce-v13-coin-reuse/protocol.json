@@ -1,0 +1,20 @@
+{
+  "sizes": [2097169],
+  "problems": {
+    "larger": {"base": 3, "solvers": ["coin-first", "amount-first", "accumulator"]},
+    "dense": {"base": 2, "solvers": ["coin-first", "amount-first", "accumulator"]},
+    "sparse": {"base": 17, "solvers": ["coin-first", "amount-first", "accumulator"]}
+  },
+  "phases": ["primary", "repeat"],
+  "ample_ms": 3000,
+  "factors": ["1", "5/4", "3/2", "2", "5/2", "3"],
+  "reference_repeats_before": 5,
+  "reference_repeats_after": 3,
+  "alternative_repeats": 3,
+  "cpu": 1,
+  "feature_registration": "ecebbedf93cdb02a44c099fd181d4ee770dd0dd0",
+  "population": "Exact three static minimum-coin programs, stdin and answers from the registered Durante two-boot study. Target 2097169 is held out of its price fit. External counts are diagnostic inputs for these fixed executable/input pairs. The sealed public worker measures W itself.",
+  "price": "Reconstruct W=instructions+REP bytes and R=total repeated store destinations from the independent Durante study. Use its positive price p=(r*Wcoin-Wamount)/(Ramount-r*Rcoin), r=primary train amount-first median native CPU / primary train coin-first median native CPU, using only target 524309, base 3. Require a repeatable R across both external guests and duplicate joint runs for every transferred input/ELF. A nonpositive/unavailable price or an inconsistent count makes transfer unavailable.",
+  "models": "Compare basic v13, its same-input reference-calibrated point, and a point using S=W+p*R. For each HTTP request use that receipt's raw unrounded public W and the exact transferred R for that input/ELF. The corrected prediction is median(initial five coin-first public native times) * S_alt / median(initial five coin-first public S_ref). The point control uses the same equation with p=0. No public alternative data set any weight. Deadline = ceil(factor times median initial native reference CPU / 1e6), as issued by the public guest.",
+  "qualification": "Independently on each public guest require a strictly lower median absolute relative error across six ample alternative/input pairs than the p=0 control, all six corrected errors within 20 percent, and zero new incorrect calls on native-unanimous bounded cells compared with the p=0 control. Report all cells with mixed native or model verdicts, all wrong and corrected calls, both false verdict directions and per-solver errors. Keep public W and independent R attribution explicit. A passing result qualifies only diagnostic transfer on these known binaries and inputs."
+}
