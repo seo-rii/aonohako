@@ -1,0 +1,823 @@
+{
+  "bounds": {
+    "original": [
+      "80712641892/157962219449",
+      "20868085522/16691443335"
+    ],
+    "expanded": [
+      "80712641892/157962219449",
+      "33845288535/20968469944"
+    ]
+  },
+  "boots": {
+    "primary": {
+      "cases": {
+        "base17-coins": {
+          "reference_native_ns": 11387000,
+          "ample_native_ns": 33602000,
+          "ample_native_over_adjusted": "435735396687/270759209201",
+          "inside_expanded": true
+        },
+        "base5-coins": {
+          "reference_native_ns": 12861000,
+          "ample_native_ns": 37400000,
+          "ample_native_over_adjusted": "1091388100000/653367852999",
+          "inside_expanded": false
+        },
+        "base11-coins": {
+          "reference_native_ns": 12191000,
+          "ample_native_ns": 36796000,
+          "ample_native_over_adjusted": "353340029300/204925797027",
+          "inside_expanded": false
+        }
+      },
+      "cells": [
+        {
+          "problem": "base17-coins",
+          "factor": "9/4",
+          "deadline_ns": 26000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            27189000,
+            26956000,
+            27032000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "defer",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "5/2",
+          "deadline_ns": 29000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            30403000,
+            29682000,
+            30136000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "11/4",
+          "deadline_ns": 32000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            33103000,
+            32964000,
+            32766000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "3",
+          "deadline_ns": 35000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            34335000,
+            33789000,
+            33951000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "4",
+          "deadline_ns": 46000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            33825000,
+            34061000,
+            33793000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "9/4",
+          "deadline_ns": 29000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            29643000,
+            30174000,
+            29587000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "5/2",
+          "deadline_ns": 33000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            34329000,
+            33611000,
+            34158000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "11/4",
+          "deadline_ns": 36000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            37308000,
+            37397000,
+            36792000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "3",
+          "deadline_ns": 39000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            37270000,
+            37526000,
+            37364000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "4",
+          "deadline_ns": 52000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            37393000,
+            37393000,
+            37312000
+          ],
+          "raw": "AC",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "9/4",
+          "deadline_ns": 28000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            28490000,
+            29132000,
+            29317000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "5/2",
+          "deadline_ns": 31000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            31591000,
+            31795000,
+            31967000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "11/4",
+          "deadline_ns": 34000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            34592000,
+            35054000,
+            35004000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "3",
+          "deadline_ns": 37000000,
+          "native": "mixed",
+          "native_repeats": [
+            "TLE",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            37513000,
+            36896000,
+            36961000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "4",
+          "deadline_ns": 49000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            37223000,
+            37448000,
+            36886000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        }
+      ],
+      "subsets": {
+        "all": {
+          "original": {
+            "cells": 15,
+            "issued": 14,
+            "deferred": 1,
+            "issued_AC": 14,
+            "incorrect_AC": 8,
+            "issued_on_native_mixed": 1
+          },
+          "expanded": {
+            "cells": 15,
+            "issued": 6,
+            "deferred": 9,
+            "issued_AC": 6,
+            "issued_on_native_mixed": 1
+          }
+        },
+        "repeated_base17": {
+          "original": {
+            "cells": 5,
+            "issued": 4,
+            "deferred": 1,
+            "issued_AC": 4,
+            "incorrect_AC": 2
+          },
+          "expanded": {
+            "cells": 5,
+            "issued": 2,
+            "deferred": 3,
+            "issued_AC": 2
+          }
+        },
+        "held_out_base5_base11": {
+          "original": {
+            "cells": 10,
+            "issued": 10,
+            "issued_AC": 10,
+            "incorrect_AC": 6,
+            "issued_on_native_mixed": 1
+          },
+          "expanded": {
+            "cells": 10,
+            "issued": 4,
+            "deferred": 6,
+            "issued_AC": 4,
+            "issued_on_native_mixed": 1
+          }
+        },
+        "intermediate": {
+          "original": {
+            "cells": 9,
+            "issued": 8,
+            "deferred": 1,
+            "issued_AC": 8,
+            "incorrect_AC": 8
+          },
+          "expanded": {
+            "cells": 9,
+            "issued": 0,
+            "deferred": 9
+          }
+        },
+        "loose": {
+          "original": {
+            "cells": 6,
+            "issued": 6,
+            "issued_AC": 6,
+            "issued_on_native_mixed": 1
+          },
+          "expanded": {
+            "cells": 6,
+            "issued": 6,
+            "issued_AC": 6,
+            "issued_on_native_mixed": 1
+          }
+        }
+      },
+      "passes": {
+        "original": false,
+        "expanded": false
+      },
+      "steal_ticks": 0
+    },
+    "repeat": {
+      "cases": {
+        "base17-coins": {
+          "reference_native_ns": 11701000,
+          "ample_native_ns": 34240000,
+          "ample_native_over_adjusted": "444008689440/278225477023",
+          "inside_expanded": true
+        },
+        "base5-coins": {
+          "reference_native_ns": 12870000,
+          "ample_native_ns": 37851000,
+          "ample_native_over_adjusted": "1673559025/990644187",
+          "inside_expanded": false
+        },
+        "base11-coins": {
+          "reference_native_ns": 13202000,
+          "ample_native_ns": 37132000,
+          "ample_native_over_adjusted": "5457652077/3396738808",
+          "inside_expanded": true
+        }
+      },
+      "cells": [
+        {
+          "problem": "base17-coins",
+          "factor": "9/4",
+          "deadline_ns": 27000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            28445000,
+            27734000,
+            27445000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "5/2",
+          "deadline_ns": 30000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            31147000,
+            30809000,
+            30683000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "11/4",
+          "deadline_ns": 33000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            34211000,
+            34095000,
+            33738000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "3",
+          "deadline_ns": 36000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            35343000,
+            34701000,
+            33258000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base17-coins",
+          "factor": "4",
+          "deadline_ns": 47000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            34371000,
+            34248000,
+            34768000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "9/4",
+          "deadline_ns": 29000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            29480000,
+            30145000,
+            30267000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "5/2",
+          "deadline_ns": 33000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            33562000,
+            34289000,
+            34025000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "11/4",
+          "deadline_ns": 36000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            37439000,
+            37467000,
+            36737000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "3",
+          "deadline_ns": 39000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            37554000,
+            37626000,
+            38334000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base5-coins",
+          "factor": "4",
+          "deadline_ns": 52000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            38599000,
+            38373000,
+            37521000
+          ],
+          "raw": "AC",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "9/4",
+          "deadline_ns": 30000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            31363000,
+            30550000,
+            31256000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "5/2",
+          "deadline_ns": 34000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            34638000,
+            34907000,
+            34793000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "11/4",
+          "deadline_ns": 37000000,
+          "native": "TLE",
+          "native_repeats": [
+            "TLE",
+            "TLE",
+            "TLE"
+          ],
+          "native_cpu_ns": [
+            37711000,
+            37676000,
+            37633000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "defer"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "3",
+          "deadline_ns": 40000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            37734000,
+            37084000,
+            37889000
+          ],
+          "raw": "TLE",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        },
+        {
+          "problem": "base11-coins",
+          "factor": "4",
+          "deadline_ns": 53000000,
+          "native": "AC",
+          "native_repeats": [
+            "AC",
+            "AC",
+            "AC"
+          ],
+          "native_cpu_ns": [
+            37894000,
+            36881000,
+            37714000
+          ],
+          "raw": "AC",
+          "scaled": "AC",
+          "original": "AC",
+          "expanded": "AC"
+        }
+      ],
+      "subsets": {
+        "all": {
+          "original": {
+            "cells": 15,
+            "issued": 15,
+            "issued_AC": 15,
+            "incorrect_AC": 9
+          },
+          "expanded": {
+            "cells": 15,
+            "issued": 6,
+            "deferred": 9,
+            "issued_AC": 6
+          }
+        },
+        "repeated_base17": {
+          "original": {
+            "cells": 5,
+            "issued": 5,
+            "issued_AC": 5,
+            "incorrect_AC": 3
+          },
+          "expanded": {
+            "cells": 5,
+            "issued": 2,
+            "deferred": 3,
+            "issued_AC": 2
+          }
+        },
+        "held_out_base5_base11": {
+          "original": {
+            "cells": 10,
+            "issued": 10,
+            "issued_AC": 10,
+            "incorrect_AC": 6
+          },
+          "expanded": {
+            "cells": 10,
+            "issued": 4,
+            "deferred": 6,
+            "issued_AC": 4
+          }
+        },
+        "intermediate": {
+          "original": {
+            "cells": 9,
+            "issued": 9,
+            "issued_AC": 9,
+            "incorrect_AC": 9
+          },
+          "expanded": {
+            "cells": 9,
+            "issued": 0,
+            "deferred": 9
+          }
+        },
+        "loose": {
+          "original": {
+            "cells": 6,
+            "issued": 6,
+            "issued_AC": 6
+          },
+          "expanded": {
+            "cells": 6,
+            "issued": 6,
+            "issued_AC": 6
+          }
+        }
+      },
+      "passes": {
+        "original": false,
+        "expanded": true
+      },
+      "steal_ticks": 0
+    }
+  },
+  "passes_both": {
+    "original": false,
+    "expanded": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "sizes": [
+    2097169
+  ],
+  "phases": [
+    "primary",
+    "repeat"
+  ],
+  "ample_ms": 3000,
+  "reference_repeats_before": 5,
+  "reference_repeats_after": 3,
+  "alternative_repeats": 3,
+  "cpu": 1,
+  "lower": "80712641892/157962219449",
+  "upper": "20868085522/16691443335",
+  "problems": {
+    "base17-coins": {
+      "base": 17,
+      "solvers": [
+        "coin-first",
+        "amount-first"
+      ]
+    },
+    "base5-coins": {
+      "base": 5,
+      "solvers": [
+        "coin-first",
+        "amount-first"
+      ]
+    },
+    "base11-coins": {
+      "base": 11,
+      "solvers": [
+        "coin-first",
+        "amount-first"
+      ]
+    }
+  },
+  "factors": [
+    "9/4",
+    "5/2",
+    "11/4",
+    "3",
+    "4"
+  ],
+  "expanded_upper": "33845288535/20968469944",
+  "training": "Freeze the envelope from 16 ample residuals in #188, then extend only its upper endpoint to the maximum after adding all four ample native/scaled alternative residuals in #190 at afe37a0bc5e0f93768126630a5bf02eacc57fd52. Use exactly those two intervals, with no refitting on these new guests.",
+  "population": "One power-of-17 coin family repeats the previous denomination input on independent guests. Two held-out families use six powers of 5 or 11. The same two registered static solver ELFs execute all cases at target 2097169.",
+  "schedule": "Reuse the pinned paired-reference collector. Independently on each fresh boot collect five initial ample coin-first reference requests per family. For amount-first send one ample request and each of five bounded factor requests in each of three scheduled rounds. Finish with three ample coin-first controls per family. The frozen collector rotates and reverses cells by phase and round. Retain all 78 public requests per guest.",
+  "candidate": "Scale each completed shadow by median before-reference native ns / median before-reference shadow ns for its own input and boot. Multiply by the frozen lower and upper factors. Issue AC when upper <= deadline, TLE when lower > deadline, otherwise defer to native. Also evaluate raw v13 and the reference-scaled point.",
+  "qualification": "Evaluate the original and expanded empirical intervals at each boot separately. For every input and factor, require agreement across all three repeats to issue a verdict. For each model and boot, qualification requires zero incorrect issued calls on native-unanimous cells, zero issued on native-mixed cells, zero mixed interval decisions, and at least one issued decision. Compare coverage before/after expansion and report AC and TLE separately. Report totals plus thresholds and denominators for the repeated base17 and the two held-out bases, and for the three intermediate and two loose factors. Count a benefit or lost coverage only against the actual bounded native responses. Ample data do not give native outcomes for bounded requests.",
+  "scope": "Prospective confirmation and transfer on two fresh AMD Milan CPU-1 guests. Each combination with mixed native results stays visible. Report training range violations on the new ample rows without changing endpoints. No production time method or authority changes."
+}
