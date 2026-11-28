@@ -74,6 +74,8 @@ type within20PercentBounds struct {
 
 type cpuCohort struct {
 	cpuCohortIdentity
+	ObservedVerdictGuard  observedVerdictGuard  `json:"observed_verdict_guard"`
+	GuardEvaluation       *guardEvaluation      `json:"guard_evaluation,omitempty"`
 	CompletedTimeAccuracy completedTimeAccuracy `json:"completed_native_time_accuracy"`
 	NativeTLETimeBound    nativeTLETimeBound    `json:"native_tle_time_bound"`
 	Within20PercentBounds within20PercentBounds `json:"within_20_percent_bounds"`
@@ -89,6 +91,7 @@ type cpuComparisons struct {
 }
 
 type counts struct {
+	guard                *verdictGuard
 	CPUComparison        cpuComparisons `json:"cpu_comparison"`
 	Testcases            int            `json:"testcases"`
 	PrimaryAC            int            `json:"primary_ac"`
@@ -162,10 +165,16 @@ func (c *counts) add(primary model.RunResponse, stdinSource string) error {
 	row := c.CPUComparison.Cohorts[key]
 	if row == nil {
 		row = &cpuCohort{cpuCohortIdentity: cohort}
+		if c.guard != nil {
+			row.GuardEvaluation = &guardEvaluation{verdictGuard: *c.guard}
+		}
 		c.CPUComparison.Cohorts[key] = row
 	}
 	execution := inner.WorkMeasurementExecution
 	estimate := uint64(execution.TimeEstimate.Nanoseconds)
+	if primary.CPUTimeSampling == nil {
+		row.addGuardPair(estimate, uint64(execution.NominalLimits.TimeMs), primary.Status == model.RunStatusAccepted, inner.Status == model.RunStatusAccepted)
+	}
 	if primary.Status == model.RunStatusAccepted {
 		row.CompletedTimeAccuracy.add(primary.CPUTimeNs, estimate)
 	} else {
@@ -502,7 +511,7 @@ func problemID(raw json.RawMessage) (string, error) {
 	return "", errors.New("expected a nonempty string or unsigned integer problem_id")
 }
 
-func summarize(in io.Reader, out io.Writer) error {
+func summarize(in io.Reader, out io.Writer, guard *verdictGuard) error {
 	problems := make(map[string]*counts)
 	scanner := bufio.NewScanner(in)
 	scanner.Buffer(make([]byte, 64<<10), 64<<20)
@@ -522,7 +531,7 @@ func summarize(in io.Reader, out io.Writer) error {
 		}
 		row := problems[id]
 		if row == nil {
-			row = &counts{RawStopsBySource: make(map[string]int)}
+			row = &counts{guard: guard, RawStopsBySource: make(map[string]int)}
 			problems[id] = row
 		}
 		if err := row.add(item.Response, item.StdinSource); err != nil {
@@ -549,8 +558,15 @@ func summarize(in io.Reader, out io.Writer) error {
 }
 
 func main() {
+	var guard *verdictGuard
+	flag.Func("guard-ns", "evaluate fixed LOWER,UPPER guard widths in nanoseconds", func(value string) error {
+		var err error
+		guard, err = parseVerdictGuard(value)
+		return err
+	})
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: durante-shadow-summary [testcases.jsonl]\nReads one {problem_id,response} object per line from the file or stdin.")
+		fmt.Fprintln(os.Stderr, "usage: durante-shadow-summary [-guard-ns LOWER,UPPER] [testcases.jsonl]\nReads one {problem_id,response} object per line from the file or stdin.")
+		flag.PrintDefaults()
 	}
 	flag.Parse()
 	if flag.NArg() > 1 {
@@ -567,7 +583,7 @@ func main() {
 		defer file.Close()
 		input = file
 	}
-	if err := summarize(input, os.Stdout); err != nil {
+	if err := summarize(input, os.Stdout, guard); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
