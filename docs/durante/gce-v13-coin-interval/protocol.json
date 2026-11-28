@@ -1,0 +1,20 @@
+{
+  "sizes": [2097169],
+  "problems": {
+    "base2-coins": {"base": 2, "solvers": ["coin-first", "amount-first"]},
+    "base17-coins": {"base": 17, "solvers": ["coin-first", "amount-first"]}
+  },
+  "phases": ["primary", "repeat"],
+  "ample_ms": 3000,
+  "factors": ["1", "3/2", "2", "3", "4"],
+  "reference_repeats_before": 5,
+  "reference_repeats_after": 3,
+  "alternative_repeats": 3,
+  "cpu": 1,
+  "lower": "80712641892/157962219449",
+  "upper": "20868085522/16691443335",
+  "training": "Use only the 16 alternative ample-median native/adjusted ratios from both boots of Aonohako 69e7b5de574493a1c030990b52e2ab0857adb9f5. Freeze their exact minimum and maximum before either coin panel. Original coin tests used six powers of three. Here each case uses the six powers of its own base on the same target.",
+  "candidate": "Scale each completed shadow by median before-reference native ns / median before-reference shadow ns for its own input and boot. Multiply by the frozen lower and upper factors. Issue AC when upper <= deadline, TLE when lower > deadline, otherwise defer to native. Also evaluate raw v13 and the reference-scaled point.",
+  "qualification": "Evaluate each boot separately. Count each input/deadline once. All three decisions must agree to issue a cell verdict. Mixed candidate decisions are recorded separately and fail the criterion. Require zero issued errors on native-unanimous cells, zero issued on native-mixed cells, and at least one issued decision per boot. Report whether both AC and TLE were actually covered. Report point errors recovered by deferral, new issued errors, and ample native/adjusted ratios outside training endpoints. No threshold or interval update after observing a coin result.",
+  "scope": "Empirical transfer from maximum subarray and weighted path independent set to two held-out coin denomination sets on one Milan platform. The native and v13 judge are measured separately at real HTTP limits. An ample run is independent of the work remaining at a bounded native stop. Native remains authoritative."
+}
