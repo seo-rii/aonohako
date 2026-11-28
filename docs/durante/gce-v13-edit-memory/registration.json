@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "9a009e8c13eea7e53c657ca9c96b034d01da10e91d264d7ca2ed118e56b08e57",
+  "payload": {
+    "bin/two-row": "467237558357e5b38b72f32e2673e6674b846768be5b48ac7eca4868a379ae8c",
+    "bin/full-table": "aface376346eaa510884e7b4e791a6f16b1b3386f5828a5da8b427f48b1870c9",
+    "bin/one-row": "aa0dbf1c002fa373a02ddbf800dcef321a5a093273ee204cd80117c3d9608431",
+    "bin/antidiagonal": "740217894a807af78c9f45cb9d00fae7794a047bddfa79660b33dd679cddc83b",
+    "bin/full16": "cdc944c390fbf8d96cbc83308fc6d22c89b2acd1dde5ad1cf3627daf9d631de8",
+    "plan.json": "6334f9e12d57d29790c77db9ba62ab48444abf9a8293da366c26bdb48b6e9953"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "expected_rows": {
+    ".": 184
+  }
+}
