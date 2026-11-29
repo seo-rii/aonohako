@@ -94,6 +94,33 @@ class NativeBoundaryTests(unittest.TestCase):
         self.assertEqual([r["nominal_ms"] for r in rows], [40, 60])
         self.assertIn("exceeds int64", excluded[0]["error"])
 
+    def test_clock_timeout_inside_native_spread(self):
+        controls = [15_657_000, 16_073_000, 16_650_000, 16_672_000, 17_313_000, 17_681_000]
+        work = [{"instructions": 253_082_391, "rep_bytes": 0}] * 3
+        policy = {"instruction_ns_numerator": 12_642_000, "rep_byte_ns_numerator": 12_642_000,
+                  "ns_denominator": 182_493_679}
+        legacy, _ = boundaries.plan_limits(controls, work, policy, 300)
+        self.assertFalse(any("observed_mixed_native" in t for t in legacy))
+        targets, _ = boundaries.plan_limits(controls, work, policy, 300, probe_mixed_native=True)
+        selected, = [t for t in targets if "observed_mixed_native" in t]
+        self.assertEqual(selected["nominal_ms"], 17)
+        self.assertEqual(selected["observed_mixed_native"], {"clock_verdict": TLE, "min_time_ms": 16,
+                             "max_time_ms": 17, "native_ac_controls": 4, "native_tle_controls": 2})
+
+    def test_mixed_controls_on_both_sides_share_existing_limits(self):
+        controls = [20_000_000, 30_000_000, 50_000_000, 50_000_000, 70_000_000, 80_000_000]
+        policy = {"instruction_ns_numerator": 1, "rep_byte_ns_numerator": 1, "ns_denominator": 1}
+        work = [{"instructions": 40_000_001, "rep_bytes": 0}, {"instructions": 60_000_000, "rep_bytes": 0}]
+        targets, excluded = boundaries.plan_limits(controls, work, policy, 100, probe_mixed_native=True)
+        self.assertFalse(excluded)
+        self.assertEqual([(t["boundary"], t["nominal_ms"], t["observed_mixed_native"]["clock_verdict"])
+                          for t in targets], [("low",40,TLE), ("high",60,AC)])
+        clipped, _ = boundaries.plan_limits(controls, work, policy, 35, probe_mixed_native=True)
+        self.assertEqual([t["nominal_ms"] for t in clipped], [35])
+        _, excluded = boundaries.plan_limits(controls, work, policy, 19, probe_mixed_native=True)
+        self.assertEqual({r["boundary"] for r in excluded},
+                         {"low","high","mixed_native_clock_ac","mixed_native_clock_tle"})
+
     def test_native_cpu_cutoff_is_strict(self):
         boundaries.check_native(native(AC, "stdout", 40_000_000), 40)
         for source in ("cpu_time", "cpu_time_final", "cpu_time_cgroup", "cpu_time_cgroup_final"):

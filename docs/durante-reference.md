@@ -423,6 +423,16 @@ clocks give opposite verdicts at 47 ms. A midpoint matching the low or high
 limit shares that row and its verdict counts. The interval on the row records
 the predicted direction. The comparison records the actual HTTP verdicts.
 
+Pass `--probe-mixed-native` to also test deadlines inside the observed native CPU
+spread when every completed clock prediction agrees. For a predicted timeout it
+chooses the largest supported deadline with both a native acceptance and a native
+timeout among the controls. For a predicted acceptance it chooses the smallest
+such deadline. These endpoints maximize the number of contrary native controls.
+For example, native samples spanning 15.7–17.7 ms with a clock consistently
+predicting 17.53 ms select 17 ms for a live timeout probe. The
+`observed_mixed_native` field records the interval and control counts. The tool
+sends fresh native and Durante requests and records their actual outcomes.
+
 An unavailable estimate, a median too short to bracket, or a target beyond the
 watchdog headroom is recorded as an exclusion. The tool still executes the
 remaining valid targets. Both judges receive the same compiled artifact, input,
