@@ -1,0 +1,9 @@
+{
+  "inputs": [[2048, 3968, 115559, 873283, "abcdefghijkl"], [3456, 6144, 492007, 320053, "abcdefghijk"]],
+  "solvers": ["two-row", "full-table", "full16", "bit-vector", "immediate-wrong", "computed-wrong", "checked-both"],
+  "factors": ["3/4", "5/4", "2", "4"],
+  "repetitions": 3,
+  "selection": "Group the 168 historical primary live requests in #199 by nominal deadline factor. Select the upper price only for factors with at least one native fallback and zero direct clock timeouts. Freeze this selection across all new inputs and programs. The baseline always uses the lower price. Both prices and the two-row CPU per cell are frozen in #199.",
+  "routing": "A lower-price clock may issue a real timeout. An upper-price crossing always triggers a separate ordinary native execution. Both arms directly issue complete output-checked AC or WA only when exact work times the upper price fits the nominal CPU deadline. Collect an independent ordinary comparison for every trial and execute each arm and each required fallback separately. Rotate the three initial requests, reverse the cell order on repeat, and use the same input, solver, and deadline within the trial.",
+  "qualification": "On each guest require at least 10 percent less total scheduled CPU for the adaptive arm than the baseline, at least 90 percent as many direct decisions, zero direct disagreements against independent native outcomes, no direct decisions on mixed native cells, and direct AC, WA and in-flight TLE. Report CPU, coverage, per-deadline results, disagreements, real fallback calls, and raw stops separately. This is a scoped experiment on temporary services."
+}
