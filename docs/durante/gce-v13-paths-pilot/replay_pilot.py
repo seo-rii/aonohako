@@ -164,6 +164,7 @@ def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE):
             group = pairs[(phase, rep, *cell)]
             require(arm not in group, "duplicate arm")
             group[arm] = receipt_route(plan, cell, arm, row["result"], row["stdout"], events)
+            group[arm]["elapsed_ns"] = row["elapsed_ns"]
     require(all(set(arms) == {"native", "candidate"} for arms in pairs.values()), "unpaired public calls")
     return pairs
 
