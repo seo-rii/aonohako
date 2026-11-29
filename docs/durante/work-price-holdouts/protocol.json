@@ -1,0 +1,10 @@
+{
+  "design": "Retrospective comparison on archived public v13 HTTP measurements. Freeze these splits and rules before computing their results. No new live executions.",
+  "policies": ["edit", "reference_only", "other_implementations"],
+  "edit": "Reuse the exact published work-price interval from gce-v13-edit-live.",
+  "calibrate": "Use min and max unsampled native completion CPU per completed shadow work unit across the selected ample accepted pairs. W = instructions + requested MOVS and STOS bytes. The reference-only policy uses just the trusted solver. The other-implementations policy adds all available training solvers except the evaluated executable, by ELF SHA-256. No target ELF, target stdin, or target boot may supply a training price.",
+  "paired_reference": "For maximum subarray and path MWIS use the small input's ample observations on the primary boot of gce-v13-paired-reference for calibration. Score only bounded runs on the larger input of the repeat boot. The secondary calibration solver is the alternate different from the assessed solver.",
+  "minimum_coins": "Use the ample observations on the primary boot of gce-v13-coin-reference. Score every bounded primary/repeat request in gce-v13-coin-interval, gce-v13-coin-midpoints and gce-v13-coin-reuse whose literal input bytes differ from training. Different variants of coin identifiers in independent plans denote one minimum-coins family. Distinguish a previously present solver excluded from its calibration set from a binary first appearing in gce-v13-coin-reuse.",
+  "classify": "Issue TLE when the lower price times completed work is strictly greater than the nominal deadline. Issue AC when the upper price times work is at most the deadline. Otherwise defer. These are simulated calls, including the TLE branch.",
+  "metrics": "Retain per-request counts, per-guest cells (input, solver, deadline) with mixed native or route repeats explicitly identified, exact training endpoints with row indices, and an example unanimous wrong cell for each policy and error direction if present. Count each distinct source HTTP receipt at most once per policy."
+}
