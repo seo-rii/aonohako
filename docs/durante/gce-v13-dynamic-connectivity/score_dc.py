@@ -59,7 +59,7 @@ def pointer_boundary(rows):
     return dict(cells=cells, failures=failures, passes=not failures)
 
 
-def score(plan, pairs):
+def score_routes(plan, pairs):
     keys, cells = plan["dc_keys"], plan["protocol"]["cells"]
     eligible = [c for c in cells if c[0] in keys and c[-1] in ("correct", "wrong")]
     new = {k: v for k, v in pairs.items() if k[2] in keys and k[-1] in ("correct", "wrong")}
@@ -113,4 +113,8 @@ def score(plan, pairs):
             boot_cost[boot][label] = cost
     return dict(passes=accuracy["passes"] and wrong["passes"] and not failures, accuracy=accuracy,
                 wrong_submission=wrong, controls=failures, unanimously_slow=[list(c) for c in sorted(negative_cells)],
-                boots=boot_cost, timing_accuracy=timing_accuracy(plan, pairs))
+                boots=boot_cost)
+
+
+def score(plan, pairs):
+    return dict(score_routes(plan, pairs), timing_accuracy=timing_accuracy(plan, pairs))
