@@ -121,8 +121,39 @@ clock attempt's stdout and stderr until it knows which attempt to publish.
 Allow the client deadline to cover both executions. Raw watchdog or clock
 errors and withheld memory verdicts follow the existing failure policy.
 Explicit measurement requests still execute once. The setting defaults to off.
-The policy only confirms timeouts. Qualify direct accepts separately on held-out
-solutions, including deadlines immediately next to an observed cutoff.
+An optional schema-2 case field, `"confirm_completed_cpu": true`, extends
+confirmation to an automatic AC or WA whose completed measured target consumed
+more scheduled CPU nanoseconds than the nominal CPU limit. Equality remains
+eligible for the ordinary direct work verdict. Set the field on the admitting
+controller's exact problem, input, nominal limits and model binding and enable
+both automatic selection and native timeout confirmation. The field defaults
+to false. A schema-1 sealed worker continues to use its original entry and
+receives an ordinary explicit measurement from the controller. Schema 1
+rejects the new field. Explicit measurement requests still run once.
+
+The controller verifies the completed work clock, output judgment and original
+limits. It uses raw scheduled target CPU including instrumentation. An
+overage requests fresh native judging under the original limits. Both
+candidate output and resources come from the native run when it is selected.
+Missing or zero target CPU fails with InitFail on these cases. A version-2
+`work_measurement_confirmation` records `reason=completed_cpu_exceeds_nominal`,
+the measured AC or WA in `measured_verdict`, the nominal nanosecond budget in
+`nominal_time_ns`, and the original `termination_source`, `raw_cpu_time_ns`
+and completed weighted `clock`. Verified clock crossings still produce their
+version-1 receipt. A measured run can be slower than native owing to
+instrumentation. Qualify each case's direct coverage and extra native cost
+before enabling this option.
+
+The initial v13 controller for this option was built on Linux/amd64 with Go
+1.26.11 at [the completion-policy source revision](https://github.com/seo-rii/aonohako/commit/15bce8d0432c84e653db8723c7798c36c4bbf48c).
+Reproduce its SHA-256 `f0364817fe4636d0e6b12a85709c2d23e3f4bbac661d1d2e632cab395e9def24`
+from that revision with the command below. This digest identifies the public
+controller. The private worker retains its own installation identity and case registry.
+
+```sh
+CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags durante_v13 -o controller ./cmd/server
+sha256sum controller
+```
 
 Schema 1 remains available for explicitly requested judging. It records only
 the nominal CPU deadline. The updated controller requires schema 2 when

@@ -24,7 +24,12 @@ type judgeCaseKey struct {
 // It is immutable after parsing and can be shared across executor snapshots.
 type JudgeCases struct {
 	schema   int
-	bindings map[judgeCaseKey]string
+	bindings map[judgeCaseKey]judgeCasePolicy
+}
+
+type judgeCasePolicy struct {
+	binding             string
+	confirmCompletedCPU bool
 }
 
 func ParseJudgeCases(raw string) (*JudgeCases, error) {
@@ -42,18 +47,19 @@ func ParseJudgeCases(raw string) (*JudgeCases, error) {
 	if len(cases) > maxJudgeCases || (schema == 1 && len(cases) == 0) {
 		return nil, fmt.Errorf("judge cases allows up to %d cases and schema 1 requires a nonempty list", maxJudgeCases)
 	}
-	registry := &JudgeCases{schema: schema, bindings: make(map[judgeCaseKey]string, len(cases))}
+	registry := &JudgeCases{schema: schema, bindings: make(map[judgeCaseKey]judgeCasePolicy, len(cases))}
 	for i, entry := range cases {
 		var key judgeCaseKey
-		var binding string
+		var policy judgeCasePolicy
 		fields := map[string]any{
 			"problem_id": &key.problemID, "source_language": &key.language, "stdin_sha256": &key.stdinSHA256,
-			"time_ms": &key.timeMS, "model_binding": &binding,
+			"time_ms": &key.timeMS, "model_binding": &policy.binding,
 		}
 		if schema == 2 {
 			fields["wall_time_ms"], fields["memory_mb"] = &key.wallTimeMS, &key.memoryMB
+			fields["confirm_completed_cpu"] = &policy.confirmCompletedCPU
 		}
-		if err := decodeTimeModelFields(entry, "judge case", fields); err != nil {
+		if err := decodeTimeModelFields(entry, "judge case", fields, "confirm_completed_cpu"); err != nil {
 			return nil, fmt.Errorf("case %d: %w", i, err)
 		}
 		if key.problemID == "" || runtimepolicy.ValidateProblemID(key.problemID) != nil {
@@ -68,14 +74,14 @@ func ParseJudgeCases(raw string) (*JudgeCases, error) {
 		if !runtimeidentity.ValidImageDigest("sha256:" + key.stdinSHA256) {
 			return nil, fmt.Errorf("case %d requires lowercase hex stdin_sha256", i)
 		}
-		digest, ok := strings.CutPrefix(binding, "work-clock-v1:")
+		digest, ok := strings.CutPrefix(policy.binding, "work-clock-v1:")
 		if !ok || !runtimeidentity.ValidImageDigest(digest) {
 			return nil, fmt.Errorf("case %d requires a work-clock-v1:sha256 model_binding", i)
 		}
 		if _, exists := registry.bindings[key]; exists {
 			return nil, fmt.Errorf("duplicate judge case at index %d", i)
 		}
-		registry.bindings[key] = binding
+		registry.bindings[key] = policy
 	}
 	return registry, nil
 }
@@ -87,14 +93,34 @@ func (r *JudgeCases) BindsNominalLimits() bool { return r != nil && r.schema == 
 // Allows requires the same operator model used to qualify the exact input.
 // Schema 1 retains its original explicit-judge lookup by CPU deadline.
 func (r *JudgeCases) Allows(problemID, sourceLanguage, stdinSHA256 string, timeMS, wallTimeMS, memoryMB int, modelBinding string) bool {
+	_, ok := r.Match(problemID, sourceLanguage, stdinSHA256, timeMS, wallTimeMS, memoryMB, modelBinding)
+	return ok
+}
+
+// Match returns the completion policy only for an exact case and effective model.
+func (r *JudgeCases) Match(problemID, sourceLanguage, stdinSHA256 string, timeMS, wallTimeMS, memoryMB int, modelBinding string) (confirmCompletedCPU, matched bool) {
 	if r == nil {
-		return false
+		return false, false
 	}
 	if !r.BindsNominalLimits() {
 		wallTimeMS, memoryMB = 0, 0
 	}
-	binding, ok := r.bindings[judgeCaseKey{problemID, sourceLanguage, stdinSHA256, timeMS, wallTimeMS, memoryMB}]
-	return ok && binding == modelBinding
+	policy, ok := r.bindings[judgeCaseKey{problemID, sourceLanguage, stdinSHA256, timeMS, wallTimeMS, memoryMB}]
+	if !ok || policy.binding != modelBinding {
+		return false, false
+	}
+	return policy.confirmCompletedCPU, true
+}
+
+func (r *JudgeCases) RequiresCPUConfirmation() bool {
+	if r != nil {
+		for _, policy := range r.bindings {
+			if policy.confirmCompletedCPU {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // ValidateJudgeCases checks the scope against the deployment's resolved live
@@ -117,8 +143,8 @@ func (c Config) ValidateJudgeCases() error {
 			liveBindings[(WorkClockRequest{TimePolicy: &policy}).ModelBinding()] = true
 		}
 	}
-	for key, binding := range c.JudgeCases.bindings {
-		if !liveBindings[binding] {
+	for key, policy := range c.JudgeCases.bindings {
+		if !liveBindings[policy.binding] {
 			return fmt.Errorf("judge case for %q at %d ms has no matching live CPP20 model_binding in this deployment", key.problemID, key.timeMS)
 		}
 		if key.memoryMB > limits.MemoryMB || key.wallTimeMS > limits.WallTimeMs {

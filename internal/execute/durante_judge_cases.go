@@ -33,14 +33,14 @@ func automaticJudgeRequest(req *model.RunRequest, cfg durante.Config, defaults c
 	candidate := *req
 	candidate.WorkMeasurement, candidate.WorkMeasurementTime, candidate.WorkMeasurementJudge = true, true, true
 	candidate.JudgeCaseRequired = true
-	admitted, err := resolveJudgeWorkLimits(&candidate, cfg, tuning)
-	if err != nil {
-		return req
-	}
 	if cfg.ConfirmAutoTimeout {
 		native := *req
 		native.SkipAutoJudge = true
-		admitted.NativeOnClockTimeout = &native
+		candidate.NativeOnClockTimeout = &native
+	}
+	admitted, err := resolveJudgeWorkLimits(&candidate, cfg, tuning)
+	if err != nil {
+		return req
 	}
 	return admitted
 }
@@ -70,7 +70,8 @@ func validateJudgeCase(req *model.RunRequest, cases *durante.JudgeCases, clock *
 	}
 	binding := clock.ModelBinding()
 	digest := sha256.Sum256([]byte(req.Stdin))
-	if !cases.Allows(req.ProblemID, profile.SourceLang, hex.EncodeToString(digest[:]), req.Limits.TimeMs, req.Limits.WallTimeMs, req.Limits.MemoryMB, binding) {
+	confirmCPU, matched := cases.Match(req.ProblemID, profile.SourceLang, hex.EncodeToString(digest[:]), req.Limits.TimeMs, req.Limits.WallTimeMs, req.Limits.MemoryMB, binding)
+	if !matched {
 		return fmt.Errorf("no judge case matches the problem, language, stdin, nominal limits and effective clock model")
 	}
 	if req.JudgeClockBinding != "" && req.JudgeClockBinding != binding {
@@ -78,6 +79,9 @@ func validateJudgeCase(req *model.RunRequest, cases *durante.JudgeCases, clock *
 	}
 	if !staticJudgeExecutable(req.Binaries[0].DataB64) {
 		return fmt.Errorf("judge case policy requires an inline statically linked x86-64 ELF executable")
+	}
+	if confirmCPU && req.NativeOnClockTimeout != nil {
+		req.CompletedCPUConfirmationClock = clock
 	}
 	return nil
 }

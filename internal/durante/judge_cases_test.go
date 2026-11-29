@@ -99,3 +99,39 @@ func TestJudgeCasesMatchNominalLimits(t *testing.T) {
 		}
 	}
 }
+
+func TestCompletedCPUCasePolicy(t *testing.T) {
+	entry := strings.Replace(judgeCaseEntry, `"time_ms":50`, `"time_ms":50,"wall_time_ms":75,"memory_mb":128`, 1)
+	second := strings.Replace(entry, `"time_ms":50`, `"time_ms":51,"confirm_completed_cpu":true`, 1)
+	parse := func(schema, entries string) (*JudgeCases, error) {
+		return ParseJudgeCases(`{"schema":` + schema + `,"cases":[` + entries + `]}`)
+	}
+	registry, err := parse("2", entry+","+second)
+	if err != nil || !registry.RequiresCPUConfirmation() {
+		t.Fatalf("missing opt-in: %v", err)
+	}
+	for _, v := range []struct {
+		ms            int
+		binding       string
+		flag, allowed bool
+	}{
+		{50, judgeCaseBinding, false, true}, {51, judgeCaseBinding, true, true}, {51, "other", false, false}, {52, judgeCaseBinding, false, false},
+	} {
+		flag, allowed := registry.Match("contest-1/a", "CPP20", judgeCaseInput, v.ms, 75, 128, v.binding)
+		if flag != v.flag || allowed != v.allowed {
+			t.Fatalf("%+v got %v %v", v, flag, allowed)
+		}
+	}
+	off, err := parse("2", strings.Replace(second, "true", "false", 1))
+	if err != nil || off.RequiresCPUConfirmation() {
+		t.Fatal("explicit false", err)
+	}
+	for _, v := range []string{"null", "0", `"true"`, "true," + `"confirm_completed_cpu":true`} {
+		if _, err := parse("2", strings.Replace(second, "true", v, 1)); err == nil {
+			t.Fatalf("accepted %s", v)
+		}
+	}
+	if _, err := parse("1", strings.Replace(judgeCaseEntry, `"time_ms":50`, `"time_ms":50,"confirm_completed_cpu":false`, 1)); err == nil {
+		t.Fatal("schema 1 accepted completion policy")
+	}
+}
