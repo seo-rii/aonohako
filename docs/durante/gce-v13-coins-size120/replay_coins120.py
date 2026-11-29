@@ -40,9 +40,14 @@ def receipt(plan, cell, arm, response, stdout, events, *, allow_timeout_prefix):
         return prior_receipt(plan, cell, "native" if arm == "native" else "candidate", response, stdout, events,
                              allow_timeout_prefix=allow_timeout_prefix)
     member = "candidate" if arm == "candidate" and ms == 120 else "native"
+    wrong = read("cases.json")[key]["incorrect_stdout"] if solver == "greedy" else None
+    return coin_receipt(plan, cell, member, response, stdout, events, allow_timeout_prefix, wrong)
+
+
+def coin_receipt(plan, cell, member, response, stdout, events, allow_timeout_prefix, wrong):
+    ms = cell[2]
     meta = response.get("work_measurement_confirmation")
     version = meta["version"] if meta else None
-    wrong = read("cases.json")[key]["incorrect_stdout"] if solver == "greedy" else None
     if version == 2:
         require(meta["measured_verdict"] == (WA if wrong else AC), "first-attempt coin verdict")
     row = receipt_route(plan, cell, member, response, stdout, events, allow_timeout_prefix=allow_timeout_prefix,
