@@ -1,0 +1,13 @@
+{
+  "graph_registration_sha256": "934cc2bffc462cca772c0db45d99dc00ce038024af27f2a693a5ebfc211b9b42",
+  "new_problem": "edit-distance-shared-pilot",
+  "edit_lengths": [2879, 4093],
+  "seeds": [869711, 372137],
+  "alphabet": "abcdefghijklmnop",
+  "reference_dimensions": [2400, 3552],
+  "reference_deadlines_ms": [15, 24, 48],
+  "edit_solvers": ["one-row", "two-row", "full-table", "antidiagonal", "bit-vector", "block-myers"],
+  "design": "Keep both previously qualified graph inputs, deadlines, six submitted binaries and the unchanged graph upper clock. Add one unseen pair of strings under a distinct problem ID on the same ordinary endpoint. Round each older edit deadline multiplied by the ratio of DP table areas to the nearest positive whole millisecond. Keep all three deadlines. On both problems send every correct solver, a wrong expected answer for a fast solver at each limit, and a control that swaps the two problem IDs on otherwise unchanged requests. Three repetitions on each of two fresh SMT-disabled Milan boots pinned to CPU 1; one shared-config request and one ordinary native control per repetition.",
+  "release_gate": "Release the exact two-role configuration used on the guests only if every graph and edit deadline passes together. For each deadline require a direct AC and direct WA on each boot, zero incorrect direct verdicts, and all direct decisions withheld for any solver/mode with mixed native controls across the six repetitions. Correct and wrong-output submissions must use measured or confirmed paths; every disagreement with a unanimous control verdict fails. Independently timed native confirmation/control disagreements on mixed cells are counted. Require both swapped-ID controls to be native-only AC in both arms. No parameter or deadline refit. The older separate graph pilot stays available independently.",
+  "cost": "Sum candidate final target CPU and first-attempt target CPU for every confirmation; compare with CPU of each trial's own native control. Report per-problem and per-limit coverage, CPU costs and caller wall times."
+}

@@ -148,6 +148,11 @@ keeps its historical schema-1 settings behind the controller.
 [Inversions](durante/gce-original-inversion-boundary/README.md) ·
 [Mixed-version HTTP verification](durante/gce-qualified-judge/withdrawal/README.md)
 
+A shared v13 configuration serves shortest paths and edit distance on one endpoint.
+It uses the graph pilot's upper clock for both problem IDs and admits five exact
+input/deadline combinations. Upper-clock crossings trigger native confirmation.
+[Shared controller and worker settings](durante/gce-v13-shared-graph-edit/README.md)
+
 The separate `shortest-paths-pilot` exporter lets operators opt into two exact
 CPP20 cases with 20,011 vertices at 22 ms and 26,003 vertices at 116 ms. It
 provides matching settings for the tested v13 controller with native timeout
