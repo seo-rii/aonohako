@@ -1,0 +1,15 @@
+{
+  "parent_registration_sha256": "7c305755699b7ec1d245b0c056e66c3482d3a2da688f8203bd93bd2c08a49b7d",
+  "previous_journals": {
+    "primary": "19e8b5694f3fc8a9cdeb0b7fd3a98466d00a60e97176f91d4d34b7bb1c9ad031",
+    "repeat": "bd7c818aa06925abe7004647ac146760da0534f38ddf7711c7d031fe4936e2bd"
+  },
+  "price_multiplier": "4/3",
+  "thresholds": {
+    "combined_cpu_pct": 90, "problem_cpu_pct": 103, "combined_elapsed_pct": 105,
+    "combined_retained_pct": 90, "problem_retained_pct": 80
+  },
+  "design": "Keep the corrected shared graph/edit runtime, controller, five exact registered cases, binaries, nominal limits, raw watchdogs and all 37 ordinary request bodies. Compare native, baseline and candidate on separate loopback controllers and sealed workers on CPU 1 of two new SMT-disabled Milan guests. Each cell has a rotation through three arm orders and three repetitions. Reverse the cell and arm sequences on the repeat guest. The candidate multiplies the common instruction and REP-byte price by four thirds. Rebind the model on both roles. Never refit from this study.",
+  "forecast": "Evaluate the fixed multiplier on all completed baseline direct decisions from both historical boots. Count each previous direct verdict retained only when its final weighted nanoseconds fit its nominal budget; report each lost solver/case without dropping it from the prospective schedule.",
+  "gate": "Both measured arms must pass every earlier per-case public-clock gate, with independent controls, no direct disagreements or direct decisions in a mixed-native cell, no disagreement on unanimous native cells, direct AC and WA at each limit on each boot, and native-only swapped IDs. On each boot evaluate every registered request including wrong checksums. Retain at least 90% of baseline-direct trials in the identical matched positions and at least 80% for each problem. Sum first measured and final target CPU for every actual confirmation. Require candidate CPU <=90% of baseline overall and <=103% for each problem, and total caller elapsed <=105% of baseline overall. Swapped-ID controls remain outside these resource and coverage gates. Report the full cost with those controls as well, and the separate ordinary native CPU and caller latency. If any gate fails, withhold the alternative environment for both roles."
+}

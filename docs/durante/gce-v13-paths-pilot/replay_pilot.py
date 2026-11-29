@@ -100,17 +100,19 @@ def receipt_route(plan, cell, arm, response, stdout, events):
     require(response["status"] in (AC, WA, TLE) and (stdout == oracle or (response["status"] == TLE and stdout == "")),
             "unexpected solver output or public verdict")
     sample = dict(limit_ms=ms, stdout_sha256=sha(stdout.encode()))
-    model = plan["models"]["candidate"]
+    measured_arm = arm != "native" and arm in plan["models"]
+    require(arm == "native" or measured_arm, "unregistered candidate arm")
+    model = plan["models"][arm] if measured_arm else None
     meta = response.get("work_measurement_confirmation")
     cpu = None
     if calls == ["measured", "native"]:
-        require(arm == "candidate" and meta is not None, "unverified native confirmation")
+        require(measured_arm and meta is not None, "unverified native confirmation")
         cpu = first_attempt(meta, model, ms, plan["protocol"]["raw_limits"]["cpu_time_ms"])
         route = "confirmed"
     else:
         require("work_measurement_confirmation" not in response, "unsolicited first-attempt receipt")
         if calls == ["measured"]:
-            require(arm == "candidate", "metered control")
+            require(measured_arm, "metered control")
             frozen = dict(policy=model["policy"], model_binding=model["binding"], runtime_options_id=plan["runtime_options_id"])
             checks.check_judge(dict(sample, receipt=response), frozen, {"installed_files": plan["runtime"]["files"]},
                                sha(expected.encode()))
@@ -165,7 +167,8 @@ def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE):
             require(arm not in group, "duplicate arm")
             group[arm] = receipt_route(plan, cell, arm, row["result"], row["stdout"], events)
             group[arm]["elapsed_ns"] = row["elapsed_ns"]
-    require(all(set(arms) == {"native", "candidate"} for arms in pairs.values()), "unpaired public calls")
+    expected_arms = set(plan["protocol"]["arms"])
+    require(all(set(arms) == expected_arms for arms in pairs.values()), "missing scheduled public arm")
     return pairs
 
 
