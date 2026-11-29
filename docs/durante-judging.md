@@ -242,6 +242,13 @@ six times, and each independent native retry accepted the submission. Native
 CPU medians were 106.426 and 106.614 ms at the ample limit. Use the matching
 roles from the [twenty-case export and public-judge verification](durante/gce-v13-coins-size120/README.md).
 
+A twenty-two-binding opt-in configuration adds one minimum-coin input at 27
+and 48 ms. Across two pinned Milan boots all 48 enrolled judgments matched
+native controls. Binary bundles timed out at 27 ms and passed at 48 ms after
+native confirmation. The controller issued 18 direct verdicts across the
+four submissions. Ordinary deployments continue to judge natively by default.
+[Twenty-two-binding role exports and measured overhead](durante/gce-v13-coin-loop-boundary/README.md)
+
 With both optional counters enabled on a separate observation service, the same
 controller and sealed worker retained all 144 native AC verdicts for twelve
 coin solver/input pairs. A frozen cycles-and-bytes estimate was within ±20% of
