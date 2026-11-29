@@ -90,7 +90,8 @@ def main(args):
                 expected_stdout = plan["inputs"][size]["expected_stdout"]
                 api.require(stdout in ("", expected_stdout) if status == "Time Limit Exceeded" else
                             stdout == ("" if name == "quiet" else expected_stdout), f"{transport}/{name}: output stream")
-                api.require((result.get("score") == 1) == (status == "Accepted"), f"{transport}/{name}: score")
+                expected_score = 1 if route == "measured" and status == "Accepted" else None
+                api.require(result.get("score") == expected_score, f"{transport}/{name}: score")
 
 
 if __name__ == "__main__":
