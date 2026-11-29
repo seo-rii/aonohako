@@ -6,9 +6,9 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
+import tarfile
 
-from coin_panel import environment, request, sha
-import verify_durante_observation as api
 
 ROOT = Path(__file__).resolve().parent
 # Expected attempt sequences are independent of the status of a near-limit native run.
@@ -25,7 +25,58 @@ CASES = (
 )
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_result(transport, name, route, verdict, expected_stdout, result, stdout, events):
+    targets = re.findall(r"\[001\].*?filename=(\S+)/(drrun|Main) pid=(\d+)", "\n".join(events))
+    expected = {"native": ["Main"], "measured": ["drrun"], "confirmed": ["drrun", "Main"]}[route]
+    if transport.endswith("-observe"):
+        expected = [*expected, "drrun"]
+        observation = result.get("work_measurement_observation", {})
+        require(observation.get("state") == "complete", f"{transport}/{name}: missing native observation")
+    require([t[1] for t in targets] == expected and len({t[2] for t in targets}) == len(expected),
+                f"{transport}/{name}: wrong attempt sequence {targets}")
+    status = result["status"]
+    require(status == verdict if verdict else status in ("Accepted", "Time Limit Exceeded"),
+                f"{transport}/{name}: {status}, {result.get('reason')}")
+    require((result.get("verdict_source") == "durante_judge") == (route == "measured") and
+                ("work_measurement_judgment" in result) == (route == "measured"),
+                f"{transport}/{name}: wrong verdict authority")
+    if route != "measured":
+        allowed_sources = ("cpu_time", "cpu_time_final", "cpu_time_cgroup", "cpu_time_cgroup_final") if status == "Time Limit Exceeded" else ("stdout",)
+        require(result.get("verdict_source") in allowed_sources and result.get("cpu_time_ns", 0) > 0,
+                f"{transport}/{name}: missing ordinary CPU or stdout verdict")
+    require(stdout in ("", expected_stdout) if status == "Time Limit Exceeded" else
+                stdout == ("" if name == "quiet" else expected_stdout), f"{transport}/{name}: output stream")
+    expected_score = 1 if route == "measured" and status == "Accepted" else None
+    require(result.get("score") == expected_score, f"{transport}/{name}: score")
+
+
+def replay():
+    plan = json.loads((ROOT / "plan.json").read_bytes())
+    evidence = ROOT / "evidence" / "confirmation.tar.gz"
+    with tarfile.open(evidence) as archive:
+        host = json.load(archive.extractfile("output/platform.json"))
+        rows = list(map(json.loads, archive.extractfile("output/trials.jsonl")))
+        traces = list(map(json.loads, archive.extractfile("output/exec-trace.txt")))
+    require(host["affinity"] == [1] and host["siblings"] == "1", "unexpected CPU placement")
+    cells = [(transport, case) for transport in ("remote", "embedded", "remote-observe", "embedded-observe")
+             for case in CASES if not transport.endswith("-observe") or case[0] == "rescue"]
+    for (transport, case), row, trace in zip(cells, rows, traces, strict=True):
+        name, size, _, _, route, verdict = case
+        require((transport, name) == (row["transport"], row["name"]) == tuple(trace[:2]), "different test order")
+        check_result(transport, name, route, verdict, plan["inputs"][size]["expected_stdout"],
+                     row["result"], row["stdout"], trace[2])
+    print(f"Verified {len(cells)} public confirmation requests and their CPU 1 process traces.")
+
+
 def main(args):
+    from coin_panel import environment, request, sha
+    import verify_durante_observation as api
+
     plan = json.loads(args.frozen.read_bytes())
     rt = plan["runtime"]
     operator = json.loads((ROOT / "operator.json").read_bytes())
@@ -84,28 +135,14 @@ def main(args):
                 traces.write(json.dumps([transport, name, events]) + "\n")
                 rows.write(json.dumps(dict(transport=transport, name=name, result=result, stdout=stdout)) + "\n")
                 rows.flush()
-                targets = re.findall(r"\[001\].*?filename=(\S+)/(drrun|Main) pid=(\d+)", "\n".join(events))
-                expected = {"native": ["Main"], "measured": ["drrun"], "confirmed": ["drrun", "Main"]}[route]
-                if transport.endswith("-observe"):
-                    expected = [*expected, "drrun"]
-                    observation = result.get("work_measurement_observation", {})
-                    api.require(observation.get("state") == "complete", f"{transport}/{name}: missing native observation")
-                api.require([t[1] for t in targets] == expected and len({t[2] for t in targets}) == len(expected),
-                            f"{transport}/{name}: wrong attempt sequence {targets}")
-                status = result["status"]
-                api.require(status == verdict if verdict else status in ("Accepted", "Time Limit Exceeded"),
-                            f"{transport}/{name}: {status}, {result.get('reason')}")
-                api.require((result.get("verdict_source") == "durante_judge") == (route == "measured") and
-                            ("work_measurement_judgment" in result) == (route == "measured"),
-                            f"{transport}/{name}: wrong verdict authority")
-                expected_stdout = plan["inputs"][size]["expected_stdout"]
-                api.require(stdout in ("", expected_stdout) if status == "Time Limit Exceeded" else
-                            stdout == ("" if name == "quiet" else expected_stdout), f"{transport}/{name}: output stream")
-                expected_score = 1 if route == "measured" and status == "Accepted" else None
-                api.require(result.get("score") == expected_score, f"{transport}/{name}: score")
+                check_result(transport, name, route, verdict, plan["inputs"][size]["expected_stdout"],
+                             result, stdout, events)
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--verify"]:
+        replay()
+        sys.exit(0)
     parser = argparse.ArgumentParser()
     parser.add_argument("phase")
     for key in ("work-root", "trace-dir", "frozen"):
