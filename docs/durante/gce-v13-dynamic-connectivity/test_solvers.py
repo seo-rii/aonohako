@@ -46,19 +46,25 @@ class Connectivity(unittest.TestCase):
                 self.assertEqual(run.stdout.splitlines(), answers)
                 self.assertEqual(run.stdout, "".join(v + "\n" for v in answers))
 
+    def update_edge(self, adj, op, u, v):
+        if op == "+":
+            self.assertNotIn(v, adj[u])
+            adj[u].add(v)
+            adj[v].add(u)
+        else:
+            self.assertEqual(op, "-")
+            adj[u].remove(v)
+            if u != v:
+                adj[v].remove(u)
+
     def check_queries(self, n, ops):
         adj = [set() for _ in range(n)]
         answers = []
         for op, u, v in ops:
-            if op == "+":
-                self.assertNotIn(v, adj[u])
-                adj[u].add(v)
-                adj[v].add(u)
-            elif op == "-":
-                adj[u].remove(v)
-                adj[v].remove(u)
-            else:
+            if op == "?":
                 answers.append("YES" if reachable(adj, u, v) else "NO")
+            else:
+                self.update_edge(adj, op, u, v)
         self.check_solvers(encode(n, ops), answers)
 
     def test_empty_self_cycles_and_reopened_edges(self):
@@ -68,6 +74,11 @@ class Connectivity(unittest.TestCase):
                                ("-", 2, 1), ("?", 1, 2), ("-", 0, 2), ("?", 1, 2),
                                ("+", 1, 2), ("+", 0, 3), ("?", 2, 3), ("-", 1, 0),
                                ("?", 3, 1), ("?", 2, 2), ("-", 3, 0)])
+
+    def test_remove_self_loop_and_reinsert_reversed_edge(self):
+        self.check_queries(2, [("+", 0, 0), ("?", 0, 1), ("-", 0, 0), ("+", 0, 1),
+                               ("?", 1, 0), ("+", 1, 1), ("-", 1, 0), ("?", 1, 0),
+                               ("+", 1, 0), ("?", 0, 1), ("-", 1, 1), ("?", 1, 1)])
 
     def test_arbitrary_small_graphs(self):
         rng = random.Random(567982)
@@ -111,15 +122,9 @@ class Connectivity(unittest.TestCase):
                     op, a, b = line.split()
                     u, v = int(a) - 1, int(b) - 1
                     self.assertTrue(0 <= u < n and 0 <= v < n)
-                    if op == "+":
-                        self.assertNotIn(v, adj[u])
-                        adj[u].add(v)
-                        adj[v].add(u)
-                    elif op == "-":
-                        adj[u].remove(v)
-                        adj[v].remove(u)
+                    if op != "?":
+                        self.update_edge(adj, op, u, v)
                     else:
-                        self.assertEqual(op, "?")
                         if query < 7 or query % 37 == 0 or query + 1 == len(answers):
                             self.assertEqual(answers[query], "YES" if reachable(adj, u, v) else "NO")
                         query += 1
