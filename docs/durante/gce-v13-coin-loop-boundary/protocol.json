@@ -1,0 +1,51 @@
+{
+  "case": "loop-large-modular",
+  "neighbor": "loop-large-modular-newline",
+  "submissions": [
+    "bundles",
+    "residue",
+    "frontier",
+    "greedy"
+  ],
+  "limits_ms": [
+    27,
+    48
+  ],
+  "off_limits_ms": [
+    26,
+    49
+  ],
+  "ample_ms": 1000,
+  "retained": [
+    [
+      "coins-small",
+      "residue",
+      120,
+      "correct"
+    ],
+    [
+      "coins-large",
+      "bundles",
+      120,
+      "correct"
+    ],
+    [
+      "3610093",
+      "bundles",
+      48,
+      "correct"
+    ],
+    [
+      "paths-small",
+      "radix",
+      39,
+      "correct"
+    ]
+  ],
+  "parent_archive_sha256": "849b6c24923f3865799e10ebc778369f78762218a1c46ba09941a5ef89ecde7a",
+  "source_archive_sha256": "b129e73775b8565a960efa0cf91e603f758af8f87ec483cde5ad3bf924b2cb95",
+  "source_study": "https://github.com/seo-rii/durante/pull/166",
+  "selection": "For the exact large modular input, binary work predicted 18.837 ms and work plus the selected loop site predicted 33.950 ms. Native whole-launch medians were 35.480 and 34.760 ms. Choose 27 ms between the two estimates and 48 ms above both native references. Use the unchanged v13 operational clock for judging.",
+  "design": "Use two new private SMT-off AMD Milan boots and pin the submission to CPU 1. On each boot rotate native-only, the #231 twenty-binding role and the candidate twenty-two-binding role across three repetitions. Reverse the arm order on the second boot. Four unchanged CPP20 submissions receive the same correct answer. Include 1000 ms native references, neighboring 26 and 49 ms requests, an extra newline on stdin at 48 ms and four representative existing positive bindings. Inspect all first and final receipts and the real launch trace.",
+  "qualification": "On both boots, require unanimous native and twenty-binding baseline TLE for bundles at 27 ms and AC at 48 ms, with matching candidate verdicts and native confirmation for TLE. Require AC for the two other correct submissions and genuine WA for greedy at both limits. The candidate must enroll all eight nominal pairs with direct or confirmed verdicts, and include direct AC and genuine direct WA. All ample, neighboring and newline controls must remain native on all three roles and both boots. Require AC or greedy WA on ample controls, bundles TLE at 26 ms and AC at 49 ms and on the 48 ms newline control. Require the previous routes and verdicts on the four retained bindings from #231. Export the candidate controller/worker settings only if both boots pass, leaving ordinary deployments native by default."
+}

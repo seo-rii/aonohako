@@ -1,0 +1,16 @@
+{
+  "loop-large-modular": {
+    "stdin": "1004417 6\n768 1536 2304 3840 4608 5003\n",
+    "expected_stdout": "204\n",
+    "input_sha256": "839cebf1f5e5e34993eadadb8bb527ba292f4add66d996d8ce78da5310980807",
+    "stdout_sha256": "d7e8500765bd1614fd80b297021a89a0311296f37726c145efaa641bb8de9f7e",
+    "incorrect_stdout": "-1\n"
+  },
+  "loop-large-modular-newline": {
+    "stdin": "1004417 6\n768 1536 2304 3840 4608 5003\n\n",
+    "expected_stdout": "204\n",
+    "input_sha256": "6c3feb8db93eef9b146b92a207850d7e4aeb9e7631759868af5db1c313b01998",
+    "stdout_sha256": "d7e8500765bd1614fd80b297021a89a0311296f37726c145efaa641bb8de9f7e",
+    "incorrect_stdout": "-1\n"
+  }
+}
