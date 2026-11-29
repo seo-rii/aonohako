@@ -1,0 +1,726 @@
+{
+  "retrospective_zero_error_ceiling": {
+    "maxsub-floor": {
+      "cells": {
+        "correct_TLE": 2,
+        "correct_AC": 2
+      },
+      "requests": {
+        "correct_TLE": 6,
+        "correct_AC": 6
+      },
+      "max_lower": "20750000/161245151",
+      "strict_min_upper": "124000000/4554071849",
+      "limiting_rows": [
+        "paired-reference/repeat/68",
+        "paired-reference/repeat/18"
+      ]
+    },
+    "path-mwis": {
+      "cells": {
+        "correct_AC": 2,
+        "correct_TLE": 2
+      },
+      "requests": {
+        "correct_AC": 6,
+        "correct_TLE": 6
+      },
+      "max_lower": "54500000/305713113",
+      "strict_min_upper": "36500000/304664721",
+      "limiting_rows": [
+        "paired-reference/repeat/33",
+        "paired-reference/repeat/31"
+      ]
+    },
+    "minimum-coins": {
+      "cells": {
+        "correct_TLE": 12,
+        "defer": 56,
+        "correct_AC": 29,
+        "defer_on_mixed_native": 1
+      },
+      "requests": {
+        "correct_TLE": 36,
+        "defer": 171,
+        "correct_AC": 87
+      },
+      "max_lower": "2800000/36498741",
+      "strict_min_upper": "1480000/8413351",
+      "limiting_rows": [
+        "coin-reuse/repeat/47",
+        "coin-midpoints/primary/31"
+      ]
+    }
+  },
+  "raw_archive_sha256": {
+    "paired-reference/primary": "b0d4b46ae5cc8a53c32885034d083884d481cffd6e6f17546b3f6dea363d9518",
+    "paired-reference/repeat": "bf2766e17bf76ff460a6d1121e1e2fabdc0504e95ed64f5c7e3c22e12b8dd03d",
+    "coin-reference/primary": "af4db151359d7ee0d810d7377e8a832e6f3292c5354d77f71cdc851ed595d402",
+    "coin-reference/repeat": "46c8d21a7114d0489a543097f534da158193180eb21e6da16e62a3097bbed687",
+    "coin-interval/primary": "835415b03bf59b44d178ee16c08c55a1f0742a3ccd4e32c7a27effbf1f396fdb",
+    "coin-interval/repeat": "8dedcc460ce4444c3706988b8976d9a951d95774447712db5a4b5a3054f6a769",
+    "coin-midpoints/primary": "9f71c1617a009dd9627ec2356626ef7199c073afb52970be3351aac9349bce1a",
+    "coin-midpoints/repeat": "5f83397dfe371ad72036dc3da4483525f467ae713d1e32a0790972ca1c944e1f",
+    "coin-reuse/primary": "bddba0e631d61a779a820570515be969f31f19c7dcf54d2f5b5e4ff89adc08fe",
+    "coin-reuse/repeat": "2c42ea60420f81821c7d03a577b26c35fe38090f3fcccce7856079ec982aba99"
+  },
+  "source_receipts": 780,
+  "training_ample": {
+    "maxsub-floor": 11,
+    "path-mwis": 11,
+    "minimum-coins": 13
+  },
+  "edit_prices": [
+    "4305125/62461918",
+    "3964625/15537239"
+  ],
+  "prices_by_held_out_solver": {
+    "minimum-coins/amount-first": {
+      "reference_only": {
+        "rows": 8,
+        "endpoints": [
+          "coin-reference/primary/17",
+          "coin-reference/primary/0"
+        ],
+        "solvers": [
+          "coin-first"
+        ],
+        "prices": [
+          "812375/7609023",
+          "7599500/60872171"
+        ]
+      },
+      "other_implementations": {
+        "rows": 8,
+        "endpoints": [
+          "coin-reference/primary/17",
+          "coin-reference/primary/0"
+        ],
+        "solvers": [
+          "coin-first"
+        ],
+        "prices": [
+          "812375/7609023",
+          "7599500/60872171"
+        ]
+      }
+    },
+    "minimum-coins/accumulator": {
+      "reference_only": {
+        "rows": 8,
+        "endpoints": [
+          "coin-reference/primary/17",
+          "coin-reference/primary/0"
+        ],
+        "solvers": [
+          "coin-first"
+        ],
+        "prices": [
+          "812375/7609023",
+          "7599500/60872171"
+        ]
+      },
+      "other_implementations": {
+        "rows": 13,
+        "endpoints": [
+          "coin-reference/primary/17",
+          "coin-reference/primary/7"
+        ],
+        "solvers": [
+          "amount-first",
+          "coin-first"
+        ],
+        "prices": [
+          "812375/7609023",
+          "37481000/211922521"
+        ]
+      }
+    },
+    "maxsub-floor/divide": {
+      "reference_only": {
+        "rows": 5,
+        "endpoints": [
+          "paired-reference/primary/87",
+          "paired-reference/primary/0"
+        ],
+        "solvers": [
+          "kadane"
+        ],
+        "prices": [
+          "1983000/12054461",
+          "6483500/36163383"
+        ]
+      },
+      "other_implementations": {
+        "rows": 8,
+        "endpoints": [
+          "paired-reference/primary/82",
+          "paired-reference/primary/0"
+        ],
+        "solvers": [
+          "kadane",
+          "prefix"
+        ],
+        "prices": [
+          "1616000/11530769",
+          "6483500/36163383"
+        ]
+      }
+    },
+    "maxsub-floor/prefix": {
+      "reference_only": {
+        "rows": 5,
+        "endpoints": [
+          "paired-reference/primary/87",
+          "paired-reference/primary/0"
+        ],
+        "solvers": [
+          "kadane"
+        ],
+        "prices": [
+          "1983000/12054461",
+          "6483500/36163383"
+        ]
+      },
+      "other_implementations": {
+        "rows": 8,
+        "endpoints": [
+          "paired-reference/primary/61",
+          "paired-reference/primary/0"
+        ],
+        "solvers": [
+          "divide",
+          "kadane"
+        ],
+        "prices": [
+          "5793875/65663947",
+          "6483500/36163383"
+        ]
+      }
+    },
+    "path-mwis/delta": {
+      "reference_only": {
+        "rows": 5,
+        "endpoints": [
+          "paired-reference/primary/2",
+          "paired-reference/primary/90"
+        ],
+        "solvers": [
+          "roll"
+        ],
+        "prices": [
+          "544950/3721199",
+          "561500/3721199"
+        ]
+      },
+      "other_implementations": {
+        "rows": 8,
+        "endpoints": [
+          "paired-reference/primary/2",
+          "paired-reference/primary/45"
+        ],
+        "solvers": [
+          "roll",
+          "table"
+        ],
+        "prices": [
+          "544950/3721199",
+          "14170000/76259381"
+        ]
+      }
+    },
+    "path-mwis/table": {
+      "reference_only": {
+        "rows": 5,
+        "endpoints": [
+          "paired-reference/primary/2",
+          "paired-reference/primary/90"
+        ],
+        "solvers": [
+          "roll"
+        ],
+        "prices": [
+          "544950/3721199",
+          "561500/3721199"
+        ]
+      },
+      "other_implementations": {
+        "rows": 8,
+        "endpoints": [
+          "paired-reference/primary/70",
+          "paired-reference/primary/48"
+        ],
+        "solvers": [
+          "delta",
+          "roll"
+        ],
+        "prices": [
+          "998000/6956469",
+          "11675000/76521133"
+        ]
+      }
+    }
+  },
+  "evaluated_requests": 318,
+  "evaluated_cells": 106,
+  "total": {
+    "edit": {
+      "cells": {
+        "correct_TLE": 8,
+        "defer": 94,
+        "correct_AC": 3,
+        "defer_on_mixed_native": 1
+      },
+      "requests": {
+        "correct_TLE": 24,
+        "defer": 285,
+        "correct_AC": 9
+      }
+    },
+    "reference_only": {
+      "cells": {
+        "correct_TLE": 24,
+        "defer": 7,
+        "correct_AC": 40,
+        "false_AC": 25,
+        "issued_on_mixed_native": 1,
+        "false_TLE": 9
+      },
+      "requests": {
+        "correct_TLE": 72,
+        "defer": 21,
+        "correct_AC": 122,
+        "false_AC": 76,
+        "false_TLE": 27
+      }
+    },
+    "other_implementations": {
+      "cells": {
+        "correct_TLE": 24,
+        "defer": 15,
+        "correct_AC": 33,
+        "false_AC": 25,
+        "issued_on_mixed_native": 1,
+        "false_TLE": 8
+      },
+      "requests": {
+        "correct_TLE": 72,
+        "defer": 45,
+        "correct_AC": 101,
+        "false_AC": 76,
+        "false_TLE": 24
+      }
+    }
+  },
+  "panels": {
+    "coin-interval/primary/minimum-coins": {
+      "edit": {
+        "cells": {
+          "correct_TLE": 1,
+          "defer": 8,
+          "correct_AC": 1
+        },
+        "requests": {
+          "correct_TLE": 3,
+          "defer": 24,
+          "correct_AC": 3
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "correct_TLE": 4,
+          "defer": 1,
+          "correct_AC": 4,
+          "false_AC": 1
+        },
+        "requests": {
+          "correct_TLE": 12,
+          "defer": 3,
+          "correct_AC": 12,
+          "false_AC": 3
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "correct_TLE": 4,
+          "defer": 1,
+          "correct_AC": 4,
+          "false_AC": 1
+        },
+        "requests": {
+          "correct_TLE": 12,
+          "defer": 3,
+          "correct_AC": 12,
+          "false_AC": 3
+        }
+      }
+    },
+    "coin-interval/repeat/minimum-coins": {
+      "edit": {
+        "cells": {
+          "correct_TLE": 1,
+          "defer": 7,
+          "correct_AC": 2
+        },
+        "requests": {
+          "correct_TLE": 3,
+          "defer": 21,
+          "correct_AC": 6
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "correct_TLE": 3,
+          "false_AC": 2,
+          "correct_AC": 4,
+          "defer": 1
+        },
+        "requests": {
+          "correct_TLE": 9,
+          "false_AC": 6,
+          "correct_AC": 12,
+          "defer": 3
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "correct_TLE": 3,
+          "false_AC": 2,
+          "correct_AC": 4,
+          "defer": 1
+        },
+        "requests": {
+          "correct_TLE": 9,
+          "false_AC": 6,
+          "correct_AC": 12,
+          "defer": 3
+        }
+      }
+    },
+    "coin-midpoints/primary/minimum-coins": {
+      "edit": {
+        "cells": {
+          "defer": 14,
+          "defer_on_mixed_native": 1
+        },
+        "requests": {
+          "defer": 45
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "false_AC": 9,
+          "issued_on_mixed_native": 1,
+          "correct_AC": 5
+        },
+        "requests": {
+          "false_AC": 28,
+          "correct_AC": 17
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "false_AC": 9,
+          "issued_on_mixed_native": 1,
+          "correct_AC": 5
+        },
+        "requests": {
+          "false_AC": 28,
+          "correct_AC": 17
+        }
+      }
+    },
+    "coin-midpoints/repeat/minimum-coins": {
+      "edit": {
+        "cells": {
+          "defer": 15
+        },
+        "requests": {
+          "defer": 45
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "false_AC": 9,
+          "correct_AC": 6
+        },
+        "requests": {
+          "false_AC": 27,
+          "correct_AC": 18
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "false_AC": 9,
+          "correct_AC": 6
+        },
+        "requests": {
+          "false_AC": 27,
+          "correct_AC": 18
+        }
+      }
+    },
+    "coin-reuse/primary/minimum-coins": {
+      "edit": {
+        "cells": {
+          "defer": 22,
+          "correct_TLE": 2
+        },
+        "requests": {
+          "defer": 66,
+          "correct_TLE": 6
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "false_TLE": 4,
+          "defer": 3,
+          "correct_AC": 9,
+          "correct_TLE": 6,
+          "false_AC": 2
+        },
+        "requests": {
+          "false_TLE": 12,
+          "defer": 9,
+          "correct_AC": 27,
+          "correct_TLE": 18,
+          "false_AC": 6
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "false_TLE": 4,
+          "defer": 6,
+          "correct_AC": 6,
+          "correct_TLE": 6,
+          "false_AC": 2
+        },
+        "requests": {
+          "false_TLE": 12,
+          "defer": 18,
+          "correct_AC": 18,
+          "correct_TLE": 18,
+          "false_AC": 6
+        }
+      }
+    },
+    "coin-reuse/repeat/minimum-coins": {
+      "edit": {
+        "cells": {
+          "defer": 22,
+          "correct_TLE": 2
+        },
+        "requests": {
+          "defer": 66,
+          "correct_TLE": 6
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "false_TLE": 4,
+          "defer": 2,
+          "correct_AC": 9,
+          "correct_TLE": 7,
+          "false_AC": 2
+        },
+        "requests": {
+          "false_TLE": 12,
+          "defer": 6,
+          "correct_AC": 27,
+          "correct_TLE": 21,
+          "false_AC": 6
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "false_TLE": 4,
+          "defer": 5,
+          "correct_AC": 6,
+          "correct_TLE": 7,
+          "false_AC": 2
+        },
+        "requests": {
+          "false_TLE": 12,
+          "defer": 15,
+          "correct_AC": 18,
+          "correct_TLE": 21,
+          "false_AC": 6
+        }
+      }
+    },
+    "paired-reference/repeat/maxsub-floor": {
+      "edit": {
+        "cells": {
+          "correct_TLE": 2,
+          "defer": 2
+        },
+        "requests": {
+          "correct_TLE": 6,
+          "defer": 6
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "correct_TLE": 2,
+          "false_TLE": 1,
+          "correct_AC": 1
+        },
+        "requests": {
+          "correct_TLE": 6,
+          "false_TLE": 3,
+          "correct_AC": 3
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "correct_TLE": 2,
+          "defer": 1,
+          "correct_AC": 1
+        },
+        "requests": {
+          "correct_TLE": 6,
+          "defer": 3,
+          "correct_AC": 3
+        }
+      }
+    },
+    "paired-reference/repeat/path-mwis": {
+      "edit": {
+        "cells": {
+          "defer": 4
+        },
+        "requests": {
+          "defer": 12
+        }
+      },
+      "reference_only": {
+        "cells": {
+          "correct_TLE": 2,
+          "correct_AC": 2
+        },
+        "requests": {
+          "correct_TLE": 6,
+          "correct_AC": 6
+        }
+      },
+      "other_implementations": {
+        "cells": {
+          "correct_TLE": 2,
+          "defer": 1,
+          "correct_AC": 1
+        },
+        "requests": {
+          "correct_TLE": 6,
+          "defer": 3,
+          "correct_AC": 3
+        }
+      }
+    }
+  },
+  "unanimous_error_examples": {
+    "reference_only": {
+      "false_AC": {
+        "input": "base2-coins",
+        "size": 2097169,
+        "solver": "amount-first",
+        "limit_ms": 30,
+        "rows": [
+          "coin-interval/primary/13",
+          "coin-interval/primary/31",
+          "coin-interval/primary/35"
+        ],
+        "work": [
+          211924809,
+          211924809,
+          211924809
+        ],
+        "native_cpu_ns": [
+          30545000,
+          30761000,
+          31159000
+        ],
+        "prices": [
+          "812375/7609023",
+          "7599500/60872171"
+        ]
+      },
+      "false_TLE": {
+        "input": "dense",
+        "size": 2097169,
+        "solver": "accumulator",
+        "limit_ms": 16,
+        "rows": [
+          "coin-reuse/primary/37",
+          "coin-reuse/primary/77",
+          "coin-reuse/primary/119"
+        ],
+        "work": [
+          193050401,
+          193050401,
+          193050401
+        ],
+        "native_cpu_ns": [
+          14516000,
+          14534000,
+          14716000
+        ],
+        "prices": [
+          "812375/7609023",
+          "7599500/60872171"
+        ]
+      }
+    },
+    "other_implementations": {
+      "false_AC": {
+        "input": "base2-coins",
+        "size": 2097169,
+        "solver": "amount-first",
+        "limit_ms": 30,
+        "rows": [
+          "coin-interval/primary/13",
+          "coin-interval/primary/31",
+          "coin-interval/primary/35"
+        ],
+        "work": [
+          211924809,
+          211924809,
+          211924809
+        ],
+        "native_cpu_ns": [
+          30545000,
+          30761000,
+          31159000
+        ],
+        "prices": [
+          "812375/7609023",
+          "7599500/60872171"
+        ]
+      },
+      "false_TLE": {
+        "input": "dense",
+        "size": 2097169,
+        "solver": "accumulator",
+        "limit_ms": 16,
+        "rows": [
+          "coin-reuse/primary/37",
+          "coin-reuse/primary/77",
+          "coin-reuse/primary/119"
+        ],
+        "work": [
+          193050401,
+          193050401,
+          193050401
+        ],
+        "native_cpu_ns": [
+          14516000,
+          14534000,
+          14716000
+        ],
+        "prices": [
+          "812375/7609023",
+          "37481000/211922521"
+        ]
+      }
+    }
+  }
+}
