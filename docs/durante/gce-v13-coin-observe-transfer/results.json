@@ -1,0 +1,1784 @@
+{
+  "boots": {
+    "primary": {
+      "cells": [
+        {
+          "case": "coins-stepped",
+          "solver": "bundles",
+          "independent_native_ns": [
+            14833000,
+            14423000,
+            14815000
+          ],
+          "observation_primary_ns": [
+            14254000,
+            14549000,
+            14506000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 14254000,
+              "elapsed_ns": 1976993641,
+              "forecast_ns": {
+                "shared": 17224969.53371513,
+                "public_prices": 80822911
+              },
+              "instructions": 181974628,
+              "cycles_x16": 727898832,
+              "bytes": 184373395,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 14549000,
+              "elapsed_ns": 1997242741,
+              "forecast_ns": {
+                "shared": 17224972.13605862,
+                "public_prices": 80822923
+              },
+              "instructions": 181974654,
+              "cycles_x16": 727898936,
+              "bytes": 184373427,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 14506000,
+              "elapsed_ns": 1982768998,
+              "forecast_ns": {
+                "shared": 17224972.13605862,
+                "public_prices": 80822923
+              },
+              "instructions": 181974654,
+              "cycles_x16": 727898936,
+              "bytes": 184373427,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 14815000,
+          "observation_primary_median_ns": 14506000,
+          "forecast_ns": {
+            "shared": 17224972.13605862,
+            "public_prices": 80822923
+          },
+          "signed_relative_error": {
+            "shared": 0.16267108579538458,
+            "public_prices": 4.455479109011137
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.18743775927606654,
+            "public_prices": 4.571689163104922
+          }
+        },
+        {
+          "case": "coins-stepped",
+          "solver": "residue",
+          "independent_native_ns": [
+            1205000,
+            1442000,
+            1201000
+          ],
+          "observation_primary_ns": [
+            1429000,
+            1306000,
+            1173000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1429000,
+              "elapsed_ns": 244727828,
+              "forecast_ns": {
+                "shared": 1344718.3576501193,
+                "public_prices": 86332
+              },
+              "instructions": 192395,
+              "cycles_x16": 769900,
+              "bytes": 458494,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1306000,
+              "elapsed_ns": 259012241,
+              "forecast_ns": {
+                "shared": 1344718.3576501193,
+                "public_prices": 86332
+              },
+              "instructions": 192395,
+              "cycles_x16": 769900,
+              "bytes": 458494,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1173000,
+              "elapsed_ns": 247971932,
+              "forecast_ns": {
+                "shared": 1344715.7553066239,
+                "public_prices": 86320
+              },
+              "instructions": 192369,
+              "cycles_x16": 769796,
+              "bytes": 458462,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1205000,
+          "observation_primary_median_ns": 1306000,
+          "forecast_ns": {
+            "shared": 1344718.3576501193,
+            "public_prices": 86332
+          },
+          "signed_relative_error": {
+            "shared": 0.11594884452292065,
+            "public_prices": -0.9283551867219917
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.029646521937304326,
+            "public_prices": -0.933895865237366
+          }
+        },
+        {
+          "case": "coins-stepped",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5488000,
+            5615000,
+            5562000
+          ],
+          "observation_primary_ns": [
+            5494000,
+            5655000,
+            5560000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5494000,
+              "elapsed_ns": 567516129,
+              "forecast_ns": {
+                "shared": 5386764.2278879015,
+                "public_prices": 15371997
+              },
+              "instructions": 34608794,
+              "cycles_x16": 138435496,
+              "bytes": 53093382,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5655000,
+              "elapsed_ns": 570400300,
+              "forecast_ns": {
+                "shared": 5386764.2278879015,
+                "public_prices": 15371997
+              },
+              "instructions": 34608794,
+              "cycles_x16": 138435496,
+              "bytes": 53093382,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5560000,
+              "elapsed_ns": 566348440,
+              "forecast_ns": {
+                "shared": 5386766.8302313965,
+                "public_prices": 15372008
+              },
+              "instructions": 34608820,
+              "cycles_x16": 138435600,
+              "bytes": 53093414,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 5562000,
+          "observation_primary_median_ns": 5560000,
+          "forecast_ns": {
+            "shared": 5386764.2278879015,
+            "public_prices": 15371997
+          },
+          "signed_relative_error": {
+            "shared": -0.031505892145289205,
+            "public_prices": 1.7637535059331175
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.031157512969801848,
+            "public_prices": 1.7647476618705036
+          }
+        },
+        {
+          "case": "coins-upper-band",
+          "solver": "bundles",
+          "independent_native_ns": [
+            11188000,
+            11121000,
+            11252000
+          ],
+          "observation_primary_ns": [
+            11095000,
+            11324000,
+            11403000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 11095000,
+              "elapsed_ns": 1257467541,
+              "forecast_ns": {
+                "shared": 9594538.207212493,
+                "public_prices": 45029280
+              },
+              "instructions": 101383573,
+              "cycles_x16": 405534612,
+              "bytes": 92684451,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 11324000,
+              "elapsed_ns": 1260153868,
+              "forecast_ns": {
+                "shared": 9594535.604868997,
+                "public_prices": 45029269
+              },
+              "instructions": 101383547,
+              "cycles_x16": 405534508,
+              "bytes": 92684419,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 11403000,
+              "elapsed_ns": 1262261540,
+              "forecast_ns": {
+                "shared": 9594538.207212493,
+                "public_prices": 45029280
+              },
+              "instructions": 101383573,
+              "cycles_x16": 405534612,
+              "bytes": 92684451,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 11188000,
+          "observation_primary_median_ns": 11324000,
+          "forecast_ns": {
+            "shared": 9594538.207212493,
+            "public_prices": 45029280
+          },
+          "signed_relative_error": {
+            "shared": -0.14242597361347042,
+            "public_prices": 3.0247836968180195
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.15272534376435065,
+            "public_prices": 2.976446485340869
+          }
+        },
+        {
+          "case": "coins-upper-band",
+          "solver": "residue",
+          "independent_native_ns": [
+            1236000,
+            1201000,
+            1359000
+          ],
+          "observation_primary_ns": [
+            1250000,
+            1331000,
+            1444000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1250000,
+              "elapsed_ns": 255240828,
+              "forecast_ns": {
+                "shared": 1356951.2272293696,
+                "public_prices": 117544
+              },
+              "instructions": 262671,
+              "cycles_x16": 1051004,
+              "bytes": 634432,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1331000,
+              "elapsed_ns": 252381144,
+              "forecast_ns": {
+                "shared": 1356951.2272293696,
+                "public_prices": 117544
+              },
+              "instructions": 262671,
+              "cycles_x16": 1051004,
+              "bytes": 634432,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1444000,
+              "elapsed_ns": 249695791,
+              "forecast_ns": {
+                "shared": 1356951.2272293696,
+                "public_prices": 117544
+              },
+              "instructions": 262671,
+              "cycles_x16": 1051004,
+              "bytes": 634432,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1236000,
+          "observation_primary_median_ns": 1331000,
+          "forecast_ns": {
+            "shared": 1356951.2272293696,
+            "public_prices": 117544
+          },
+          "signed_relative_error": {
+            "shared": 0.09785697995903697,
+            "public_prices": -0.9048996763754045
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.019497541118985495,
+            "public_prices": -0.911687453042825
+          }
+        },
+        {
+          "case": "coins-upper-band",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4998000,
+            5176000,
+            5096000
+          ],
+          "observation_primary_ns": [
+            5259000,
+            5145000,
+            5587000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5259000,
+              "elapsed_ns": 539824560,
+              "forecast_ns": {
+                "shared": 5121386.184699709,
+                "public_prices": 14296325
+              },
+              "instructions": 32186867,
+              "cycles_x16": 128747788,
+              "bytes": 49717415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5145000,
+              "elapsed_ns": 550118081,
+              "forecast_ns": {
+                "shared": 5121388.7870432045,
+                "public_prices": 14296336
+              },
+              "instructions": 32186893,
+              "cycles_x16": 128747892,
+              "bytes": 49717447,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5587000,
+              "elapsed_ns": 547078011,
+              "forecast_ns": {
+                "shared": 5121386.184699709,
+                "public_prices": 14296325
+              },
+              "instructions": 32186867,
+              "cycles_x16": 128747788,
+              "bytes": 49717415,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 5096000,
+          "observation_primary_median_ns": 5259000,
+          "forecast_ns": {
+            "shared": 5121386.184699709,
+            "public_prices": 14296325
+          },
+          "signed_relative_error": {
+            "shared": 0.004981590404181446,
+            "public_prices": 1.805401295133438
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.026167297071742035,
+            "public_prices": 1.7184493249667239
+          }
+        },
+        {
+          "case": "coins-mixed",
+          "solver": "bundles",
+          "independent_native_ns": [
+            44492000,
+            44563000,
+            44690000
+          ],
+          "observation_primary_ns": [
+            44775000,
+            44952000,
+            44806000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 44775000,
+              "elapsed_ns": 6121855502,
+              "forecast_ns": {
+                "shared": 55046921.9431251,
+                "public_prices": 273542869
+              },
+              "instructions": 615892743,
+              "cycles_x16": 2463571332,
+              "bytes": 621927599,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 44952000,
+              "elapsed_ns": 6108490658,
+              "forecast_ns": {
+                "shared": 55046918.696305946,
+                "public_prices": 273542862
+              },
+              "instructions": 615892727,
+              "cycles_x16": 2463571268,
+              "bytes": 621927551,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 44806000,
+              "elapsed_ns": 6113656332,
+              "forecast_ns": {
+                "shared": 55046916.093962446,
+                "public_prices": 273542850
+              },
+              "instructions": 615892701,
+              "cycles_x16": 2463571164,
+              "bytes": 621927519,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 44563000,
+          "observation_primary_median_ns": 44806000,
+          "forecast_ns": {
+            "shared": 55046918.696305946,
+            "public_prices": 273542862
+          },
+          "signed_relative_error": {
+            "shared": 0.23526061298175494,
+            "public_prices": 5.138340372057536
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.2285613242937541,
+            "public_prices": 5.105049814756952
+          }
+        },
+        {
+          "case": "coins-mixed",
+          "solver": "residue",
+          "independent_native_ns": [
+            1504000,
+            1655000,
+            1650000
+          ],
+          "observation_primary_ns": [
+            1494000,
+            1533000,
+            1486000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1494000,
+              "elapsed_ns": 264219057,
+              "forecast_ns": {
+                "shared": 1558432.914653494,
+                "public_prices": 651483
+              },
+              "instructions": 1464860,
+              "cycles_x16": 5859800,
+              "bytes": 3510256,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1533000,
+              "elapsed_ns": 265211872,
+              "forecast_ns": {
+                "shared": 1558430.3123099988,
+                "public_prices": 651472
+              },
+              "instructions": 1464834,
+              "cycles_x16": 5859696,
+              "bytes": 3510224,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1486000,
+              "elapsed_ns": 271425339,
+              "forecast_ns": {
+                "shared": 1558432.914653494,
+                "public_prices": 651483
+              },
+              "instructions": 1464860,
+              "cycles_x16": 5859800,
+              "bytes": 3510256,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1650000,
+          "observation_primary_median_ns": 1494000,
+          "forecast_ns": {
+            "shared": 1558432.914653494,
+            "public_prices": 651483
+          },
+          "signed_relative_error": {
+            "shared": -0.055495203240306656,
+            "public_prices": -0.6051618181818181
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.04312778758600677,
+            "public_prices": -0.5639337349397591
+          }
+        },
+        {
+          "case": "coins-mixed",
+          "solver": "frontier",
+          "independent_native_ns": [
+            13338000,
+            13676000,
+            13668000
+          ],
+          "observation_primary_ns": [
+            13862000,
+            13494000,
+            13802000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 13862000,
+              "elapsed_ns": 1339217425,
+              "forecast_ns": {
+                "shared": 15246500.907005034,
+                "public_prices": 52147291
+              },
+              "instructions": 117410111,
+              "cycles_x16": 469640804,
+              "bytes": 182050415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 13494000,
+              "elapsed_ns": 1346754078,
+              "forecast_ns": {
+                "shared": 15246500.907005034,
+                "public_prices": 52147291
+              },
+              "instructions": 117410111,
+              "cycles_x16": 469640804,
+              "bytes": 182050415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 13802000,
+              "elapsed_ns": 1330283098,
+              "forecast_ns": {
+                "shared": 15246500.907005034,
+                "public_prices": 52147291
+              },
+              "instructions": 117410111,
+              "cycles_x16": 469640804,
+              "bytes": 182050415,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 13668000,
+          "observation_primary_median_ns": 13802000,
+          "forecast_ns": {
+            "shared": 15246500.907005034,
+            "public_prices": 52147291
+          },
+          "signed_relative_error": {
+            "shared": 0.11548879916630339,
+            "public_prices": 2.8152832162715833
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.10465881082488293,
+            "public_prices": 2.778241631647587
+          }
+        },
+        {
+          "case": "coins-modular",
+          "solver": "bundles",
+          "independent_native_ns": [
+            40179000,
+            38986000,
+            40545000
+          ],
+          "observation_primary_ns": [
+            40300000,
+            39725000,
+            38886000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 40300000,
+              "elapsed_ns": 4094190465,
+              "forecast_ns": {
+                "shared": 25241726.2213489,
+                "public_prices": 155059673
+              },
+              "instructions": 349122215,
+              "cycles_x16": 1396489220,
+              "bytes": 240190563,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 39725000,
+              "elapsed_ns": 4084356239,
+              "forecast_ns": {
+                "shared": 25241726.2213489,
+                "public_prices": 155059673
+              },
+              "instructions": 349122215,
+              "cycles_x16": 1396489220,
+              "bytes": 240190563,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 38886000,
+              "elapsed_ns": 4086899235,
+              "forecast_ns": {
+                "shared": 25241726.2213489,
+                "public_prices": 155059673
+              },
+              "instructions": 349122215,
+              "cycles_x16": 1396489220,
+              "bytes": 240190563,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 40179000,
+          "observation_primary_median_ns": 39725000,
+          "forecast_ns": {
+            "shared": 25241726.2213489,
+            "public_prices": 155059673
+          },
+          "signed_relative_error": {
+            "shared": -0.3717681818524876,
+            "public_prices": 2.859221807411832
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.36458838964508744,
+            "public_prices": 2.903327199496539
+          }
+        },
+        {
+          "case": "coins-modular",
+          "solver": "residue",
+          "independent_native_ns": [
+            1324000,
+            1165000,
+            1359000
+          ],
+          "observation_primary_ns": [
+            1245000,
+            1256000,
+            1165000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1245000,
+              "elapsed_ns": 252393094,
+              "forecast_ns": {
+                "shared": 1357031.0364835067,
+                "public_prices": 117612
+              },
+              "instructions": 262824,
+              "cycles_x16": 1051656,
+              "bytes": 635725,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1256000,
+              "elapsed_ns": 247923948,
+              "forecast_ns": {
+                "shared": 1357031.0364835067,
+                "public_prices": 117612
+              },
+              "instructions": 262824,
+              "cycles_x16": 1051656,
+              "bytes": 635725,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1165000,
+              "elapsed_ns": 250232346,
+              "forecast_ns": {
+                "shared": 1357028.4341400112,
+                "public_prices": 117601
+              },
+              "instructions": 262798,
+              "cycles_x16": 1051552,
+              "bytes": 635693,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1324000,
+          "observation_primary_median_ns": 1245000,
+          "forecast_ns": {
+            "shared": 1357031.0364835067,
+            "public_prices": 117612
+          },
+          "signed_relative_error": {
+            "shared": 0.02494791275189323,
+            "public_prices": -0.9111691842900302
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.0899847682598447,
+            "public_prices": -0.905532530120482
+          }
+        },
+        {
+          "case": "coins-modular",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5734000,
+            5454000,
+            5647000
+          ],
+          "observation_primary_ns": [
+            5448000,
+            5516000,
+            5946000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5448000,
+              "elapsed_ns": 527180876,
+              "forecast_ns": {
+                "shared": 4903731.624885144,
+                "public_prices": 13287848
+              },
+              "instructions": 29916235,
+              "cycles_x16": 119665300,
+              "bytes": 47088177,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5516000,
+              "elapsed_ns": 525405894,
+              "forecast_ns": {
+                "shared": 4903731.624885144,
+                "public_prices": 13287848
+              },
+              "instructions": 29916235,
+              "cycles_x16": 119665300,
+              "bytes": 47088177,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5946000,
+              "elapsed_ns": 534813315,
+              "forecast_ns": {
+                "shared": 4903731.624885144,
+                "public_prices": 13287848
+              },
+              "instructions": 29916235,
+              "cycles_x16": 119665300,
+              "bytes": 47088177,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 5647000,
+          "observation_primary_median_ns": 5516000,
+          "forecast_ns": {
+            "shared": 4903731.624885144,
+            "public_prices": 13287848
+          },
+          "signed_relative_error": {
+            "shared": -0.1316218124871359,
+            "public_prices": 1.3530809279263325
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.11099861767854535,
+            "public_prices": 1.408964467005076
+          }
+        }
+      ],
+      "request_counts": {
+        "native": 36,
+        "observe": 36
+      },
+      "caller_elapsed_ns": {
+        "native": 4210275208,
+        "observe": 52351712387
+      },
+      "caller_ratio": 12.434273248343912,
+      "complete_cells": 12,
+      "observation_samples": 36,
+      "overall": {
+        "shared": {
+          "cases": 12,
+          "within_20_percent": 10,
+          "median_abs_relative_error": 0.11571882184461202,
+          "max_abs_relative_error": 0.3717681818524876
+        },
+        "public_prices": {
+          "cases": 12,
+          "within_20_percent": 0,
+          "median_abs_relative_error": 1.7845774005332777,
+          "max_abs_relative_error": 5.138340372057536
+        }
+      },
+      "by_solver": {
+        "bundles": {
+          "shared": {
+            "cases": 4,
+            "within_20_percent": 2,
+            "median_abs_relative_error": 0.19896584938856976,
+            "max_abs_relative_error": 0.3717681818524876
+          },
+          "public_prices": {
+            "cases": 4,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 3.7401314029145785,
+            "max_abs_relative_error": 5.138340372057536
+          }
+        },
+        "residue": {
+          "shared": {
+            "cases": 4,
+            "within_20_percent": 4,
+            "median_abs_relative_error": 0.07667609159967181,
+            "max_abs_relative_error": 0.11594884452292065
+          },
+          "public_prices": {
+            "cases": 4,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 0.9080344303327174,
+            "max_abs_relative_error": 0.9283551867219917
+          }
+        },
+        "frontier": {
+          "shared": {
+            "cases": 4,
+            "within_20_percent": 4,
+            "median_abs_relative_error": 0.0734973456557963,
+            "max_abs_relative_error": 0.1316218124871359
+          },
+          "public_prices": {
+            "cases": 4,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 1.7845774005332777,
+            "max_abs_relative_error": 2.8152832162715833
+          }
+        }
+      }
+    },
+    "repeat": {
+      "cells": [
+        {
+          "case": "coins-stepped",
+          "solver": "bundles",
+          "independent_native_ns": [
+            14405000,
+            14352000,
+            14883000
+          ],
+          "observation_primary_ns": [
+            14558000,
+            14230000,
+            15111000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 14558000,
+              "elapsed_ns": 1987113474,
+              "forecast_ns": {
+                "shared": 17224972.13605862,
+                "public_prices": 80822923
+              },
+              "instructions": 181974654,
+              "cycles_x16": 727898936,
+              "bytes": 184373427,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 14230000,
+              "elapsed_ns": 1962383885,
+              "forecast_ns": {
+                "shared": 17224969.53371513,
+                "public_prices": 80822911
+              },
+              "instructions": 181974628,
+              "cycles_x16": 727898832,
+              "bytes": 184373395,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 15111000,
+              "elapsed_ns": 1974048576,
+              "forecast_ns": {
+                "shared": 17224972.13605862,
+                "public_prices": 80822923
+              },
+              "instructions": 181974654,
+              "cycles_x16": 727898936,
+              "bytes": 184373427,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 14405000,
+          "observation_primary_median_ns": 14558000,
+          "forecast_ns": {
+            "shared": 17224972.13605862,
+            "public_prices": 80822923
+          },
+          "signed_relative_error": {
+            "shared": 0.19576342492597165,
+            "public_prices": 4.610754807358556
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.1831963275215429,
+            "public_prices": 4.551787539497184
+          }
+        },
+        {
+          "case": "coins-stepped",
+          "solver": "residue",
+          "independent_native_ns": [
+            1167000,
+            1173000,
+            1313000
+          ],
+          "observation_primary_ns": [
+            1157000,
+            1089000,
+            1353000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1157000,
+              "elapsed_ns": 254535838,
+              "forecast_ns": {
+                "shared": 1344718.3576501193,
+                "public_prices": 86332
+              },
+              "instructions": 192395,
+              "cycles_x16": 769900,
+              "bytes": 458494,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1089000,
+              "elapsed_ns": 242351045,
+              "forecast_ns": {
+                "shared": 1344715.7553066239,
+                "public_prices": 86320
+              },
+              "instructions": 192369,
+              "cycles_x16": 769796,
+              "bytes": 458462,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1353000,
+              "elapsed_ns": 257026308,
+              "forecast_ns": {
+                "shared": 1344718.3576501193,
+                "public_prices": 86332
+              },
+              "instructions": 192395,
+              "cycles_x16": 769900,
+              "bytes": 458494,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1173000,
+          "observation_primary_median_ns": 1157000,
+          "forecast_ns": {
+            "shared": 1344718.3576501193,
+            "public_prices": 86332
+          },
+          "signed_relative_error": {
+            "shared": 0.14639246176480758,
+            "public_prices": -0.9264006820119353
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.16224577152127861,
+            "public_prices": -0.9253828867761452
+          }
+        },
+        {
+          "case": "coins-stepped",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5454000,
+            5899000,
+            5500000
+          ],
+          "observation_primary_ns": [
+            5389000,
+            5600000,
+            5639000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5389000,
+              "elapsed_ns": 559654020,
+              "forecast_ns": {
+                "shared": 5386764.2278879015,
+                "public_prices": 15371997
+              },
+              "instructions": 34608794,
+              "cycles_x16": 138435496,
+              "bytes": 53093382,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5600000,
+              "elapsed_ns": 573701599,
+              "forecast_ns": {
+                "shared": 5386767.474707061,
+                "public_prices": 15372004
+              },
+              "instructions": 34608810,
+              "cycles_x16": 138435560,
+              "bytes": 53093430,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5639000,
+              "elapsed_ns": 573231274,
+              "forecast_ns": {
+                "shared": 5386766.8302313965,
+                "public_prices": 15372008
+              },
+              "instructions": 34608820,
+              "cycles_x16": 138435600,
+              "bytes": 53093414,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 5500000,
+          "observation_primary_median_ns": 5600000,
+          "forecast_ns": {
+            "shared": 5386766.8302313965,
+            "public_prices": 15372004
+          },
+          "signed_relative_error": {
+            "shared": -0.020587849048837037,
+            "public_prices": 1.7949098181818184
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.03807735174439353,
+            "public_prices": 1.7450007142857142
+          }
+        },
+        {
+          "case": "coins-upper-band",
+          "solver": "bundles",
+          "independent_native_ns": [
+            11111000,
+            11351000,
+            11207000
+          ],
+          "observation_primary_ns": [
+            11767000,
+            10923000,
+            11379000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 11767000,
+              "elapsed_ns": 1269702302,
+              "forecast_ns": {
+                "shared": 9594538.207212493,
+                "public_prices": 45029280
+              },
+              "instructions": 101383573,
+              "cycles_x16": 405534612,
+              "bytes": 92684451,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 10923000,
+              "elapsed_ns": 1254232126,
+              "forecast_ns": {
+                "shared": 9594538.207212493,
+                "public_prices": 45029280
+              },
+              "instructions": 101383573,
+              "cycles_x16": 405534612,
+              "bytes": 92684451,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 11379000,
+              "elapsed_ns": 1262231619,
+              "forecast_ns": {
+                "shared": 9594538.207212493,
+                "public_prices": 45029280
+              },
+              "instructions": 101383573,
+              "cycles_x16": 405534612,
+              "bytes": 92684451,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 11207000,
+          "observation_primary_median_ns": 11379000,
+          "forecast_ns": {
+            "shared": 9594538.207212493,
+            "public_prices": 45029280
+          },
+          "signed_relative_error": {
+            "shared": -0.14387987800370372,
+            "public_prices": 3.017960203444276
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.15682061629207378,
+            "public_prices": 2.957226469812813
+          }
+        },
+        {
+          "case": "coins-upper-band",
+          "solver": "residue",
+          "independent_native_ns": [
+            1384000,
+            1286000,
+            1279000
+          ],
+          "observation_primary_ns": [
+            1259000,
+            1316000,
+            1326000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1259000,
+              "elapsed_ns": 248990505,
+              "forecast_ns": {
+                "shared": 1356948.624885874,
+                "public_prices": 117533
+              },
+              "instructions": 262645,
+              "cycles_x16": 1050900,
+              "bytes": 634400,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1316000,
+              "elapsed_ns": 247681004,
+              "forecast_ns": {
+                "shared": 1356951.2272293696,
+                "public_prices": 117544
+              },
+              "instructions": 262671,
+              "cycles_x16": 1051004,
+              "bytes": 634432,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1326000,
+              "elapsed_ns": 253513189,
+              "forecast_ns": {
+                "shared": 1356948.624885874,
+                "public_prices": 117533
+              },
+              "instructions": 262645,
+              "cycles_x16": 1050900,
+              "bytes": 634400,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1286000,
+          "observation_primary_median_ns": 1316000,
+          "forecast_ns": {
+            "shared": 1356948.624885874,
+            "public_prices": 117533
+          },
+          "signed_relative_error": {
+            "shared": 0.05517000379927994,
+            "public_prices": -0.9086057542768273
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.031115976357047215,
+            "public_prices": -0.9106892097264437
+          }
+        },
+        {
+          "case": "coins-upper-band",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5248000,
+            4956000,
+            5639000
+          ],
+          "observation_primary_ns": [
+            5123000,
+            5471000,
+            5583000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5123000,
+              "elapsed_ns": 553823517,
+              "forecast_ns": {
+                "shared": 5121386.184699709,
+                "public_prices": 14296325
+              },
+              "instructions": 32186867,
+              "cycles_x16": 128747788,
+              "bytes": 49717415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5471000,
+              "elapsed_ns": 539586049,
+              "forecast_ns": {
+                "shared": 5121388.7870432045,
+                "public_prices": 14296336
+              },
+              "instructions": 32186893,
+              "cycles_x16": 128747892,
+              "bytes": 49717447,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5583000,
+              "elapsed_ns": 541703656,
+              "forecast_ns": {
+                "shared": 5121386.184699709,
+                "public_prices": 14296325
+              },
+              "instructions": 32186867,
+              "cycles_x16": 128747788,
+              "bytes": 49717415,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 5248000,
+          "observation_primary_median_ns": 5471000,
+          "forecast_ns": {
+            "shared": 5121386.184699709,
+            "public_prices": 14296325
+          },
+          "signed_relative_error": {
+            "shared": -0.024126108098378674,
+            "public_prices": 1.724147294207317
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.06390309181142229,
+            "public_prices": 1.6131100347285687
+          }
+        },
+        {
+          "case": "coins-mixed",
+          "solver": "bundles",
+          "independent_native_ns": [
+            44622000,
+            44447000,
+            44986000
+          ],
+          "observation_primary_ns": [
+            44970000,
+            43886000,
+            43775000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 44970000,
+              "elapsed_ns": 6109135639,
+              "forecast_ns": {
+                "shared": 55046918.696305946,
+                "public_prices": 273542862
+              },
+              "instructions": 615892727,
+              "cycles_x16": 2463571268,
+              "bytes": 621927551,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 43886000,
+              "elapsed_ns": 6120365611,
+              "forecast_ns": {
+                "shared": 55046918.696305946,
+                "public_prices": 273542862
+              },
+              "instructions": 615892727,
+              "cycles_x16": 2463571268,
+              "bytes": 621927551,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 43775000,
+              "elapsed_ns": 6106797127,
+              "forecast_ns": {
+                "shared": 55046918.696305946,
+                "public_prices": 273542862
+              },
+              "instructions": 615892727,
+              "cycles_x16": 2463571268,
+              "bytes": 621927551,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 44622000,
+          "observation_primary_median_ns": 43886000,
+          "forecast_ns": {
+            "shared": 55046918.696305946,
+            "public_prices": 273542862
+          },
+          "signed_relative_error": {
+            "shared": 0.23362732948558884,
+            "public_prices": 5.130224149522657
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.25431615313097455,
+            "public_prices": 5.233032447705418
+          }
+        },
+        {
+          "case": "coins-mixed",
+          "solver": "residue",
+          "independent_native_ns": [
+            1452000,
+            1633000,
+            1643000
+          ],
+          "observation_primary_ns": [
+            1452000,
+            1587000,
+            1455000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1452000,
+              "elapsed_ns": 255987677,
+              "forecast_ns": {
+                "shared": 1558430.3123099988,
+                "public_prices": 651472
+              },
+              "instructions": 1464834,
+              "cycles_x16": 5859696,
+              "bytes": 3510224,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1587000,
+              "elapsed_ns": 262376626,
+              "forecast_ns": {
+                "shared": 1558430.3123099988,
+                "public_prices": 651472
+              },
+              "instructions": 1464834,
+              "cycles_x16": 5859696,
+              "bytes": 3510224,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1455000,
+              "elapsed_ns": 258676101,
+              "forecast_ns": {
+                "shared": 1558432.914653494,
+                "public_prices": 651483
+              },
+              "instructions": 1464860,
+              "cycles_x16": 5859800,
+              "bytes": 3510256,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1633000,
+          "observation_primary_median_ns": 1455000,
+          "forecast_ns": {
+            "shared": 1558430.3123099988,
+            "public_prices": 651472
+          },
+          "signed_relative_error": {
+            "shared": -0.045664230061237765,
+            "public_prices": -0.6010581751377833
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.0710861252989683,
+            "public_prices": -0.5522529209621994
+          }
+        },
+        {
+          "case": "coins-mixed",
+          "solver": "frontier",
+          "independent_native_ns": [
+            13144000,
+            13054000,
+            13168000
+          ],
+          "observation_primary_ns": [
+            13051000,
+            13596000,
+            13440000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 13051000,
+              "elapsed_ns": 1333697251,
+              "forecast_ns": {
+                "shared": 15246500.907005034,
+                "public_prices": 52147291
+              },
+              "instructions": 117410111,
+              "cycles_x16": 469640804,
+              "bytes": 182050415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 13596000,
+              "elapsed_ns": 1334298587,
+              "forecast_ns": {
+                "shared": 15246500.907005034,
+                "public_prices": 52147291
+              },
+              "instructions": 117410111,
+              "cycles_x16": 469640804,
+              "bytes": 182050415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 13440000,
+              "elapsed_ns": 1338375869,
+              "forecast_ns": {
+                "shared": 15246498.304661538,
+                "public_prices": 52147279
+              },
+              "instructions": 117410085,
+              "cycles_x16": 469640700,
+              "bytes": 182050383,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 13144000,
+          "observation_primary_median_ns": 13440000,
+          "forecast_ns": {
+            "shared": 15246500.907005034,
+            "public_prices": 52147291
+          },
+          "signed_relative_error": {
+            "shared": 0.1599589856211987,
+            "public_prices": 2.9673836731588557
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.13441226986644605,
+            "public_prices": 2.8800067708333335
+          }
+        },
+        {
+          "case": "coins-modular",
+          "solver": "bundles",
+          "independent_native_ns": [
+            40162000,
+            39839000,
+            40024000
+          ],
+          "observation_primary_ns": [
+            39953000,
+            38856000,
+            39710000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 39953000,
+              "elapsed_ns": 4100783086,
+              "forecast_ns": {
+                "shared": 25241726.2213489,
+                "public_prices": 155059673
+              },
+              "instructions": 349122215,
+              "cycles_x16": 1396489220,
+              "bytes": 240190563,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 38856000,
+              "elapsed_ns": 4087826590,
+              "forecast_ns": {
+                "shared": 25241726.2213489,
+                "public_prices": 155059673
+              },
+              "instructions": 349122215,
+              "cycles_x16": 1396489220,
+              "bytes": 240190563,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 39710000,
+              "elapsed_ns": 4079004884,
+              "forecast_ns": {
+                "shared": 25241726.2213489,
+                "public_prices": 155059673
+              },
+              "instructions": 349122215,
+              "cycles_x16": 1396489220,
+              "bytes": 240190563,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 40024000,
+          "observation_primary_median_ns": 39710000,
+          "forecast_ns": {
+            "shared": 25241726.2213489,
+            "public_prices": 155059673
+          },
+          "signed_relative_error": {
+            "shared": -0.36933524332028533,
+            "public_prices": 2.874167324605237
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.364348370149864,
+            "public_prices": 2.9048016368672878
+          }
+        },
+        {
+          "case": "coins-modular",
+          "solver": "residue",
+          "independent_native_ns": [
+            1129000,
+            1280000,
+            1127000
+          ],
+          "observation_primary_ns": [
+            1202000,
+            1146000,
+            1135000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1202000,
+              "elapsed_ns": 240150600,
+              "forecast_ns": {
+                "shared": 1357031.0364835067,
+                "public_prices": 117612
+              },
+              "instructions": 262824,
+              "cycles_x16": 1051656,
+              "bytes": 635725,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1146000,
+              "elapsed_ns": 250348990,
+              "forecast_ns": {
+                "shared": 1357028.4341400112,
+                "public_prices": 117601
+              },
+              "instructions": 262798,
+              "cycles_x16": 1051552,
+              "bytes": 635693,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1135000,
+              "elapsed_ns": 244795044,
+              "forecast_ns": {
+                "shared": 1357031.0364835067,
+                "public_prices": 117612
+              },
+              "instructions": 262824,
+              "cycles_x16": 1051656,
+              "bytes": 635725,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1129000,
+          "observation_primary_median_ns": 1146000,
+          "forecast_ns": {
+            "shared": 1357031.0364835067,
+            "public_prices": 117612
+          },
+          "signed_relative_error": {
+            "shared": 0.20197611734588716,
+            "public_prices": -0.8958263950398583
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.18414575609381045,
+            "public_prices": -0.8973717277486911
+          }
+        },
+        {
+          "case": "coins-modular",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5578000,
+            5429000,
+            5263000
+          ],
+          "observation_primary_ns": [
+            5740000,
+            5105000,
+            5335000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5740000,
+              "elapsed_ns": 540738995,
+              "forecast_ns": {
+                "shared": 4903731.624885144,
+                "public_prices": 13287848
+              },
+              "instructions": 29916235,
+              "cycles_x16": 119665300,
+              "bytes": 47088177,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5105000,
+              "elapsed_ns": 511800575,
+              "forecast_ns": {
+                "shared": 4903731.624885144,
+                "public_prices": 13287848
+              },
+              "instructions": 29916235,
+              "cycles_x16": 119665300,
+              "bytes": 47088177,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 5335000,
+              "elapsed_ns": 526357974,
+              "forecast_ns": {
+                "shared": 4903731.624885144,
+                "public_prices": 13287848
+              },
+              "instructions": 29916235,
+              "cycles_x16": 119665300,
+              "bytes": 47088177,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 5429000,
+          "observation_primary_median_ns": 5335000,
+          "forecast_ns": {
+            "shared": 4903731.624885144,
+            "public_prices": 13287848
+          },
+          "signed_relative_error": {
+            "shared": -0.09675232549546076,
+            "public_prices": 1.4475682446122673
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.08083755859697395,
+            "public_prices": 1.4906931583880039
+          }
+        }
+      ],
+      "request_counts": {
+        "native": 36,
+        "observe": 36
+      },
+      "caller_elapsed_ns": {
+        "native": 4161347693,
+        "observe": 52257027212
+      },
+      "caller_ratio": 12.557717130895844,
+      "complete_cells": 12,
+      "observation_samples": 36,
+      "overall": {
+        "shared": {
+          "cases": 12,
+          "within_20_percent": 9,
+          "median_abs_relative_error": 0.14513616988425565,
+          "max_abs_relative_error": 0.36933524332028533
+        },
+        "public_prices": {
+          "cases": 12,
+          "within_20_percent": 0,
+          "median_abs_relative_error": 1.7595285561945677,
+          "max_abs_relative_error": 5.130224149522657
+        }
+      },
+      "by_solver": {
+        "bundles": {
+          "shared": {
+            "cases": 4,
+            "within_20_percent": 2,
+            "median_abs_relative_error": 0.21469537720578025,
+            "max_abs_relative_error": 0.36933524332028533
+          },
+          "public_prices": {
+            "cases": 4,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 3.814357505401416,
+            "max_abs_relative_error": 5.130224149522657
+          }
+        },
+        "residue": {
+          "shared": {
+            "cases": 4,
+            "within_20_percent": 3,
+            "median_abs_relative_error": 0.10078123278204376,
+            "max_abs_relative_error": 0.20197611734588716
+          },
+          "public_prices": {
+            "cases": 4,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 0.9022160746583427,
+            "max_abs_relative_error": 0.9264006820119353
+          }
+        },
+        "frontier": {
+          "shared": {
+            "cases": 4,
+            "within_20_percent": 4,
+            "median_abs_relative_error": 0.060439216796919715,
+            "max_abs_relative_error": 0.1599589856211987
+          },
+          "public_prices": {
+            "cases": 4,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 1.7595285561945677,
+            "max_abs_relative_error": 2.9673836731588557
+          }
+        }
+      }
+    }
+  },
+  "requests": 144,
+  "all_cells_complete": true
+}
