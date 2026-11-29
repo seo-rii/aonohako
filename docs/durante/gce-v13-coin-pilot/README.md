@@ -17,6 +17,10 @@ Five extra accumulator deadlines test the neighbourhood of the historical 17 ms 
 
 Each boot also tested direct wrong answers by giving the correct residue solver a deliberately wrong expected output, a 1 ms timeout requiring native confirmation, and an unregistered problem ID. All 12 wrong-output requests returned WA, all six 1 ms controls returned confirmed native TLE, and all six unregistered requests ran natively and accepted. The full paired panel used 252 ordinary HTTP requests and 342 target executions on CPU 1 of two SMT-disabled AMD Milan guests. The candidate/control target CPU ratios over this entire panel were 5.47× and 5.45×. [CPU placement and cleanup](evidence/infrastructure.json)
 
+## Final configuration on a third guest
+
+A third SMT-disabled Milan guest loaded the two final JSON environment maps from the exporter and received 24 ordinary requests. The traces verified eight direct verdicts (four AC and four WA), eight native confirmations (four AC and four TLE), and eight standalone native executions. Both removed probe deadlines, 13 ms and 23 ms, ran natively, as did the experimental 1 ms deadline and the unregistered problem. The 24 requests produced 32 target executions. [Registered final configuration](https://github.com/seo-rii/aonohako/commit/014566ab578a535ce15dcf87bb2463c6f497fd6c) · [Third-boot responses and traces](evidence/export-smoke.tar.gz) · [Smoke verdicts](smoke/results.json)
+
 ## Operator configuration
 
 From this directory generate the public controller and private sealed worker configurations separately.
@@ -42,6 +46,7 @@ From this directory replay the archived requests and repeat the correctness and 
 ```sh
 python3 -B -m unittest -v
 python3 -B replay_coins.py --verify
+python3 -B coin_smoke.py replay --verify
 ```
 
 To rebuild the exact pilot overlay, use the [registered graph pilot overlay](../gce-v13-paths-pilot/README.md), the four original ELFs named `coin-first`, `amount-first`, `accumulator` and `frontier` from the [registered coin study](../gce-v13-coin-early/README.md), and Debian g++ 12.2.0. Pass the directory containing the four files as the second argument. The builder recompiles both new solvers, verifies all six ELF digests, and uses the historical guest harness and controller.
@@ -49,4 +54,11 @@ To rebuild the exact pilot overlay, use the [registered graph pilot overlay](../
 ```sh
 python3 -B prepare_coins.py /path/to/paths-pilot.tar.gz /path/to/coin-early/bin /tmp/coins-pilot.tar.gz
 python3 -B replay_coins.py --verify --payload /tmp/coins-pilot.tar.gz
+```
+
+To rebuild the final configuration check, feed the pilot overlay into the smoke builder and pass a fresh destination and plan directory.
+
+```sh
+python3 -B coin_smoke.py build /tmp/coins-pilot.tar.gz /tmp/coins-export.tar.gz --folder /tmp/coins-smoke-plan
+python3 -B coin_smoke.py replay --verify --payload /tmp/coins-export.tar.gz
 ```

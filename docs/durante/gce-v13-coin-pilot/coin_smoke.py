@@ -11,8 +11,8 @@ from smoke_prepare import build
 from smoke_replay import AC, TLE, WA, read, replay, require
 
 EXPORTER = HERE / "replay_coins.py"
-FROZEN_COMMIT = None
-REGISTRATION_SHA256 = None
+FROZEN_COMMIT = "014566ab578a535ce15dcf87bb2463c6f497fd6c"
+REGISTRATION_SHA256 = "dc2e73c9086a092ecf4d92d973b81ace7d9d583b9830eddefcd042dda8288d9e"
 
 
 def select_cells(plan, result):
