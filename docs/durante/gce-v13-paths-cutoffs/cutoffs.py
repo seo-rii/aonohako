@@ -41,6 +41,10 @@ def derive():
 
 def build(overlay, destination):
     plan,parent = derive()
+    write_registered_guest(overlay, destination, plan, parent, HERE)
+
+
+def write_registered_guest(overlay, destination, plan, parent, folder):
     require(sha(overlay.read_bytes()) == parent["archive_sha256"],"different source overlay")
     required = ["guest.py","panel.py","coin_panel.py",*["bin/"+s for s in plan["protocol"]["solvers"]]]
     with tarfile.open(overlay) as src:
@@ -56,8 +60,8 @@ def build(overlay, destination):
     rows = sum(len(d["limits_ms"]) for d in plan["inputs"].values()) * len(proto["solvers"]) * proto["repetitions"]
     reg = dict(archive_sha256=sha(destination.read_bytes()),payload={k:sha(v) for k,v in payload.items()},
                base_archive_sha256=parent["base_archive_sha256"],base_files=parent["base_files"],expected_rows={".":rows})
-    (HERE/"plan.json").write_bytes(payload["plan.json"])
-    (HERE/"registration.json").write_bytes(encoded(reg))
+    (folder/"plan.json").write_bytes(payload["plan.json"])
+    (folder/"registration.json").write_bytes(encoded(reg))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+{
+  "problem_id": "shortest-paths-margin",
+  "solvers": ["block8","block2048","ordered_set","radix"],
+  "new_graph": [24223,218021,63,868487],
+  "factors": ["1/5","1/2","1","2"],
+  "centers": [{"size":"18017","solver":"block2048","limit_ms":25}, {"size":"28517","solver":"ordered_set","limit_ms":39}],
+  "ample_ms": 3000, "repetitions": 3, "nominal_wall_ms": 60000, "nominal_memory_mb": 768, "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms":120000,"wall_time_ms":170000,"memory_mb":1024},
+  "calibration": "Use only the original graph prices and the ample native CPU and work in the two boots of gce-v13-paths-live. For each of eight input/solver groups combine every native completion with every complete work count in that group. Extend the old prices to the new extreme ratios. Widen both ends by the maximum within-group ratio of slowest to fastest native CPU over both boots. Round the lower downward and upper upward to a millionth of a nanosecond per work unit. The bounded cutoff outcomes do not contribute to the price fit.",
+  "grid": "Retest each preselected center and its immediate millisecond neighbors on both affected graphs. On the new graph use four original factors applied to the original block8 per-vertex reference, plus the rounded interpolated median CPU and its two neighbors for each previously misjudged solver. Interpolate by vertex count between the two earlier graphs. All four original binaries run at every registered deadline. Reserve ample runs for diagnostics.",
+  "qualification": "Each earlier erroneous center must defer on both boots. Require zero incorrect direct verdicts and zero direct calls on a native-mixed cell, including across both boots. Separately require a direct accept, an in-flight direct timeout and at least 25 percent direct coverage on the new graph per guest. Report all paired native fallback disagreements and charged CPU even if the frozen margin fails."
+}
