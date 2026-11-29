@@ -1,0 +1,117 @@
+{
+  "source_registration": "755fcc453b77ff6e12042b6582c41c3b6ad165e1",
+  "source_evidence": {
+    "primary": "1b826fc6740ecbb96c0b1a3c8dc2bbc81fff276d75f49798e69a00b63628f73a",
+    "repeat": "c3ce96712295647dfcb140501b47f2d71e4552dd9025f0a0423bb72d7b9ae018"
+  },
+  "design": "Use all complete 64 ms median estimates and independent 1000 ms native medians from the two earlier boots. Exclude any solver/input/boot with a censored repetition. Fit a common minimax relative-error scale, rounded half-up to an integer numerator on the original denominator. Test the unchanged price and revised price offline on complete 4000 ms observations. The held-out cohort is the union of the previously unseen graph and previously unseen solvers. On BOTH new boots require full coverage, lower median absolute relative error and more pairs within 20% on that cohort. Also count 64 ms raw-clock false passes and false timeouts against unanimous native controls across both boots. The diagnostic accuracy test has no effect on the operator price or the judging qualification.",
+  "fit": {
+    "original_numerator": 444139,
+    "revised_numerator": 178282,
+    "denominator": 1000000,
+    "minimax_scale": [
+      784556875,
+      1954506052
+    ],
+    "observations": [
+      {
+        "boot": "primary",
+        "input": "dc-ordered",
+        "solver": "rollback",
+        "estimate_ns": 8745563,
+        "native_ns": 4174000
+      },
+      {
+        "boot": "primary",
+        "input": "dc-ordered",
+        "solver": "block_dsu",
+        "estimate_ns": 14054862,
+        "native_ns": 4784000
+      },
+      {
+        "boot": "primary",
+        "input": "dc-shuffled",
+        "solver": "rollback",
+        "estimate_ns": 8723111,
+        "native_ns": 4543000
+      },
+      {
+        "boot": "primary",
+        "input": "dc-shuffled",
+        "solver": "block_dsu",
+        "estimate_ns": 13891759,
+        "native_ns": 4599000
+      },
+      {
+        "boot": "primary",
+        "input": "dc-braided",
+        "solver": "rollback",
+        "estimate_ns": 9640073,
+        "native_ns": 4978000
+      },
+      {
+        "boot": "primary",
+        "input": "dc-braided",
+        "solver": "block_dsu",
+        "estimate_ns": 15212896,
+        "native_ns": 4915000
+      },
+      {
+        "boot": "primary",
+        "input": "dc-braided",
+        "solver": "search",
+        "estimate_ns": 31563313,
+        "native_ns": 12617000
+      },
+      {
+        "boot": "repeat",
+        "input": "dc-ordered",
+        "solver": "rollback",
+        "estimate_ns": 8745563,
+        "native_ns": 4423000
+      },
+      {
+        "boot": "repeat",
+        "input": "dc-ordered",
+        "solver": "block_dsu",
+        "estimate_ns": 14054862,
+        "native_ns": 4667000
+      },
+      {
+        "boot": "repeat",
+        "input": "dc-shuffled",
+        "solver": "rollback",
+        "estimate_ns": 8723111,
+        "native_ns": 4510000
+      },
+      {
+        "boot": "repeat",
+        "input": "dc-shuffled",
+        "solver": "block_dsu",
+        "estimate_ns": 13891759,
+        "native_ns": 4494000
+      },
+      {
+        "boot": "repeat",
+        "input": "dc-braided",
+        "solver": "rollback",
+        "estimate_ns": 9640064,
+        "native_ns": 5108000
+      },
+      {
+        "boot": "repeat",
+        "input": "dc-braided",
+        "solver": "block_dsu",
+        "estimate_ns": 15212896,
+        "native_ns": 5105000
+      },
+      {
+        "boot": "repeat",
+        "input": "dc-braided",
+        "solver": "search",
+        "estimate_ns": 31563313,
+        "native_ns": 12651000
+      }
+    ]
+  }
+}

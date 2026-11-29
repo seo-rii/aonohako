@@ -1,0 +1,124 @@
+{
+  "20011": {
+    "problem_id": "shortest-paths-pilot",
+    "limits_ms": [
+      22
+    ],
+    "stdin_sha256": "78889706dda899687f8a8bcd6cfc4d8a2dbfa5d93f5b3bff342ea8cc5180ee3b",
+    "stdin_bytes": 22,
+    "stdout_sha256": "69cfe6e1c8e6ca916ff9bc0e537ffe0aac183e435d74812797d8c67209d02010",
+    "stdout_bytes": 8
+  },
+  "26003": {
+    "problem_id": "shortest-paths-pilot",
+    "limits_ms": [
+      116
+    ],
+    "stdin_sha256": "1f7c1108ce7bccf1051b74b1acc501d2384f8a288e1d225bee67d33222fceebd",
+    "stdin_bytes": 24,
+    "stdout_sha256": "543b0ed8db82f7fd40d76b9d604636413eb82b034cba1fa76fec3f8a0266fcb8",
+    "stdout_bytes": 9
+  },
+  "2879": {
+    "problem_id": "edit-distance-shared-pilot",
+    "limits_ms": [
+      21,
+      33,
+      66
+    ],
+    "stdin_sha256": "615d45b614362f78b3628f5c43ee07ce40689a0d62582746027fd62432ef344d",
+    "stdin_bytes": 6974,
+    "stdout_sha256": "41d7dc34486023938cbefe43c5fe135f214b05ad3899630683b2077b51868e87",
+    "stdout_bytes": 5
+  },
+  "2130071": {
+    "problem_id": "minimum-coins-pilot",
+    "limits_ms": [
+      14
+    ],
+    "stdin_sha256": "05724e85b9ac3f7a8632276a21248a71292b018aef1fa60e9636f46d3fe6de19",
+    "stdin_bytes": 28,
+    "stdout_sha256": "5876abdba7771aa9b8b709662132b50dd9a02e0c4e54b5241486c032aa68dc80",
+    "stdout_bytes": 5
+  },
+  "3610093": {
+    "problem_id": "minimum-coins-pilot",
+    "limits_ms": [
+      48
+    ],
+    "stdin_sha256": "ee15cb2d785fb454464ab888ec68e78198ca3bda7d4eb7f3efc8e388e7d44a0e",
+    "stdin_bytes": 31,
+    "stdout_sha256": "6b65548ca72febc4cc98d338bdf40643fc645c66cdbb56273f21d2be42cda809",
+    "stdout_bytes": 5
+  },
+  "linear": {
+    "problem_id": "functional-successor-pilot",
+    "limits_ms": [
+      96
+    ],
+    "stdin_sha256": "849e9ddf939a65d1c4a552e9f6788fb370fbbc3fa564ae0595ceed3b05a5e167",
+    "stdin_bytes": 840266,
+    "stdout_sha256": "05849f89351206f967d3267d3237866f653e7c7dbd8f480fa5f08af336cc494e",
+    "stdout_bytes": 18928
+  },
+  "permuted": {
+    "problem_id": "functional-successor-pilot",
+    "limits_ms": [
+      96
+    ],
+    "stdin_sha256": "9d1242a7c2ac08d62c74acf32ee0ef72d3c8406d179caaf0eabf18ab98f734c3",
+    "stdin_bytes": 840249,
+    "stdout_sha256": "ea4fe79dcb6f659997d6dcd8fb162f7e866a6706f2596275a40dc8bc15781633",
+    "stdout_bytes": 18909
+  },
+  "holdout": {
+    "problem_id": "functional-successor-pilot",
+    "limits_ms": [
+      96
+    ],
+    "stdin_sha256": "c20157fc031d578f471b9d75b68c084667b13790984558af72a3cb4fb8920139",
+    "stdin_bytes": 840206,
+    "stdout_sha256": "eca2ac920c8b80ecb54abab7f6da609a9f3cec0cc5260a6480e66b02debb0c75",
+    "stdout_bytes": 18932
+  },
+  "dc-ordered": {
+    "problem_id": "dynamic-connectivity-pilot",
+    "limits_ms": [
+      64
+    ],
+    "stdin_sha256": "07c04f8e085ef0fd74d432f6ff8305083656de51422cac38efa30baf727e24cb",
+    "stdin_bytes": 85245,
+    "stdout_sha256": "a648d18cb052b82a59a4df8cd60361544ce830a8999480267bad0a0d088c22ae",
+    "stdout_bytes": 14829
+  },
+  "dc-shuffled": {
+    "problem_id": "dynamic-connectivity-pilot",
+    "limits_ms": [
+      64
+    ],
+    "stdin_sha256": "9ca6431b67bc928c4b1e86c7b5a2331694f80f26a14b9ff1e14cee274745dec2",
+    "stdin_bytes": 86097,
+    "stdout_sha256": "a648d18cb052b82a59a4df8cd60361544ce830a8999480267bad0a0d088c22ae",
+    "stdout_bytes": 14829
+  },
+  "dc-braided": {
+    "problem_id": "dynamic-connectivity-pilot",
+    "limits_ms": [
+      64
+    ],
+    "stdin_sha256": "40e8fccaae054a95e50da4c45ff356ab97891704b81f3e0bbd059b5e5aad1d20",
+    "stdin_bytes": 92529,
+    "stdout_sha256": "e4cadba83cc3335e0e198509e3f9c97bd9b069324e8aab82fe91a5bc0711c587",
+    "stdout_bytes": 14091
+  },
+  "dc-tree": {
+    "problem_id": "dynamic-connectivity-pilot",
+    "limits_ms": [
+      64
+    ],
+    "stdin_sha256": "a0897b9a2c86ea4baf1643565aa4bd5f298a0c61d9ece9f3d6fee9a9a13cf0bc",
+    "stdin_bytes": 99577,
+    "stdout_sha256": "cce55ffc5e0e4e704fd777ba4aaf75971705cfe415155eb57f3862f8c9bc946f",
+    "stdout_bytes": 22929
+  }
+}
