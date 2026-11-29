@@ -1,0 +1,5392 @@
+{
+  "external_features": {
+    "2240-full-table": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 143636753
+    },
+    "2240-one-row": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 147979044
+    },
+    "2240-antidiagonal": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 148171372
+    },
+    "2240-full16": {
+      "feedback": 7739200,
+      "word": 7739200,
+      "external_work": 149683468
+    },
+    "2240-small-s16a32": {
+      "feedback": 7739200,
+      "word": 7739200,
+      "external_work": 149683535
+    },
+    "2240-small-s32a32": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 143636784
+    },
+    "2240-small-s32a64": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 151378221
+    },
+    "2240-small-s16carry": {
+      "feedback": 0,
+      "word": 7739200,
+      "external_work": 149685786
+    },
+    "2240-small-s32carry": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 151380472
+    },
+    "3584-two-row": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 356515686
+    },
+    "3584-full-table": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 365104987
+    },
+    "3584-one-row": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 376181478
+    },
+    "3584-antidiagonal": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 376488262
+    },
+    "3584-full16": {
+      "feedback": 19722752,
+      "word": 19722752,
+      "external_work": 380514160
+    },
+    "3584-small-s16a32": {
+      "feedback": 19722752,
+      "word": 19722752,
+      "external_work": 380514227
+    },
+    "3584-small-s32a32": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 365105018
+    },
+    "3584-small-s32a64": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 384831351
+    },
+    "3584-small-s16carry": {
+      "feedback": 0,
+      "word": 19722752,
+      "external_work": 380517822
+    },
+    "3584-small-s32carry": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 384834946
+    },
+    "2240-two-row": {
+      "feedback": 0,
+      "word": 0,
+      "external_work": 140275349
+    }
+  },
+  "boots": {
+    "primary": {
+      "groups": {
+        "2240-one-row": {
+          "native_ns": 11291000,
+          "relative_error": {
+            "raw": "12098343/5645500",
+            "work": "3259123399/45264697977",
+            "feedback": "3259123399/45264697977",
+            "word": "3259123399/45264697977",
+            "memory": "2652166004931499141/38632145018142979911",
+            "combined": "2652166004931499141/38632145018142979911"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "false_TLE",
+                "feedback": "false_TLE",
+                "word": "false_TLE",
+                "memory": "false_TLE",
+                "combined": "false_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-full-table": {
+          "native_ns": 15655000,
+          "relative_error": {
+            "raw": "1879159/1565500",
+            "work": "-548076581177/2196586629975",
+            "feedback": "-548076581177/2196586629975",
+            "word": "-548076581177/2196586629975",
+            "memory": "7791403718034065161/374944966062633819285",
+            "combined": "7791403718034065161/374944966062633819285"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-antidiagonal": {
+          "native_ns": 12162000,
+          "relative_error": {
+            "raw": "23371783/12162000",
+            "work": "-2968243886/853238153745",
+            "feedback": "-2968243886/853238153745",
+            "word": "-2968243886/853238153745",
+            "memory": "-904635524029210537/145642947213470217507",
+            "combined": "-904635524029210537/145642947213470217507"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s16a32": {
+          "native_ns": 36983000,
+          "relative_error": {
+            "raw": "-1086667/36983000",
+            "work": "-694254736111/1037832811707",
+            "feedback": "-249595576720691213/1035948107320940088",
+            "word": "-249595576720691213/1035948107320940088",
+            "memory": "-542561037635400530395/885761078243014151301",
+            "combined": "-94117266956162491474852135/442076268062462418801118692"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s32a32": {
+          "native_ns": 17927000,
+          "relative_error": {
+            "raw": "4129897/4481750",
+            "work": "-288955288803/838458607805",
+            "feedback": "-288955288803/838458607805",
+            "word": "-288955288803/838458607805",
+            "memory": "-15397557578651389413/143120161963267038823",
+            "combined": "-15397557578651389413/143120161963267038823"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s32a64": {
+          "native_ns": 18030000,
+          "relative_error": {
+            "raw": "4568161/4507500",
+            "work": "-44027376067/140545998575",
+            "feedback": "-44027376067/140545998575",
+            "word": "-44027376067/140545998575",
+            "memory": "-1932549989970672539/23990410369811873245",
+            "combined": "-1932549989970672539/23990410369811873245"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s16carry": {
+          "native_ns": 19598000,
+          "relative_error": {
+            "raw": "1629887/1959800",
+            "work": "-171986891574/458306236285",
+            "feedback": "-171986891574/458306236285",
+            "word": "1186944583674246359/2744843712959438640",
+            "memory": "-21052078314704826108/78230293249180214951",
+            "combined": "-21052078314704826108/78230293249180214951"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "false_TLE",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s32carry": {
+          "native_ns": 17939000,
+          "relative_error": {
+            "raw": "18364187/17939000",
+            "work": "-259899458467/839019856385",
+            "feedback": "-259899458467/839019856385",
+            "word": "-259899458467/839019856385",
+            "memory": "-10826967333865748081/143215963934793741811",
+            "combined": "-10826967333865748081/143215963934793741811"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 15000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 35000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 41000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 46000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-one-row": {
+          "native_ns": 26548000,
+          "relative_error": {
+            "raw": "15913147/6637000",
+            "work": "119423422421/2366438823034",
+            "feedback": "119423422421/2366438823034",
+            "word": "119423422421/2366438823034",
+            "memory": "9383859226591913879/194024311320545652436",
+            "combined": "9383859226591913879/194024311320545652436"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "false_TLE",
+                "feedback": "false_TLE",
+                "word": "false_TLE",
+                "memory": "false_TLE",
+                "combined": "false_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-full-table": {
+          "native_ns": 37638000,
+          "relative_error": {
+            "raw": "49906927/37638000",
+            "work": "-628204262381/2236653719586",
+            "feedback": "-628204262381/2236653719586",
+            "word": "-628204262381/2236653719586",
+            "memory": "-179786842268891993/17465069630050623528",
+            "combined": "-179786842268891993/17465069630050623528"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-antidiagonal": {
+          "native_ns": 29149000,
+          "relative_error": {
+            "raw": "61125133/29149000",
+            "work": "-220795969964/5196574148909",
+            "feedback": "-220795969964/5196574148909",
+            "word": "-220795969964/5196574148909",
+            "memory": "-9378441904070141458/213033548692277581093",
+            "combined": "-9378441904070141458/213033548692277581093"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s16a32": {
+          "native_ns": 90613000,
+          "relative_error": {
+            "raw": "78297/11326625",
+            "work": "-1011378551173/1468558638703",
+            "feedback": "-29473427674502079/103364160886963262",
+            "word": "-29473427674502079/103364160886963262",
+            "memory": "-419043171544767528991/662239148775373030141",
+            "combined": "-26501454216652921113192135/110172753746866158786377324"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s32a32": {
+          "native_ns": 42376000,
+          "relative_error": {
+            "raw": "22584463/21188000",
+            "work": "-2729285722721/7554633988616",
+            "feedback": "-2729285722721/7554633988616",
+            "word": "-2729285722721/7554633988616",
+            "memory": "-149742904053394927813/1238808831779334423328",
+            "combined": "-149742904053394927813/1238808831779334423328"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s32a64": {
+          "native_ns": 42591000,
+          "relative_error": {
+            "raw": "8280573/7098500",
+            "work": "-835643760117/2530987793477",
+            "feedback": "-835643760117/2530987793477",
+            "word": "-835643760117/2530987793477",
+            "memory": "-9541358512696434079/103757840433094268029",
+            "combined": "-9541358512696434079/103757840433094268029"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s16carry": {
+          "native_ns": 46164000,
+          "relative_error": {
+            "raw": "9015247/9232800",
+            "work": "-1066972025783/2743314796508",
+            "feedback": "-1066972025783/2743314796508",
+            "word": "276000236165825801/684583234209385368",
+            "memory": "-31419526883378520241/112462185573322152316",
+            "combined": "-31419526883378520241/112462185573322152316"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "false_TLE",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s32carry": {
+          "native_ns": 42837000,
+          "relative_error": {
+            "raw": "49438297/42837000",
+            "work": "-65403586828/195815880403",
+            "feedback": "-65403586828/195815880403",
+            "word": "-65403586828/195815880403",
+            "memory": "-40461706146528465857/417428528152187942012",
+            "combined": "-40461706146528465857/417428528152187942012"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 53000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 93000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 106000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "raw": {
+          "within": 2,
+          "available": 16,
+          "median_absolute_relative_error": "2014949278367/1815260712000"
+        },
+        "work": {
+          "within": 4,
+          "available": 16,
+          "median_absolute_relative_error": "114439569061504966174117/355720206815360836295275"
+        },
+        "feedback": {
+          "within": 4,
+          "available": 16,
+          "median_absolute_relative_error": "51593080494052033042887763769/173449166845471900604022255740"
+        },
+        "word": {
+          "within": 4,
+          "available": 16,
+          "median_absolute_relative_error": "51593080494052033042887763769/173449166845471900604022255740"
+        },
+        "memory": {
+          "within": 12,
+          "available": 16,
+          "median_absolute_relative_error": "214709159846720146652666633620851135993/2489193171075390393083995241476603984105"
+        },
+        "combined": {
+          "within": 12,
+          "available": 16,
+          "median_absolute_relative_error": "214709159846720146652666633620851135993/2489193171075390393083995241476603984105"
+        }
+      },
+      "counts": {
+        "raw": {
+          "cells": {
+            "correct_TLE": 46,
+            "false_TLE": 32,
+            "correct_AC": 34
+          },
+          "requests": {
+            "correct_TLE": 138,
+            "false_TLE": 96,
+            "correct_AC": 102
+          }
+        },
+        "work": {
+          "cells": {
+            "correct_TLE": 28,
+            "false_TLE": 2,
+            "correct_AC": 64,
+            "false_AC": 18
+          },
+          "requests": {
+            "correct_TLE": 84,
+            "false_TLE": 6,
+            "correct_AC": 192,
+            "false_AC": 54
+          }
+        },
+        "feedback": {
+          "cells": {
+            "correct_TLE": 32,
+            "false_TLE": 2,
+            "correct_AC": 64,
+            "false_AC": 14
+          },
+          "requests": {
+            "correct_TLE": 96,
+            "false_TLE": 6,
+            "correct_AC": 192,
+            "false_AC": 42
+          }
+        },
+        "word": {
+          "cells": {
+            "correct_TLE": 34,
+            "false_TLE": 4,
+            "correct_AC": 62,
+            "false_AC": 12
+          },
+          "requests": {
+            "correct_TLE": 102,
+            "false_TLE": 12,
+            "correct_AC": 186,
+            "false_AC": 36
+          }
+        },
+        "memory": {
+          "cells": {
+            "correct_TLE": 38,
+            "false_TLE": 2,
+            "correct_AC": 64,
+            "false_AC": 8
+          },
+          "requests": {
+            "correct_TLE": 114,
+            "false_TLE": 6,
+            "correct_AC": 192,
+            "false_AC": 24
+          }
+        },
+        "combined": {
+          "cells": {
+            "correct_TLE": 42,
+            "false_TLE": 2,
+            "correct_AC": 64,
+            "false_AC": 4
+          },
+          "requests": {
+            "correct_TLE": 126,
+            "false_TLE": 6,
+            "correct_AC": 192,
+            "false_AC": 12
+          }
+        }
+      },
+      "lost_baseline_correct_requests": {
+        "raw": [
+          [
+            "2240-one-row",
+            "5/4",
+            0
+          ],
+          [
+            "2240-one-row",
+            "5/4",
+            1
+          ],
+          [
+            "2240-one-row",
+            "5/4",
+            2
+          ],
+          [
+            "2240-one-row",
+            "2",
+            0
+          ],
+          [
+            "2240-one-row",
+            "2",
+            1
+          ],
+          [
+            "2240-one-row",
+            "2",
+            2
+          ],
+          [
+            "2240-one-row",
+            "3",
+            0
+          ],
+          [
+            "2240-one-row",
+            "3",
+            1
+          ],
+          [
+            "2240-one-row",
+            "3",
+            2
+          ],
+          [
+            "2240-full-table",
+            "2",
+            0
+          ],
+          [
+            "2240-full-table",
+            "2",
+            1
+          ],
+          [
+            "2240-full-table",
+            "2",
+            2
+          ],
+          [
+            "2240-antidiagonal",
+            "5/4",
+            0
+          ],
+          [
+            "2240-antidiagonal",
+            "5/4",
+            1
+          ],
+          [
+            "2240-antidiagonal",
+            "5/4",
+            2
+          ],
+          [
+            "2240-antidiagonal",
+            "2",
+            0
+          ],
+          [
+            "2240-antidiagonal",
+            "2",
+            1
+          ],
+          [
+            "2240-antidiagonal",
+            "2",
+            2
+          ],
+          [
+            "2240-antidiagonal",
+            "3",
+            0
+          ],
+          [
+            "2240-antidiagonal",
+            "3",
+            1
+          ],
+          [
+            "2240-antidiagonal",
+            "3",
+            2
+          ],
+          [
+            "2240-small-s32a32",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s32a32",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s32a32",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s32a64",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s32a64",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s32a64",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s32a64",
+            "3",
+            0
+          ],
+          [
+            "2240-small-s32a64",
+            "3",
+            1
+          ],
+          [
+            "2240-small-s32a64",
+            "3",
+            2
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s16carry",
+            "3",
+            0
+          ],
+          [
+            "2240-small-s16carry",
+            "3",
+            1
+          ],
+          [
+            "2240-small-s16carry",
+            "3",
+            2
+          ],
+          [
+            "2240-small-s32carry",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s32carry",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s32carry",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s32carry",
+            "3",
+            0
+          ],
+          [
+            "2240-small-s32carry",
+            "3",
+            1
+          ],
+          [
+            "2240-small-s32carry",
+            "3",
+            2
+          ],
+          [
+            "3584-one-row",
+            "5/4",
+            0
+          ],
+          [
+            "3584-one-row",
+            "5/4",
+            1
+          ],
+          [
+            "3584-one-row",
+            "5/4",
+            2
+          ],
+          [
+            "3584-one-row",
+            "2",
+            0
+          ],
+          [
+            "3584-one-row",
+            "2",
+            1
+          ],
+          [
+            "3584-one-row",
+            "2",
+            2
+          ],
+          [
+            "3584-one-row",
+            "3",
+            0
+          ],
+          [
+            "3584-one-row",
+            "3",
+            1
+          ],
+          [
+            "3584-one-row",
+            "3",
+            2
+          ],
+          [
+            "3584-full-table",
+            "2",
+            0
+          ],
+          [
+            "3584-full-table",
+            "2",
+            1
+          ],
+          [
+            "3584-full-table",
+            "2",
+            2
+          ],
+          [
+            "3584-full-table",
+            "3",
+            0
+          ],
+          [
+            "3584-full-table",
+            "3",
+            1
+          ],
+          [
+            "3584-full-table",
+            "3",
+            2
+          ],
+          [
+            "3584-antidiagonal",
+            "5/4",
+            0
+          ],
+          [
+            "3584-antidiagonal",
+            "5/4",
+            1
+          ],
+          [
+            "3584-antidiagonal",
+            "5/4",
+            2
+          ],
+          [
+            "3584-antidiagonal",
+            "2",
+            0
+          ],
+          [
+            "3584-antidiagonal",
+            "2",
+            1
+          ],
+          [
+            "3584-antidiagonal",
+            "2",
+            2
+          ],
+          [
+            "3584-antidiagonal",
+            "3",
+            0
+          ],
+          [
+            "3584-antidiagonal",
+            "3",
+            1
+          ],
+          [
+            "3584-antidiagonal",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s32a32",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s32a32",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s32a32",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s32a32",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s32a32",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s32a32",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s32a64",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s32a64",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s32a64",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s32a64",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s32a64",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s32a64",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s16carry",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s16carry",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s16carry",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s32carry",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s32carry",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s32carry",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s32carry",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s32carry",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s32carry",
+            "3",
+            2
+          ]
+        ],
+        "work": [],
+        "feedback": [],
+        "word": [
+          [
+            "2240-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            2
+          ]
+        ],
+        "memory": [],
+        "combined": []
+      },
+      "passes": {
+        "raw": false,
+        "work": false,
+        "feedback": false,
+        "word": false,
+        "memory": false,
+        "combined": false
+      },
+      "steal_ticks": 0
+    },
+    "repeat": {
+      "groups": {
+        "2240-one-row": {
+          "native_ns": 11138000,
+          "relative_error": {
+            "raw": "12174843/5569000",
+            "work": "2820654273/52093222367",
+            "feedback": "2820654273/52093222367",
+            "word": "2820654273/52093222367",
+            "memory": "2260903860977717349/44460098286017411681",
+            "combined": "2260903860977717349/44460098286017411681"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-full-table": {
+          "native_ns": 16067000,
+          "relative_error": {
+            "raw": "1837959/1606700",
+            "work": "-43687258547/150293015581",
+            "feedback": "-43687258547/150293015581",
+            "word": "-43687258547/150293015581",
+            "memory": "-4434157639766118683/128270856376628075683",
+            "combined": "-4434157639766118683/128270856376628075683"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-antidiagonal": {
+          "native_ns": 12346000,
+          "relative_error": {
+            "raw": "23187783/12346000",
+            "work": "-2757917042/57743124739",
+            "feedback": "-2757917042/57743124739",
+            "word": "-2757917042/57743124739",
+            "memory": "-2521725824433600257/49282130852861462077",
+            "combined": "-2521725824433600257/49282130852861462077"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s16a32": {
+          "native_ns": 37175000,
+          "relative_error": {
+            "raw": "-1278661/37175000",
+            "work": "-236647806393/347740266025",
+            "feedback": "-92849739766274747/347108769701898600",
+            "word": "-92849739766274747/347108769701898600",
+            "memory": "-37171111698534739663/59357304858419726315",
+            "combined": "-7126879433827259614148981/29624755996398418046005980"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s32a32": {
+          "native_ns": 18056000,
+          "relative_error": {
+            "raw": "4097647/4514000",
+            "work": "-31146327455/84449203004",
+            "feedback": "-31146327455/84449203004",
+            "word": "-31146327455/84449203004",
+            "memory": "-2539167393834478388/18018754144647386993",
+            "combined": "-2539167393834478388/18018754144647386993"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s32a64": {
+          "native_ns": 18618000,
+          "relative_error": {
+            "raw": "4421161/4654500",
+            "work": "-10300922837/29025905729",
+            "feedback": "-10300922837/29025905729",
+            "word": "-10300922837/29025905729",
+            "memory": "-3377698999569457667/24772793137279947647",
+            "combined": "-3377698999569457667/24772793137279947647"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s16carry": {
+          "native_ns": 19809000,
+          "relative_error": {
+            "raw": "1608787/1980900",
+            "work": "-24734039003/61765406229",
+            "feedback": "-24734039003/61765406229",
+            "word": "69300948245803909/184959720753864408",
+            "memory": "-15739058293104541457/52715034832568319147",
+            "combined": "-15739058293104541457/52715034832568319147"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "false_TLE",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "2240-small-s32carry": {
+          "native_ns": 17679000,
+          "relative_error": {
+            "raw": "18624187/17679000",
+            "work": "-17673438705/55123964699",
+            "feedback": "-17673438705/55123964699",
+            "word": "-17673438705/55123964699",
+            "memory": "-12724764914599898711/141140254551715177071",
+            "combined": "-12724764914599898711/141140254551715177071"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 9000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 12000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 14000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 23000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 39000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 45000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-one-row": {
+          "native_ns": 26455000,
+          "relative_error": {
+            "raw": "15936397/6613750",
+            "work": "285712106312/4716297955655",
+            "feedback": "285712106312/4716297955655",
+            "word": "285712106312/4716297955655",
+            "memory": "89984340813466445578/1546912468594719702905",
+            "combined": "89984340813466445578/1546912468594719702905"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "false_TLE",
+                "feedback": "false_TLE",
+                "word": "false_TLE",
+                "memory": "false_TLE",
+                "combined": "false_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-full-table": {
+          "native_ns": 35495000,
+          "relative_error": {
+            "raw": "26024967/17747500",
+            "work": "-2946345090473/12655830348590",
+            "feedback": "-2946345090473/12655830348590",
+            "word": "-2946345090473/12655830348590",
+            "memory": "115888675471191944294/2075511550662240629545",
+            "combined": "115888675471191944294/2075511550662240629545"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-antidiagonal": {
+          "native_ns": 29294000,
+          "relative_error": {
+            "raw": "60980127/29294000",
+            "work": "-4460538273/107678849564",
+            "feedback": "-4460538273/107678849564",
+            "word": "-4460538273/107678849564",
+            "memory": "-73346686028139113769/1712918308637827215154",
+            "combined": "-73346686028139113769/1712918308637827215154"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s16a32": {
+          "native_ns": 90645000,
+          "relative_error": {
+            "raw": "74297/11330625",
+            "work": "-1009112231834/1469077260495",
+            "feedback": "-871794621641367187/3102019918863336900",
+            "word": "-871794621641367187/3102019918863336900",
+            "memory": "-3343459823191562384729/5300316791372835663195",
+            "combined": "-781603340667475724960839006/3306682135049814121019148675"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "correct_TLE"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s32a32": {
+          "native_ns": 41713000,
+          "relative_error": {
+            "raw": "3273709/2979500",
+            "work": "-5163389327643/14872873681666",
+            "feedback": "-5163389327643/14872873681666",
+            "word": "-5163389327643/14872873681666",
+            "memory": "-35430164553173933950/348442691376145708169",
+            "combined": "-35430164553173933950/348442691376145708169"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s32a64": {
+          "native_ns": 41934000,
+          "relative_error": {
+            "raw": "1048759/873625",
+            "work": "-786274084227/2491945296698",
+            "feedback": "-786274084227/2491945296698",
+            "word": "-786274084227/2491945296698",
+            "memory": "-59194309019823084021/817340483311925609798",
+            "combined": "-59194309019823084021/817340483311925609798"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s16carry": {
+          "native_ns": 45226000,
+          "relative_error": {
+            "raw": "9202847/9045200",
+            "work": "-6006116644837/16125442550932",
+            "feedback": "-6006116644837/16125442550932",
+            "word": "8872849307976966599/20120198434074384360",
+            "memory": "-687674924996435536343/2644515717432046618166",
+            "combined": "-687674924996435536343/2644515717432046618166"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "correct_TLE",
+                "memory": "false_AC",
+                "combined": "false_AC"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "false_TLE",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        },
+        "3584-small-s32carry": {
+          "native_ns": 41820000,
+          "relative_error": {
+            "raw": "1230617/1020000",
+            "work": "-23984110541/76466793832",
+            "feedback": "-23984110541/76466793832",
+            "word": "-23984110541/76466793832",
+            "memory": "-14150658705462585218/203779624005012215635",
+            "combined": "-14150658705462585218/203779624005012215635"
+          },
+          "limits": {
+            "3/4": {
+              "limit_ns": 20000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "1": {
+              "limit_ns": 27000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "correct_TLE",
+                "feedback": "correct_TLE",
+                "word": "correct_TLE",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "5/4": {
+              "limit_ns": 34000000,
+              "native": [
+                "TLE",
+                "TLE",
+                "TLE"
+              ],
+              "outcomes": {
+                "raw": "correct_TLE",
+                "work": "false_AC",
+                "feedback": "false_AC",
+                "word": "false_AC",
+                "memory": "correct_TLE",
+                "combined": "correct_TLE"
+              }
+            },
+            "2": {
+              "limit_ns": 54000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "3": {
+              "limit_ns": 80000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "false_TLE",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "7/2": {
+              "limit_ns": 94000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            },
+            "4": {
+              "limit_ns": 107000000,
+              "native": [
+                "AC",
+                "AC",
+                "AC"
+              ],
+              "outcomes": {
+                "raw": "correct_AC",
+                "work": "correct_AC",
+                "feedback": "correct_AC",
+                "word": "correct_AC",
+                "memory": "correct_AC",
+                "combined": "correct_AC"
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "raw": {
+          "within": 2,
+          "available": 16,
+          "median_absolute_relative_error": "26840167727/23935813250"
+        },
+        "work": {
+          "within": 4,
+          "available": 16,
+          "median_absolute_relative_error": "87383787320072842598763/274731809134039266527804"
+        },
+        "feedback": {
+          "within": 4,
+          "available": 16,
+          "median_absolute_relative_error": "6945268891633668221425/22984850073643781392784"
+        },
+        "word": {
+          "within": 4,
+          "available": 16,
+          "median_absolute_relative_error": "6945268891633668221425/22984850073643781392784"
+        },
+        "memory": {
+          "within": 12,
+          "available": 16,
+          "median_absolute_relative_error": "18755165348400434815977052795357034852869/230719287740134182547460734055366445083316"
+        },
+        "combined": {
+          "within": 12,
+          "available": 16,
+          "median_absolute_relative_error": "18755165348400434815977052795357034852869/230719287740134182547460734055366445083316"
+        }
+      },
+      "counts": {
+        "raw": {
+          "cells": {
+            "correct_TLE": 46,
+            "false_TLE": 34,
+            "correct_AC": 32
+          },
+          "requests": {
+            "correct_TLE": 138,
+            "false_TLE": 102,
+            "correct_AC": 96
+          }
+        },
+        "work": {
+          "cells": {
+            "correct_TLE": 25,
+            "correct_AC": 65,
+            "false_AC": 21,
+            "false_TLE": 1
+          },
+          "requests": {
+            "correct_TLE": 75,
+            "correct_AC": 195,
+            "false_AC": 63,
+            "false_TLE": 3
+          }
+        },
+        "feedback": {
+          "cells": {
+            "correct_TLE": 30,
+            "correct_AC": 65,
+            "false_AC": 16,
+            "false_TLE": 1
+          },
+          "requests": {
+            "correct_TLE": 90,
+            "correct_AC": 195,
+            "false_AC": 48,
+            "false_TLE": 3
+          }
+        },
+        "word": {
+          "cells": {
+            "correct_TLE": 33,
+            "correct_AC": 63,
+            "false_AC": 13,
+            "false_TLE": 3
+          },
+          "requests": {
+            "correct_TLE": 99,
+            "correct_AC": 189,
+            "false_AC": 39,
+            "false_TLE": 9
+          }
+        },
+        "memory": {
+          "cells": {
+            "correct_TLE": 37,
+            "correct_AC": 65,
+            "false_AC": 9,
+            "false_TLE": 1
+          },
+          "requests": {
+            "correct_TLE": 111,
+            "correct_AC": 195,
+            "false_AC": 27,
+            "false_TLE": 3
+          }
+        },
+        "combined": {
+          "cells": {
+            "correct_TLE": 41,
+            "correct_AC": 65,
+            "false_AC": 5,
+            "false_TLE": 1
+          },
+          "requests": {
+            "correct_TLE": 123,
+            "correct_AC": 195,
+            "false_AC": 15,
+            "false_TLE": 3
+          }
+        }
+      },
+      "lost_baseline_correct_requests": {
+        "raw": [
+          [
+            "2240-one-row",
+            "1",
+            0
+          ],
+          [
+            "2240-one-row",
+            "1",
+            1
+          ],
+          [
+            "2240-one-row",
+            "1",
+            2
+          ],
+          [
+            "2240-one-row",
+            "5/4",
+            0
+          ],
+          [
+            "2240-one-row",
+            "5/4",
+            1
+          ],
+          [
+            "2240-one-row",
+            "5/4",
+            2
+          ],
+          [
+            "2240-one-row",
+            "2",
+            0
+          ],
+          [
+            "2240-one-row",
+            "2",
+            1
+          ],
+          [
+            "2240-one-row",
+            "2",
+            2
+          ],
+          [
+            "2240-one-row",
+            "3",
+            0
+          ],
+          [
+            "2240-one-row",
+            "3",
+            1
+          ],
+          [
+            "2240-one-row",
+            "3",
+            2
+          ],
+          [
+            "2240-full-table",
+            "2",
+            0
+          ],
+          [
+            "2240-full-table",
+            "2",
+            1
+          ],
+          [
+            "2240-full-table",
+            "2",
+            2
+          ],
+          [
+            "2240-full-table",
+            "3",
+            0
+          ],
+          [
+            "2240-full-table",
+            "3",
+            1
+          ],
+          [
+            "2240-full-table",
+            "3",
+            2
+          ],
+          [
+            "2240-antidiagonal",
+            "5/4",
+            0
+          ],
+          [
+            "2240-antidiagonal",
+            "5/4",
+            1
+          ],
+          [
+            "2240-antidiagonal",
+            "5/4",
+            2
+          ],
+          [
+            "2240-antidiagonal",
+            "2",
+            0
+          ],
+          [
+            "2240-antidiagonal",
+            "2",
+            1
+          ],
+          [
+            "2240-antidiagonal",
+            "2",
+            2
+          ],
+          [
+            "2240-antidiagonal",
+            "3",
+            0
+          ],
+          [
+            "2240-antidiagonal",
+            "3",
+            1
+          ],
+          [
+            "2240-antidiagonal",
+            "3",
+            2
+          ],
+          [
+            "2240-small-s32a32",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s32a32",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s32a32",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s32a32",
+            "3",
+            0
+          ],
+          [
+            "2240-small-s32a32",
+            "3",
+            1
+          ],
+          [
+            "2240-small-s32a32",
+            "3",
+            2
+          ],
+          [
+            "2240-small-s32a64",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s32a64",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s32a64",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s32a64",
+            "3",
+            0
+          ],
+          [
+            "2240-small-s32a64",
+            "3",
+            1
+          ],
+          [
+            "2240-small-s32a64",
+            "3",
+            2
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s16carry",
+            "3",
+            0
+          ],
+          [
+            "2240-small-s16carry",
+            "3",
+            1
+          ],
+          [
+            "2240-small-s16carry",
+            "3",
+            2
+          ],
+          [
+            "2240-small-s32carry",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s32carry",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s32carry",
+            "2",
+            2
+          ],
+          [
+            "2240-small-s32carry",
+            "3",
+            0
+          ],
+          [
+            "2240-small-s32carry",
+            "3",
+            1
+          ],
+          [
+            "2240-small-s32carry",
+            "3",
+            2
+          ],
+          [
+            "3584-one-row",
+            "5/4",
+            0
+          ],
+          [
+            "3584-one-row",
+            "5/4",
+            1
+          ],
+          [
+            "3584-one-row",
+            "5/4",
+            2
+          ],
+          [
+            "3584-one-row",
+            "2",
+            0
+          ],
+          [
+            "3584-one-row",
+            "2",
+            1
+          ],
+          [
+            "3584-one-row",
+            "2",
+            2
+          ],
+          [
+            "3584-one-row",
+            "3",
+            0
+          ],
+          [
+            "3584-one-row",
+            "3",
+            1
+          ],
+          [
+            "3584-one-row",
+            "3",
+            2
+          ],
+          [
+            "3584-full-table",
+            "2",
+            0
+          ],
+          [
+            "3584-full-table",
+            "2",
+            1
+          ],
+          [
+            "3584-full-table",
+            "2",
+            2
+          ],
+          [
+            "3584-full-table",
+            "3",
+            0
+          ],
+          [
+            "3584-full-table",
+            "3",
+            1
+          ],
+          [
+            "3584-full-table",
+            "3",
+            2
+          ],
+          [
+            "3584-antidiagonal",
+            "5/4",
+            0
+          ],
+          [
+            "3584-antidiagonal",
+            "5/4",
+            1
+          ],
+          [
+            "3584-antidiagonal",
+            "5/4",
+            2
+          ],
+          [
+            "3584-antidiagonal",
+            "2",
+            0
+          ],
+          [
+            "3584-antidiagonal",
+            "2",
+            1
+          ],
+          [
+            "3584-antidiagonal",
+            "2",
+            2
+          ],
+          [
+            "3584-antidiagonal",
+            "3",
+            0
+          ],
+          [
+            "3584-antidiagonal",
+            "3",
+            1
+          ],
+          [
+            "3584-antidiagonal",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s32a32",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s32a32",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s32a32",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s32a32",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s32a32",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s32a32",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s32a64",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s32a64",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s32a64",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s32a64",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s32a64",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s32a64",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s16carry",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s16carry",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s16carry",
+            "3",
+            2
+          ],
+          [
+            "3584-small-s32carry",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s32carry",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s32carry",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s32carry",
+            "3",
+            0
+          ],
+          [
+            "3584-small-s32carry",
+            "3",
+            1
+          ],
+          [
+            "3584-small-s32carry",
+            "3",
+            2
+          ]
+        ],
+        "work": [],
+        "feedback": [],
+        "word": [
+          [
+            "2240-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "2240-small-s16carry",
+            "2",
+            2
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            0
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            1
+          ],
+          [
+            "3584-small-s16carry",
+            "2",
+            2
+          ]
+        ],
+        "memory": [],
+        "combined": []
+      },
+      "passes": {
+        "raw": false,
+        "work": false,
+        "feedback": false,
+        "word": false,
+        "memory": false,
+        "combined": false
+      },
+      "steal_ticks": 0
+    }
+  },
+  "public_http_reused": 832,
+  "new_public_http": 0,
+  "new_diagnostic_runs": 120
+}
