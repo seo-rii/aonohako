@@ -1,5 +1,5 @@
 """Compare the two clocks on matching eligible requests, counting both executions on a confirmation."""
-from collections import Counter
+from collections import Counter, defaultdict
 
 from prepare_cost import HERE, load
 from replay_shared import PHASES, evaluate, require
@@ -58,6 +58,11 @@ def score(plan, triples):
     for phase in PHASES:
         rows = [(plan["problem_ids"][key[2]], key[-1], triple) for key, triple in triples.items() if key[0] == phase]
         eligible = [(problem, triple) for problem, mode, triple in rows if mode != "swapped-id"]
+        by_route = defaultdict(list)
+        for _, triple in eligible:
+            by_route[triple["baseline"]["route"], triple["candidate"]["route"]].append(triple)
+        route_pairs = [dict(baseline_route=b, candidate_route=c, cost=costs(samples))
+                       for (b, c), samples in sorted(by_route.items())]
         combined = costs([triple for _, triple in eligible])
         combined_checks = gates(combined, thresholds, True)
         problems = {}
@@ -65,7 +70,7 @@ def score(plan, triples):
             data = costs([triple for name, triple in eligible if name == problem])
             problems[problem] = dict(cost=data, checks=gates(data, thresholds, False))
         passes = all(combined_checks.values()) and all(all(p["checks"].values()) for p in problems.values())
-        boots[phase] = dict(passes=passes, eligible=combined, checks=combined_checks, problems=problems,
+        boots[phase] = dict(passes=passes, eligible=combined, checks=combined_checks, problems=problems, route_pairs=route_pairs,
                             with_controls=costs([triple for _, _, triple in rows]),
                             swapped_controls=costs([triple for _, mode, triple in rows if mode == "swapped-id"]))
     return dict(passes=all(r["passes"] for r in [*boots.values(), *accuracy.values()]), thresholds=thresholds,

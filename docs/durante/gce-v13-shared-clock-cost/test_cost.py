@@ -41,6 +41,20 @@ class MatchedClockCost(unittest.TestCase):
         self.assertEqual(result["retained_baseline_direct"], 0)
         self.assertFalse(gates(result, self.thresholds, True)["matched_retention"])
 
+    def test_route_groups_partition_eligible_cost_and_keep_first_attempt_cpu(self):
+        key = next(k for k in self.triples if k[0] == "primary" and k[-1] == "correct")
+        self.triples[key]["candidate"].update(route="confirmed", first_cpu_ns=9)
+        boot = score(self.plan, self.triples)["boots"]["primary"]
+        groups = {(r["baseline_route"], r["candidate_route"]): r["cost"] for r in boot["route_pairs"]}
+        self.assertEqual(set(groups), {("direct", "direct"), ("direct", "confirmed")})
+        self.assertEqual(groups["direct", "confirmed"]["arms"]["candidate"]["first_cpu_ns"], 9)
+        self.assertEqual(groups["direct", "confirmed"]["trials"], 1)
+        self.assertEqual(sum(r["trials"] for r in groups.values()), boot["eligible"]["trials"])
+        for arm in ("native", "baseline", "candidate"):
+            for metric in ("first_cpu_ns", "final_cpu_ns", "total_cpu_ns", "elapsed_ns"):
+                self.assertEqual(sum(r["arms"][arm][metric] for r in groups.values()),
+                                 boot["eligible"]["arms"][arm][metric])
+
     def test_matched_coverage_is_inclusive_at_the_registered_percentages(self):
         sample = costs(list(self.triples.values())[:10])
         sample.update(baseline_direct=10, retained_baseline_direct=9)
