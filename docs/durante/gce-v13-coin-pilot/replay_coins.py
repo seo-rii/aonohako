@@ -2,7 +2,7 @@
 from collections import Counter
 
 from prepare_coins import EARLY, HERE, derive
-from replay_pilot import AC, PHASES, check_registration, collect, main, qualify, require
+from replay_pilot import AC, PHASES, WA, check_registration, collect, main, qualify, require
 
 FREEZE = "87f7814129e02b24284499c97a7d3ae244d6ca48"
 REGISTRATION_SHA256 = "e857e8a62c8b4bc21a2328c90053e9d8dd2a4447abb7146593e7611e5eead916"
@@ -52,6 +52,13 @@ def qualify_coins(plan, pairs):
                             native_confirmation_disagreements=sum(run["route"] == "confirmed" and run["verdict"] != n
                                                                   for run, n in zip(candidate, native))))
     for size, limit in nominees.items():
+        for phase in PHASES:
+            covered = any(run["candidate"]["route"] == "direct" and run["candidate"]["verdict"] == WA
+                          for (boot, _, target, _, ms, mode), run in core_pairs.items()
+                          if boot == phase and target == size and ms == limit and mode == "wrong")
+            if not covered:
+                result["nominees"][size]["qualified"] = False
+                result["nominees"][size]["failures"].append(f"{phase}: no direct wrong answer for this nominee")
         result["nominees"][size]["cost"] = cost([arms for (_, _, target, _, ms, mode), arms in pairs.items()
                                                   if target == size and ms == limit and mode == "correct"])
     result["boundary_probes"] = results

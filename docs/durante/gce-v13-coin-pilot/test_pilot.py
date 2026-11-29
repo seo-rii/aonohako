@@ -30,6 +30,14 @@ class CoinPilot(unittest.TestCase):
             self.assertEqual(stats["candidate_cpu_ns"] - stats["native_control_cpu_ns"], 6)
         self.assertTrue(all(v["qualified"] for v in result["nominees"].values()))
 
+    def test_requires_direct_wrong_answer_on_each_nominee_and_boot(self):
+        for rep in range(3):
+            trial = self.pairs["repeat", rep, "2130071", "residue", 14, "wrong"]
+            trial["candidate"].update(route="confirmed", first_cpu_ns=2)
+        result = qualify_coins(self.plan, self.pairs)
+        self.assertFalse(result["nominees"]["2130071"]["qualified"])
+        self.assertTrue(result["nominees"]["3610093"]["qualified"])
+
     def test_mixed_native_boundary_with_a_direct_decision_withholds_only_its_target(self):
         self.pairs["repeat", 0, "2130071", "accumulator", 13, "correct"]["native"]["verdict"] = TLE
         result = qualify_coins(self.plan, self.pairs)
