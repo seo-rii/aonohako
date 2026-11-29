@@ -1,0 +1,152 @@
+{
+  "protocol": {
+    "source_public": "b982c1fcc807aa25c2b15e9f2e729eb27616fdccd3477336f2e6a64279d66334",
+    "source_diagnostic": "f7e41b818e10a750e09172f4e9984698774df6ba6588fa47bc232a02f68c420f",
+    "price_per_visit": "111848771233/4471864320",
+    "price_per_kib": "1175226461307/637514648",
+    "modes": {
+      "rep": [
+        "-rep_bytes"
+      ],
+      "joint": [
+        "-rep_bytes"
+      ]
+    },
+    "rounds": [
+      "rep",
+      "joint",
+      "joint"
+    ],
+    "sources": "Freeze before both new external counter guests. Reuse exactly the 832 public v13 receipts from the already collected d3ec17fe28035c964e43fc25d54bf6ea41608369 registration and the original submitted ELF bytes. No new HTTP requests. H and U count recognized narrow feedback-loop and candidate word-loop visits under the Durante diagnostic frozen at 1cb80a58f90f6a80062361dfddb983882019b4d1. Its independent primary 2048 x 3136 full16/full-table calibration fixed the same price for H and U. The historical public v13 small training orientation in Aonohako #195 fixed the independent positive peak-memory price. Never refit on the transfer panel.",
+    "schedule": "Run all ten registered public ELFs on both published byte-identical inputs, including both public reference solvers, on two fresh CPU1-pinned GCE Milan boots with one thread per core. Each guest runs one ordinary probe and two joint H/U+ordinary probes per pair, 60 executions per guest. Reverse the whole schedule on repeat. Require correct answer, identical ordinary counters between diagnostic arms and identical H and U for both repetitions and both guests.",
+    "models": "Use six scores: sealed raw v13, same-input anchored W, W+pH, W+pU, W+bM, and W+pH+bM. W and M come from the public completed shadow on the same HTTP request. W is instructions plus REP bytes and M is instrumented peak memory_kb. Use H or U from the standalone diagnostic on that exact ELF hash and input SHA. For each non-raw model, multiply the initial two-row native time median on the same boot and size by the current score divided by the median of the five initial two-row scores. Do not use later reference runs or the full16 reference to calibrate. Scores with missing transfer counts or nonpositive/missing M when required are unavailable. Deadline equality accepts.",
+    "assessment": "On each public boot compare all eight alternative solvers at both input sizes, with three ample samples and seven actual bounded deadlines in triplicate. Compare per-request and per-cell predictions to the observed native decision. Summarize signed ample errors, median absolute relative errors, both false verdict directions, mixed outcomes, and baseline-correct requests each candidate loses. Require all 16 ample pairs within 20%, lower median error than the W-only point, and zero wrong, mixed or unavailable predictions on determinate cells and zero issuance on native-mixed cells for each candidate's deciding qualification. Rows in the training/archive predate the frozen transfer, so this is a transfer onto an existing public dataset with fresh external instrumentation."
+  },
+  "cases": {
+    "2240-two-row": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "467237558357e5b38b72f32e2673e6674b846768be5b48ac7eca4868a379ae8c"
+    },
+    "2240-full-table": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "aface376346eaa510884e7b4e791a6f16b1b3386f5828a5da8b427f48b1870c9"
+    },
+    "2240-one-row": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "aa0dbf1c002fa373a02ddbf800dcef321a5a093273ee204cd80117c3d9608431"
+    },
+    "2240-antidiagonal": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "740217894a807af78c9f45cb9d00fae7794a047bddfa79660b33dd679cddc83b"
+    },
+    "2240-full16": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "cdc944c390fbf8d96cbc83308fc6d22c89b2acd1dde5ad1cf3627daf9d631de8"
+    },
+    "2240-small-s16a32": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "98dc25dc95ad484ba5bd84f6aff9912e69478ce1545597a7fa01ddc8fe6cae9a"
+    },
+    "2240-small-s32a32": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "1bd548383b55ac9585572c6fd6dccda4f538d8febbb4974cb2e5f34188921d07"
+    },
+    "2240-small-s32a64": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "9167b3d47c2d19b269512464fad626d23f3ac1ce118cbb15095c57eb9be3bf6e"
+    },
+    "2240-small-s16carry": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "3ca4cbae73d22f29aa1366611eba0a584d1234960b675556bcbdc662894ca501"
+    },
+    "2240-small-s32carry": {
+      "stdin": "inputs/2240",
+      "stdin_sha256": "434077c27101f7871f3f796d8397eef4d2dc49d906fa20f13fa200f6218529b1",
+      "expected_sha256": "d03839b0879ff38c672b8295f706eac09813229f83a7980b175415fc47eef01e",
+      "elf_sha256": "91f657275abc55d5b2638ac10cd2c21b1431f0d4a20c9da1f8db50985661e44b"
+    },
+    "3584-two-row": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "467237558357e5b38b72f32e2673e6674b846768be5b48ac7eca4868a379ae8c"
+    },
+    "3584-full-table": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "aface376346eaa510884e7b4e791a6f16b1b3386f5828a5da8b427f48b1870c9"
+    },
+    "3584-one-row": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "aa0dbf1c002fa373a02ddbf800dcef321a5a093273ee204cd80117c3d9608431"
+    },
+    "3584-antidiagonal": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "740217894a807af78c9f45cb9d00fae7794a047bddfa79660b33dd679cddc83b"
+    },
+    "3584-full16": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "cdc944c390fbf8d96cbc83308fc6d22c89b2acd1dde5ad1cf3627daf9d631de8"
+    },
+    "3584-small-s16a32": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "98dc25dc95ad484ba5bd84f6aff9912e69478ce1545597a7fa01ddc8fe6cae9a"
+    },
+    "3584-small-s32a32": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "1bd548383b55ac9585572c6fd6dccda4f538d8febbb4974cb2e5f34188921d07"
+    },
+    "3584-small-s32a64": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "9167b3d47c2d19b269512464fad626d23f3ac1ce118cbb15095c57eb9be3bf6e"
+    },
+    "3584-small-s16carry": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "3ca4cbae73d22f29aa1366611eba0a584d1234960b675556bcbdc662894ca501"
+    },
+    "3584-small-s32carry": {
+      "stdin": "inputs/3584",
+      "stdin_sha256": "a7aec7210d5abec618faad47959e016d5ed600b3e9d622a966364bf0b559b2a0",
+      "expected_sha256": "71411f4be093756a81beed30eec53d3b5a9ef5d9e7085b860bd09fb09826c7f9",
+      "elf_sha256": "91f657275abc55d5b2638ac10cd2c21b1431f0d4a20c9da1f8db50985661e44b"
+    }
+  },
+  "clients": {
+    "probe.so": "09898f86e63751526b5870309351dc8fc1a7ee7e16b459cd7849b59d7243355a",
+    "reuse.so": "ef76cd397652c647b40570371b0b5b24010adcba03c0a885ffc00dcbaab2228f"
+  },
+  "public_registration_sha256": "4204845892b500333c5dcecd1c4b3d90c2d2b08c278ce64c73762f21f81d30b6"
+}
