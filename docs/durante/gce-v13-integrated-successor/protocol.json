@@ -1,0 +1,16 @@
+{
+  "previous_head": "877395d970bdf1941262ca29db623939bc6c8518",
+  "previous_registration_sha256": "184c5f213e005bc933373da46a1a96fb338c95f05d5c5e6bab9cfde2901248cf",
+  "controller": {
+    "base": "c7818e9f36078254b5116d806ce02b93dd15af5a",
+    "runtime_file_read_head": "b41c5b804d70af055c5bf02876b6aeaecea83bf0",
+    "completed_confirmation_head": "d214ee82c3f8644797b37d1420c80e110d95502c",
+    "build_commit": "1c9a60acc5f17247f079119bf2643669680761fc",
+    "build_tree": "f15a1c901c93c325b897930cea5ced7b277f0fe2",
+    "sha256": "8d3700e15144e1e0aafa67c8342498f9535a69ce964babd0233a98b043e9aacf",
+    "go": "go1.26.11",
+    "environment": {"CGO_ENABLED": "0"},
+    "build": ["go", "build", "-trimpath", "-buildvcs=false", "-tags", "durante_v13", "-o", "controller", "./cmd/server"]
+  },
+  "design": "Use two new private SMT-disabled Milan guests pinned to CPU 1 and replace only the public controller executable from the ten-case completed-CPU study with a build integrating both reviewed changes. The historical read-only v13 worker is unchanged. Keep all 54 request bodies, native/baseline/corrected scheduling, three repetitions, complete C++20 executables, fixtures, wrong outputs, control scopes, model, roles and all qualification rules identical. Verify both previous boots and both new boots. Release the exact roles for this integrated controller only if the original and new two-boot gates both pass. Retain any differences, including independently timed native disagreement. No price, case or post-hoc threshold adjustment."
+}
