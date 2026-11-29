@@ -48,6 +48,21 @@ class Row:
         return f"{self.study}/{self.phase}/{self.index}"
 
 
+def native_verdict(receipt, limit_ms):
+    require(receipt.get("cpu_time_normalization") is None and receipt.get("cpu_time_sampling") is None,
+            "normalized or sampled native CPU")
+    cpu = receipt["cpu_time_ns"]
+    require(type(cpu) is int and cpu > 0, "missing native CPU")
+    if receipt["status"] == "Accepted":
+        require(receipt["verdict_source"] == "stdout" and cpu <= limit_ms * 1_000_000,
+                "incorrect native acceptance")
+        return "AC"
+    require(receipt["status"] == "Time Limit Exceeded" and cpu > limit_ms * 1_000_000 and
+            receipt["verdict_source"] in {"cpu_time", "cpu_time_final", "cpu_time_cgroup", "cpu_time_cgroup_final"},
+            "unexpected native timeout")
+    return "TLE"
+
+
 def load():
     rows = []
     boots = set()
@@ -87,17 +102,16 @@ def load():
                             work["rep_bytes"] == rep["movs_bytes"] + rep["stos_bytes"],
                             "incomplete or incomparable shadow")
                     limit = sample["limit_ms"]
-                    ac = outer["status"] == "Accepted"
-                    require(ac == (outer["cpu_time_ns"] <= limit * 1_000_000) and
-                            not outer.get("cpu_time_sampling") and not outer.get("cpu_normalization") and
-                            (ac or outer["status"] == "Time Limit Exceeded"), "native CPU verdict mismatch")
+                    verdict = native_verdict(outer, limit)
+                    if verdict == "AC":
+                        require(sample["stdout"] == data["expected_stdout"], "incorrect native output")
                     if factor == "ample":
-                        require(ac and sample["stdout"] == data["expected_stdout"], "censored ample training row")
+                        require(verdict == "AC", "censored ample training row")
                     family = name if study == "paired-reference" else "minimum-coins"
                     rows.append(Row(study, phase, boot, sample["index"], family, name, size,
                                     hashlib.sha256(data["stdin"].encode()).hexdigest(), solver,
                                     plan["binaries"][solver], factor == "ample", limit, outer["cpu_time_ns"],
-                                    work["instructions"] + work["rep_bytes"], "AC" if ac else "TLE"))
+                                    work["instructions"] + work["rep_bytes"], verdict))
     return rows, manifests
 
 

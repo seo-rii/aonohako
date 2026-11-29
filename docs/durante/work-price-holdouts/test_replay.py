@@ -2,7 +2,7 @@ from fractions import Fraction
 from itertools import combinations_with_replacement
 from unittest import TestCase
 
-from replay import Row, decide, zero_error_ceiling
+from replay import Row, decide, native_verdict, zero_error_ceiling
 
 
 class WorkPriceTests(TestCase):
@@ -12,6 +12,17 @@ class WorkPriceTests(TestCase):
         self.assertEqual(decide(prices, 500_001, 1), "defer")
         self.assertEqual(decide(prices, 1_000_000, 1), "defer")
         self.assertEqual(decide(prices, 1_000_001, 1), "TLE")
+
+    def test_reject_sampled_normalized_and_non_cpu_timeout(self):
+        base = dict(status="Accepted", verdict_source="stdout", cpu_time_ns=1_000_000)
+        self.assertEqual(native_verdict(base, 1), "AC")
+        for field in ("cpu_time_sampling", "cpu_time_normalization"):
+            with self.assertRaises(ValueError):
+                native_verdict({**base, field: {}}, 1)
+        stopped = dict(status="Time Limit Exceeded", verdict_source="cpu_time_final", cpu_time_ns=1_000_001)
+        self.assertEqual(native_verdict(stopped, 1), "TLE")
+        with self.assertRaises(ValueError):
+            native_verdict({**stopped, "verdict_source": "wall_time"}, 1)
 
     def test_ceiling_against_exhaustive_prices_and_strict_ties(self):
         for samples in [
