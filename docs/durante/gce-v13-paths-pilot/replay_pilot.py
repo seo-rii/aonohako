@@ -93,7 +93,7 @@ def first_attempt(receipt, model, nominal_ms, raw_ms):
     return cpu
 
 
-def receipt_route(plan, cell, arm, response, stdout, events, *, allow_timeout_prefix=False):
+def receipt_route(plan, cell, arm, response, stdout, events, *, allow_timeout_prefix=False, check_first=first_attempt):
     size, _, ms, mode = cell
     calls = attempts(events)
     oracle = plan["inputs"][size]["expected_stdout"]
@@ -109,7 +109,7 @@ def receipt_route(plan, cell, arm, response, stdout, events, *, allow_timeout_pr
     cpu = None
     if calls == ["measured", "native"]:
         require(measured_arm and meta is not None, "unverified native confirmation")
-        cpu = first_attempt(meta, model, ms, plan["protocol"]["raw_limits"]["cpu_time_ms"])
+        cpu = check_first(meta, model, ms, plan["protocol"]["raw_limits"]["cpu_time_ms"])
         route = "confirmed"
     else:
         require("work_measurement_confirmation" not in response, "unsolicited first-attempt receipt")
@@ -132,7 +132,7 @@ def receipt_route(plan, cell, arm, response, stdout, events, *, allow_timeout_pr
     return dict(route=route, verdict=response["status"], first_cpu_ns=cpu, final_cpu_ns=response["cpu_time_ns"])
 
 
-def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE, allow_timeout_prefix=False):
+def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE, allow_timeout_prefix=False, receipt_verifier=receipt_route):
     from pilot_panel import schedule
 
     hosts = read(folder / "evidence/infrastructure.json")
@@ -167,7 +167,7 @@ def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE, allow_t
                     type(row["elapsed_ns"]) is int and row["elapsed_ns"] > 0, "different request, order or timing")
             group = pairs[(phase, rep, *cell)]
             require(arm not in group, "duplicate arm")
-            group[arm] = receipt_route(plan, cell, arm, row["result"], row["stdout"], events,
+            group[arm] = receipt_verifier(plan, cell, arm, row["result"], row["stdout"], events,
                                        allow_timeout_prefix=allow_timeout_prefix)
             group[arm]["elapsed_ns"] = row["elapsed_ns"]
     expected_arms = set(plan["protocol"]["arms"])

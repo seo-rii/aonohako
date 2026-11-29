@@ -186,6 +186,12 @@ match those used on two CPU-pinned Milan guests. Exact inputs, deadlines,
 operator commands and a mixed native result at 14 ms are recorded in the study.
 [Seven-case controller and worker settings](durante/gce-v13-shared-three-problems/README.md)
 
+The ten-case configuration adds three exact 96 ms successor-graph inputs to the
+seven-case registry. Its updated public controller confirms a completed
+measured AC or WA on those three inputs when its scheduled target CPU exceeds
+96 ms. The independently timed native retry supplies the final verdict.
+[Ten-case role settings and CPU-pinned qualification](durante/gce-v13-completed-successor/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
