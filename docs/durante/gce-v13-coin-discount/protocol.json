@@ -1,0 +1,12 @@
+{
+  "problem_id": "minimum-coins-live",
+  "training": "Retain the minimum from the 33 registered ample historical native/shadow pairs, and include the 48 native/work pairs at 3000 ms in the two original live coin archives. Group the 48 newer pairs by literal input and executable. Multiply the minimum of all 81 prices by the smallest within-group min/max price ratio across the two boots' six observations. Round down once to a millionth of a native nanosecond per work unit before binding the live model. Use no bounded request or targeted-run observation to choose the coefficient. Preserve the completed-output upper price and all original public limits.",
+  "purpose": "Test removal of the original near-17 ms direct false timeout and measure any loss in direct-judgment coverage and CPU. The target is a known failure. The new guest data is withheld from price selection.",
+  "solvers": ["coin-first", "amount-first", "accumulator", "frontier"],
+  "target": "2750059", "target_solver": "accumulator", "target_ms": [16,17,18], "target_repeats": 7,
+  "grid_repeats": 3,
+  "nominal_wall_ms": 60000, "nominal_memory_mb": 768, "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms": 120000, "wall_time_ms": 170000, "memory_mb": 1024},
+  "schedule": "On two new independent pinned Milan guests, test all original 32 bounded solver/input/deadline cells three times and the three additional target deadlines seven times. In each trial rotate the order of one historical live clock, one new live clock and one independent native control. For each ambiguous completion, launch its own native fallback. Reverse the cell order on the repeat guest.",
+  "qualification": "On each guest all seven candidate 17 ms calls must avoid any direct false timeout and any direct judgment on a mixed-native cell. Count recovery via native fallback separately from a direct acceptance. Across the complete grid require zero wrong candidate direct calls, no direct judgments on mixed-native cells, and at least one correct direct AC and in-flight TLE. Report every native-confirmation disagreement, total CPU, retained direct coverage, and the original arm outcome using the same trials."
+}
