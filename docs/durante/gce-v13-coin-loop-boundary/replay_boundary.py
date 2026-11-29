@@ -136,7 +136,13 @@ def summarize(plan, pairs):
 
 def replay(payload=None):
     plan, reg, roles = registration_and_roles(payload)
+    infrastructure = read("evidence/infrastructure.json")
     for phase in PHASES:
+        record = infrastructure[phase]
+        copies, cleanup = record["independent_downloads"], record["independent_cleanup"]
+        require(all(copies[k] == record["raw_sha256"] for k in ("first_sha256", "second_sha256", "remote_sha256"))
+                and cleanup["instances"] == cleanup["disks"] == 404 and cleanup["key_absent"] is True,
+                "independent downloads or guest cleanup disagree")
         with tarfile.open(HERE / "evidence" / (phase + ".tar.gz")) as src:
             host = json.load(src.extractfile("output/platform.json"))
             require(host["public_controller_sha256"] == reg["payload"]["bin/re-controller"]
