@@ -54,11 +54,42 @@ configured diagnostic observation runs after the authoritative native judgment.
 The recorded controller was built from commit
 `b35740b27afbd3b65e05c663387e37b83c3159f4`. [Public responses and process traces](evidence/confirmation.tar.gz)
 
-Replay all 20 public requests from this directory.
+### The first clock receipt in the public result
+
+A second guest ran the same 20 requests with controller
+`243b6755fe0bcb069bfd1410f7eb2b70af25ddaa`. Twelve returned a native verdict
+with a first-attempt receipt. All twelve stopped in flight. For every receipt,
+the published instruction and REP byte counters multiplied by the registered
+upper price strictly exceeded the nominal budget. The observed prefixes were
+0.031–0.546 virtual ms above their respective cutoffs. The other eight requests
+went directly to a work-clock verdict or used the unregistered native route.
+They returned no confirmation receipt. [Public results, CPU 1 traces and guest cleanup](evidence/confirmation-receipt.tar.gz)
+
+The table gives target CPU milliseconds for individual requests. First-attempt
+CPU comes from `work_measurement_confirmation.raw_cpu_time_ns` and native CPU
+from the top-level `cpu_time_ns`. For the last row, the process trace also records
+the configured observation after the native verdict.
+
+| Case | Nominal ms | Native verdict, both routes | Remote first CPU ms | Remote native CPU ms | Embedded first CPU ms | Embedded native CPU ms |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Accumulator | 23 | AC | 76.539 | 11.247 | 76.255 | 11.876 |
+| Accumulator, wrong expected output | 23 | WA | 77.366 | 11.599 | 75.166 | 10.508 |
+| Amount-first | 6 | TLE | 40.662 | 8.881 | 41.210 | 9.859 |
+| Accumulator, log streaming disabled | 23 | AC | 77.396 | 10.624 | 77.172 | 10.957 |
+| Accumulator, boundary input | 17 | AC | 66.347 | 16.933 | 66.252 | 16.648 |
+| Accumulator, native observation enabled | 23 | AC | 76.677 | 12.270 | 76.697 | 10.666 |
+
+The guest used CPU 1 of an SMT-disabled Compute Engine AMD Milan VM. At the
+17 ms boundary both native runs finished within the deadline on this boot.
+The earlier guest recorded one AC and one TLE at the same boundary.
+
+Replay the original 20 public requests and the 20 requests with first-attempt receipts from this directory.
 
 ```sh
 python3 -B verify_confirmation.py --verify
 ```
+
+Use `python3 -B verify_confirmation.py --verify-receipt` to check the second guest independently.
 
 To repeat the live test, unpack the registered coin overlay onto its sealed v13
 guest package, build `./cmd/server` with `CGO_ENABLED=0 go build -tags durante_v13
