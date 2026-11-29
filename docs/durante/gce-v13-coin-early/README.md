@@ -39,3 +39,29 @@ Rebuild from the prior discount study's registered guest overlay to verify the e
 python3 -B prepare.py /path/to/coin-discount-overlay.tar.gz /tmp/coin-early-overlay.tar.gz
 python3 -B replay.py --verify --payload /tmp/coin-early-overlay.tar.gz
 ```
+
+## One public request with native timeout confirmation
+
+The opt-in controller was tested with ordinary requests using this study's upper price.
+Both its embedded executor and its remote connection to the sealed v13 worker
+returned a native AC at 23 ms for the accumulator. Changing the expected output
+returned a native WA. At 6 ms the amount-first solver received native TLE.
+At an ample deadline the work clock decided AC and WA directly. At 17 ms the
+two native confirmations gave different verdicts, consistent with the measured
+variability of this boundary. The trace distinguishes the instrumented and
+native processes for each request. Two additional requests verified that a
+configured diagnostic observation runs after the authoritative native judgment.
+The recorded controller was built from commit
+`b35740b27afbd3b65e05c663387e37b83c3159f4`. [Public responses and process traces](evidence/confirmation.tar.gz)
+
+Replay all 20 public requests from this directory.
+
+```sh
+python3 -B verify_confirmation.py --verify
+```
+
+To repeat the live test, unpack the registered coin overlay onto its sealed v13
+guest package, build `./cmd/server` with `CGO_ENABLED=0 go build -tags durante_v13
+-trimpath -buildvcs=false` as the package's `controller`, and copy
+`verify_confirmation.py` over `guest.py`. The existing `guest.sh primary`
+starts the services and records the SSE outcomes and kernel exec events on CPU 1.
