@@ -1,0 +1,10 @@
+{
+  "solvers": ["antidiagonal", "checked-both", "computed-wrong", "immediate-wrong"],
+  "factors": ["3/4", "5/4", "2", "4"],
+  "repetitions": 3,
+  "nominal_wall_ms": 60000, "nominal_memory_mb": 768, "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms": 120000, "wall_time_ms": 170000, "memory_mb": 1024},
+  "calibration": "Freeze the two strings, eight actual whole-ms deadlines, raw limits, historically fitted lower and upper work prices, binding and policy from Aonohako b130979a5a598dca08a6d90755ba22079624fb78. No training or threshold adjustment using this panel. Antidiagonal was tested in the historical calibration. The other three binaries were absent from the 34 training completions.",
+  "roles": {"antidiagonal":"Existing correct antidiagonal DP from the earlier edit overlay, held out of the live study.","checked-both":"Correct, compute ordinary row DP in both orders, compare both values, print the agreed result.","computed-wrong":"Compute ordinary edit distance on the entire input and output one too many.","immediate-wrong":"Print -1, which is outside the range of edit distances."},
+  "study": "On two fresh CPU1-pinned Milan VMs, send each of four programs at the same four actual limits for each of the two existing inputs, in triplicate. Use the existing native and live-clock requests and independent native fallback. The clock may issue eligible work-clock TLE. On ordinary completion, preserve the observed AC or WA only when upper-price work fits inclusively; above this limit run native once more before issuing its verdict. Require checked output evidence and complete counts on each natural AC or WA, and distinguish timeout source, including final versus in-flight. Validate native results separately, because a deliberately wrong solver can legitimately receive TLE first. Assess correctness and coverage per boot, both among all calls and for each solver. Qualification requires zero wrong issued predictions, zero issuance on native-mixed cells, and at least one unanimously correct meter-issued AC, WA and TLE each. Compare actual hybrid CPU against the independent ordinary-native run. Do not admit any production case."
+}
