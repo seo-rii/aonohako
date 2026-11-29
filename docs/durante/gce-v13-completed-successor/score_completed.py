@@ -1,5 +1,6 @@
 """Check completed-CPU provenance, preserved legacy routes and ordinary admission gates."""
 from collections import Counter
+from statistics import median
 
 from prepare_completed import HERE, load
 from replay_pilot import AC, PHASES, TLE, WA, first_attempt, receipt_route, require
@@ -39,6 +40,12 @@ def receipt(plan, cell, arm, response, stdout, events, *, allow_timeout_prefix):
                         check_first=completed_cpu if is_completed else first_attempt)
     if guarded and row["route"] == "direct":
         require(0 < row["final_cpu_ns"] <= ms * 1_000_000, "over-limit measured completion was issued directly")
+    if row["route"] == "direct" and row["verdict"] == AC:
+        row["estimated_time_ns"] = response["work_measurement_judgment"]["estimated_time_ns"]
+        measured = response["work_measurement"]
+        row["work_counters"] = dict(instructions=measured["instructions"],
+                                    movs_bytes=measured["rep_breakdown"]["movs_bytes"],
+                                    stos_bytes=measured["rep_breakdown"]["stos_bytes"])
     row["confirmation"] = ("completed_cpu" if is_completed else "virtual_clock") if meta else None
     return row
 
@@ -53,6 +60,7 @@ def score(plan, triples):
     submitted = [c for c in cells if c[0] in keys and c[3] in ("correct", "wrong")]
     enrolled = {k: v for k, v in triples.items() if k[2] in keys and k[5] in ("correct", "wrong")}
     subset = dict(plan, inputs={k: plan["inputs"][k] for k in plan["successor_keys"]},
+                  problem_ids={k: plan["problem_ids"][k] for k in plan["successor_keys"]},
                   protocol=dict(plan["protocol"], cells=submitted))
     def pair(v, arm):
         return {"native": v["native"], "candidate": v[arm]}
@@ -105,5 +113,39 @@ def score(plan, triples):
                             successor=costs([v for k,v in enrolled.items() if k[0] == phase]),
                             by_input={key: costs([v for k,v in enrolled.items() if k[0] == phase and k[2] == key])
                                       for key in plan["successor_keys"]})
+    pointer = {}
+    weighting_bounds = {}
+    for phase in PHASES:
+        per_layout = {}
+        for key in plan["successor_keys"]:
+            ample = [triples[phase, rep, key, "pointer", 1000, "off-limit"]["native"] for rep in range(3)]
+            nominal = [triples[phase, rep, key, "pointer", 96, "correct"]["baseline"] for rep in range(3)]
+            raw_cpu = [r["final_cpu_ns"] for r in ample if r["verdict"] == AC]
+            estimates = [r["estimated_time_ns"] for r in nominal if r["route"] == "direct" and r["verdict"] == AC]
+            complete = [r["work_counters"] for r in nominal if r["route"] == "direct" and r["verdict"] == AC]
+            per_layout[key] = dict(native_ample_cpu_ns=raw_cpu, measured_estimates_ns=estimates,
+                                   completed_counter_ranges={k: [min(x[k] for x in complete), max(x[k] for x in complete)]
+                                                             for k in complete[0]} if len(complete) == 3 else None,
+                                   native_median_ns=median(raw_cpu) if len(raw_cpu) == 3 else None,
+                                   model_median_ns=median(estimates) if len(estimates) == 3 else None)
+        for item in per_layout.values():
+            cpu, prediction = item["native_median_ns"], item["model_median_ns"]
+            reference = per_layout["linear"]["native_median_ns"]
+            item["native_over_ordered"] = cpu / reference if cpu and reference else None
+            item["native_over_estimate"] = cpu / prediction if cpu and prediction else None
+        ordered, permuted = per_layout["linear"], per_layout["permuted"]
+        bounds = None
+        if (len(ordered["native_ample_cpu_ns"]) == len(permuted["native_ample_cpu_ns"]) == 3 and
+                ordered["completed_counter_ranges"] and permuted["completed_counter_ranges"]):
+            componentwise = all(permuted["completed_counter_ranges"][k][1] <= span[0]
+                                for k, span in ordered["completed_counter_ranges"].items())
+            low = min(permuted["native_ample_cpu_ns"])
+            high = max(ordered["native_ample_cpu_ns"])
+            bounds = dict(permuted_counters_never_larger=componentwise, fastest_permuted_ns=low,
+                          slowest_ordered_ns=high, minimum_native_ratio=low / high,
+                          nonnegative_weight_relative_error_floor=(low - high) / (low + high)
+                          if componentwise and low > high else None)
+        weighting_bounds[phase] = bounds
+        pointer[phase] = per_layout
     return dict(passes=accuracy["candidate"]["passes"] and all(r["reproduced_and_corrected"] for r in fixed)
-                and not failures, accuracy=accuracy, original_counterexample=fixed, control_failures=failures, boots=boots)
+                and not failures, accuracy=accuracy, original_counterexample=fixed, control_failures=failures, boots=boots, ample_pointer=pointer, pointer_weighting_bound=weighting_bounds)
