@@ -1,0 +1,14 @@
+{
+  "payload": {
+    "bench/base": "317946e2e4ca2ac74ab48219777bc1ff0913cc04896fa846ca3e2e49afd5f551",
+    "bench/candidate": "5c369849469aee762626f9944ffab6c7ddb6d0b84cf1da5562f040eb82723de5",
+    "guest.py": "f67aa1cb8d28446954794cdc833d74b36a4e657f228998422559dce0cc2b8862",
+    "protocol.json": "566cfef83cbce5f53672e66e5c4b1150d933cb93e4e298f02b5430acd1c59d7e",
+    "runtime/dynamorio/.durante-runtime.json": "da8ed212cbc485d30886397d4710f29c6f639eef2e5592f8b297a7b61c19a025",
+    "runtime/dynamorio/bin64/drrun": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b",
+    "runtime/dynamorio/lib64/release/libdynamorio.so": "621b4ac63d0b2641574e42dba1cbd0bf71f4ec102d22fe1a2cc5305405ff6b0f",
+    "runtime/lib/libdurante.so": "a7098cd6b5fa0da85ca1ef5659a1a0af61191e3aefcad8b09b18ab6ad8933c99"
+  },
+  "archive_sha256": "b7f8ac3d706de8ec3e9686a62727889ed0bbc95f32a3fbe9fdfdd37ebac7e4b9",
+  "trials": 16
+}
