@@ -57,7 +57,7 @@ def weighted_ns(policy, instructions, rep_bytes, breakdown):
     return (total + denominator - 1) // denominator
 
 
-def plan_limits(native_ns, reports, policy, max_nominal):
+def plan_limits(native_ns, reports, policy, max_nominal, *, probe_mixed_native=False):
     # One row per actual request limit, even when two selection rules coincide.
     limits, exclusions = {}, []
     try:
@@ -94,6 +94,28 @@ def plan_limits(native_ns, reports, policy, max_nominal):
                 middle = (first + min(last, max_nominal)) // 2
                 row = limits.setdefault(middle, {"boundary": "observed_disagreement", "nominal_ms": middle})
                 row["observed_deadline_disagreement"] = gap
+
+        if probe_mixed_native:
+            # At these limits at least one full native observation fits and one exceeds.
+            mixed_first = max(1, min(native_ms))
+            mixed_last = min(600_000, max(native_ms) - 1)
+            for label, verdict, first, last in (
+                ("mixed_native_clock_ac", AC, max(mixed_first, max(predicted_ms)), mixed_last),
+                ("mixed_native_clock_tle", TLE, mixed_first, min(mixed_last, min(predicted_ms) - 1)),
+            ):
+                if first > last:
+                    continue
+                observed = {"clock_verdict": verdict, "min_time_ms": first, "max_time_ms": last}
+                if first > max_nominal:
+                    exclusions.append({"boundary": label, "observed_mixed_native": observed,
+                                       "error": "watchdog limits leave insufficient headroom"})
+                    continue
+                # Maximize the number of contrary native observations within the allowed range.
+                nominal = first if verdict == AC else min(last, max_nominal)
+                fitting = sum(ms <= nominal for ms in native_ms)
+                observed.update(native_ac_controls=fitting, native_tle_controls=len(native_ms) - fitting)
+                row = limits.setdefault(nominal, {"boundary": label, "nominal_ms": nominal})
+                row["observed_mixed_native"] = observed
     return list(limits.values()), exclusions
 
 
@@ -334,7 +356,8 @@ def experiment(args, summary):
                 group = samples[ident, scale]
                 ns = [s[phase]["cpu_time_ns"] for s in group for phase in ("native_before", "native_after")]
                 max_nominal = min(hard["cpu_time_ms"] - 1, hard["wall_time_ms"] - 1, native_limits["wall_time_ms"])
-                targets, excluded = plan_limits(ns, [s["metered"]["work_measurement"] for s in group], policy, max_nominal)
+                targets, excluded = plan_limits(ns, [s["metered"]["work_measurement"] for s in group], policy, max_nominal,
+                                                probe_mixed_native=args.probe_mixed_native)
                 for item in excluded:
                     summary["exclusions"].append({"workload_id": ident, "scale": scale, "native_controls_ns": ns, **item})
                 if excluded:
@@ -375,6 +398,8 @@ def main():
     for name in ("manifest", "frozen-policy", "dataset", "server", "reference", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--runtime-image", required=True)
+    parser.add_argument("--probe-mixed-native", action="store_true",
+                        help="also test nominal limits where native controls split and the frozen clock is unanimous")
     args = parser.parse_args()
     os.umask(0o077)
     try:
@@ -387,6 +412,8 @@ def main():
         "inputs": {}, "cases": [], "exclusions": [],
         "counts": dict.fromkeys(("unanimous_agreement", "durante_tle_native_ac", "durante_ac_native_tle", "mixed", "invalid"), 0),
     }
+    if args.probe_mixed_native:
+        summary["probe_mixed_native"] = True
     checkpoint(args.output, summary)
     try:
         require(os.geteuid() == 0 and set(os.listdir("/sys/class/net")) == {"lo"},
