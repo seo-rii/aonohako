@@ -74,6 +74,8 @@ type within20PercentBounds struct {
 
 type cpuCohort struct {
 	cpuCohortIdentity
+	ObservedVerdictRatios verdictRatioBounds    `json:"observed_verdict_ratios"`
+	RatioEvaluation       *ratioEvaluation      `json:"ratio_evaluation,omitempty"`
 	ObservedVerdictGuard  observedVerdictGuard  `json:"observed_verdict_guard"`
 	GuardEvaluation       *guardEvaluation      `json:"guard_evaluation,omitempty"`
 	CompletedTimeAccuracy completedTimeAccuracy `json:"completed_native_time_accuracy"`
@@ -92,6 +94,7 @@ type cpuComparisons struct {
 
 type counts struct {
 	guard                *verdictGuard
+	trainingCohorts      map[string]*cpuCohort
 	CPUComparison        cpuComparisons `json:"cpu_comparison"`
 	Testcases            int            `json:"testcases"`
 	PrimaryAC            int            `json:"primary_ac"`
@@ -168,12 +171,25 @@ func (c *counts) add(primary model.RunResponse, stdinSource string) error {
 		if c.guard != nil {
 			row.GuardEvaluation = &guardEvaluation{verdictGuard: *c.guard}
 		}
+		if c.trainingCohorts != nil {
+			row.RatioEvaluation = &ratioEvaluation{}
+			if training := c.trainingCohorts[key]; training != nil {
+				row.RatioEvaluation.Training = training.ObservedVerdictRatios
+			}
+		}
 		c.CPUComparison.Cohorts[key] = row
 	}
 	execution := inner.WorkMeasurementExecution
 	estimate := uint64(execution.TimeEstimate.Nanoseconds)
 	if primary.CPUTimeSampling == nil {
-		row.addGuardPair(estimate, uint64(execution.NominalLimits.TimeMs), primary.Status == model.RunStatusAccepted, inner.Status == model.RunStatusAccepted)
+		limit := uint64(execution.NominalLimits.TimeMs)
+		nativeAC := primary.Status == model.RunStatusAccepted
+		row.addGuardPair(estimate, limit, nativeAC, inner.Status == model.RunStatusAccepted)
+		ratio := deadlineRatio{LimitMs: limit, EstimateNs: estimate}
+		row.ObservedVerdictRatios.observe(ratio, nativeAC)
+		if row.RatioEvaluation != nil {
+			row.RatioEvaluation.add(ratio, nativeAC)
+		}
 	}
 	if primary.Status == model.RunStatusAccepted {
 		row.CompletedTimeAccuracy.add(primary.CPUTimeNs, estimate)
@@ -511,7 +527,7 @@ func problemID(raw json.RawMessage) (string, error) {
 	return "", errors.New("expected a nonempty string or unsigned integer problem_id")
 }
 
-func summarize(in io.Reader, out io.Writer, guard *verdictGuard) error {
+func collectProblems(in io.Reader, guard *verdictGuard, training map[string]*counts) (map[string]*counts, error) {
 	problems := make(map[string]*counts)
 	scanner := bufio.NewScanner(in)
 	scanner.Buffer(make([]byte, 64<<10), 64<<20)
@@ -523,23 +539,29 @@ func summarize(in io.Reader, out io.Writer, guard *verdictGuard) error {
 		}
 		if err := json.Unmarshal(scanner.Bytes(), &item); err != nil {
 			// Input and decoder errors can contain participant-controlled text.
-			return fmt.Errorf("line %d: invalid testcase JSON or response fields", line)
+			return nil, fmt.Errorf("line %d: invalid testcase JSON or response fields", line)
 		}
 		id, err := problemID(item.ProblemID)
 		if err != nil {
-			return fmt.Errorf("line %d: %w", line, err)
+			return nil, fmt.Errorf("line %d: %w", line, err)
 		}
 		row := problems[id]
 		if row == nil {
 			row = &counts{guard: guard, RawStopsBySource: make(map[string]int)}
+			if training != nil {
+				row.trainingCohorts = map[string]*cpuCohort{}
+				if fitted := training[id]; fitted != nil && fitted.CPUComparison.Cohorts != nil {
+					row.trainingCohorts = fitted.CPUComparison.Cohorts
+				}
+			}
 			problems[id] = row
 		}
 		if err := row.add(item.Response, item.StdinSource); err != nil {
-			return fmt.Errorf("line %d: %w", line, err)
+			return nil, fmt.Errorf("line %d: %w", line, err)
 		}
 	}
 	if err := scanner.Err(); err != nil {
-		return err
+		return nil, err
 	}
 	for _, problem := range problems {
 		for _, cohort := range problem.CPUComparison.Cohorts {
@@ -552,12 +574,29 @@ func summarize(in io.Reader, out io.Writer, guard *verdictGuard) error {
 			}
 		}
 	}
+	return problems, nil
+}
+
+func summarize(in io.Reader, out io.Writer, guard *verdictGuard, calibration io.Reader) error {
+	var training map[string]*counts
+	var err error
+	if calibration != nil {
+		training, err = collectProblems(calibration, nil, nil)
+		if err != nil {
+			return fmt.Errorf("calibration: %w", err)
+		}
+	}
+	problems, err := collectProblems(in, guard, training)
+	if err != nil {
+		return err
+	}
 	return json.NewEncoder(out).Encode(struct {
 		Problems map[string]*counts `json:"problems"`
 	}{problems})
 }
 
 func main() {
+	calibrationPath := flag.String("calibrate-verdicts", "", "evaluate deadline/estimate ratios learned from a separate calibration JSONL file")
 	var guard *verdictGuard
 	flag.Func("guard-ns", "evaluate fixed LOWER,UPPER guard widths in nanoseconds", func(value string) error {
 		var err error
@@ -565,7 +604,7 @@ func main() {
 		return err
 	})
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: durante-shadow-summary [-guard-ns LOWER,UPPER] [testcases.jsonl]\nReads one {problem_id,response} object per line from the file or stdin.")
+		fmt.Fprintln(os.Stderr, "usage: durante-shadow-summary [-guard-ns LOWER,UPPER] [-calibrate-verdicts FILE] [testcases.jsonl]\nReads one {problem_id,response} object per line from the file or stdin.")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
@@ -583,7 +622,17 @@ func main() {
 		defer file.Close()
 		input = file
 	}
-	if err := summarize(input, os.Stdout, guard); err != nil {
+	var calibration io.Reader
+	if *calibrationPath != "" {
+		file, err := os.Open(*calibrationPath)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		defer file.Close()
+		calibration = file
+	}
+	if err := summarize(input, os.Stdout, guard, calibration); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

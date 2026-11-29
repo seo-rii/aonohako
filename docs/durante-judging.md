@@ -758,6 +758,26 @@ This comparison used the raw public v13 estimate for each actual request.
 [Coin intervals](durante/gce-v13-coin-interval/) ·
 [Closer limits](durante/gce-v13-coin-midpoints/)
 
+For limits that vary in scale, use
+`durante-shadow-summary -calibrate-verdicts primary.jsonl repeat.jsonl`.
+The first file supplies separate evidence for each problem and verified CPU
+cohort. Every eligible native AC gives an upper bound on a scalar multiplying
+the virtual time estimate. A native CPU TLE gives a strict lower bound, even
+when completion time is censored. The summary records the smallest AC and
+largest TLE deadline-to-estimate ratios in `observed_verdict_ratios`. Each
+endpoint retains a witness pair of whole deadline milliseconds and estimate
+nanoseconds. Equal ratios retain the pair with the smaller deadline.
+
+The optional `ratio_evaluation` copies the two training endpoints and counts
+predictions on the second file. It issues AC for ratios at least as large as
+the AC endpoint and strictly above the timeout endpoint. It issues TLE for
+ratios at most as large as the timeout endpoint and strictly below the AC
+endpoint. It defers ratios in the gap or overlap, including any ratio shared
+by both endpoints. A missing problem, mismatched model, or calibration with
+only one native outcome defers every eligible evaluation pair. Sampled and
+unverified rows contribute to neither step. Fit and evaluate on separate
+guests or submissions to measure transfer. These decisions are offline.
+
 Each cohort also reports `completed_native_time_accuracy`. Its three counts
 show whether the shadow estimate was more than 20% below the native CPU time,
 within ±20% (inclusive), or more than 20% above it. The comparison uses the
