@@ -1,0 +1,131 @@
+{
+  "protocol": {
+    "problem_id": "minimum-coins-live",
+    "training": "Retain the minimum from the 33 registered ample historical native/shadow pairs, and include the 48 native/work pairs at 3000 ms in the two original live coin archives. Group the 48 newer pairs by literal input and executable. Multiply the minimum of all 81 prices by the smallest within-group min/max price ratio across the two boots' six observations. Round down once to a millionth of a native nanosecond per work unit before binding the live model. Use no bounded request or targeted-run observation to choose the coefficient. Preserve the completed-output upper price and all original public limits.",
+    "purpose": "Test removal of the original near-17 ms direct false timeout and measure any loss in direct-judgment coverage and CPU. The target is a known failure. The new guest data is withheld from price selection.",
+    "solvers": [
+      "coin-first",
+      "amount-first",
+      "accumulator",
+      "frontier"
+    ],
+    "target": "2750059",
+    "target_solver": "accumulator",
+    "target_ms": [
+      16,
+      17,
+      18
+    ],
+    "target_repeats": 7,
+    "grid_repeats": 3,
+    "nominal_wall_ms": 60000,
+    "nominal_memory_mb": 768,
+    "output_bytes": 8388608,
+    "raw_limits": {
+      "cpu_time_ms": 120000,
+      "wall_time_ms": 170000,
+      "memory_mb": 1024
+    },
+    "schedule": "On two new independent pinned Milan guests, test all original 32 bounded solver/input/deadline cells three times and the three additional target deadlines seven times. In each trial rotate the order of one historical live clock, one new live clock and one independent native control. For each ambiguous completion, launch its own native fallback. Reverse the cell order on the repeat guest.",
+    "qualification": "On each guest all seven candidate 17 ms calls must avoid any direct false timeout and any direct judgment on a mixed-native cell. Count recovery via native fallback separately from a direct acceptance. Across the complete grid require zero wrong candidate direct calls, no direct judgments on mixed-native cells, and at least one correct direct AC and in-flight TLE. Report every native-confirmation disagreement, total CPU, retained direct coverage, and the original arm outcome using the same trials."
+  },
+  "inputs": {
+    "1350041": {
+      "stdin": "1350041 6\n1 7 18 29 43 97\n",
+      "expected_stdout": "13922\n",
+      "limits_ms": [
+        5,
+        12,
+        18,
+        36
+      ],
+      "grid_ms": [
+        5,
+        12,
+        18,
+        36
+      ]
+    },
+    "2750059": {
+      "stdin": "2750059 6\n1 17 59 120 829 4093\n",
+      "expected_stdout": "684\n",
+      "limits_ms": [
+        9,
+        16,
+        17,
+        18,
+        24,
+        36,
+        72
+      ],
+      "grid_ms": [
+        9,
+        24,
+        36,
+        72
+      ]
+    }
+  },
+  "runtime": {
+    "binding": "work-clock-v1:sha256:45bbdab9d7b82b05a27bc55cae38ab7811e6699542f792634f374e2036aecb69",
+    "engine": "dynamorio-11.3-durante-v13-vm32m",
+    "files": {
+      "UPSTREAM.json": "2254e2db54f71ca6e31492b1effb497c944383f0dee717db3c2a6f320477b55b",
+      "dynamorio/.durante-runtime.json": "da8ed212cbc485d30886397d4710f29c6f639eef2e5592f8b297a7b61c19a025",
+      "dynamorio/bin64/drrun": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b",
+      "dynamorio/lib64/release/libdynamorio.so": "621b4ac63d0b2641574e42dba1cbd0bf71f4ec102d22fe1a2cc5305405ff6b0f",
+      "lib/libdurante.so": "a7098cd6b5fa0da85ca1ef5659a1a0af61191e3aefcad8b09b18ab6ad8933c99",
+      "reference": "08b53f97be394693c2444ce6f9c9ded17e1291747e67ac7f9540e4d475f1310a",
+      "server": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c"
+    },
+    "image": "sha256:5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "upstream": "6b4d74f248235f8f616aa5b8e151ca0db5a029de"
+  },
+  "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+  "binaries": {
+    "coin-first": "975978ea3b5530fd01b5daf3de232274aac5a50e1c7a620a7cde0a934926dcf0",
+    "amount-first": "066a8e9ddbf033919dd676cfd983d8b249d82aa39fe8881f92ce10cf1e13fb8d",
+    "accumulator": "9e108b0d141214314af8425125d2f238625aef08d756bf7321478100395979de",
+    "frontier": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede"
+  },
+  "minimum": "16073000/253082391",
+  "variation_factor": "7989/9775",
+  "calibration_archives": {
+    "primary": "f242d9b9359de4b85a04a3759c43a8192d8f607e5d2a4236e144b1d5f89a21f6",
+    "repeat": "2fd869ce680430ebc407ccfd3599f6c1eb9a9d63fc620e499a1ac384501254e3"
+  },
+  "upper": "37370000/211922521",
+  "historical_lower": "12642000/182493679",
+  "lower": "10381/200000",
+  "policy": {
+    "method": "weighted-work-nanoseconds-v1",
+    "model_id": "coin-variation-lower",
+    "model_version": 1,
+    "reference_id": "coin-ample-variation",
+    "runtime_id": "CPP20@sha256:5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "family": "cpp",
+    "engine_profile": "dynamorio-11.3-durante-v13-vm32m",
+    "dispatch_profile": "default",
+    "cpuid_profile": "x86-64-v2",
+    "instruction_ns_numerator": 10381,
+    "rep_byte_ns_numerator": 10381,
+    "ns_denominator": 200000
+  },
+  "binding": "work-clock-v1:sha256:9de2223fb7ce48658ab8c7eafcf6f951a4fa691b7dfbc50bf8f6f043df15082c",
+  "upper_policy": {
+    "method": "weighted-work-nanoseconds-v1",
+    "model_id": "coin-live-lower",
+    "model_version": 1,
+    "reference_id": "coin-reuse-ample-primary",
+    "runtime_id": "CPP20@sha256:5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "family": "cpp",
+    "engine_profile": "dynamorio-11.3-durante-v13-vm32m",
+    "dispatch_profile": "default",
+    "cpuid_profile": "x86-64-v2",
+    "instruction_ns_numerator": 12642000,
+    "rep_byte_ns_numerator": 12642000,
+    "ns_denominator": 182493679
+  },
+  "upper_binding": "work-clock-v1:sha256:752ac4eacc487a5d1a0c8b18d58c8564fd92e3fe31bc9f48f46dae60ce983c2b",
+  "runtime_options_id": "runtime-options-v1:sha256:862b2a16bdcf34da22e94e26d3e5473bfc9ef103b7d8f72ece0c5fc4cc70436d"
+}
