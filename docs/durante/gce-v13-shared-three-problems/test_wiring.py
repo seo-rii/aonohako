@@ -1,8 +1,13 @@
+import contextlib
+import io
 import json
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 import unittest
 
 from prepare_three import HERE, derive, environment, load, sha
-from replay_shared import verify_scope
+from replay_shared import main, verify_scope
 from three_panel import ordinary
 
 
@@ -35,6 +40,17 @@ class RegisteredWiring(unittest.TestCase):
             registry = json.loads(settings["AONOHAKO_DURANTE_JUDGE_CASES"])
             self.assertEqual(len(registry["cases"]), 7)
             self.assertEqual(len({case["model_binding"] for case in registry["cases"]}), 1)
+
+    def test_both_roles_withhold_bytes_when_the_joint_gate_fails(self):
+        failed = {"passes": False}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            (path / "results.json").write_text(json.dumps(failed))
+            for role in ("controller", "worker"):
+                with patch("sys.argv", ["replay_three.py", "--" + role + "-env"]), contextlib.redirect_stdout(io.StringIO()) as output:
+                    with self.assertRaisesRegex(ValueError, "preregistered gate"):
+                        main(path, lambda payload: (failed, {role: b"must not be emitted"}))
+                self.assertEqual(output.getvalue(), "")
 
     def test_routing_controls_modify_only_identity_or_limit(self):
         artifact = dict(name="Main", mode="exec", data_b64="Zg==")
