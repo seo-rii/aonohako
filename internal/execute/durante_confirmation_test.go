@@ -330,3 +330,77 @@ func TestRemoteCompletedCPUConfirmation(t *testing.T) {
 		t.Fatalf("calls %d, status %s reason %s confirmation %+v", calls, got.Status, got.Reason, got.WorkMeasurementConfirmation)
 	}
 }
+
+func TestQualifiedNonzeroExitCPUConfirmation(t *testing.T) {
+	for _, tc := range []struct {
+		name             string
+		flagged, over    bool
+		source           string
+		exit             int
+		invalid, confirm bool
+	}{
+		{"direct at exact limit", true, false, "exit_code", 1, false, false},
+		{"over limit", true, true, "exit_code", 7, false, true},
+		{"flag disabled", false, true, "exit_code", 1, false, false},
+		{"signal remains separate", true, true, "signal", -1, false, false},
+		{"invalid zero exit", true, true, "exit_code", 0, true, false},
+		{"missing scheduled CPU", true, true, "exit_code", 1, true, false},
+		{"mismatched limits", true, true, "exit_code", 1, true, false},
+		{"wrong model", true, true, "exit_code", 1, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req, cfg := completedCPUFixture(t, tc.flagged)
+			if err := ApplyJudgeWorkLimits(req, cfg.Execution); err != nil {
+				t.Fatal(err)
+			}
+			policy := cfg.Execution.WorkMeasurement
+			clock := effectiveWorkClock(req, policy, cfg.Execution.RuntimeTuning)
+			measured := judgeResponse(req, policy, model.RunStatusRE, 1234, tc.source)
+			measured.MemoryKB = 1024
+			measured.ExitCode = &tc.exit
+			measured.WorkMeasurementExecution.Clock = clock.Receipt(nil)
+			measured = finishWorkMeasurementJudge(req, measured, policy)
+			measured.CPUTimeNs = clock.Budget
+			if tc.over {
+				measured.CPUTimeNs++
+			}
+			switch tc.name {
+			case "missing scheduled CPU":
+				measured.CPUTimeNs = 0
+			case "mismatched limits":
+				measured.WorkMeasurementExecution.NominalLimits.TimeMs++
+			case "wrong model":
+				measured.WorkMeasurementExecution.Clock.ModelBinding = "other"
+			}
+			calls := 0
+			var output []string
+			final := runWithNativeClockConfirmation(context.Background(), req, Hooks{OnLog: func(_, s string) { output = append(output, s) }}, func(_ context.Context, request *model.RunRequest, h Hooks) model.RunResponse {
+				calls++
+				if calls == 1 {
+					h.OnLog("stdout", "measured")
+					return measured
+				}
+				if request != req.NativeOnClockTimeout || !request.SkipAutoJudge {
+					t.Fatal("wrong retry")
+				}
+				h.OnLog("stdout", "native")
+				return model.RunResponse{Status: model.RunStatusTLE, VerdictSource: "cpu_time"}
+			})
+			c := final.WorkMeasurementConfirmation
+			switch {
+			case tc.invalid:
+				if calls != 1 || c != nil || len(output) != 0 || final.Status != model.RunStatusInitFail {
+					t.Fatalf("invalid exit receipt %+v, output %v", final, output)
+				}
+			case tc.confirm:
+				if calls != 2 || final.Status != model.RunStatusTLE || !reflect.DeepEqual(output, []string{"native"}) || c == nil || c.Version != 3 || c.MeasuredExitCode != tc.exit || c.Reason != "nonzero_exit_cpu_exceeds_nominal" || c.MeasuredVerdict != model.RunStatusRE || c.TerminationSource != "exit_code" || c.NominalTimeNs != clock.Budget || c.RawCPUTimeNs == nil || *c.RawCPUTimeNs <= c.NominalTimeNs {
+					t.Fatalf("did not confirm exit: %+v, receipt %+v", final, c)
+				}
+			default:
+				if calls != 1 || c != nil || !reflect.DeepEqual(output, []string{"measured"}) || final.Status != model.RunStatusRE {
+					t.Fatalf("changed original RE: %+v", final)
+				}
+			}
+		})
+	}
+}

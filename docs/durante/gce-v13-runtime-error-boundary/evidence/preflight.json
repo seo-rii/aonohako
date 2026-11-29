@@ -1,0 +1,32 @@
+{
+  "primary": {
+    "registration": "aa859ebead188cedcca3617ed410b1bbabe77eb2",
+    "instance_id": "7948431472193551731",
+    "disk_id": "4318964488215838067",
+    "guest_exit": 1,
+    "job_exit": 1,
+    "completed_requests": 0,
+    "diagnostic": "judge cases with confirm_completed_cpu require AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT",
+    "cleanup": {
+      "name": "aono-re-cpu-primary-b0a86b686c21",
+      "instances": 404,
+      "disks": 404,
+      "key_absent": true
+    }
+  },
+  "repeat": {
+    "registration": "aa859ebead188cedcca3617ed410b1bbabe77eb2",
+    "instance_id": "6959875612930588020",
+    "disk_id": "727700594090950004",
+    "guest_exit": 1,
+    "job_exit": 1,
+    "completed_requests": 0,
+    "diagnostic": "judge cases with confirm_completed_cpu require AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT",
+    "cleanup": {
+      "name": "aono-re-cpu-repeat-d8506464cbe8",
+      "instances": 404,
+      "disks": 404,
+      "key_absent": true
+    }
+  }
+}
