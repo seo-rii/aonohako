@@ -3,13 +3,15 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
-import subprocess
 import tarfile
 
 from pilot_panel import schedule
-from prepare_pilot import HERE, REPO, read_archive, sha
+from prepare_pilot import HERE, read_archive, sha
 from replay_pilot import AC, TLE, WA, cell_key, read, receipt_route, require
 from smoke_prepare import exported, select
+
+FREEZE = "cbe08ce0099464f8196353e25ecf888fa70ee145"
+REG = "ff6b19e47bd4415694efa5da8db312b0731f371fd34e0e679f6a19507010d6ac"
 
 
 def expected(result, cell):
@@ -48,11 +50,10 @@ def replay(payload=None):
     history = read(evidence / "infrastructure.json")
     require(all(host[k] and all(h[k] != host[k] for h in history.values()) for k in
                 ("boot_sha256", "instance_id", "boot_disk_id")), "guest reused")
-    registered = subprocess.check_output(["git", "show", host["registration_commit"] + ":" +
-                                          (folder / "registration.json").relative_to(REPO).as_posix()], cwd=REPO)
     archive = evidence / "export-smoke.tar.gz"
     platform, cleanup = host["platform"], host["cleanup"]
-    require(registered == (folder / "registration.json").read_bytes() and host["exit"] == 0 and
+    require(host["registration_commit"] == FREEZE and sha((folder / "registration.json").read_bytes()) == REG
+            and host["exit"] == 0 and
             host["archive_sha256"] == reg["archive_sha256"] and host["base_archive_sha256"] == reg["base_archive_sha256"] and
             host["raw_sha256"] == sha(archive.read_bytes()) and cleanup["instance_http"] == cleanup["boot_disk_http"] == 404
             and cleanup["key_removed"] and platform["cpu_platform"] == "AMD Milan" and platform["machine_type"] == "n2d-standard-4"

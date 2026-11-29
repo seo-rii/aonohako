@@ -25,13 +25,21 @@ def encode(value):
     return (json.dumps(value, indent=2) + "\n").encode()
 
 
-def prior(commit, study, name):
-    return subprocess.check_output(["git", "show", f"{commit}:docs/durante/{study}/{name}"], cwd=REPO)
-
-
 def registered_parent(source, study):
     names = ("registration.json", "plan.json")
-    registration, plan = [prior(source["commit"], study, name) for name in names]
+    folder = HERE.parent / study
+    if all((folder / name).is_file() for name in names):
+        registration, plan = [(folder / name).read_bytes() for name in names]
+        if sha(registration) == source["registration_sha256"]:
+            registered = json.loads(registration)
+            if sha(plan) == registered["payload"]["plan.json"]:
+                return registered, json.loads(plan)
+    # A later checkout may include a new version of a historical study.
+    # A source archive can replay whenever it includes the pinned bytes.
+    if not (REPO / ".git").exists():
+        raise ValueError(f"source archive lacks the pinned {study} registration or plan")
+    registration, plan = [subprocess.check_output(
+        ["git", "show", f"{source['commit']}:docs/durante/{study}/{name}"], cwd=REPO) for name in names]
     if sha(registration) != source["registration_sha256"]:
         raise ValueError(f"different {study} registration")
     registration = json.loads(registration)

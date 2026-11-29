@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 
 from replay_pilot import AC, AUTO, CONFIRM, PHASES, REGISTRY, TLE, WA, export_environment, first_attempt, qualify, registered
 
@@ -8,6 +9,11 @@ class GraphPilot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.plan, _ = registered(None)
+
+    def test_release_sources_require_no_git_history(self):
+        with patch("subprocess.check_output", side_effect=AssertionError("unexpected Git lookup")):
+            plan, _ = registered(None)
+        self.assertEqual(plan, self.plan)
 
     def setUp(self):
         self.pairs = {}
