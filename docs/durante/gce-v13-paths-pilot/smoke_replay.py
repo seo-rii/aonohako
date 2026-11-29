@@ -29,13 +29,14 @@ def expected(result, cell):
     return ("confirmed" if observed["routes"].get("confirmed") else "direct"), set(observed["native_controls"])
 
 
-def replay(payload=None):
-    folder = HERE / "smoke"
+def replay(payload=None, *, study=HERE, select_cells=select, expected_outcome=expected,
+           exporter=HERE / "replay_pilot.py", frozen_commit=FREEZE, registration_sha256=REG):
+    folder = study / "smoke"
     reg, plan = (read(folder / name) for name in ("registration.json", "plan.json"))
-    parent, original = read(HERE / "registration.json"), read(HERE / "plan.json")
-    previous = read(HERE / "results.json")
-    exports = {role: sha(exported(role)) for role in ("controller", "worker")}
-    cells = select(original, previous)
+    parent, original = read(study / "registration.json"), read(study / "plan.json")
+    previous = read(study / "results.json")
+    exports = {role: sha(exported(role, exporter)) for role in ("controller", "worker")}
+    cells = select_cells(original, previous)
     protocol = dict(original["protocol"], arms=["candidate"], cells=cells, repetitions=2)
     require(plan == dict(original, protocol=protocol, exports=exports) and
             all(reg["payload"][role + "-env.json"] == digest for role, digest in exports.items()) and
@@ -45,14 +46,14 @@ def replay(payload=None):
             "different plan, exported settings, submissions or ordinary request bytes")
     if payload:
         read_archive(payload, reg)
-    evidence = HERE / "evidence"
+    evidence = study / "evidence"
     host = read(evidence / "export-smoke.json")
     history = read(evidence / "infrastructure.json")
     require(all(host[k] and all(h[k] != host[k] for h in history.values()) for k in
                 ("boot_sha256", "instance_id", "boot_disk_id")), "guest reused")
     archive = evidence / "export-smoke.tar.gz"
     platform, cleanup = host["platform"], host["cleanup"]
-    require(host["registration_commit"] == FREEZE and sha((folder / "registration.json").read_bytes()) == REG
+    require(host["registration_commit"] == frozen_commit and sha((folder / "registration.json").read_bytes()) == registration_sha256
             and host["exit"] == 0 and
             host["archive_sha256"] == reg["archive_sha256"] and host["base_archive_sha256"] == reg["base_archive_sha256"] and
             host["raw_sha256"] == sha(archive.read_bytes()) and cleanup["instance_http"] == cleanup["boot_disk_http"] == 404
@@ -73,7 +74,7 @@ def replay(payload=None):
         require(i == idx == row["index"] and row["rep"] == rep and row["cell"] == cell and row["arm"] == arm and
                 row["request_sha256"] == reg["request_sha256"][cell_key(cell)], "different request or execution order")
         outcome = receipt_route(plan, cell, arm, row["result"], row["stdout"], events)
-        route, statuses = expected(previous, cell)
+        route, statuses = expected_outcome(previous, cell)
         matches = outcome["route"] == route and outcome["verdict"] in statuses
         outcomes.append(dict(rep=rep, cell=cell, expected_route=route, expected_statuses=sorted(statuses), **outcome,
                              matches=matches))
