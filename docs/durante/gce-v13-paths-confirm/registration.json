@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "10b77ed1b69c976cda761280d834877d7df1bd3e8ce66009d363f9c229c906a4",
+  "payload": {
+    "panel.py": "fef8567a8fca253b6dc7d850c3d86157c7c480cb7dc8d07b4a53b3bed108fe74",
+    "coin_panel.py": "b3e44fdec59f14bb98185ab2cbb8a733e1db76cb9cecaaf51ccca997d0c33b0f",
+    "bin/block2048": "222bce6027054a9da318d140cdb4cb26f800723bd64655a7f3108169a363d78e",
+    "bin/ordered_set": "62571551e82f88b9e84d721634e0ff9740303b20018046356daa841b047b8f51",
+    "bin/radix": "77abcac0b86c68c079314bf7c952402eb7dc7cfd2d74a2040630c12a68797393",
+    "bin/block8": "5f0c09a7480bef14d8d157e2617b8cb2bb7d8b640aed781fcdd100fa18106f9c",
+    "guest.py": "c13fe7d86e3a2022b5d3118ca317f86affba8a5d45ce8add689e78939ec796bc",
+    "confirm_panel.py": "cdee56b207327fce91c3ea85b27add6ba55a8902da48ec2c55162811ae5bca05",
+    "controller": "50599fbfd2dfaa4882a6afd1cb2dd32fcf5448557611c06bc7a87420e080eff5",
+    "plan.json": "e783e695d5c2d659eefd47700129da99c4fe11f06b6b7c9c167f0fee08f68d52"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "expected_rows": {
+    ".": 36
+  }
+}

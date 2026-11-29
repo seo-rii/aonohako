@@ -1,0 +1,20 @@
+{
+  "problem_id": "shortest-paths-confirm",
+  "controller_commit": "5f97d78c5615f5c96930135d7b5ca43eea87b031",
+  "controller_sha256": "50599fbfd2dfaa4882a6afd1cb2dd32fcf5448557611c06bc7a87420e080eff5",
+  "margin_registration_commit": "5b0b98b8f8684e766dd0be028accbd723260f476",
+  "margin_registration_sha256": "50f100c14b0f74204df15164f7db344e1aff0f51939e8bedd12e8885eaa4812d",
+  "selection_primary_sha256": "d7c6164e01dde359bf5670af958107dc6177e6a953dffa7e5607020bd5fadd5a",
+  "cells": [
+    ["18017","block2048",25], ["28517","ordered_set",39],
+    ["24223","radix",61], ["24223","block8",13]
+  ],
+  "arms": ["native","old","corrected"],
+  "repetitions": 3,
+  "nominal_wall_ms": 60000,
+  "nominal_memory_mb": 768,
+  "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms":120000,"wall_time_ms":170000,"memory_mb":1024},
+  "selection": "All four problem cells are retrospective. The first two are the recurrent cutoff errors from gce-v13-paths-cutoffs. The margin panel's primary boot supported the last two stable comparison verdicts on the 24223-vertex graph. Only the live ordinary-controller executions here are new.",
+  "comparison": "Send one ordinary public /execute request per arm, trial and boot. The baseline uses the same controller with automatic judging off. With automatic judging on and native timeout confirmation, run the previous graph upper price and the corrected graph upper price. Use the same request body across all three arms. Compare both returned public verdicts to their independent paired native control, report per-boot mixed controls, actual native versus Durante verdict sources, target process attempts, exact stdout and wrong direct AC/TLE. Do not treat total attempts as target CPU cost. Do not register any production case."
+}
