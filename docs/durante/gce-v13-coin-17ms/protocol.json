@@ -1,0 +1,9 @@
+{
+  "problem_id": "minimum-coins-live",
+  "parent_freeze": "1f2a6b9bc5869f071f38532323ea28f357eebb11",
+  "selection": "The repeat boot of the immediately preceding live coin panel had all three 3000 ms native completions for its large accumulator below 17 ms, while its completed work at the frozen lower price exceeded 17 ms. That panel contained no actual 17 ms request. Retain that exact ELF, stdin, expected stdout, runtime, two prices and nominal resource contract. No fitting or learning from the new guests.",
+  "target": "2750059", "solvers": ["accumulator"], "limits_ms": [16,17,18,3000], "repetitions": 7,
+  "nominal_wall_ms": 60000, "nominal_memory_mb": 768, "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms": 120000, "wall_time_ms": 170000, "memory_mb": 1024},
+  "qualification": "Run seven trials per deadline on each of two independent Milan boots, reverse cell order on repeat and alternate native/clock request order. Use exactly the common real lower-clock/upper-price caller and send a separate fresh ordinary request for each deferral. Track agreeing and disagreeing pairs per deadline, source of TLE, native CPU spread and independent generous native baselines. Confirm a unanimous false-timeout witness for a boot/limit only if all seven independent native controls accept while all seven measured runs issue a direct in-flight timeout. Separately report mixed native cells and individual mismatches. Both boots must qualify independently to claim an across-boot unanimous witness. Retain all observations."
+}
