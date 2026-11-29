@@ -1,0 +1,12 @@
+{
+  "problem_id": "minimum-coins-live",
+  "training": "Use the primary HTTP archive of gce-v13-coin-reuse. Keep the 15 initial coin-first and 18 ample alternatives, all complete and output-checked. Freeze the minimum and maximum native CPU nanoseconds per instruction plus requested REP byte. Derive nominal CPU per unit target from the median of all 15 initial coin-first samples. Freeze before either new guest starts.",
+  "inputs": [[1350041, [1, 7, 18, 29, 43, 97]], [2750059, [1, 17, 59, 120, 829, 4093]]],
+  "solvers": ["coin-first", "amount-first", "accumulator", "frontier"],
+  "factors": ["1/2", "4/3", "2", "4"],
+  "ample_ms": 3000, "repetitions": 3,
+  "nominal_wall_ms": 60000, "nominal_memory_mb": 768, "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms": 120000, "wall_time_ms": 170000, "memory_mb": 1024},
+  "qualification": "For each guest independently require zero incorrect direct decisions, no direct issuance on mixed-native cells, stable triplicate routes, and at least one directly issued AC and one TLE on the 32 bounded input/solver/limit cells. Report outcomes of real conditional native reruns, in-flight versus reconciliation TLE, CPU sums and proportions. The ample 3000 ms trials are separate and excluded from qualification and bounded costs.",
+  "transfer": "For the same 32 bounded cells, retrospectively simulate both the broad edit prices and the coin prices using each solver/input/repetition's separate ample-work count. Compare to the recorded bounded native verdicts. Distinguish these simulated complete-counter cutoffs from the actual clock stops, and report discrepancies. The historical DP binaries are reused on previously unseen non-geometric denominations and two new target sizes. The frontier BFS is held out of all calibration. No production admission."
+}
