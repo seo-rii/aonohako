@@ -1,12 +1,15 @@
 """Verify the real work-clock and native HTTP receipts of a registered CPU1 guest."""
+from collections import Counter, defaultdict
+from fractions import Fraction
 import json
 from pathlib import Path
 import re
 import runpy
+from statistics import median
 import sys
 import tarfile
 
-from panel import request, schedule, sha
+from panel import AC, TLE, request, schedule, sha
 
 HERE = Path(__file__).resolve().parent
 TRANSFER = HERE.parent / "gce-v13-judge-transfer"
@@ -37,7 +40,7 @@ def trace_pid(lines, measured):
     return targets[0][1]
 
 
-def verified_trials(phase, item, plan, reg, artifacts, *, evidence, registration_commit, route, statuses):
+def verified_trials(phase, item, plan, reg, artifacts, *, evidence, registration_commit, route, statuses, request_builder=request):
     platform = item["platform"]
     cleanup = item["cleanup"]
     archive = evidence/(phase+".tar.gz")
@@ -71,7 +74,7 @@ def verified_trials(phase, item, plan, reg, artifacts, *, evidence, registration
             require(idx == index and arm == kind, "misattributed trace")
             processes.append(trace_pid(lines,kind == "clock"))
             if artifacts:
-                wire = json.dumps(request(plan,cell,artifacts[solver],kind)).encode()
+                wire = json.dumps(request_builder(plan,cell,artifacts[solver],kind)).encode()
                 require(sha(wire) == record["request_sha256"], "request differs from registered payload")
             require(re.fullmatch("[0-9a-f]{64}",record["request_sha256"]) is not None, "request identity missing")
             oracle=sha(plan["inputs"][size]["expected_stdout"].encode())
@@ -89,3 +92,58 @@ def verified_trials(phase, item, plan, reg, artifacts, *, evidence, registration
     steal = int(host["after"].split()[8])-int(host["before"].split()[8])
     require(steal >= 0, "negative CPU steal ticks")
     return rows, steal
+
+
+def summarize(trials):
+    routes, clock_outcomes, meter_outcomes, hybrid_outcomes, causes, cells = [Counter() for _ in range(6)]
+    by_cell = defaultdict(list)
+    costs = []
+    total_hybrid = total_control = 0
+    for row in trials:
+        rep,size,solver,limit = row["cell"]
+        group = row["requests"]
+        control = group["native"]["receipt"]
+        clock = group["clock"]["receipt"]
+        choice = row["route"]
+        fallback = group.get("fallback")
+        hybrid = fallback["receipt"] if fallback else clock
+        def outcome(actual):
+            status = actual["status"]
+            return ("correct_" if status == control["status"] else "false_") + ("ac" if status == AC else "tle")
+        routes[choice] += 1
+        clock_outcomes[outcome(clock)] += 1
+        hybrid_outcomes[outcome(hybrid)] += 1
+        if not fallback:
+            meter_outcomes[outcome(clock)] += 1
+        causes[clock["work_measurement_execution"]["termination_source"]] += 1
+        used_cpu = clock["cpu_time_ns"] + (fallback["receipt"]["cpu_time_ns"] if fallback else 0)
+        costs.append(Fraction(used_cpu,control["cpu_time_ns"]))
+        total_control += control["cpu_time_ns"]
+        total_hybrid += used_cpu
+        by_cell[size,solver,limit].append((control["status"], choice, hybrid["status"], rep))
+    details = []
+    for (size,solver,limit), group in by_cell.items():
+        require(sorted(row[3] for row in group) == [0,1,2], "incomplete triplicate")
+        native, choices, hybrid, _ = map(set,zip(*group))
+        if len(choices) != 1:
+            cells["mixed_route"] += 1
+        if len(native) != 1:
+            cells["mixed_native"] += 1
+        if len(hybrid) != 1:
+            cells["mixed_hybrid"] += 1
+        if len(native) != 1 and choices != {"fallback"}:
+            cells["issued_on_mixed_native"] += 1
+        if choices == {"fallback"}:
+            cells["all_fallback"] += 1
+        if len(native) == 1 and choices in ({"accepted"}, {"timed_out"}):
+            status = AC if choices == {"accepted"} else TLE
+            cells[("correct_" if native == {status} else "false_")+("ac" if status == AC else "tle")] += 1
+        details.append(dict(size=size, solver=solver, limit_ms=limit, samples=sorted(group,key=lambda r:r[3])))
+    qualifies = (cells["correct_ac"] > 0 and cells["correct_tle"] > 0 and
+                 not any(cells[k] for k in ("mixed_route","issued_on_mixed_native")) and
+                 not any(meter_outcomes[k] for k in ("false_ac","false_tle")))
+    return dict(trials=len(trials), http_requests=2*len(trials)+routes["fallback"], routes=routes,
+                clock_outcomes=clock_outcomes, meter_outcomes=meter_outcomes, hybrid_outcomes=hybrid_outcomes,
+                clock_terminations=causes, cells=cells, meter_criterion=qualifies,
+                median_hybrid_over_native_cpu=str(median(costs)), total_hybrid_over_native_cpu=str(Fraction(total_hybrid,total_control)),
+                total_hybrid_cpu_ns=total_hybrid, total_control_cpu_ns=total_control, groups=details)
