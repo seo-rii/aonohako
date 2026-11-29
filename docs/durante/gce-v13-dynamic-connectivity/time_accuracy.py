@@ -28,8 +28,13 @@ def estimate_ns(plan, arm, response):
              + (counts["movs_bytes"] + counts["stos_bytes"]) * policy["rep_byte_ns_numerator"])
     denominator = policy["ns_denominator"]
     estimate = (total + denominator - 1) // denominator
-    if confirmation is None and judgment["estimated_time_ns"] != estimate:
-        raise ValueError("terminal estimate differs from its work counters")
+    if confirmation is None:
+        execution_ns = response["work_measurement_execution"]["time_estimate"]["nanoseconds"]
+        # The judge returns WA on a mismatch before filling its optional estimate field.
+        reported = judgment.get("estimated_time_ns")
+        if (execution_ns != estimate or (reported is not None and reported != estimate)
+                or (judgment["verdict"] == "Accepted" and reported is None)):
+            raise ValueError("terminal estimate differs from its work counters")
     return estimate
 
 

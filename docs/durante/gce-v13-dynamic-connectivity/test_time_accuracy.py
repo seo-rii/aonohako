@@ -10,12 +10,17 @@ class TimeAccuracy(unittest.TestCase):
         plan = dict(models={"candidate": dict(binding="frozen", policy=policy)})
         counts = dict(instructions=9, movs_bytes=2, stos_bytes=1)
         measurement = dict(instructions=9, rep_breakdown=counts)
-        direct = dict(work_measurement_judgment=dict(state="complete", estimated_time_ns=7),
-                      work_measurement=measurement)
+        direct = dict(work_measurement_judgment=dict(state="complete", verdict="Accepted", estimated_time_ns=7),
+                      work_measurement_execution=dict(time_estimate=dict(nanoseconds=7)), work_measurement=measurement)
         completion = dict(work_measurement_confirmation=dict(version=2, measured_verdict="Wrong Answer",
                              clock=dict(model_binding="frozen", progress=counts)))
         self.assertEqual(estimate_ns(plan, "candidate", direct), 7)
         self.assertEqual(estimate_ns(plan, "candidate", completion), 7)
+        wrong = dict(direct, work_measurement_judgment=dict(state="complete", verdict="Wrong Answer"))
+        self.assertEqual(estimate_ns(plan, "candidate", wrong), 7)
+        wrong["work_measurement_execution"] = dict(time_estimate=dict(nanoseconds=8))
+        with self.assertRaises(ValueError):
+            estimate_ns(plan, "candidate", wrong)
         self.assertIsNone(estimate_ns(plan, "candidate", dict(work_measurement_confirmation=dict(version=1))))
         self.assertIsNone(estimate_ns(plan, "candidate", {}))
         self.assertIsNone(estimate_ns(plan, "native", direct))
