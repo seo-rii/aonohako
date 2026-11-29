@@ -43,11 +43,12 @@ def registered(payload):
     return check_registration(HERE, REGISTRATION_SHA256, payload, *derive())
 
 
-def check_registration(folder, digest, payload, plan, parent, *, request_builder=None):
+def check_registration(folder, digest, payload, plan, parent, *, request_builder=None, generated_plan=None):
     reg = read(folder / "registration.json")
     files = reg["payload"]
+    plan_bytes = (folder / "plan.json").read_bytes() if generated_plan is None else generated_plan
     require(sha((folder / "registration.json").read_bytes()) == digest and
-            plan == read(folder / "plan.json") and sha((folder / "plan.json").read_bytes()) == files["plan.json"] and
+            plan == json.loads(plan_bytes) and sha(plan_bytes) == files["plan.json"] and
             all(reg[key] == parent[key] for key in ("base_files", "base_archive_sha256")) and
             sha((HERE / "pilot_panel.py").read_bytes()) == files["pilot_panel.py"] and
             files["controller"] == plan["protocol"]["controller_sha256"], "different pilot registration")
@@ -92,12 +93,13 @@ def first_attempt(receipt, model, nominal_ms, raw_ms):
     return cpu
 
 
-def receipt_route(plan, cell, arm, response, stdout, events):
+def receipt_route(plan, cell, arm, response, stdout, events, *, allow_timeout_prefix=False):
     size, _, ms, mode = cell
     calls = attempts(events)
     oracle = plan["inputs"][size]["expected_stdout"]
     expected = plan["protocol"]["wrong_expected_stdout"] if mode == "wrong" else oracle
-    require(response["status"] in (AC, WA, TLE) and (stdout == oracle or (response["status"] == TLE and stdout == "")),
+    timeout_output = oracle.startswith(stdout) if allow_timeout_prefix else stdout == ""
+    require(response["status"] in (AC, WA, TLE) and (stdout == oracle or (response["status"] == TLE and timeout_output)),
             "unexpected solver output or public verdict")
     sample = dict(limit_ms=ms, stdout_sha256=sha(stdout.encode()))
     measured_arm = arm != "native" and arm in plan["models"]
@@ -130,7 +132,7 @@ def receipt_route(plan, cell, arm, response, stdout, events):
     return dict(route=route, verdict=response["status"], first_cpu_ns=cpu, final_cpu_ns=response["cpu_time_ns"])
 
 
-def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE):
+def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE, allow_timeout_prefix=False):
     from pilot_panel import schedule
 
     hosts = read(folder / "evidence/infrastructure.json")
@@ -165,7 +167,8 @@ def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE):
                     type(row["elapsed_ns"]) is int and row["elapsed_ns"] > 0, "different request, order or timing")
             group = pairs[(phase, rep, *cell)]
             require(arm not in group, "duplicate arm")
-            group[arm] = receipt_route(plan, cell, arm, row["result"], row["stdout"], events)
+            group[arm] = receipt_route(plan, cell, arm, row["result"], row["stdout"], events,
+                                       allow_timeout_prefix=allow_timeout_prefix)
             group[arm]["elapsed_ns"] = row["elapsed_ns"]
     expected_arms = set(plan["protocol"]["arms"])
     require(all(set(arms) == expected_arms for arms in pairs.values()), "missing scheduled public arm")

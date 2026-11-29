@@ -1,0 +1,24 @@
+{
+  "parent": {"commit": "827587a5ec4186dae1092b3d8847f67f68ec307a", "registration_sha256": "0199b4e5fe19d18258383863a1b14630876464d9c72ab8d910fa9bb52077e962"},
+  "problem": "functional-successor-pilot",
+  "keys": ["linear", "permuted"],
+  "limits_ms": [24, 48, 96],
+  "solver_names": ["binary_lifting", "cycles", "block_jumps", "pointer"],
+  "flags": ["-std=c++20", "-O2", "-pipe", "-static", "-s", "-Wl,--build-id=none"],
+  "legacy_controls": [
+    ["20011", 22, "radix", "block8", "Time Limit Exceeded"],
+    ["26003", 116, "radix", "block8", "Accepted"],
+    ["2879", 21, "block-myers", "full-table", "Time Limit Exceeded"],
+    ["2879", 33, "block-myers", "one-row", "Accepted"],
+    ["2879", 66, "block-myers", "one-row", "Accepted"],
+    ["2130071", 14, "residue", "bundles", "Time Limit Exceeded"],
+    ["3610093", 48, "residue", "bundles", "Time Limit Exceeded"]
+  ],
+  "routing_controls": [
+    ["linear", "binary_lifting", 96, "unregistered"], ["permuted", "binary_lifting", 96, "unregistered"],
+    ["linear", "binary_lifting", 96, "swap-graph"], ["20011", "radix", 22, "swap-successor"],
+    ["20011", "radix", 22, "swap-coins"]
+  ],
+  "design": "Both fixtures encode corresponding successor queries on deterministically relabelled functional graphs with 131071 vertices and 3072 queries. Lock 24, 48 and 96 ms before timing any solver on either new fixture. Perform three paired repetitions on each of two new private SMT-off Milan CPU1 guests. Preserve the seven parent entries and both role settings except the addition of six successor entries. Send every new solver plus the binary-lifting solver with a wrong expected output at each limit. Repeat one known direct AC, direct WA and confirmed result on every older scope, plus five native-only routing controls.",
+  "release_gate": "Only export the full thirteen-case configuration if all six new cases and all controls qualify. Each new case requires direct AC and direct WA on both boots and WA on all six wrong-output controls in both arms. Every direct verdict must agree with independent native controls, and no cell with mixed native outcomes across its six runs may receive any direct verdict. All unanimous native outcomes must match for both measured and confirmed paths. Report each native-confirmation disagreement on mixed cells. Every legacy control must reproduce its specified route and verdict in every repetition and match the independently timed native verdict. All five routing controls must get native-only AC in both arms. Verify stdout or its oracle prefix on a genuine CPU timeout. Check complete direct counters or the strictly crossing first-attempt counter prefix. Report target CPU including confirmations and caller elapsed separately. No speed threshold, fallback price selection, or post-hoc removal of failing scopes."
+}

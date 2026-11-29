@@ -155,6 +155,11 @@ match those used on two CPU-pinned Milan guests. Exact inputs, deadlines,
 operator commands and a mixed native result at 14 ms are recorded in the study.
 [Seven-case controller and worker settings](durante/gce-v13-shared-three-problems/README.md)
 
+The same clock returned a direct AC six times on a permuted functional-graph
+pointer walk at 96 ms. All six native controls timed out. The successor pilot
+withholds its proposed extension to the seven-case configuration.
+[Successor graph layout and deadline trial](durante/gce-v13-functional-successor/README.md)
+
 A shared v13 configuration serves shortest paths and edit distance on one endpoint.
 It uses the graph pilot's upper clock for both problem IDs and admits five exact
 input/deadline combinations. Upper-clock crossings trigger native confirmation.
