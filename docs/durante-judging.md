@@ -144,6 +144,17 @@ version-1 receipt. A measured run can be slower than native owing to
 instrumentation. Qualify each case's direct coverage and extra native cost
 before enabling this option.
 
+The initial v13 controller for this option was built on Linux/amd64 with Go
+1.26.11 at [the completion-policy source revision](https://github.com/seo-rii/aonohako/commit/15bce8d0432c84e653db8723c7798c36c4bbf48c).
+Reproduce its SHA-256 `f0364817fe4636d0e6b12a85709c2d23e3f4bbac661d1d2e632cab395e9def24`
+from that revision with the command below. This digest identifies the public
+controller. The private worker retains its own installation identity and case registry.
+
+```sh
+CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags durante_v13 -o controller ./cmd/server
+sha256sum controller
+```
+
 Schema 1 remains available for explicitly requested judging. It records only
 the nominal CPU deadline. The updated controller requires schema 2 when
 automatic judging is enabled and reports a configuration error at startup if

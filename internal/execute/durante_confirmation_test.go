@@ -152,6 +152,23 @@ func TestRemoteRunnerRejectsWorkerClockConfirmation(t *testing.T) {
 	}
 }
 
+func completedCPUFixture(t *testing.T, flagged bool) (*model.RunRequest, config.Config) {
+	t.Helper()
+	req, cfg := autoJudgeFixture(t)
+	policy := &cfg.Execution.WorkMeasurement
+	policy.ConfirmAutoTimeout = true
+	admitted := automaticJudgeRequest(req, *policy, cfg.Execution.RuntimeTuning, cfg.Execution.RuntimeTuningProfiles)
+	clock := effectiveWorkClock(admitted, *policy, cfg.Execution.RuntimeTuning)
+	registry, err := durante.ParseJudgeCases(fmt.Sprintf(
+		`{"schema":2,"cases":[{"problem_id":%q,"source_language":"CPP20","stdin_sha256":"%x","time_ms":%d,"wall_time_ms":%d,"memory_mb":%d,"model_binding":%q,"confirm_completed_cpu":%t}]}`,
+		req.ProblemID, sha256.Sum256([]byte(req.Stdin)), req.Limits.TimeMs, req.Limits.WallTimeMs, req.Limits.MemoryMB, clock.ModelBinding(), flagged))
+	if err != nil {
+		t.Fatal(err)
+	}
+	policy.JudgeCases = registry
+	return req, cfg
+}
+
 func TestCompletedCPUConfirmation(t *testing.T) {
 	for _, tc := range []struct {
 		name, status              string
@@ -172,23 +189,12 @@ func TestCompletedCPUConfirmation(t *testing.T) {
 		{"cancelled", model.RunStatusAccepted, 1, true, false, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			req, cfg := autoJudgeFixture(t)
+			req, cfg := completedCPUFixture(t, tc.flagged)
 			policy := &cfg.Execution.WorkMeasurement
-			policy.ConfirmAutoTimeout = true
 			if err := ApplyJudgeWorkLimits(req, cfg.Execution); err != nil {
 				t.Fatal(err)
 			}
 			clock := effectiveWorkClock(req, *policy, cfg.Execution.RuntimeTuning)
-			// Re-admit the original ordinary request against this test's exact registry.
-			original := *req.NativeOnClockTimeout
-			original.SkipAutoJudge = false
-			policy.JudgeCases, _ = durante.ParseJudgeCases(fmt.Sprintf(
-				`{"schema":2,"cases":[{"problem_id":%q,"source_language":"CPP20","stdin_sha256":"%x","time_ms":%d,"wall_time_ms":%d,"memory_mb":%d,"model_binding":%q,"confirm_completed_cpu":%t}]}`,
-				req.ProblemID, sha256.Sum256([]byte(req.Stdin)), req.Limits.TimeMs, req.Limits.WallTimeMs, req.Limits.MemoryMB, clock.ModelBinding(), tc.flagged))
-			if err := ApplyJudgeWorkLimits(&original, cfg.Execution); err != nil {
-				t.Fatal(err)
-			}
-			req = &original
 			if (req.CompletedCPUConfirmationClock != nil) != tc.flagged {
 				t.Fatal("incorrect admission")
 			}
@@ -272,5 +278,55 @@ func TestCompletedCPUConfirmation(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestRemoteCompletedCPUConfirmation(t *testing.T) {
+	ordinary, cfg := completedCPUFixture(t, true)
+	policy := cfg.Execution.WorkMeasurement
+	calls := 0
+	worker := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		var wire model.RunRequest
+		if err := json.NewDecoder(r.Body).Decode(&wire); err != nil {
+			t.Error(err)
+			return
+		}
+		w.Header().Set("Content-Type", "text/event-stream")
+		var resp model.RunResponse
+		switch calls {
+		case 1:
+			if !wire.WorkMeasurementJudge || !wire.JudgeCaseRequired || wire.JudgeClockBinding == "" ||
+				wire.CompletedCPUConfirmationClock != nil || wire.NativeOnClockTimeout != nil {
+				t.Error("incorrect measured request")
+			}
+			clock := effectiveWorkClock(&wire, policy, cfg.Execution.RuntimeTuning)
+			resp = judgeResponse(&wire, policy, model.RunStatusAccepted, 1234, "stdout")
+			resp.MemoryKB = 1024
+			resp.WorkMeasurement.REPBreakdown = &durante.REPBreakdown{Version: 1}
+			resp.WorkMeasurementExecution.Clock = clock.Receipt(&durante.WorkClockProgress{Instructions: 1234})
+			resp = finishWorkMeasurementJudge(&wire, resp, policy)
+		case 2:
+			if r.Header.Get(NativeJudgeHeader) != "v1" || !ordinaryMeasurementRequest(&wire) || wire.Limits != ordinary.Limits {
+				t.Error("incorrect native request")
+			}
+			resp = model.RunResponse{Status: model.RunStatusWA, VerdictSource: "stdout", Reason: "wrong output", CPUTimeMs: 1, CPUTimeNs: 1000000}
+		default:
+			t.Error("unexpected retry")
+		}
+		body, err := json.Marshal(resp)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		fmt.Fprintf(w, "event: result\ndata: %s\n\n", body)
+	}))
+	defer worker.Close()
+	cfg.Execution.Remote.URL = worker.URL
+	got := newRemoteRunner(cfg).Run(context.Background(), ordinary, Hooks{})
+	if calls != 2 || got.Status != model.RunStatusWA || got.CPUTimeNs != 1000000 ||
+		got.WorkMeasurementConfirmation == nil || got.WorkMeasurementConfirmation.Version != 2 ||
+		got.WorkMeasurementConfirmation.MeasuredVerdict != model.RunStatusAccepted {
+		t.Fatalf("calls %d, status %s reason %s confirmation %+v", calls, got.Status, got.Reason, got.WorkMeasurementConfirmation)
 	}
 }
