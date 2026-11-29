@@ -376,7 +376,8 @@ type RunRequest struct {
 }
 
 type RunResponse struct {
-	WorkMeasurementObservation *WorkMeasurementObservation `json:"work_measurement_observation,omitempty"`
+	WorkMeasurementObservation  *WorkMeasurementObservation  `json:"work_measurement_observation,omitempty"`
+	WorkMeasurementConfirmation *WorkMeasurementConfirmation `json:"work_measurement_confirmation,omitempty"`
 
 	WorkMeasurement          *durante.Report           `json:"work_measurement,omitempty"`
 	WorkMeasurements         []WorkMeasurementProcess  `json:"work_measurements,omitempty"`
@@ -529,6 +530,16 @@ const (
 	ShadowDisagree    = "disagree"
 	ShadowUnavailable = "unavailable"
 )
+
+// WorkMeasurementConfirmation records the instrumented attempt that led the
+// admitting controller to run an ordinary native judgment. RawCPUTimeNs is
+// scheduled target CPU for that first attempt, including instrumentation.
+type WorkMeasurementConfirmation struct {
+	Version           int                      `json:"version"`
+	TerminationSource string                   `json:"termination_source"`
+	Clock             durante.WorkClockReceipt `json:"clock"`
+	RawCPUTimeNs      *uint64                  `json:"raw_cpu_time_ns,omitempty"`
+}
 
 // WorkMeasurementJudgment is judge mode's verdict over a diagnostic execution.
 // Unlike the pure envelope, judge mode sets the response Status to this Verdict.

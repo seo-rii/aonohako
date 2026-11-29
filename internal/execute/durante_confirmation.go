@@ -31,11 +31,18 @@ func runWithNativeClockConfirmation(ctx context.Context, req *model.RunRequest, 
 	}
 	if measured.Status == model.RunStatusTLE {
 		j := measured.WorkMeasurementJudgment
+		execution := measured.WorkMeasurementExecution
 		if measured.VerdictSource != "durante_judge" || j == nil || j.Verdict != model.RunStatusTLE || j.State != "budget_exceeded" ||
-			(j.TerminationSource != "durante_work_clock" && j.TerminationSource != "durante_work_clock_final") {
+			(j.TerminationSource != "durante_work_clock" && j.TerminationSource != "durante_work_clock_final") ||
+			execution == nil || execution.Clock == nil || execution.Clock.Progress == nil {
 			return model.RunResponse{Status: model.RunStatusInitFail, Reason: "automatic judge timeout without a verified work-clock crossing"}
 		}
-		return run(ctx, req.NativeOnClockTimeout, hooks)
+		native := run(ctx, req.NativeOnClockTimeout, hooks)
+		native.WorkMeasurementConfirmation = &model.WorkMeasurementConfirmation{
+			Version: 1, TerminationSource: j.TerminationSource,
+			Clock: *execution.Clock, RawCPUTimeNs: judgeRawCPUTimeNs(measured),
+		}
+		return native
 	}
 	if hooks.OnLog != nil {
 		if stdout.Len() != 0 {

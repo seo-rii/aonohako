@@ -106,6 +106,16 @@ starts one ordinary native judgment with the original CPU, wall and memory limit
 The native path applies the deployment’s usual short-case sampling and optional
 observation policy, which may execute the contestant more than once.
 The native attempt supplies the public status, score, timing and output.
+After a retry, `work_measurement_confirmation` records the first attempt.
+Its version-1 `clock` contains the registered model binding, the virtual
+nanosecond budget and the observed counters at the crossing.
+`termination_source` is `durante_work_clock` for a stop during execution and
+`durante_work_clock_final` for a crossing observed at exit. A stop during
+execution supplies only a prefix of the program's work. The optional
+`raw_cpu_time_ns` gives the instrumented target's actual scheduled CPU time
+for that attempt. The enclosing CPU fields follow ordinary native accounting,
+including sample selection when enabled. The receipt can accompany a failure
+of the native attempt. Single-attempt requests omit it.
 The controller holds the same request slot for both attempts and delays the
 clock attempt's stdout and stderr until it knows which attempt to publish.
 Allow the client deadline to cover both executions. Raw watchdog or clock
