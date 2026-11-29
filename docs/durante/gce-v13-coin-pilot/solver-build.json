@@ -1,0 +1,21 @@
+{
+  "flags": [
+    "-std=c++20",
+    "-O2",
+    "-static",
+    "-s",
+    "-Wl,--build-id=none"
+  ],
+  "compiler": "g++ 12.2.0",
+  "header_sha256": "2768cd6f51e46d910001e200915d57ec7db82b113f4abcb5e4c36c69bc0324da",
+  "solvers": {
+    "residue": {
+      "source_sha256": "4a5ea2c88e0445cda24f6d69772042106e21ef3bab02ec45b6592b27e80ce690",
+      "elf_sha256": "cce5b02b3bc7c1eb0364b5423e8331d76ae9a460704f55bb2b62bd91a65ebb9b"
+    },
+    "bundles": {
+      "source_sha256": "de6fcfe341382e0173090b8da82a8392448104076838cdcb2e55f15159b0ee99",
+      "elf_sha256": "2cf1597ad21c7855d1c990f821b5e12e138e4edb5e2fed2544094b41b6555c20"
+    }
+  }
+}

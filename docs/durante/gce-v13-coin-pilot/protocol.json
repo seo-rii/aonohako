@@ -1,0 +1,199 @@
+{
+  "problem_id": "minimum-coins-pilot",
+  "controller_commit": "243b6755fe0bcb069bfd1410f7eb2b70af25ddaa",
+  "controller_sha256": "393cb8797b921c2d9c86a480d970dc80924e687e0ec1887304d4d75598d8b87e",
+  "arms": [
+    "native",
+    "candidate"
+  ],
+  "repetitions": 3,
+  "phases": [
+    "primary",
+    "repeat"
+  ],
+  "nominal_wall_ms": 60000,
+  "nominal_memory_mb": 768,
+  "output_bytes": 8388608,
+  "raw_limits": {
+    "cpu_time_ms": 120000,
+    "wall_time_ms": 170000,
+    "memory_mb": 1024
+  },
+  "wrong_expected_stdout": "-1\n",
+  "platform": "Two fresh private n2d-standard-4 AMD Milan guests with distinct instance, boot disk and boot identities. Disable SMT and pin worker, controller and targets to CPU 1. For each phase retain the payload and boot digests, public responses and SSE stdout, complete per-request exec traces, instance and disk HTTP 404 and key removal.",
+  "parent_sha256": "1ce0f42a73bd69fa7fce5880f21b97f92776acb2a691bb8c26fbe22354bd0df9",
+  "harness_sha256": "934cc2bffc462cca772c0db45d99dc00ce038024af27f2a693a5ebfc211b9b42",
+  "inputs": [
+    [
+      2130071,
+      [
+        1,
+        7,
+        29,
+        67,
+        113,
+        331
+      ],
+      "1"
+    ],
+    [
+      3610093,
+      [
+        1,
+        13,
+        73,
+        181,
+        907,
+        3019
+      ],
+      "2"
+    ]
+  ],
+  "solvers": [
+    "coin-first",
+    "amount-first",
+    "accumulator",
+    "frontier",
+    "residue",
+    "bundles"
+  ],
+  "reference_ns_per_target": "13659000/2097169",
+  "nominees": {
+    "2130071": 14,
+    "3610093": 48
+  },
+  "regression_reference": [
+    2750059,
+    17
+  ],
+  "cells": [
+    [
+      "2130071",
+      "coin-first",
+      14,
+      "correct"
+    ],
+    [
+      "2130071",
+      "amount-first",
+      14,
+      "correct"
+    ],
+    [
+      "2130071",
+      "accumulator",
+      14,
+      "correct"
+    ],
+    [
+      "2130071",
+      "frontier",
+      14,
+      "correct"
+    ],
+    [
+      "2130071",
+      "residue",
+      14,
+      "correct"
+    ],
+    [
+      "2130071",
+      "bundles",
+      14,
+      "correct"
+    ],
+    [
+      "3610093",
+      "coin-first",
+      48,
+      "correct"
+    ],
+    [
+      "3610093",
+      "amount-first",
+      48,
+      "correct"
+    ],
+    [
+      "3610093",
+      "accumulator",
+      48,
+      "correct"
+    ],
+    [
+      "3610093",
+      "frontier",
+      48,
+      "correct"
+    ],
+    [
+      "3610093",
+      "residue",
+      48,
+      "correct"
+    ],
+    [
+      "3610093",
+      "bundles",
+      48,
+      "correct"
+    ],
+    [
+      "2130071",
+      "residue",
+      14,
+      "wrong"
+    ],
+    [
+      "2130071",
+      "accumulator",
+      12,
+      "correct"
+    ],
+    [
+      "2130071",
+      "accumulator",
+      13,
+      "correct"
+    ],
+    [
+      "3610093",
+      "residue",
+      48,
+      "wrong"
+    ],
+    [
+      "3610093",
+      "accumulator",
+      21,
+      "correct"
+    ],
+    [
+      "3610093",
+      "accumulator",
+      22,
+      "correct"
+    ],
+    [
+      "3610093",
+      "accumulator",
+      23,
+      "correct"
+    ],
+    [
+      "2130071",
+      "bundles",
+      1,
+      "tight"
+    ],
+    [
+      "2130071",
+      "residue",
+      14,
+      "unregistered"
+    ]
+  ],
+  "selection": "Use the unchanged coin-early upper price on two new denomination sets. The smaller nominee rounds the historical coin-first CPU rate times the target upward to the next millisecond. The larger uses twice that rate. Independently scale the former 17 ms accumulator boundary to each target, round to nearest millisecond and probe that limit and both neighbours. The pilot tests four historical programs and two new algorithms without timing any prospective cell before registration.",
+  "gates": "On each nominee and each boot require a direct correct accept. Require six paired WAs for each nominee and at least one direct WA on each boot. Withhold a nominee if any solver or associated accumulator boundary probe issues a direct verdict disagreeing with its independent native control, or any direct verdict on a cell with mixed native controls. Both nominees and probes require agreement with unanimous native controls even after confirmation. Report native/native disagreement separately on mixed cells. Require three genuine measured-to-native TLEs at the study-only 1 ms limit and three native-only unregistered accepts on each boot. Withhold both nominees if either global control fails. Export only qualified nominal limits; probes, controls and other inputs remain outside scope."
+}

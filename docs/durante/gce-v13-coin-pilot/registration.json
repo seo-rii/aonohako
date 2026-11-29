@@ -1,0 +1,54 @@
+{
+  "archive_sha256": "3fbc8a361f14554c91eb2b9ae849e6b12ffb0a2af2752ff2d70821e8749620b7",
+  "payload": {
+    "controller": "393cb8797b921c2d9c86a480d970dc80924e687e0ec1887304d4d75598d8b87e",
+    "guest.py": "7754443b65565332180c9873b55a9f1f09cb023afa482b200017d6949462266a",
+    "panel.py": "fef8567a8fca253b6dc7d850c3d86157c7c480cb7dc8d07b4a53b3bed108fe74",
+    "coin_panel.py": "b3e44fdec59f14bb98185ab2cbb8a733e1db76cb9cecaaf51ccca997d0c33b0f",
+    "confirm_panel.py": "cdee56b207327fce91c3ea85b27add6ba55a8902da48ec2c55162811ae5bca05",
+    "pilot_panel.py": "8d280280173e7cc6e5bd5a9ffb3cbffd1a77e763ab7a465a76fe5141fd60a84f",
+    "bin/coin-first": "975978ea3b5530fd01b5daf3de232274aac5a50e1c7a620a7cde0a934926dcf0",
+    "bin/amount-first": "066a8e9ddbf033919dd676cfd983d8b249d82aa39fe8881f92ce10cf1e13fb8d",
+    "bin/accumulator": "9e108b0d141214314af8425125d2f238625aef08d756bf7321478100395979de",
+    "bin/frontier": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "bin/residue": "cce5b02b3bc7c1eb0364b5423e8331d76ae9a460704f55bb2b62bd91a65ebb9b",
+    "bin/bundles": "2cf1597ad21c7855d1c990f821b5e12e138e4edb5e2fed2544094b41b6555c20",
+    "plan.json": "d34c24492836b8ef3d75c0f2de1df0222900d169a1031f5eb830456136763e35"
+  },
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "expected_rows": {
+    ".": 126
+  },
+  "request_sha256": {
+    "[\"2130071\",\"coin-first\",14,\"correct\"]": "f8e13822a9930ed0066ad58c741ba0c6915b20e33e66e4a921d36dc35b58a25e",
+    "[\"2130071\",\"amount-first\",14,\"correct\"]": "a09b543c340fdb74e0cb3baee5d16ae4f037dc3f1f8f8da6b20f47d21a0e7c30",
+    "[\"2130071\",\"accumulator\",14,\"correct\"]": "a7ccf0c3316b300e93e2bc5705e9e079c88cec7f3f39c3d86b75c908be533fec",
+    "[\"2130071\",\"frontier\",14,\"correct\"]": "8707d562d4eb2dbfe8e0670df666ccde4336279360e14f62ebc9be918106433a",
+    "[\"2130071\",\"residue\",14,\"correct\"]": "feadb26941dfbc5f3c3902fc744c166be6c3e676181c99be982bb5ded8730d05",
+    "[\"2130071\",\"bundles\",14,\"correct\"]": "926bacd3fcfb6c505c71beb8f6b3a63f34c1365ae3259eadb90c6c37d2f53cd3",
+    "[\"3610093\",\"coin-first\",48,\"correct\"]": "90401b1086a9dc93489cdd17bfce65e4d940f26db27a1833ae6748feab862eb8",
+    "[\"3610093\",\"amount-first\",48,\"correct\"]": "cefc9e6bb0e569afe81f6b6b5a68f1b207a08c59a95b5228066fd4d870085782",
+    "[\"3610093\",\"accumulator\",48,\"correct\"]": "cd500d0c2d4022bd4b87255fbed564fdfe29dc53a90f951e28b4495f8447000c",
+    "[\"3610093\",\"frontier\",48,\"correct\"]": "c2b48fdb97aabef1c92b46e73f1f35942c5516ec019317944a3b5fb9172f00e3",
+    "[\"3610093\",\"residue\",48,\"correct\"]": "adc6fe798d6e8a4b05759c2d5b05b4c244fa7650621d778831ef5c775ea6a8e0",
+    "[\"3610093\",\"bundles\",48,\"correct\"]": "839d49c88d4927d7733688d8aca81a9636f65017a9c5669a3eba31e1b0cfa479",
+    "[\"2130071\",\"residue\",14,\"wrong\"]": "409f7a057f067795678eee0a8d324e78e484e3955e593ac95f90d8f1abc54d13",
+    "[\"2130071\",\"accumulator\",12,\"correct\"]": "e1f0e495cfff0e9e8c8b4e4b376af0783ff263772aa64077b3ff64e8997503bc",
+    "[\"2130071\",\"accumulator\",13,\"correct\"]": "51ac30d9963d5aafd7e1b2412648fc92ffb7d120b53fdfc752ee3cdc0e8ac995",
+    "[\"3610093\",\"residue\",48,\"wrong\"]": "9d945de1bb8b9f1b24b1e69f34bbe95d9a696a581d275660f871ea76148fcfa5",
+    "[\"3610093\",\"accumulator\",21,\"correct\"]": "f1ce9308153a2c3c0fa4edca7a83cc434dbd02547196b30522c10ef8317d882d",
+    "[\"3610093\",\"accumulator\",22,\"correct\"]": "af1fb33102656dfb076c9abb0e4f115c6b9598828500af18833d196ec7c6e676",
+    "[\"3610093\",\"accumulator\",23,\"correct\"]": "2890bf5cf3c2f501c0e41e7b07e208eb96727b5f42bcd5be28d1b93d22e2523f",
+    "[\"2130071\",\"bundles\",1,\"tight\"]": "fe64048eef84839a09d6ef7e17ac0a8c26bd8b282ec0d464796b2df06946fb8f",
+    "[\"2130071\",\"residue\",14,\"unregistered\"]": "d984383798c3aa4210356869beeda940c777fca7683e7f4c2bd6d4ba36e4a253"
+  }
+}
