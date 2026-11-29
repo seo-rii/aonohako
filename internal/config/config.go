@@ -730,6 +730,13 @@ func Load() (Config, error) {
 	if workMeasurement.AutoJudge && (!workMeasurement.Judge.VerdictsAllowed || !workMeasurement.JudgeCases.BindsNominalLimits()) {
 		return Config{}, fmt.Errorf("AONOHAKO_DURANTE_JUDGE_AUTO requires judge mode on and AONOHAKO_DURANTE_JUDGE_CASES schema 2 with qualified wall_time_ms and memory_mb")
 	}
+	workMeasurement.ConfirmAutoTimeout, err = parseBoolEnv("AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT", os.Getenv("AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT"), false)
+	if err != nil {
+		return Config{}, err
+	}
+	if workMeasurement.ConfirmAutoTimeout && !workMeasurement.AutoJudge {
+		return Config{}, fmt.Errorf("AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT requires AONOHAKO_DURANTE_JUDGE_AUTO")
+	}
 	execution := ExecutionConfig{
 		WorkMeasurement: workMeasurement,
 		Platform:        runtimePlatform,

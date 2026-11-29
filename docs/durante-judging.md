@@ -85,7 +85,7 @@ specific model and deadline.
 Set `AONOHAKO_DURANTE_JUDGE_AUTO=on` with `AONOHAKO_DURANTE_JUDGE_MODE=on`
 and a validated schema-2 `AONOHAKO_DURANTE_JUDGE_CASES` registry to apply the scope
 to ordinary requests on `/execute`. Submit the usual problem ID, contestant
-ELF, input, expected stdout and nominal limits. A match runs once with the
+ELF, input, expected stdout and nominal limits. By default, a match runs once with the
 operator's raw resource envelope and the registered deciding clock. The
 response carries the same `work_measurement_judgment` and clock receipt as
 an explicit judge request. A clock failure follows the explicit judgment
@@ -96,6 +96,19 @@ and other ineligible requests follow the native path. Explicit measurement,
 shadow and peer requests retain their existing modes. If automatic observation
 is also enabled, it applies to eligible native submissions. The default for
 `AONOHAKO_DURANTE_JUDGE_AUTO` is off.
+
+To confirm clock timeouts on ordinary requests, set
+`AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT=on` on the admitting controller.
+Use a registry whose clock has been qualified as an upper estimate for the
+selected cases. Completed submissions can receive the registered clock's
+stdout verdict. A verified work-clock crossing during execution or at exit
+starts one fresh native run with the original CPU, wall and memory limits.
+The native attempt supplies the public status, score, timing and output.
+The controller holds the same request slot for both attempts and delays the
+clock attempt's stdout and stderr until it knows which attempt to publish.
+Allow the client deadline to cover both executions. Raw watchdog or clock
+errors and withheld memory verdicts follow the existing failure policy.
+Explicit measurement requests still execute once. The setting defaults to off.
 
 Schema 1 remains available for explicitly requested judging. It records only
 the nominal CPU deadline. The updated controller requires schema 2 when

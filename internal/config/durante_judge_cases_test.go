@@ -69,6 +69,17 @@ func TestLoadDuranteJudgeCases(t *testing.T) {
 			t.Fatal("an empty automatic registry must retain its scope and admit no submissions")
 		}
 	})
+	t.Run("native confirmation requires automatic routing", func(t *testing.T) {
+		t.Setenv("AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT", "on")
+		if _, err := Load(); err == nil || !strings.Contains(err.Error(), "AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT") {
+			t.Fatalf("enabled confirmation without automatic judging: %v", err)
+		}
+		t.Setenv("AONOHAKO_DURANTE_JUDGE_AUTO", "on")
+		cfg, err := Load()
+		if err != nil || !cfg.Execution.WorkMeasurement.ConfirmAutoTimeout {
+			t.Fatalf("scoped timeout confirmation: %v", err)
+		}
+	})
 	t.Run("legacy registry explicit only", func(t *testing.T) {
 		t.Setenv(env, legacy)
 		loaded, err := Load()

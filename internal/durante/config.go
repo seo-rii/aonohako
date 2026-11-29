@@ -43,6 +43,8 @@ type Config struct {
 	JudgeCases *JudgeCases
 	// AutoJudge applies a matching deciding case to ordinary batch requests.
 	AutoJudge bool
+	// ConfirmAutoTimeout uses a fresh nominal native run when an automatic clock crosses.
+	ConfirmAutoTimeout bool
 }
 
 func ParseConfig(familiesValue, drrun, client, dispatch string) (Config, error) {

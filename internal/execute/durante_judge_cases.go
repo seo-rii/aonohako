@@ -37,6 +37,11 @@ func automaticJudgeRequest(req *model.RunRequest, cfg durante.Config, defaults c
 	if err != nil {
 		return req
 	}
+	if cfg.ConfirmAutoTimeout {
+		native := *req
+		native.SkipAutoJudge = true
+		admitted.NativeOnClockTimeout = &native
+	}
 	return admitted
 }
 
