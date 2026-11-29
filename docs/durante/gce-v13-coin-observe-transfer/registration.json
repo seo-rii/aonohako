@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "eefb20c32589f3b2aba54f9f706b342163ff0751827278ff0c5edb6485b88c3b",
+  "payload": {
+    "controller": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437",
+    "guest.py": "40e5393f05bce93c0bdd5a6919511000937b094924fb7a29ea1a13d60903f994",
+    "observe_panel.py": "b4a112380b43c7fdeda8d439ed6a525aeb09092cce3258fe2c5f395e920e85ea",
+    "bin/bundles": "2cf1597ad21c7855d1c990f821b5e12e138e4edb5e2fed2544094b41b6555c20",
+    "bin/residue": "cce5b02b3bc7c1eb0364b5423e8331d76ae9a460704f55bb2b62bd91a65ebb9b",
+    "bin/frontier": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "plan.json": "bbf573c306ccc4cc4451ab1220a32e3dc5fe6caca0f45405225bea5aee14a856"
+  },
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "expected_rows": {
+    ".": 72
+  },
+  "request_sha256": {
+    "[\"coins-stepped\",\"bundles\"]": "200aa405dff33ba1904d539cb444526ad384cb8fb3770b8f6929061dae0e3ff0",
+    "[\"coins-stepped\",\"residue\"]": "b07750e2b9c3e3667d54fd1e57d78ca37a053b1b45a66b4d9b921cefe713fb1a",
+    "[\"coins-stepped\",\"frontier\"]": "9d5db25e45c85fe4b3c18c1d5112e37e80cde70af9994ed7aa78274577a4153d",
+    "[\"coins-upper-band\",\"bundles\"]": "d81afb7aff369b38b0c442cdc7e113f7e5f82e791af3f5d8e48d05aa28bc5bb5",
+    "[\"coins-upper-band\",\"residue\"]": "bae1c92c49a137edba5e98005f9fafbb6e18dac89b89e2e8c9a24e857ba1a660",
+    "[\"coins-upper-band\",\"frontier\"]": "8f4312b2e809e6983d4497ba6d01822524d706cd742c40855c06cc7f0a76cd2a",
+    "[\"coins-mixed\",\"bundles\"]": "29014f186dbebbf2f7b54ff7278bf74a0a9c01ae14aadcabf08bb7748e69778d",
+    "[\"coins-mixed\",\"residue\"]": "a6c743a7f6bca335087e69222344201ee3f430e3d463aafd038c96b53b31faef",
+    "[\"coins-mixed\",\"frontier\"]": "27e62b8eba34307eab17f938a8686724ea338a3678b50f3743300f792ca912bd",
+    "[\"coins-modular\",\"bundles\"]": "8a1dde6a3be31c467353488daa23799175bf5c334b29765b40bc5c30111eada3",
+    "[\"coins-modular\",\"residue\"]": "c7135267c9a32f1aea2cf81f0a38d757c2f9282e3d385bccbc5c56e88730e490",
+    "[\"coins-modular\",\"frontier\"]": "152f373d1ae1ec97b05485dc66bdeb5561e7f91628dbaa1b8754b810edae0257"
+  }
+}

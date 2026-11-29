@@ -242,6 +242,14 @@ six times, and each independent native retry accepted the submission. Native
 CPU medians were 106.426 and 106.614 ms at the ample limit. Use the matching
 roles from the [twenty-case export and public-judge verification](durante/gce-v13-coins-size120/README.md).
 
+With both optional counters enabled on a separate observation service, the same
+controller and sealed worker retained all 144 native AC verdicts for twelve
+coin solver/input pairs. A frozen cycles-and-bytes estimate was within ±20% of
+independent native CPU on 10/12 pairs on one guest and 9/12 on the next. All
+72 secondary measurements completed. The paired requests took about 12.5× the
+caller time of native-only controls.
+[Public observation accuracy and overhead](durante/gce-v13-coin-observe-transfer/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
