@@ -1,0 +1,23 @@
+{
+  "coins-small": {
+    "stdin": "9654 6\n1 89 149 418 448 449\n",
+    "expected_stdout": "22\n",
+    "input_sha256": "4d05a7b36eb7feb97b2382dcf59584c2919c010e522a9a6e31f428b91c459353",
+    "stdout_sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+    "incorrect_stdout": "98\n"
+  },
+  "coins-medium": {
+    "stdin": "135254 6\n1 487 812 2406 2436 2437\n",
+    "expected_stdout": "56\n",
+    "input_sha256": "d5803cf05074fddf3b146b32d977a00daa706b27ae949c165f75c18f6689fc76",
+    "stdout_sha256": "2a57042a43991d2ca310938e6802d7283954e38c825a548c4bee89c45238b43b",
+    "incorrect_stdout": "463\n"
+  },
+  "coins-large": {
+    "stdin": "2672448 6\n1 2402 4003 11980 12010 12011\n",
+    "expected_stdout": "223\n",
+    "input_sha256": "5fdfdef170323a113557349a1410e8e8f507c44418b157d16a12dbabcd46abdc",
+    "stdout_sha256": "094395ba86ece5655ac515da0ca860a49a3f3d2cc1064131be4a8cc39ad71c6a",
+    "incorrect_stdout": "2226\n"
+  }
+}
