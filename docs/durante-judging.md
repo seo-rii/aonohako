@@ -122,7 +122,7 @@ Allow the client deadline to cover both executions. Raw watchdog or clock
 errors and withheld memory verdicts follow the existing failure policy.
 Explicit measurement requests still execute once. The setting defaults to off.
 An optional schema-2 case field, `"confirm_completed_cpu": true`, extends
-confirmation to an automatic AC or WA whose completed measured target consumed
+confirmation to an automatic AC, WA or ordinary nonzero contestant exit whose measured target consumed
 more scheduled CPU nanoseconds than the nominal CPU limit. Equality remains
 eligible for the ordinary direct work verdict. Set the field on the admitting
 controller's exact problem, input, nominal limits and model binding and enable
@@ -130,6 +130,15 @@ both automatic selection and native timeout confirmation. The field defaults
 to false. A schema-1 sealed worker continues to use its original entry and
 receives an ordinary explicit measurement from the controller. Schema 1
 rejects the new field. Explicit measurement requests still run once.
+
+For a normal nonzero exit the worker records a failed execution with source
+`exit_code` and discards terminal work totals. The controller verifies the
+source, nonzero exit status, clock binding and scheduled CPU. If scheduled CPU
+exceeds the nominal limit, it runs the native submission and publishes its verdict
+and output. The version-3 receipt carries reason `nonzero_exit_cpu_exceeds_nominal`,
+measured verdict `Runtime Error`, `measured_exit_code` and the original clock.
+This receipt can carry an unavailable clock reading. The scheduled CPU is the
+basis for native validation.
 
 The controller verifies the completed work clock, output judgment and original
 limits. It uses raw scheduled target CPU including instrumentation. An

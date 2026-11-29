@@ -540,6 +540,7 @@ const (
 type WorkMeasurementConfirmation struct {
 	Reason            string                   `json:"reason,omitempty"`
 	MeasuredVerdict   string                   `json:"measured_verdict,omitempty"`
+	MeasuredExitCode  int                      `json:"measured_exit_code,omitempty"`
 	NominalTimeNs     uint64                   `json:"nominal_time_ns,omitempty"`
 	Version           int                      `json:"version"`
 	TerminationSource string                   `json:"termination_source"`
