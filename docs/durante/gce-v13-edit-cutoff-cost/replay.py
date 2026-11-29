@@ -4,7 +4,6 @@ import base64
 from collections import Counter, defaultdict
 from fractions import Fraction
 import json
-import re
 import sys
 import tarfile
 from pathlib import Path
@@ -12,12 +11,13 @@ from pathlib import Path
 import prepare
 from panel import request, sha
 sys.path.insert(0, str(prepare.WRONG))
-from cutoff import decision, orders, price_for
-from receipt_checks import checks, require, trace_pid, transfer
+import cutoff
+from cutoff import decision, price_for
 from verdict import AC, TLE, WA
+from receipt_checks import require
+from paired_receipts import ARMS, checked_rows
 
 HERE = Path(__file__).resolve().parent
-ARMS = ("baseline", "adaptive")
 FREEZE = "40211d8b98d593944226d6e8c4928b09faf16506"
 PAYLOAD_SHA = "e8ea7fa2b1f20c4848de255422756256a2a75f9f5fcd7e609d3e0593a69ca7f2"
 read = prepare.read
@@ -42,63 +42,6 @@ def verify_package(path):
             require(sha(blob) == digest, "changed executable")
             arts[name] = dict(name="Main", mode="exec", data_b64=base64.b64encode(blob).decode())
     return plan, reg, arts
-
-
-def checked_rows(phase, info, plan, reg, artifacts):
-    path = HERE/"evidence"/(phase+".tar.gz")
-    cleanup = info["cleanup"]
-    host = info["platform"]
-    require(info["exit"] == 0 and info["registration_commit"] == FREEZE and
-            info["base_archive_sha256"] == reg["base_archive_sha256"] and info["archive_sha256"] == PAYLOAD_SHA and
-            info["raw_sha256"] == sha(path.read_bytes()) and cleanup["instance_http"] == cleanup["boot_disk_http"] == 404 and
-            cleanup["key_removed"] and host["machine_type"] == "n2d-standard-4" and host["cpu_platform"] == "AMD Milan" and
-            host["threads_per_core"] == 1 and not host["external_ip"] and not host["service_account"], "guest identity or cleanup")
-    with tarfile.open(path) as arc:
-        cpu = json.load(arc.extractfile("output/platform.json"))
-        rows = list(map(json.loads, arc.extractfile("output/trials.jsonl")))
-        windows = iter(map(json.loads, arc.extractfile("output/exec-trace.txt").read().splitlines()))
-    require(cpu["phase"] == phase and cpu["boot_sha256"] == info["boot_sha256"] and
-            cpu["plan_sha256"] == reg["payload"]["plan.json"] and cpu["cpus"] == [1] and
-            cpu["siblings"] == cpu["cpuset"] == "1" and len(rows) == reg["expected_rows"]["."], "CPU placement or lost row")
-    for index, (row, (cell, order)) in enumerate(zip(rows, orders(plan, phase), strict=True)):
-        require(row["index"] == index and row["cell"] == cell and set(row["routes"]) == set(ARMS), "changed trial")
-        _, size, solver, limit = cell
-        records = row["requests"]
-        processes = set()
-        oracle = plan["inputs"][size]["expected_stdout"]
-        actual = "-1\n" if solver == "immediate-wrong" else f"{int(oracle)+1}\n" if solver == "computed-wrong" else oracle
-        for label in order:
-            measured = label in ARMS
-            record = records[label]
-            receipt = record["receipt"]
-            window_idx, arm, lines = next(windows)
-            require(window_idx == index and arm == label, "misattributed CPU trace")
-            pid = trace_pid(lines, measured)
-            require(pid not in processes, "reused control, fallback or clock execution")
-            processes.add(pid)
-            if artifacts:
-                wire = request(plan, cell, artifacts[solver], "clock" if measured else "native")
-                require(sha(json.dumps(wire).encode()) == record["request_sha256"], "serialized request changed")
-            require(re.fullmatch("[0-9a-f]{64}", record["request_sha256"]) and receipt["status"] in (AC, WA, TLE), "unverified response")
-            if receipt["status"] != TLE:
-                require(record["stdout"] == actual, "incorrect registered fixture output")
-            sample = dict(receipt=receipt, limit_ms=limit, stdout_sha256=sha(record["stdout"].encode()))
-            if measured:
-                price = price_for(plan, label, size, limit)
-                prefix = "upper_" if price == "upper" else ""
-                clock = dict(policy=plan[prefix+"policy"], model_binding=plan[prefix+"binding"], runtime_options_id=plan["runtime_options_id"])
-                checks.check_judge(sample, clock, {"installed_files":plan["runtime"]["files"]}, sha(oracle.encode()))
-                transfer["check_measured_cpu"](receipt)
-                choice = decision(receipt, price, plan["upper"], limit)
-                require(choice == row["routes"][label], "changed route")
-                if choice == "fallback":
-                    order.append(label+"_fallback")
-            else:
-                checks.check_native(sample, sha(oracle.encode()))
-                require(record["request_sha256"] == records["native"]["request_sha256"], "different native request")
-        require(order == list(records) and records["baseline"]["request_sha256"] == records["adaptive"]["request_sha256"], "changed comparisons")
-    require(next(windows, None) is None, "unexpected requests in trace")
-    return rows
 
 
 def summarize(rows, plan):
@@ -159,7 +102,12 @@ def replay(payload=None):
     info = read(HERE/"evidence/infrastructure.json")
     require(set(info) == {"primary","repeat"} and all(len({h[k] for h in info.values()}) == 2
             for k in ("boot_sha256","instance_id","boot_disk_id")), "missing independent boot")
-    return {p:summarize(checked_rows(p,h,plan,reg,artifacts),plan) for p,h in info.items()}
+    def fixture_stdout(solver, oracle):
+        return "-1\n" if solver == "immediate-wrong" else f"{int(oracle)+1}\n" if solver == "computed-wrong" else oracle
+
+    return {p:summarize(checked_rows(p,h,plan,reg,artifacts, evidence=HERE/"evidence", freeze=FREEZE,
+                                    routing=cutoff, request=request, fixture_stdout=fixture_stdout),plan)
+            for p,h in info.items()}
 
 
 if __name__ == "__main__":
