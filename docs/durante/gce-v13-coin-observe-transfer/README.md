@@ -13,6 +13,19 @@ The hardest case for the frozen model was binary-bundle knapsack on the modular 
 
 The candidate equation in nanoseconds is `1312572.9702073713 + 0.11420801453290937 × (cycles_x16 / 16) + 0.058124731279891394 × bytes`. It was fitted before these public requests. As a post-measurement comparison, the public forecasts differed from the standalone execution's corresponding frozen forecast by at most 0.122% across both boots. The public native CPU medians spanned 0.838× to 1.070× the respective standalone references. Public CPU here comes from aonohako's native accounting. The standalone references cover the launched process from start to exit. [Standalone data](https://github.com/seo-rii/durante/blob/3cc6c520615cdc65e7f8f0653f3d30663e3d17c5/experiments/contest_coin_transfer/results.json) · [Frozen coefficients and pricing policy](protocol.json)
 
+## Estimate from a single response
+
+Save the JSON body returned by an ordinary `/execute` request with a complete v1 observation. From this directory, supply a file or pipe the same bytes on stdin.
+
+```sh
+python3 -B replay_observe.py --estimate-response response.json
+python3 -B replay_observe.py --estimate-response - < response.json
+```
+
+The command prints `authority: "diagnostic_only"`, the frozen model’s Durante reference commit and two estimates in `forecast_ns`. The `shared` value applies the 34-cell cycles-and-bytes model including its intercept. The integer `public_prices` value rounds the public instruction-and-REP price up to the next whole nanosecond. The native CPU and verdict remain authoritative.
+
+The response must carry matching output evidence, the registered C/C++ v13 installation and x86-64-v2 profile, an uninterrupted single-process report and both optional counters. The command also accepts native wrong answers and CPU timeouts with verified replay output. A CPU-timeout forecast covers the completed secondary execution. A missing observation or incompatible report produces an error and no estimate. No registered input, executable or historical timing sample is required. The ±20% results above apply to the twelve measured coin input/solver pairs on AMD Milan. Accuracy for a different program or host requires independent native measurements. The counters are application-mutable.
+
 ## Cost and scope
 
 | 36 requests per arm per boot | Native-only caller time | Native plus observed replay | Ratio |
