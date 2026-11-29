@@ -3,7 +3,7 @@ import json
 import unittest
 
 from prepare_coins120 import candidate, read
-from replay_coins120 import AC, TLE, candidate_cell, plan_and_roles
+from replay_coins120 import AC, TLE, candidate_cell, complete_clock_accuracy, plan_and_roles
 
 
 def sample(verdict, route):
@@ -53,6 +53,14 @@ class CoinBoundaries(unittest.TestCase):
             for r in new["cases"][17:]:
                 self.assertEqual(r["time_ms"], 120)
                 self.assertEqual(r.get("confirm_completed_cpu"), True if role == "controller" else None)
+
+    def test_accuracy_counts_completed_cells_once_and_excludes_censored_repetitions(self):
+        cells = {key: dict(complete_virtual_ns=samples, complete_virtual_to_native=ratio)
+                 for key, samples, ratio in [("fast", [1, 1, 1], 1.0), ("slow", [2, 2, 2], 1.5),
+                                             ("partial", [10], 5.0), ("crossing", [], None)]}
+        self.assertEqual(complete_clock_accuracy(cells, 3),
+                         dict(counted_cells=2, censored_cells=2, within_20_percent=1, median_abs_relative_error=0.25))
+        self.assertIsNone(complete_clock_accuracy({"crossing": cells["crossing"]}, 3)["median_abs_relative_error"])
 
     def test_large_bundles_rejects_mixed_native_even_when_confirmed(self):
         row = dict(native=sample(AC, "native"), baseline=sample(TLE, "native"), candidate=sample(AC, "confirmed"))

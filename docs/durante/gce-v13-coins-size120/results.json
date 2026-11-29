@@ -590,6 +590,12 @@
         "3610093/bundles/48": {
           "v1/Time Limit Exceeded": 6
         }
+      },
+      "complete_clock_accuracy": {
+        "counted_cells": 11,
+        "censored_cells": 1,
+        "within_20_percent": 2,
+        "median_abs_relative_error": 0.9577176470588236
       }
     },
     "repeat": {
@@ -1180,6 +1186,12 @@
         "3610093/bundles/48": {
           "v1/Time Limit Exceeded": 6
         }
+      },
+      "complete_clock_accuracy": {
+        "counted_cells": 11,
+        "censored_cells": 1,
+        "within_20_percent": 2,
+        "median_abs_relative_error": 0.9585004074979625
       }
     }
   }

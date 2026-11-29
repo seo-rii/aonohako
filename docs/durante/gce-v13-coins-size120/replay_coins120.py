@@ -71,6 +71,15 @@ def candidate_cell(series, large_bundles):
     return record, failures
 
 
+def complete_clock_accuracy(nominal, repetitions):
+    # A cutoff contributes only a prefix. Require a full observation for every repetition.
+    ratios = [c["complete_virtual_to_native"] for c in nominal.values()
+              if len(c["complete_virtual_ns"]) == repetitions]
+    return dict(counted_cells=len(ratios), censored_cells=len(nominal) - len(ratios),
+                within_20_percent=sum(0.8 <= ratio <= 1.2 for ratio in ratios),
+                median_abs_relative_error=median(abs(ratio - 1) for ratio in ratios) if ratios else None)
+
+
 def summarize(plan, pairs):
     boots, cases = {}, read("cases.json")
     retained = {"component_scan": ("v1", TLE), "pointer_off_by_one": ("v2", WA),
@@ -123,7 +132,8 @@ def summarize(plan, pairs):
             cell["ample_native_median_ns"] = native_cpu
             cell["complete_virtual_to_native"] = median(complete) / native_cpu if complete else None
         boots[boot] = dict(passes=not failures, failures=failures, nominal=nominal, nominal_cost=costs,
-                           ample_native_cpu_ns=ample, controls=controls)
+                           ample_native_cpu_ns=ample, controls=controls,
+                           complete_clock_accuracy=complete_clock_accuracy(nominal, plan["protocol"]["repetitions"]))
     return dict(passes=all(b["passes"] for b in boots.values()), requests=sum(len(v) for v in pairs.values()), boots=boots)
 
 
