@@ -125,7 +125,7 @@ def replay(payload=None):
     return result, environments
 
 
-def main():
+def main(folder=HERE, study_replay=replay):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--payload", type=Path)
     flags = cli.add_mutually_exclusive_group()
@@ -133,14 +133,15 @@ def main():
     flags.add_argument("--controller-env", action="store_true")
     flags.add_argument("--worker-env", action="store_true")
     args = cli.parse_args()
-    result, env = replay(args.payload)
+    result, env = study_replay(args.payload)
     if args.verify or args.controller_env or args.worker_env:
-        require(result == load(HERE / "results.json"), "published joint result differs from verified calls")
+        require(result == load(folder / "results.json"), "published joint result differs from verified calls")
     if args.controller_env or args.worker_env:
         require(result["passes"], "shared clock did not meet the preregistered gate")
         sys.stdout.buffer.write(env["controller" if args.controller_env else "worker"])
     elif args.verify:
-        print(f"Verified {2 * sum(x['trials'] for x in result['boots'].values())} public requests; shared configuration passed: {result['passes']}.")
+        boots = result.get("all_boots", result["boots"])
+        print(f"Verified {2 * sum(x['trials'] for x in boots.values())} public requests; shared configuration passed: {result['passes']}.")
     else:
         print(json.dumps(result, indent=2))
 

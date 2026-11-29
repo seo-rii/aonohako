@@ -148,6 +148,13 @@ keeps its historical schema-1 settings behind the controller.
 [Inversions](durante/gce-original-inversion-boundary/README.md) ·
 [Mixed-version HTTP verification](durante/gce-qualified-judge/withdrawal/README.md)
 
+A seven-case v13 configuration serves shortest paths, edit distance and minimum
+coins through one public controller and one private sealed worker. It uses the
+same upper clock for all three problem IDs. The exported role configurations
+match those used on two CPU-pinned Milan guests. Exact inputs, deadlines,
+operator commands and a mixed native result at 14 ms are recorded in the study.
+[Seven-case controller and worker settings](durante/gce-v13-shared-three-problems/README.md)
+
 A shared v13 configuration serves shortest paths and edit distance on one endpoint.
 It uses the graph pilot's upper clock for both problem IDs and admits five exact
 input/deadline combinations. Upper-clock crossings trigger native confirmation.
