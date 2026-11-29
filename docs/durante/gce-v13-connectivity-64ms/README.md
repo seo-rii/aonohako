@@ -40,7 +40,7 @@ At the 64 ms cutoff, all six native verdicts for each solver/input pair were una
 
 The remaining held-out false timeout comes from rebuilding the DSU on each query on the branching graph. It completed all six native 64 ms runs, and its independent ample-run native medians were 61.23 and 61.31 ms. The original and revised predictions were 278.51 and 111.80 ms. The graph-search solver on the same input moved from 64.39 to 25.85 ms, against native medians of 26.51 and 27.82 ms. Component scanning had ample native times from 160.34 to 186.05 ms, with medians of 176.99 and 174.24 ms. Its clock moved from 446.34 to 179.16 ms. [Per-repetition references and full-clock observations](results.json)
 
-A post-hoc comparison isolates a limitation of the three counters. Every full run of tree/rebuild counted **627,085,104 instructions, 0 MOVS bytes and 1,984 STOS bytes**. Every full run of braided/component-scan counted **611,919,259 instructions, 0 MOVS bytes and 1,984 STOS bytes**. The first passed all six native 64 ms controls. The second timed out on all six, with ample native medians of 92.20 and 90.38 ms. With any shared nonnegative coefficient for each of these three counters, tree/rebuild must receive a time at least as large as braided/component-scan. A common intercept preserves that order. No such clock can directly give both observed verdicts at the same 64 ms threshold. [Primary counter receipts](evidence/primary.tar.gz) · [Repeat counter receipts](evidence/repeat.tar.gz)
+A post-hoc comparison isolates a limitation of the three counters. Every full run of tree/rebuild counted **627,085,104 instructions, 0 MOVS bytes and 1,984 STOS bytes**. Every full run of braided/component-scan counted **611,919,259 instructions, 0 MOVS bytes and 1,984 STOS bytes**. The first passed all six native 64 ms controls. The second timed out on all six, with ample native medians of 92.20 and 90.38 ms. Across all six ample runs the two medians were 61.267 and 90.907 ms, respectively. With any shared nonnegative coefficient for each of these three counters, tree/rebuild must receive a time at least as large as braided/component-scan. A common intercept preserves that order. This ordering prevents the clock from directly giving both observed verdicts at the shared 64 ms threshold. [Counter-order replay](clock_order.py) · [Primary counter receipts](evidence/primary.tar.gz) · [Repeat counter receipts](evidence/repeat.tar.gz)
 
 ## Qualified operator settings
 
@@ -60,6 +60,7 @@ Run these commands in this directory. The payload form rebuilds the registered p
 ```sh
 python3 -B -m unittest
 python3 -B replay_64.py --verify
+python3 -B clock_order.py
 python3 -B prepare_64.py /path/to/dynamic-connectivity.tar.gz /tmp/connectivity-64ms.tar.gz
 python3 -B replay_64.py --verify --payload /tmp/connectivity-64ms.tar.gz
 ```
