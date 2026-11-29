@@ -48,21 +48,28 @@ def main(args):
     def env(role):
         work = args.work_root / role
         work.mkdir(mode=0o755)
-        values = environment(operator, config, role != "worker")
-        if role != "worker":
+        values = environment(operator, config, not role.startswith("worker"))
+        if not role.startswith("worker"):
             values.update(AONOHAKO_DURANTE_JUDGE_AUTO="on", AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT="on")
+        if role.endswith("-observe"):
+            values["AONOHAKO_DURANTE_OBSERVE"] = "on"
         return dict(values, AONOHAKO_WORK_ROOT=str(work))
 
     with ExitStack() as stack:
         worker = stack.enter_context(api.server(sealed, 18511, False, operator_env=env("worker"), umask=0o022))
+        observed_worker = stack.enter_context(api.server(sealed, 18514, False, operator_env=env("worker-observe"), umask=0o022))
         endpoints = {
             "remote": stack.enter_context(api.server(current, 18512, False, remote=worker, operator_env=env("remote"), umask=0o022)),
             "embedded": stack.enter_context(api.server(current, 18513, False, operator_env=env("embedded"), umask=0o022)),
+            "remote-observe": stack.enter_context(api.server(current, 18515, False, remote=observed_worker, operator_env=env("remote-observe"), umask=0o022)),
+            "embedded-observe": stack.enter_context(api.server(current, 18516, False, operator_env=env("embedded-observe"), umask=0o022)),
         }
         traces = stack.enter_context((out / "exec-trace.txt").open("x"))
         rows = stack.enter_context((out / "trials.jsonl").open("x"))
         for transport, endpoint in endpoints.items():
             for name, size, solver, ms, route, verdict in CASES:
+                if transport.endswith("-observe") and name != "rescue":
+                    continue
                 blob = (ROOT / "bin" / solver).read_bytes()
                 api.require(sha(blob) == plan["binaries"][solver], "different contestant")
                 binary = dict(name="Main", mode="exec", data_b64=base64.b64encode(blob).decode())
@@ -79,6 +86,10 @@ def main(args):
                 rows.flush()
                 targets = re.findall(r"\[001\].*?filename=(\S+)/(drrun|Main) pid=(\d+)", "\n".join(events))
                 expected = {"native": ["Main"], "measured": ["drrun"], "confirmed": ["drrun", "Main"]}[route]
+                if transport.endswith("-observe"):
+                    expected = [*expected, "drrun"]
+                    observation = result.get("work_measurement_observation", {})
+                    api.require(observation.get("state") == "complete", f"{transport}/{name}: missing native observation")
                 api.require([t[1] for t in targets] == expected and len({t[2] for t in targets}) == len(expected),
                             f"{transport}/{name}: wrong attempt sequence {targets}")
                 status = result["status"]

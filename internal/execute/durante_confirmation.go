@@ -7,7 +7,7 @@ import (
 	"aonohako/internal/model"
 )
 
-// The first attempt has an operator-selected upper clock. Only an authenticated
+// The first attempt has an operator-selected upper clock. Only a verified
 // work-clock crossing can start a second execution under the original limits.
 func runWithNativeClockConfirmation(ctx context.Context, req *model.RunRequest, hooks Hooks, run func(context.Context, *model.RunRequest, Hooks) model.RunResponse) model.RunResponse {
 	// Eligible batch cases have no sidecars. The ordinary runners cap log bytes

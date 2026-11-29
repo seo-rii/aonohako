@@ -102,13 +102,17 @@ To confirm clock timeouts on ordinary requests, set
 Use a registry whose clock has been qualified as an upper estimate for the
 selected cases. Completed submissions can receive the registered clock's
 stdout verdict. A verified work-clock crossing during execution or at exit
-starts one fresh native run with the original CPU, wall and memory limits.
+starts one ordinary native judgment with the original CPU, wall and memory limits.
+The native path applies the deployment’s usual short-case sampling and optional
+observation policy, which may execute the contestant more than once.
 The native attempt supplies the public status, score, timing and output.
 The controller holds the same request slot for both attempts and delays the
 clock attempt's stdout and stderr until it knows which attempt to publish.
 Allow the client deadline to cover both executions. Raw watchdog or clock
 errors and withheld memory verdicts follow the existing failure policy.
 Explicit measurement requests still execute once. The setting defaults to off.
+The policy only confirms timeouts. Qualify direct accepts separately on held-out
+solutions, including deadlines immediately next to an observed cutoff.
 
 Schema 1 remains available for explicitly requested judging. It records only
 the nominal CPU deadline. The updated controller requires schema 2 when
