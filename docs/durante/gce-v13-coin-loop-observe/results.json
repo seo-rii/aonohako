@@ -1,0 +1,3128 @@
+{
+  "boots": {
+    "primary": {
+      "cells": [
+        {
+          "case": "loop-small-dense",
+          "solver": "bundles",
+          "independent_native_ns": [
+            8645000,
+            9184000,
+            8768000
+          ],
+          "observation_primary_ns": [
+            9108000,
+            9030000,
+            8613000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 9108000,
+              "elapsed_ns": 1263222970,
+              "forecast_ns": {
+                "shared": 10520921.281780642,
+                "public_prices": 46706394,
+                "binary_hot": 8689834.59742695,
+                "binary_work_hot": 8689834.59742695
+              },
+              "instructions": 105159673,
+              "cycles_x16": 420639052,
+              "bytes": 106767399,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 9030000,
+              "elapsed_ns": 1254950515,
+              "forecast_ns": {
+                "shared": 10520923.884124137,
+                "public_prices": 46706405,
+                "binary_hot": 8689834.59742695,
+                "binary_work_hot": 8689834.59742695
+              },
+              "instructions": 105159699,
+              "cycles_x16": 420639156,
+              "bytes": 106767431,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 8613000,
+              "elapsed_ns": 1258758595,
+              "forecast_ns": {
+                "shared": 10520923.884124137,
+                "public_prices": 46706405,
+                "binary_hot": 8689834.59742695,
+                "binary_work_hot": 8689834.59742695
+              },
+              "instructions": 105159699,
+              "cycles_x16": 420639156,
+              "bytes": 106767431,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 8768000,
+          "observation_primary_median_ns": 9030000,
+          "forecast_ns": {
+            "shared": 10520923.884124137,
+            "public_prices": 46706405,
+            "binary_hot": 8689834.59742695,
+            "binary_work_hot": 8689834.59742695
+          },
+          "signed_relative_error": {
+            "shared": 0.1999228882440851,
+            "public_prices": 4.326916628649635,
+            "binary_hot": -0.008914849746013975,
+            "binary_work_hot": -0.008914849746013975
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.16510784984763438,
+            "public_prices": 4.172359357696567,
+            "binary_hot": -0.03767058721739214,
+            "binary_work_hot": -0.03767058721739214
+          }
+        },
+        {
+          "case": "loop-small-dense",
+          "solver": "residue",
+          "independent_native_ns": [
+            1170000,
+            1163000,
+            1161000
+          ],
+          "observation_primary_ns": [
+            1156000,
+            1206000,
+            1102000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1156000,
+              "elapsed_ns": 245324020,
+              "forecast_ns": {
+                "shared": 1354174.3051622328,
+                "public_prices": 112771,
+                "binary_hot": 1352417.5183123697,
+                "binary_work_hot": 1351040.4966619692
+              },
+              "instructions": 251924,
+              "cycles_x16": 1008056,
+              "bytes": 591931,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1206000,
+              "elapsed_ns": 251245604,
+              "forecast_ns": {
+                "shared": 1354174.3051622328,
+                "public_prices": 112771,
+                "binary_hot": 1352417.5183123697,
+                "binary_work_hot": 1351040.4966619692
+              },
+              "instructions": 251924,
+              "cycles_x16": 1008056,
+              "bytes": 591931,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1102000,
+              "elapsed_ns": 241381732,
+              "forecast_ns": {
+                "shared": 1354174.3051622328,
+                "public_prices": 112771,
+                "binary_hot": 1352417.5183123697,
+                "binary_work_hot": 1351040.4966619692
+              },
+              "instructions": 251924,
+              "cycles_x16": 1008056,
+              "bytes": 591931,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1163000,
+          "observation_primary_median_ns": 1156000,
+          "forecast_ns": {
+            "shared": 1354174.3051622328,
+            "public_prices": 112771,
+            "binary_hot": 1352417.5183123697,
+            "binary_work_hot": 1351040.4966619692
+          },
+          "signed_relative_error": {
+            "shared": 0.16438031398300335,
+            "public_prices": -0.9030343938091143,
+            "binary_hot": 0.16286974919378316,
+            "binary_work_hot": 0.16168572369902767
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.17143105982892104,
+            "public_prices": -0.9024472318339101,
+            "binary_hot": 0.169911348021081,
+            "binary_work_hot": 0.16872015282177277
+          }
+        },
+        {
+          "case": "loop-small-dense",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3595000,
+            3764000,
+            3773000
+          ],
+          "observation_primary_ns": [
+            3717000,
+            3564000,
+            3858000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3717000,
+              "elapsed_ns": 446276185,
+              "forecast_ns": {
+                "shared": 3856763.48579117,
+                "public_prices": 9704617,
+                "binary_hot": 4338888.499648926,
+                "binary_work_hot": 4294422.580796875
+              },
+              "instructions": 21848420,
+              "cycles_x16": 87394040,
+              "bytes": 33038807,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3564000,
+              "elapsed_ns": 453590574,
+              "forecast_ns": {
+                "shared": 3856766.088134665,
+                "public_prices": 9704629,
+                "binary_hot": 4338888.499648926,
+                "binary_work_hot": 4294424.538047271
+              },
+              "instructions": 21848446,
+              "cycles_x16": 87394144,
+              "bytes": 33038839,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3858000,
+              "elapsed_ns": 452483956,
+              "forecast_ns": {
+                "shared": 3856763.48579117,
+                "public_prices": 9704617,
+                "binary_hot": 4338888.499648926,
+                "binary_work_hot": 4294422.580796875
+              },
+              "instructions": 21848420,
+              "cycles_x16": 87394040,
+              "bytes": 33038807,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 3764000,
+          "observation_primary_median_ns": 3717000,
+          "forecast_ns": {
+            "shared": 3856763.48579117,
+            "public_prices": 9704617,
+            "binary_hot": 4338888.499648926,
+            "binary_work_hot": 4294422.580796875
+          },
+          "signed_relative_error": {
+            "shared": 0.024644921836123768,
+            "public_prices": 1.5782723166843784,
+            "binary_hot": 0.1527333952308516,
+            "binary_work_hot": 0.1409199205092655
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.037601153024258815,
+            "public_prices": 1.6108735539413503,
+            "binary_hot": 0.16730925468090563,
+            "binary_work_hot": 0.15534640322756932
+          }
+        },
+        {
+          "case": "loop-small-modular",
+          "solver": "bundles",
+          "independent_native_ns": [
+            7640000,
+            7641000,
+            7751000
+          ],
+          "observation_primary_ns": [
+            7759000,
+            7680000,
+            7695000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 7759000,
+              "elapsed_ns": 865894932,
+              "forecast_ns": {
+                "shared": 5215711.423879124,
+                "public_prices": 25246663,
+                "binary_hot": 7533773.342316652,
+                "binary_work_hot": 7533773.342316652
+              },
+              "instructions": 56842072,
+              "cycles_x16": 227368648,
+              "bytes": 39229099,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 7680000,
+              "elapsed_ns": 870670497,
+              "forecast_ns": {
+                "shared": 5215711.423879124,
+                "public_prices": 25246663,
+                "binary_hot": 7533773.342316652,
+                "binary_work_hot": 7533773.342316652
+              },
+              "instructions": 56842072,
+              "cycles_x16": 227368648,
+              "bytes": 39229099,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 7695000,
+              "elapsed_ns": 870917056,
+              "forecast_ns": {
+                "shared": 5215711.423879124,
+                "public_prices": 25246663,
+                "binary_hot": 7533773.342316652,
+                "binary_work_hot": 7533773.342316652
+              },
+              "instructions": 56842072,
+              "cycles_x16": 227368648,
+              "bytes": 39229099,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 7641000,
+          "observation_primary_median_ns": 7695000,
+          "forecast_ns": {
+            "shared": 5215711.423879124,
+            "public_prices": 25246663,
+            "binary_hot": 7533773.342316652,
+            "binary_work_hot": 7533773.342316652
+          },
+          "signed_relative_error": {
+            "shared": -0.3174046036017374,
+            "public_prices": 2.3041045674649916,
+            "binary_hot": -0.014033066049384701,
+            "binary_work_hot": -0.014033066049384701
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3221947467343568,
+            "public_prices": 2.280917868745939,
+            "binary_hot": -0.020952132252546884,
+            "binary_work_hot": -0.020952132252546884
+          }
+        },
+        {
+          "case": "loop-small-modular",
+          "solver": "residue",
+          "independent_native_ns": [
+            1112000,
+            1179000,
+            1252000
+          ],
+          "observation_primary_ns": [
+            1144000,
+            1121000,
+            1130000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1144000,
+              "elapsed_ns": 249194128,
+              "forecast_ns": {
+                "shared": 1344442.3933950523,
+                "public_prices": 87480,
+                "binary_hot": 1342761.7034958415,
+                "binary_work_hot": 1340725.1440750037
+              },
+              "instructions": 194981,
+              "cycles_x16": 780284,
+              "bytes": 452471,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1121000,
+              "elapsed_ns": 244695676,
+              "forecast_ns": {
+                "shared": 1344442.3933950523,
+                "public_prices": 87480,
+                "binary_hot": 1342761.7034958415,
+                "binary_work_hot": 1340725.1440750037
+              },
+              "instructions": 194981,
+              "cycles_x16": 780284,
+              "bytes": 452471,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1130000,
+              "elapsed_ns": 242287894,
+              "forecast_ns": {
+                "shared": 1344442.3933950523,
+                "public_prices": 87480,
+                "binary_hot": 1342761.7034958415,
+                "binary_work_hot": 1340725.1440750037
+              },
+              "instructions": 194981,
+              "cycles_x16": 780284,
+              "bytes": 452471,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1179000,
+          "observation_primary_median_ns": 1130000,
+          "forecast_ns": {
+            "shared": 1344442.3933950523,
+            "public_prices": 87480,
+            "binary_hot": 1342761.7034958415,
+            "binary_work_hot": 1340725.1440750037
+          },
+          "signed_relative_error": {
+            "shared": 0.14032433706111314,
+            "public_prices": -0.9258015267175572,
+            "binary_hot": 0.13889881551810124,
+            "binary_work_hot": 0.13717145383800133
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.18977202955314354,
+            "public_prices": -0.9225840707964602,
+            "binary_hot": 0.18828469335915177,
+            "binary_work_hot": 0.1864824283849591
+          }
+        },
+        {
+          "case": "loop-small-modular",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1826000,
+            1812000,
+            1837000
+          ],
+          "observation_primary_ns": [
+            1887000,
+            1856000,
+            1960000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1887000,
+              "elapsed_ns": 286500309,
+              "forecast_ns": {
+                "shared": 1852039.4447725178,
+                "public_prices": 1991898,
+                "binary_hot": 2787079.0367210293,
+                "binary_work_hot": 2786648.172986118
+              },
+              "instructions": 4482868,
+              "cycles_x16": 17931832,
+              "bytes": 7079070,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1856000,
+              "elapsed_ns": 287844797,
+              "forecast_ns": {
+                "shared": 1852036.8424290223,
+                "public_prices": 1991887,
+                "binary_hot": 2787079.0367210293,
+                "binary_work_hot": 2786646.2157357223
+              },
+              "instructions": 4482842,
+              "cycles_x16": 17931728,
+              "bytes": 7079038,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1960000,
+              "elapsed_ns": 287102654,
+              "forecast_ns": {
+                "shared": 1852039.4447725178,
+                "public_prices": 1991898,
+                "binary_hot": 2787079.0367210293,
+                "binary_work_hot": 2786648.172986118
+              },
+              "instructions": 4482868,
+              "cycles_x16": 17931832,
+              "bytes": 7079070,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1826000,
+          "observation_primary_median_ns": 1887000,
+          "forecast_ns": {
+            "shared": 1852039.4447725178,
+            "public_prices": 1991898,
+            "binary_hot": 2787079.0367210293,
+            "binary_work_hot": 2786648.172986118
+          },
+          "signed_relative_error": {
+            "shared": 0.014260375012331794,
+            "public_prices": 0.0908532311062431,
+            "binary_hot": 0.5263302501210456,
+            "binary_work_hot": 0.5260942896966694
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.018527056294373234,
+            "public_prices": 0.055589825119236824,
+            "binary_hot": 0.4769894206258767,
+            "binary_work_hot": 0.4767610879629667
+          }
+        },
+        {
+          "case": "loop-small-cluster",
+          "solver": "bundles",
+          "independent_native_ns": [
+            7083000,
+            7053000,
+            7152000
+          ],
+          "observation_primary_ns": [
+            7114000,
+            7060000,
+            7092000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 7114000,
+              "elapsed_ns": 894020643,
+              "forecast_ns": {
+                "shared": 6693045.335539086,
+                "public_prices": 28832092,
+                "binary_hot": 6523803.057366472,
+                "binary_work_hot": 6523803.057366472
+              },
+              "instructions": 64914835,
+              "cycles_x16": 259659700,
+              "bytes": 60680215,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 7060000,
+              "elapsed_ns": 889216114,
+              "forecast_ns": {
+                "shared": 6693047.937882582,
+                "public_prices": 28832103,
+                "binary_hot": 6523803.057366472,
+                "binary_work_hot": 6523803.057366472
+              },
+              "instructions": 64914861,
+              "cycles_x16": 259659804,
+              "bytes": 60680247,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 7092000,
+              "elapsed_ns": 891732328,
+              "forecast_ns": {
+                "shared": 6693045.335539086,
+                "public_prices": 28832092,
+                "binary_hot": 6523803.057366472,
+                "binary_work_hot": 6523803.057366472
+              },
+              "instructions": 64914835,
+              "cycles_x16": 259659700,
+              "bytes": 60680215,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 7083000,
+          "observation_primary_median_ns": 7092000,
+          "forecast_ns": {
+            "shared": 6693045.335539086,
+            "public_prices": 28832092,
+            "binary_hot": 6523803.057366472,
+            "binary_work_hot": 6523803.057366472
+          },
+          "signed_relative_error": {
+            "shared": -0.05505501404220159,
+            "public_prices": 3.0706045460962867,
+            "binary_hot": -0.078949165979603,
+            "binary_work_hot": -0.078949165979603
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.0562541828061075,
+            "public_prices": 3.0654388042865204,
+            "binary_hot": -0.0801180122156695,
+            "binary_work_hot": -0.0801180122156695
+          }
+        },
+        {
+          "case": "loop-small-cluster",
+          "solver": "residue",
+          "independent_native_ns": [
+            1405000,
+            1282000,
+            1339000
+          ],
+          "observation_primary_ns": [
+            1253000,
+            1260000,
+            1253000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1253000,
+              "elapsed_ns": 256213079,
+              "forecast_ns": {
+                "shared": 1458645.3240832882,
+                "public_prices": 382317,
+                "binary_hot": 1441821.4085238734,
+                "binary_work_hot": 1461774.68960076
+              },
+              "instructions": 858820,
+              "cycles_x16": 3435640,
+              "bytes": 2091171,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1260000,
+              "elapsed_ns": 249095834,
+              "forecast_ns": {
+                "shared": 1458645.3240832882,
+                "public_prices": 382317,
+                "binary_hot": 1441821.4085238734,
+                "binary_work_hot": 1461774.68960076
+              },
+              "instructions": 858820,
+              "cycles_x16": 3435640,
+              "bytes": 2091171,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1253000,
+              "elapsed_ns": 248633274,
+              "forecast_ns": {
+                "shared": 1458647.9264267837,
+                "public_prices": 382329,
+                "binary_hot": 1441821.4085238734,
+                "binary_work_hot": 1461777.4479581462
+              },
+              "instructions": 858846,
+              "cycles_x16": 3435744,
+              "bytes": 2091203,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1339000,
+          "observation_primary_median_ns": 1253000,
+          "forecast_ns": {
+            "shared": 1458645.3240832882,
+            "public_prices": 382317,
+            "binary_hot": 1441821.4085238734,
+            "binary_work_hot": 1461774.68960076
+          },
+          "signed_relative_error": {
+            "shared": 0.08935423755286642,
+            "public_prices": -0.7144757281553398,
+            "binary_hot": 0.07678970016719444,
+            "binary_work_hot": 0.09169132905209842
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.16412236558921633,
+            "public_prices": -0.694878691141261,
+            "binary_hot": 0.15069545772056947,
+            "binary_work_hot": 0.16661986400699114
+          }
+        },
+        {
+          "case": "loop-small-cluster",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3962000,
+            3525000,
+            3546000
+          ],
+          "observation_primary_ns": [
+            3262000,
+            3643000,
+            3421000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3262000,
+              "elapsed_ns": 424791275,
+              "forecast_ns": {
+                "shared": 3677929.9260073444,
+                "public_prices": 8981216,
+                "binary_hot": 4197014.868164421,
+                "binary_work_hot": 4159919.9464279395
+              },
+              "instructions": 20219648,
+              "cycles_x16": 80878952,
+              "bytes": 30762171,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3643000,
+              "elapsed_ns": 432042064,
+              "forecast_ns": {
+                "shared": 3677929.9260073444,
+                "public_prices": 8981216,
+                "binary_hot": 4197014.868164421,
+                "binary_work_hot": 4159919.9464279395
+              },
+              "instructions": 20219648,
+              "cycles_x16": 80878952,
+              "bytes": 30762171,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3421000,
+              "elapsed_ns": 430116010,
+              "forecast_ns": {
+                "shared": 3677929.9260073444,
+                "public_prices": 8981216,
+                "binary_hot": 4197014.868164421,
+                "binary_work_hot": 4159919.9464279395
+              },
+              "instructions": 20219648,
+              "cycles_x16": 80878952,
+              "bytes": 30762171,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 3546000,
+          "observation_primary_median_ns": 3421000,
+          "forecast_ns": {
+            "shared": 3677929.9260073444,
+            "public_prices": 8981216,
+            "binary_hot": 4197014.868164421,
+            "binary_work_hot": 4159919.9464279395
+          },
+          "signed_relative_error": {
+            "shared": 0.037205280881935865,
+            "public_prices": 1.5327738296672306,
+            "binary_hot": 0.18359133337970146,
+            "binary_work_hot": 0.1731302725403101
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.07510374919828844,
+            "public_prices": 1.6253189125986554,
+            "binary_hot": 0.22683860513429432,
+            "binary_work_hot": 0.215995307345203
+          }
+        },
+        {
+          "case": "loop-large-dense",
+          "solver": "bundles",
+          "independent_native_ns": [
+            39581000,
+            40152000,
+            39623000
+          ],
+          "observation_primary_ns": [
+            39479000,
+            39947000,
+            40703000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 39479000,
+              "elapsed_ns": 5478798680,
+              "forecast_ns": {
+                "shared": 49158060.47431684,
+                "public_prices": 243409603,
+                "binary_hot": 39938673.29840693,
+                "binary_work_hot": 39938673.29840693
+              },
+              "instructions": 548046268,
+              "cycles_x16": 2192185432,
+              "bytes": 553940899,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 39947000,
+              "elapsed_ns": 5503885912,
+              "forecast_ns": {
+                "shared": 49158060.47431684,
+                "public_prices": 243409603,
+                "binary_hot": 39938673.29840693,
+                "binary_work_hot": 39938673.29840693
+              },
+              "instructions": 548046268,
+              "cycles_x16": 2192185432,
+              "bytes": 553940899,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 40703000,
+              "elapsed_ns": 5487495537,
+              "forecast_ns": {
+                "shared": 49158060.47431684,
+                "public_prices": 243409603,
+                "binary_hot": 39938673.29840693,
+                "binary_work_hot": 39938673.29840693
+              },
+              "instructions": 548046268,
+              "cycles_x16": 2192185432,
+              "bytes": 553940899,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 39623000,
+          "observation_primary_median_ns": 39947000,
+          "forecast_ns": {
+            "shared": 49158060.47431684,
+            "public_prices": 243409603,
+            "binary_hot": 39938673.29840693,
+            "binary_work_hot": 39938673.29840693
+          },
+          "signed_relative_error": {
+            "shared": 0.24064458709125613,
+            "public_prices": 5.143139161598062,
+            "binary_hot": 0.007966920687654255,
+            "binary_work_hot": 0.007966920687654255
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.23058203305171454,
+            "public_prices": 5.0933137156732675,
+            "binary_hot": -0.00020844372776607223,
+            "binary_work_hot": -0.00020844372776607223
+          }
+        },
+        {
+          "case": "loop-large-dense",
+          "solver": "residue",
+          "independent_native_ns": [
+            1209000,
+            1559000,
+            1231000
+          ],
+          "observation_primary_ns": [
+            1175000,
+            1323000,
+            1217000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1175000,
+              "elapsed_ns": 248328527,
+              "forecast_ns": {
+                "shared": 1360623.1899916148,
+                "public_prices": 127436,
+                "binary_hot": 1354091.7120103969,
+                "binary_work_hot": 1357876.0005587626
+              },
+              "instructions": 284944,
+              "cycles_x16": 1140136,
+              "bytes": 686660,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1323000,
+              "elapsed_ns": 249115376,
+              "forecast_ns": {
+                "shared": 1360623.1899916148,
+                "public_prices": 127436,
+                "binary_hot": 1354091.7120103969,
+                "binary_work_hot": 1357876.0005587626
+              },
+              "instructions": 284944,
+              "cycles_x16": 1140136,
+              "bytes": 686660,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1217000,
+              "elapsed_ns": 250688874,
+              "forecast_ns": {
+                "shared": 1360623.1899916148,
+                "public_prices": 127436,
+                "binary_hot": 1354091.7120103969,
+                "binary_work_hot": 1357876.0005587626
+              },
+              "instructions": 284944,
+              "cycles_x16": 1140136,
+              "bytes": 686660,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1231000,
+          "observation_primary_median_ns": 1217000,
+          "forecast_ns": {
+            "shared": 1360623.1899916148,
+            "public_prices": 127436,
+            "binary_hot": 1354091.7120103969,
+            "binary_work_hot": 1357876.0005587626
+          },
+          "signed_relative_error": {
+            "shared": 0.10529909828725814,
+            "public_prices": -0.8964776604386677,
+            "binary_hot": 0.09999326727083413,
+            "binary_work_hot": 0.10306742531174873
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.11801412489039831,
+            "public_prices": -0.8952867707477403,
+            "binary_hot": 0.11264725719835411,
+            "binary_work_hot": 0.11575677942379836
+          }
+        },
+        {
+          "case": "loop-large-dense",
+          "solver": "frontier",
+          "independent_native_ns": [
+            11244000,
+            12119000,
+            11172000
+          ],
+          "observation_primary_ns": [
+            10963000,
+            12011000,
+            11251000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 10963000,
+              "elapsed_ns": 1172907011,
+              "forecast_ns": {
+                "shared": 13014847.605449334,
+                "public_prices": 44944262,
+                "binary_hot": 11436760.78025592,
+                "binary_work_hot": 11182315.666162541
+              },
+              "instructions": 101192149,
+              "cycles_x16": 404768956,
+              "bytes": 151622782,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 12011000,
+              "elapsed_ns": 1186658787,
+              "forecast_ns": {
+                "shared": 13014845.003105838,
+                "public_prices": 44944250,
+                "binary_hot": 11436760.78025592,
+                "binary_work_hot": 11182313.708912145
+              },
+              "instructions": 101192123,
+              "cycles_x16": 404768852,
+              "bytes": 151622750,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 11251000,
+              "elapsed_ns": 1175184620,
+              "forecast_ns": {
+                "shared": 13014847.605449334,
+                "public_prices": 44944262,
+                "binary_hot": 11436760.78025592,
+                "binary_work_hot": 11182315.666162541
+              },
+              "instructions": 101192149,
+              "cycles_x16": 404768956,
+              "bytes": 151622782,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 11244000,
+          "observation_primary_median_ns": 11251000,
+          "forecast_ns": {
+            "shared": 13014847.605449334,
+            "public_prices": 44944262,
+            "binary_hot": 11436760.78025592,
+            "binary_work_hot": 11182315.666162541
+          },
+          "signed_relative_error": {
+            "shared": 0.15749267213174445,
+            "public_prices": 2.997177339025258,
+            "binary_hot": 0.01714343474350044,
+            "binary_work_hot": -0.005485977751463755
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.1567725184827422,
+            "public_prices": 2.994690427517554,
+            "binary_hot": 0.016510601747037557,
+            "binary_work_hot": -0.006104731476087366
+          }
+        },
+        {
+          "case": "loop-large-modular",
+          "solver": "bundles",
+          "independent_native_ns": [
+            34138000,
+            34419000,
+            34173000
+          ],
+          "observation_primary_ns": [
+            34798000,
+            35591000,
+            34812000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 34798000,
+              "elapsed_ns": 3536639775,
+              "forecast_ns": {
+                "shared": 21583983.61374702,
+                "public_prices": 131908225,
+                "binary_hot": 33949604.94781316,
+                "binary_work_hot": 33949604.94781316
+              },
+              "instructions": 296995632,
+              "cycles_x16": 1187982888,
+              "bytes": 202866963,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 35591000,
+              "elapsed_ns": 3540946067,
+              "forecast_ns": {
+                "shared": 21583986.216090515,
+                "public_prices": 131908236,
+                "binary_hot": 33949604.94781316,
+                "binary_work_hot": 33949604.94781316
+              },
+              "instructions": 296995658,
+              "cycles_x16": 1187982992,
+              "bytes": 202866995,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 34812000,
+              "elapsed_ns": 3523509575,
+              "forecast_ns": {
+                "shared": 21583986.216090515,
+                "public_prices": 131908236,
+                "binary_hot": 33949604.94781316,
+                "binary_work_hot": 33949604.94781316
+              },
+              "instructions": 296995658,
+              "cycles_x16": 1187982992,
+              "bytes": 202866995,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 34173000,
+          "observation_primary_median_ns": 34812000,
+          "forecast_ns": {
+            "shared": 21583986.216090515,
+            "public_prices": 131908236,
+            "binary_hot": 33949604.94781316,
+            "binary_work_hot": 33949604.94781316
+          },
+          "signed_relative_error": {
+            "shared": -0.36839065296899554,
+            "public_prices": 2.860013343867966,
+            "binary_hot": -0.006537180001370602,
+            "binary_work_hot": -0.006537180001370602
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3799843095458315,
+            "public_prices": 2.7891599448466047,
+            "binary_hot": -0.02477292462906011,
+            "binary_work_hot": -0.02477292462906011
+          }
+        },
+        {
+          "case": "loop-large-modular",
+          "solver": "residue",
+          "independent_native_ns": [
+            1230000,
+            1145000,
+            1183000
+          ],
+          "observation_primary_ns": [
+            1242000,
+            1244000,
+            1138000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1242000,
+              "elapsed_ns": 242764529,
+              "forecast_ns": {
+                "shared": 1349606.2793351796,
+                "public_prices": 98282,
+                "binary_hot": 1344134.1529808522,
+                "binary_work_hot": 1346198.6117209932
+              },
+              "instructions": 219301,
+              "cycles_x16": 877564,
+              "bytes": 529366,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1244000,
+              "elapsed_ns": 242553879,
+              "forecast_ns": {
+                "shared": 1349606.2793351796,
+                "public_prices": 98282,
+                "binary_hot": 1344134.1529808522,
+                "binary_work_hot": 1346198.6117209932
+              },
+              "instructions": 219301,
+              "cycles_x16": 877564,
+              "bytes": 529366,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1138000,
+              "elapsed_ns": 246154659,
+              "forecast_ns": {
+                "shared": 1349606.2793351796,
+                "public_prices": 98282,
+                "binary_hot": 1344134.1529808522,
+                "binary_work_hot": 1346198.6117209932
+              },
+              "instructions": 219301,
+              "cycles_x16": 877564,
+              "bytes": 529366,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1183000,
+          "observation_primary_median_ns": 1242000,
+          "forecast_ns": {
+            "shared": 1349606.2793351796,
+            "public_prices": 98282,
+            "binary_hot": 1344134.1529808522,
+            "binary_work_hot": 1346198.6117209932
+          },
+          "signed_relative_error": {
+            "shared": 0.1408337103425017,
+            "public_prices": -0.9169213863060017,
+            "binary_hot": 0.13620807521627398,
+            "binary_work_hot": 0.13795317981487165
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.08663951637293033,
+            "public_prices": -0.9208679549114331,
+            "binary_hot": 0.08223361753691805,
+            "binary_work_hot": 0.08389582264170148
+          }
+        },
+        {
+          "case": "loop-large-modular",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3477000,
+            3288000,
+            3352000
+          ],
+          "observation_primary_ns": [
+            3104000,
+            3202000,
+            2978000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3104000,
+              "elapsed_ns": 361625018,
+              "forecast_ns": {
+                "shared": 2860717.6172180264,
+                "public_prices": 5771575,
+                "binary_hot": 3541606.61052246,
+                "binary_work_hot": 3545285.8223644714
+              },
+              "instructions": 12992990,
+              "cycles_x16": 51972320,
+              "bytes": 20252415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3202000,
+              "elapsed_ns": 368423697,
+              "forecast_ns": {
+                "shared": 2860717.6172180264,
+                "public_prices": 5771575,
+                "binary_hot": 3541606.61052246,
+                "binary_work_hot": 3545285.8223644714
+              },
+              "instructions": 12992990,
+              "cycles_x16": 51972320,
+              "bytes": 20252415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 2978000,
+              "elapsed_ns": 359733389,
+              "forecast_ns": {
+                "shared": 2860717.6172180264,
+                "public_prices": 5771575,
+                "binary_hot": 3541606.61052246,
+                "binary_work_hot": 3545285.8223644714
+              },
+              "instructions": 12992990,
+              "cycles_x16": 51972320,
+              "bytes": 20252415,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 3352000,
+          "observation_primary_median_ns": 3104000,
+          "forecast_ns": {
+            "shared": 2860717.6172180264,
+            "public_prices": 5771575,
+            "binary_hot": 3541606.61052246,
+            "binary_work_hot": 3545285.8223644714
+          },
+          "signed_relative_error": {
+            "shared": -0.1465639566771998,
+            "public_prices": 0.7218302505966587,
+            "binary_hot": 0.056565217936294765,
+            "binary_work_hot": 0.057662834834269594
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.07837705630862546,
+            "public_prices": 0.8593991623711341,
+            "binary_hot": 0.14098151112192658,
+            "binary_work_hot": 0.14216682421535798
+          }
+        },
+        {
+          "case": "loop-large-cluster",
+          "solver": "bundles",
+          "independent_native_ns": [
+            31166000,
+            31686000,
+            31354000
+          ],
+          "observation_primary_ns": [
+            31125000,
+            31115000,
+            31355000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 31125000,
+              "elapsed_ns": 3743134036,
+              "forecast_ns": {
+                "shared": 30713607.51671934,
+                "public_prices": 156908723,
+                "binary_hot": 29292022.865479473,
+                "binary_work_hot": 29292022.865479473
+              },
+              "instructions": 353285438,
+              "cycles_x16": 1413142112,
+              "bytes": 332285835,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 31115000,
+              "elapsed_ns": 3872258080,
+              "forecast_ns": {
+                "shared": 30713610.119062837,
+                "public_prices": 156908734,
+                "binary_hot": 29292022.865479473,
+                "binary_work_hot": 29292022.865479473
+              },
+              "instructions": 353285464,
+              "cycles_x16": 1413142216,
+              "bytes": 332285867,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 31355000,
+              "elapsed_ns": 3755345535,
+              "forecast_ns": {
+                "shared": 30713607.51671934,
+                "public_prices": 156908723,
+                "binary_hot": 29292022.865479473,
+                "binary_work_hot": 29292022.865479473
+              },
+              "instructions": 353285438,
+              "cycles_x16": 1413142112,
+              "bytes": 332285835,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 31354000,
+          "observation_primary_median_ns": 31125000,
+          "forecast_ns": {
+            "shared": 30713607.51671934,
+            "public_prices": 156908723,
+            "binary_hot": 29292022.865479473,
+            "binary_work_hot": 29292022.865479473
+          },
+          "signed_relative_error": {
+            "shared": -0.020424586441304404,
+            "public_prices": 4.004424411558334,
+            "binary_hot": -0.06576440436692377,
+            "binary_work_hot": -0.06576440436692377
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.013217429181707874,
+            "public_prices": 4.0412441124497995,
+            "binary_hot": -0.058890831631181584,
+            "binary_work_hot": -0.058890831631181584
+          }
+        },
+        {
+          "case": "loop-large-cluster",
+          "solver": "residue",
+          "independent_native_ns": [
+            1300000,
+            1250000,
+            1222000
+          ],
+          "observation_primary_ns": [
+            1276000,
+            1244000,
+            1181000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1276000,
+              "elapsed_ns": 249271717,
+              "forecast_ns": {
+                "shared": 1384164.5349125324,
+                "public_prices": 188881,
+                "binary_hot": 1378075.5101030637,
+                "binary_work_hot": 1382828.6798513937
+              },
+              "instructions": 423290,
+              "cycles_x16": 1693520,
+              "bytes": 1023716,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1244000,
+              "elapsed_ns": 244355559,
+              "forecast_ns": {
+                "shared": 1384164.5349125324,
+                "public_prices": 188881,
+                "binary_hot": 1378075.5101030637,
+                "binary_work_hot": 1382828.6798513937
+              },
+              "instructions": 423290,
+              "cycles_x16": 1693520,
+              "bytes": 1023716,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1181000,
+              "elapsed_ns": 251097596,
+              "forecast_ns": {
+                "shared": 1384164.5349125324,
+                "public_prices": 188881,
+                "binary_hot": 1378075.5101030637,
+                "binary_work_hot": 1382828.6798513937
+              },
+              "instructions": 423290,
+              "cycles_x16": 1693520,
+              "bytes": 1023716,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1250000,
+          "observation_primary_median_ns": 1244000,
+          "forecast_ns": {
+            "shared": 1384164.5349125324,
+            "public_prices": 188881,
+            "binary_hot": 1378075.5101030637,
+            "binary_work_hot": 1382828.6798513937
+          },
+          "signed_relative_error": {
+            "shared": 0.10733162793002604,
+            "public_prices": -0.8488952,
+            "binary_hot": 0.10246040808245094,
+            "binary_work_hot": 0.1062629438811149
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.11267245571746987,
+            "public_prices": -0.8481663987138264,
+            "binary_hot": 0.10777774124040485,
+            "binary_work_hot": 0.11159861724388564
+          }
+        },
+        {
+          "case": "loop-large-cluster",
+          "solver": "frontier",
+          "independent_native_ns": [
+            10603000,
+            10528000,
+            10159000
+          ],
+          "observation_primary_ns": [
+            10357000,
+            10503000,
+            10586000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 10357000,
+              "elapsed_ns": 1127218124,
+              "forecast_ns": {
+                "shared": 12487330.459731402,
+                "public_prices": 42811027,
+                "binary_hot": 11018701.377752071,
+                "binary_work_hot": 10785564.37485228
+              },
+              "instructions": 96389071,
+              "cycles_x16": 385556644,
+              "bytes": 144906542,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 10503000,
+              "elapsed_ns": 1131326132,
+              "forecast_ns": {
+                "shared": 12487333.062074898,
+                "public_prices": 42811039,
+                "binary_hot": 11018701.377752071,
+                "binary_work_hot": 10785566.332102675
+              },
+              "instructions": 96389097,
+              "cycles_x16": 385556748,
+              "bytes": 144906574,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 10586000,
+              "elapsed_ns": 1138720261,
+              "forecast_ns": {
+                "shared": 12487330.459731402,
+                "public_prices": 42811027,
+                "binary_hot": 11018701.377752071,
+                "binary_work_hot": 10785564.37485228
+              },
+              "instructions": 96389071,
+              "cycles_x16": 385556644,
+              "bytes": 144906542,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 10528000,
+          "observation_primary_median_ns": 10503000,
+          "forecast_ns": {
+            "shared": 12487330.459731402,
+            "public_prices": 42811027,
+            "binary_hot": 11018701.377752071,
+            "binary_work_hot": 10785564.37485228
+          },
+          "signed_relative_error": {
+            "shared": 0.18610661661582473,
+            "public_prices": 3.0663969414893613,
+            "binary_hot": 0.046609173418699745,
+            "binary_work_hot": 0.024464701258765098
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.18892987334393996,
+            "public_prices": 3.0760760735028088,
+            "binary_hot": 0.049100388246412496,
+            "binary_work_hot": 0.02690320621272768
+          }
+        }
+      ],
+      "request_counts": {
+        "native": 54,
+        "observe": 54
+      },
+      "caller_elapsed_ns": {
+        "native": 6284962077,
+        "observe": 63476343667
+      },
+      "caller_ratio": 10.099717848623703,
+      "complete_cells": 18,
+      "observation_samples": 54,
+      "overall": {
+        "shared": {
+          "cases": 18,
+          "within_20_percent": 15,
+          "median_abs_relative_error": 0.14057902370180742,
+          "max_abs_relative_error": 0.36839065296899554
+        },
+        "public_prices": {
+          "cases": 18,
+          "within_20_percent": 1,
+          "median_abs_relative_error": 1.5555230731758045,
+          "max_abs_relative_error": 5.143139161598062
+        },
+        "binary_hot": {
+          "cases": 18,
+          "within_20_percent": 17,
+          "median_abs_relative_error": 0.07786943307339872,
+          "max_abs_relative_error": 0.5263302501210456
+        },
+        "binary_work_hot": {
+          "cases": 18,
+          "within_20_percent": 17,
+          "median_abs_relative_error": 0.08532024751585071,
+          "max_abs_relative_error": 0.5260942896966694
+        }
+      },
+      "by_solver": {
+        "bundles": {
+          "shared": {
+            "cases": 6,
+            "within_20_percent": 3,
+            "median_abs_relative_error": 0.22028373766767062,
+            "max_abs_relative_error": 0.36839065296899554
+          },
+          "public_prices": {
+            "cases": 6,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 3.5375144788273105,
+            "max_abs_relative_error": 5.143139161598062
+          },
+          "binary_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.011473957897699338,
+            "max_abs_relative_error": 0.078949165979603
+          },
+          "binary_work_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.011473957897699338,
+            "max_abs_relative_error": 0.078949165979603
+          }
+        },
+        "residue": {
+          "shared": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.12382798249556959,
+            "max_abs_relative_error": 0.16438031398300335
+          },
+          "public_prices": {
+            "cases": 6,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 0.899756027123891,
+            "max_abs_relative_error": 0.9258015267175572
+          },
+          "binary_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.11933424164936246,
+            "max_abs_relative_error": 0.16286974919378316
+          },
+          "binary_work_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.12171719885955812,
+            "max_abs_relative_error": 0.16168572369902767
+          }
+        },
+        "frontier": {
+          "shared": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.09188461877956783,
+            "max_abs_relative_error": 0.18610661661582473
+          },
+          "public_prices": {
+            "cases": 6,
+            "within_20_percent": 1,
+            "median_abs_relative_error": 1.5555230731758045,
+            "max_abs_relative_error": 3.0663969414893613
+          },
+          "binary_hot": {
+            "cases": 6,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.10464930658357319,
+            "max_abs_relative_error": 0.5263302501210456
+          },
+          "binary_work_hot": {
+            "cases": 6,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.09929137767176754,
+            "max_abs_relative_error": 0.5260942896966694
+          }
+        }
+      }
+    },
+    "repeat": {
+      "cells": [
+        {
+          "case": "loop-small-dense",
+          "solver": "bundles",
+          "independent_native_ns": [
+            9535000,
+            9061000,
+            9037000
+          ],
+          "observation_primary_ns": [
+            9117000,
+            8723000,
+            8813000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 9117000,
+              "elapsed_ns": 1247446696,
+              "forecast_ns": {
+                "shared": 10520923.884124137,
+                "public_prices": 46706405,
+                "binary_hot": 8689834.59742695,
+                "binary_work_hot": 8689834.59742695
+              },
+              "instructions": 105159699,
+              "cycles_x16": 420639156,
+              "bytes": 106767431,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 8723000,
+              "elapsed_ns": 1239860563,
+              "forecast_ns": {
+                "shared": 10520923.884124137,
+                "public_prices": 46706405,
+                "binary_hot": 8689834.59742695,
+                "binary_work_hot": 8689834.59742695
+              },
+              "instructions": 105159699,
+              "cycles_x16": 420639156,
+              "bytes": 106767431,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 8813000,
+              "elapsed_ns": 1243298732,
+              "forecast_ns": {
+                "shared": 10520923.884124137,
+                "public_prices": 46706405,
+                "binary_hot": 8689834.59742695,
+                "binary_work_hot": 8689834.59742695
+              },
+              "instructions": 105159699,
+              "cycles_x16": 420639156,
+              "bytes": 106767431,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 9061000,
+          "observation_primary_median_ns": 8813000,
+          "forecast_ns": {
+            "shared": 10520923.884124137,
+            "public_prices": 46706405,
+            "binary_hot": 8689834.59742695,
+            "binary_work_hot": 8689834.59742695
+          },
+          "signed_relative_error": {
+            "shared": 0.16112171770490424,
+            "public_prices": 4.1546633925615275,
+            "binary_hot": -0.04096296242942843,
+            "binary_work_hot": -0.04096296242942843
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.19379597005833848,
+            "public_prices": 4.299716895495291,
+            "binary_hot": -0.013975422963015016,
+            "binary_work_hot": -0.013975422963015016
+          }
+        },
+        {
+          "case": "loop-small-dense",
+          "solver": "residue",
+          "independent_native_ns": [
+            1293000,
+            1437000,
+            1256000
+          ],
+          "observation_primary_ns": [
+            1264000,
+            1287000,
+            1313000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1264000,
+              "elapsed_ns": 250779353,
+              "forecast_ns": {
+                "shared": 1354174.3051622328,
+                "public_prices": 112771,
+                "binary_hot": 1352417.5183123697,
+                "binary_work_hot": 1351040.4966619692
+              },
+              "instructions": 251924,
+              "cycles_x16": 1008056,
+              "bytes": 591931,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1287000,
+              "elapsed_ns": 252152327,
+              "forecast_ns": {
+                "shared": 1354174.3051622328,
+                "public_prices": 112771,
+                "binary_hot": 1352417.5183123697,
+                "binary_work_hot": 1351040.4966619692
+              },
+              "instructions": 251924,
+              "cycles_x16": 1008056,
+              "bytes": 591931,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1313000,
+              "elapsed_ns": 250701304,
+              "forecast_ns": {
+                "shared": 1354174.3051622328,
+                "public_prices": 112771,
+                "binary_hot": 1352417.5183123697,
+                "binary_work_hot": 1351040.4966619692
+              },
+              "instructions": 251924,
+              "cycles_x16": 1008056,
+              "bytes": 591931,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1293000,
+          "observation_primary_median_ns": 1287000,
+          "forecast_ns": {
+            "shared": 1354174.3051622328,
+            "public_prices": 112771,
+            "binary_hot": 1352417.5183123697,
+            "binary_work_hot": 1351040.4966619692
+          },
+          "signed_relative_error": {
+            "shared": 0.04731191427860226,
+            "public_prices": -0.9127834493426141,
+            "binary_hot": 0.04595322375279953,
+            "binary_work_hot": 0.044888241811267715
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.052194487305542214,
+            "public_prices": -0.9123768453768454,
+            "binary_hot": 0.05082946255817378,
+            "binary_work_hot": 0.04975951566586567
+          }
+        },
+        {
+          "case": "loop-small-dense",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3902000,
+            4001000,
+            3840000
+          ],
+          "observation_primary_ns": [
+            3828000,
+            3808000,
+            4037000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3828000,
+              "elapsed_ns": 459638541,
+              "forecast_ns": {
+                "shared": 3856766.088134665,
+                "public_prices": 9704629,
+                "binary_hot": 4338888.499648926,
+                "binary_work_hot": 4294424.538047271
+              },
+              "instructions": 21848446,
+              "cycles_x16": 87394144,
+              "bytes": 33038839,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3808000,
+              "elapsed_ns": 462968697,
+              "forecast_ns": {
+                "shared": 3856766.088134665,
+                "public_prices": 9704629,
+                "binary_hot": 4338888.499648926,
+                "binary_work_hot": 4294424.538047271
+              },
+              "instructions": 21848446,
+              "cycles_x16": 87394144,
+              "bytes": 33038839,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 4037000,
+              "elapsed_ns": 451470254,
+              "forecast_ns": {
+                "shared": 3856763.48579117,
+                "public_prices": 9704617,
+                "binary_hot": 4338888.499648926,
+                "binary_work_hot": 4294422.580796875
+              },
+              "instructions": 21848420,
+              "cycles_x16": 87394040,
+              "bytes": 33038807,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 3902000,
+          "observation_primary_median_ns": 3828000,
+          "forecast_ns": {
+            "shared": 3856766.088134665,
+            "public_prices": 9704629,
+            "binary_hot": 4338888.499648926,
+            "binary_work_hot": 4294424.538047271
+          },
+          "signed_relative_error": {
+            "shared": -0.011592494071075099,
+            "public_prices": 1.4870909789851359,
+            "binary_hot": 0.11196527412837676,
+            "binary_work_hot": 0.1005701020110894
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.007514652072796446,
+            "public_prices": 1.535169540229885,
+            "binary_hot": 0.13346094557181964,
+            "binary_work_hot": 0.12184549060796002
+          }
+        },
+        {
+          "case": "loop-small-modular",
+          "solver": "bundles",
+          "independent_native_ns": [
+            8036000,
+            7759000,
+            8041000
+          ],
+          "observation_primary_ns": [
+            7760000,
+            7989000,
+            8642000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 7760000,
+              "elapsed_ns": 869223305,
+              "forecast_ns": {
+                "shared": 5215711.423879124,
+                "public_prices": 25246663,
+                "binary_hot": 7533773.342316652,
+                "binary_work_hot": 7533773.342316652
+              },
+              "instructions": 56842072,
+              "cycles_x16": 227368648,
+              "bytes": 39229099,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 7989000,
+              "elapsed_ns": 868006945,
+              "forecast_ns": {
+                "shared": 5215711.423879124,
+                "public_prices": 25246663,
+                "binary_hot": 7533773.342316652,
+                "binary_work_hot": 7533773.342316652
+              },
+              "instructions": 56842072,
+              "cycles_x16": 227368648,
+              "bytes": 39229099,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 8642000,
+              "elapsed_ns": 879893863,
+              "forecast_ns": {
+                "shared": 5215711.423879124,
+                "public_prices": 25246663,
+                "binary_hot": 7533773.342316652,
+                "binary_work_hot": 7533773.342316652
+              },
+              "instructions": 56842072,
+              "cycles_x16": 227368648,
+              "bytes": 39229099,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 8036000,
+          "observation_primary_median_ns": 7989000,
+          "forecast_ns": {
+            "shared": 5215711.423879124,
+            "public_prices": 25246663,
+            "binary_hot": 7533773.342316652,
+            "binary_work_hot": 7533773.342316652
+          },
+          "signed_relative_error": {
+            "shared": -0.3509567665655644,
+            "public_prices": 2.1416952463912393,
+            "binary_hot": -0.06249709528165115,
+            "binary_work_hot": -0.06249709528165115
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3471383872976437,
+            "public_prices": 2.160178119914883,
+            "binary_hot": -0.05698168202320042,
+            "binary_work_hot": -0.05698168202320042
+          }
+        },
+        {
+          "case": "loop-small-modular",
+          "solver": "residue",
+          "independent_native_ns": [
+            1295000,
+            1466000,
+            1284000
+          ],
+          "observation_primary_ns": [
+            1266000,
+            1194000,
+            1358000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1266000,
+              "elapsed_ns": 247067690,
+              "forecast_ns": {
+                "shared": 1344439.7910515568,
+                "public_prices": 87469,
+                "binary_hot": 1342761.7034958415,
+                "binary_work_hot": 1340722.385717617
+              },
+              "instructions": 194955,
+              "cycles_x16": 780180,
+              "bytes": 452439,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1194000,
+              "elapsed_ns": 245058045,
+              "forecast_ns": {
+                "shared": 1344442.3933950523,
+                "public_prices": 87480,
+                "binary_hot": 1342761.7034958415,
+                "binary_work_hot": 1340725.1440750037
+              },
+              "instructions": 194981,
+              "cycles_x16": 780284,
+              "bytes": 452471,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1358000,
+              "elapsed_ns": 247205217,
+              "forecast_ns": {
+                "shared": 1344442.3933950523,
+                "public_prices": 87480,
+                "binary_hot": 1342761.7034958415,
+                "binary_work_hot": 1340725.1440750037
+              },
+              "instructions": 194981,
+              "cycles_x16": 780284,
+              "bytes": 452471,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1295000,
+          "observation_primary_median_ns": 1266000,
+          "forecast_ns": {
+            "shared": 1344442.3933950523,
+            "public_prices": 87480,
+            "binary_hot": 1342761.7034958415,
+            "binary_work_hot": 1340725.1440750037
+          },
+          "signed_relative_error": {
+            "shared": 0.03817945435911363,
+            "public_prices": -0.9324478764478764,
+            "binary_hot": 0.03688162432111319,
+            "binary_work_hot": 0.03530899156370948
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.0619608162678138,
+            "public_prices": -0.9309004739336493,
+            "binary_hot": 0.060633257105719984,
+            "binary_work_hot": 0.05902460037520041
+          }
+        },
+        {
+          "case": "loop-small-modular",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1970000,
+            2084000,
+            1990000
+          ],
+          "observation_primary_ns": [
+            2011000,
+            1981000,
+            2167000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2011000,
+              "elapsed_ns": 293718397,
+              "forecast_ns": {
+                "shared": 1852039.4447725178,
+                "public_prices": 1991898,
+                "binary_hot": 2787079.0367210293,
+                "binary_work_hot": 2786648.172986118
+              },
+              "instructions": 4482868,
+              "cycles_x16": 17931832,
+              "bytes": 7079070,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1981000,
+              "elapsed_ns": 292779449,
+              "forecast_ns": {
+                "shared": 1852039.4447725178,
+                "public_prices": 1991898,
+                "binary_hot": 2787079.0367210293,
+                "binary_work_hot": 2786648.172986118
+              },
+              "instructions": 4482868,
+              "cycles_x16": 17931832,
+              "bytes": 7079070,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 2167000,
+              "elapsed_ns": 304310756,
+              "forecast_ns": {
+                "shared": 1852036.8424290223,
+                "public_prices": 1991887,
+                "binary_hot": 2787079.0367210293,
+                "binary_work_hot": 2786646.2157357223
+              },
+              "instructions": 4482842,
+              "cycles_x16": 17931728,
+              "bytes": 7079038,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1990000,
+          "observation_primary_median_ns": 2011000,
+          "forecast_ns": {
+            "shared": 1852039.4447725178,
+            "public_prices": 1991898,
+            "binary_hot": 2787079.0367210293,
+            "binary_work_hot": 2786648.172986118
+          },
+          "signed_relative_error": {
+            "shared": -0.06932691217461417,
+            "public_prices": 0.0009537688442211589,
+            "binary_hot": 0.40054222950805496,
+            "binary_work_hot": 0.400325715068401
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.07904552721406377,
+            "public_prices": -0.009498756837394318,
+            "binary_hot": 0.3859169749980256,
+            "binary_work_hot": 0.38570272152467333
+          }
+        },
+        {
+          "case": "loop-small-cluster",
+          "solver": "bundles",
+          "independent_native_ns": [
+            7436000,
+            7201000,
+            7315000
+          ],
+          "observation_primary_ns": [
+            7737000,
+            7230000,
+            7281000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 7737000,
+              "elapsed_ns": 885306394,
+              "forecast_ns": {
+                "shared": 6693047.937882582,
+                "public_prices": 28832103,
+                "binary_hot": 6523803.057366472,
+                "binary_work_hot": 6523803.057366472
+              },
+              "instructions": 64914861,
+              "cycles_x16": 259659804,
+              "bytes": 60680247,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 7230000,
+              "elapsed_ns": 888086739,
+              "forecast_ns": {
+                "shared": 6693047.937882582,
+                "public_prices": 28832103,
+                "binary_hot": 6523803.057366472,
+                "binary_work_hot": 6523803.057366472
+              },
+              "instructions": 64914861,
+              "cycles_x16": 259659804,
+              "bytes": 60680247,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 7281000,
+              "elapsed_ns": 888242175,
+              "forecast_ns": {
+                "shared": 6693047.937882582,
+                "public_prices": 28832103,
+                "binary_hot": 6523803.057366472,
+                "binary_work_hot": 6523803.057366472
+              },
+              "instructions": 64914861,
+              "cycles_x16": 259659804,
+              "bytes": 60680247,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 7315000,
+          "observation_primary_median_ns": 7281000,
+          "forecast_ns": {
+            "shared": 6693047.937882582,
+            "public_prices": 28832103,
+            "binary_hot": 6523803.057366472,
+            "binary_work_hot": 6523803.057366472
+          },
+          "signed_relative_error": {
+            "shared": -0.08502420534756228,
+            "public_prices": 2.9415041695146957,
+            "binary_hot": -0.10816089441333265,
+            "binary_work_hot": -0.10816089441333265
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.08075155364886943,
+            "public_prices": 2.9599097651421507,
+            "binary_hot": -0.10399628383924298,
+            "binary_work_hot": -0.10399628383924298
+          }
+        },
+        {
+          "case": "loop-small-cluster",
+          "solver": "residue",
+          "independent_native_ns": [
+            1467000,
+            1282000,
+            1485000
+          ],
+          "observation_primary_ns": [
+            1348000,
+            1379000,
+            1505000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1348000,
+              "elapsed_ns": 254564162,
+              "forecast_ns": {
+                "shared": 1458647.9264267837,
+                "public_prices": 382329,
+                "binary_hot": 1441821.4085238734,
+                "binary_work_hot": 1461777.4479581462
+              },
+              "instructions": 858846,
+              "cycles_x16": 3435744,
+              "bytes": 2091203,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1379000,
+              "elapsed_ns": 253856856,
+              "forecast_ns": {
+                "shared": 1458647.9264267837,
+                "public_prices": 382329,
+                "binary_hot": 1441821.4085238734,
+                "binary_work_hot": 1461777.4479581462
+              },
+              "instructions": 858846,
+              "cycles_x16": 3435744,
+              "bytes": 2091203,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1505000,
+              "elapsed_ns": 260887876,
+              "forecast_ns": {
+                "shared": 1458647.9264267837,
+                "public_prices": 382329,
+                "binary_hot": 1441821.4085238734,
+                "binary_work_hot": 1461777.4479581462
+              },
+              "instructions": 858846,
+              "cycles_x16": 3435744,
+              "bytes": 2091203,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1467000,
+          "observation_primary_median_ns": 1379000,
+          "forecast_ns": {
+            "shared": 1458647.9264267837,
+            "public_prices": 382329,
+            "binary_hot": 1441821.4085238734,
+            "binary_work_hot": 1461777.4479581462
+          },
+          "signed_relative_error": {
+            "shared": -0.0056933016859006536,
+            "public_prices": -0.7393803680981594,
+            "binary_hot": -0.017163320706289453,
+            "binary_work_hot": -0.0035600218417544127
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.05775774215140217,
+            "public_prices": -0.7227490935460479,
+            "binary_hot": 0.04555577122833454,
+            "binary_work_hot": 0.060027155879728955
+          }
+        },
+        {
+          "case": "loop-small-cluster",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3655000,
+            3312000,
+            3678000
+          ],
+          "observation_primary_ns": [
+            3440000,
+            3794000,
+            3623000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3440000,
+              "elapsed_ns": 429741220,
+              "forecast_ns": {
+                "shared": 3677929.9260073444,
+                "public_prices": 8981216,
+                "binary_hot": 4197014.868164421,
+                "binary_work_hot": 4159919.9464279395
+              },
+              "instructions": 20219648,
+              "cycles_x16": 80878952,
+              "bytes": 30762171,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3794000,
+              "elapsed_ns": 432630508,
+              "forecast_ns": {
+                "shared": 3677929.9260073444,
+                "public_prices": 8981216,
+                "binary_hot": 4197014.868164421,
+                "binary_work_hot": 4159919.9464279395
+              },
+              "instructions": 20219648,
+              "cycles_x16": 80878952,
+              "bytes": 30762171,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3623000,
+              "elapsed_ns": 430074416,
+              "forecast_ns": {
+                "shared": 3677929.9260073444,
+                "public_prices": 8981216,
+                "binary_hot": 4197014.868164421,
+                "binary_work_hot": 4159919.9464279395
+              },
+              "instructions": 20219648,
+              "cycles_x16": 80878952,
+              "bytes": 30762171,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 3655000,
+          "observation_primary_median_ns": 3623000,
+          "forecast_ns": {
+            "shared": 3677929.9260073444,
+            "public_prices": 8981216,
+            "binary_hot": 4197014.868164421,
+            "binary_work_hot": 4159919.9464279395
+          },
+          "signed_relative_error": {
+            "shared": 0.006273577566988875,
+            "public_prices": 1.4572410396716826,
+            "binary_hot": 0.14829408157713297,
+            "binary_work_hot": 0.13814499218274667
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.015161447973321751,
+            "public_prices": 1.478944521115098,
+            "binary_hot": 0.15843634230318004,
+            "binary_work_hot": 0.14819761148990884
+          }
+        },
+        {
+          "case": "loop-large-dense",
+          "solver": "bundles",
+          "independent_native_ns": [
+            40972000,
+            39709000,
+            40097000
+          ],
+          "observation_primary_ns": [
+            39701000,
+            39959000,
+            40011000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 39701000,
+              "elapsed_ns": 5466237606,
+              "forecast_ns": {
+                "shared": 49158057.87197335,
+                "public_prices": 243409592,
+                "binary_hot": 39938673.29840693,
+                "binary_work_hot": 39938673.29840693
+              },
+              "instructions": 548046242,
+              "cycles_x16": 2192185328,
+              "bytes": 553940867,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 39959000,
+              "elapsed_ns": 5465903473,
+              "forecast_ns": {
+                "shared": 49158060.47431684,
+                "public_prices": 243409603,
+                "binary_hot": 39938673.29840693,
+                "binary_work_hot": 39938673.29840693
+              },
+              "instructions": 548046268,
+              "cycles_x16": 2192185432,
+              "bytes": 553940899,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 40011000,
+              "elapsed_ns": 5463003569,
+              "forecast_ns": {
+                "shared": 49158060.47431684,
+                "public_prices": 243409603,
+                "binary_hot": 39938673.29840693,
+                "binary_work_hot": 39938673.29840693
+              },
+              "instructions": 548046268,
+              "cycles_x16": 2192185432,
+              "bytes": 553940899,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 40097000,
+          "observation_primary_median_ns": 39959000,
+          "forecast_ns": {
+            "shared": 49158060.47431684,
+            "public_prices": 243409603,
+            "binary_hot": 39938673.29840693,
+            "binary_work_hot": 39938673.29840693
+          },
+          "signed_relative_error": {
+            "shared": 0.2259785139615642,
+            "public_prices": 5.070519066264309,
+            "binary_hot": -0.003948592203732781,
+            "binary_work_hot": -0.003948592203732781
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.23021247964956193,
+            "public_prices": 5.091483845942091,
+            "binary_hot": -0.0005086889459964272,
+            "binary_work_hot": -0.0005086889459964272
+          }
+        },
+        {
+          "case": "loop-large-dense",
+          "solver": "residue",
+          "independent_native_ns": [
+            1236000,
+            1258000,
+            1396000
+          ],
+          "observation_primary_ns": [
+            1358000,
+            1289000,
+            1523000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1358000,
+              "elapsed_ns": 249863658,
+              "forecast_ns": {
+                "shared": 1360623.1899916148,
+                "public_prices": 127436,
+                "binary_hot": 1354091.7120103969,
+                "binary_work_hot": 1357876.0005587626
+              },
+              "instructions": 284944,
+              "cycles_x16": 1140136,
+              "bytes": 686660,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1289000,
+              "elapsed_ns": 253918886,
+              "forecast_ns": {
+                "shared": 1360623.1899916148,
+                "public_prices": 127436,
+                "binary_hot": 1354091.7120103969,
+                "binary_work_hot": 1357876.0005587626
+              },
+              "instructions": 284944,
+              "cycles_x16": 1140136,
+              "bytes": 686660,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1523000,
+              "elapsed_ns": 254017741,
+              "forecast_ns": {
+                "shared": 1360623.1899916148,
+                "public_prices": 127436,
+                "binary_hot": 1354091.7120103969,
+                "binary_work_hot": 1357876.0005587626
+              },
+              "instructions": 284944,
+              "cycles_x16": 1140136,
+              "bytes": 686660,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1258000,
+          "observation_primary_median_ns": 1358000,
+          "forecast_ns": {
+            "shared": 1360623.1899916148,
+            "public_prices": 127436,
+            "binary_hot": 1354091.7120103969,
+            "binary_work_hot": 1357876.0005587626
+          },
+          "signed_relative_error": {
+            "shared": 0.08157646263244422,
+            "public_prices": -0.8986995230524643,
+            "binary_hot": 0.07638450875230274,
+            "binary_work_hot": 0.07939268724861881
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.0019316568421317015,
+            "public_prices": -0.906159057437408,
+            "binary_hot": -0.002877973482771079,
+            "binary_work_hot": -9.131033964460133e-05
+          }
+        },
+        {
+          "case": "loop-large-dense",
+          "solver": "frontier",
+          "independent_native_ns": [
+            11202000,
+            12068000,
+            12080000
+          ],
+          "observation_primary_ns": [
+            11922000,
+            11512000,
+            11997000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 11922000,
+              "elapsed_ns": 1190585938,
+              "forecast_ns": {
+                "shared": 13014847.605449334,
+                "public_prices": 44944262,
+                "binary_hot": 11436760.78025592,
+                "binary_work_hot": 11182315.666162541
+              },
+              "instructions": 101192149,
+              "cycles_x16": 404768956,
+              "bytes": 151622782,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 11512000,
+              "elapsed_ns": 1168488809,
+              "forecast_ns": {
+                "shared": 13014847.605449334,
+                "public_prices": 44944262,
+                "binary_hot": 11436760.78025592,
+                "binary_work_hot": 11182315.666162541
+              },
+              "instructions": 101192149,
+              "cycles_x16": 404768956,
+              "bytes": 151622782,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 11997000,
+              "elapsed_ns": 1176935133,
+              "forecast_ns": {
+                "shared": 13014847.605449334,
+                "public_prices": 44944262,
+                "binary_hot": 11436760.78025592,
+                "binary_work_hot": 11182315.666162541
+              },
+              "instructions": 101192149,
+              "cycles_x16": 404768956,
+              "bytes": 151622782,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 12068000,
+          "observation_primary_median_ns": 11922000,
+          "forecast_ns": {
+            "shared": 13014847.605449334,
+            "public_prices": 44944262,
+            "binary_hot": 11436760.78025592,
+            "binary_work_hot": 11182315.666162541
+          },
+          "signed_relative_error": {
+            "shared": 0.07845936405778375,
+            "public_prices": 2.7242510772290354,
+            "binary_hot": -0.052306862756387185,
+            "binary_work_hot": -0.07339114466667707
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.09166646581524351,
+            "public_prices": 2.7698592518033887,
+            "binary_hot": -0.04070115918001016,
+            "binary_work_hot": -0.062043644844611556
+          }
+        },
+        {
+          "case": "loop-large-modular",
+          "solver": "bundles",
+          "independent_native_ns": [
+            36088000,
+            34662000,
+            34349000
+          ],
+          "observation_primary_ns": [
+            34460000,
+            34675000,
+            34723000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 34460000,
+              "elapsed_ns": 3526888737,
+              "forecast_ns": {
+                "shared": 21583986.216090515,
+                "public_prices": 131908236,
+                "binary_hot": 33949604.94781316,
+                "binary_work_hot": 33949604.94781316
+              },
+              "instructions": 296995658,
+              "cycles_x16": 1187982992,
+              "bytes": 202866995,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 34675000,
+              "elapsed_ns": 3520419763,
+              "forecast_ns": {
+                "shared": 21583986.216090515,
+                "public_prices": 131908236,
+                "binary_hot": 33949604.94781316,
+                "binary_work_hot": 33949604.94781316
+              },
+              "instructions": 296995658,
+              "cycles_x16": 1187982992,
+              "bytes": 202866995,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 34723000,
+              "elapsed_ns": 3519011693,
+              "forecast_ns": {
+                "shared": 21583986.216090515,
+                "public_prices": 131908236,
+                "binary_hot": 33949604.94781316,
+                "binary_work_hot": 33949604.94781316
+              },
+              "instructions": 296995658,
+              "cycles_x16": 1187982992,
+              "bytes": 202866995,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 34662000,
+          "observation_primary_median_ns": 34675000,
+          "forecast_ns": {
+            "shared": 21583986.216090515,
+            "public_prices": 131908236,
+            "binary_hot": 33949604.94781316,
+            "binary_work_hot": 33949604.94781316
+          },
+          "signed_relative_error": {
+            "shared": -0.37730118815733327,
+            "public_prices": 2.8055575558248225,
+            "binary_hot": -0.020552623974001483,
+            "binary_work_hot": -0.020552623974001483
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.377534644092559,
+            "public_prices": 2.804130814708003,
+            "binary_hot": -0.020919828469699753,
+            "binary_work_hot": -0.020919828469699753
+          }
+        },
+        {
+          "case": "loop-large-modular",
+          "solver": "residue",
+          "independent_native_ns": [
+            1144000,
+            1292000,
+            1336000
+          ],
+          "observation_primary_ns": [
+            1301000,
+            1355000,
+            1370000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1301000,
+              "elapsed_ns": 252328800,
+              "forecast_ns": {
+                "shared": 1349603.6769916841,
+                "public_prices": 98270,
+                "binary_hot": 1344134.1529808522,
+                "binary_work_hot": 1346195.8533636068
+              },
+              "instructions": 219275,
+              "cycles_x16": 877460,
+              "bytes": 529334,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1355000,
+              "elapsed_ns": 256639880,
+              "forecast_ns": {
+                "shared": 1349606.2793351796,
+                "public_prices": 98282,
+                "binary_hot": 1344134.1529808522,
+                "binary_work_hot": 1346198.6117209932
+              },
+              "instructions": 219301,
+              "cycles_x16": 877564,
+              "bytes": 529366,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1370000,
+              "elapsed_ns": 256848267,
+              "forecast_ns": {
+                "shared": 1349606.2793351796,
+                "public_prices": 98282,
+                "binary_hot": 1344134.1529808522,
+                "binary_work_hot": 1346198.6117209932
+              },
+              "instructions": 219301,
+              "cycles_x16": 877564,
+              "bytes": 529366,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1292000,
+          "observation_primary_median_ns": 1355000,
+          "forecast_ns": {
+            "shared": 1349606.2793351796,
+            "public_prices": 98282,
+            "binary_hot": 1344134.1529808522,
+            "binary_work_hot": 1346198.6117209932
+          },
+          "signed_relative_error": {
+            "shared": 0.04458690351020089,
+            "public_prices": -0.9239303405572755,
+            "binary_hot": 0.040351511595086764,
+            "binary_work_hot": 0.041949389876929644
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.003980605656694003,
+            "public_prices": -0.9274671586715867,
+            "binary_hot": -0.00801907529088397,
+            "binary_work_hot": -0.0064954895048020544
+          }
+        },
+        {
+          "case": "loop-large-modular",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3432000,
+            3212000,
+            3391000
+          ],
+          "observation_primary_ns": [
+            3479000,
+            3405000,
+            3587000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3479000,
+              "elapsed_ns": 364425338,
+              "forecast_ns": {
+                "shared": 2860717.6172180264,
+                "public_prices": 5771575,
+                "binary_hot": 3541606.61052246,
+                "binary_work_hot": 3545285.8223644714
+              },
+              "instructions": 12992990,
+              "cycles_x16": 51972320,
+              "bytes": 20252415,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3405000,
+              "elapsed_ns": 372408787,
+              "forecast_ns": {
+                "shared": 2860720.864037186,
+                "public_prices": 5771582,
+                "binary_hot": 3541606.61052246,
+                "binary_work_hot": 3545288.264331912
+              },
+              "instructions": 12993006,
+              "cycles_x16": 51972384,
+              "bytes": 20252463,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 3587000,
+              "elapsed_ns": 370186899,
+              "forecast_ns": {
+                "shared": 2860717.6172180264,
+                "public_prices": 5771575,
+                "binary_hot": 3541606.61052246,
+                "binary_work_hot": 3545285.8223644714
+              },
+              "instructions": 12992990,
+              "cycles_x16": 51972320,
+              "bytes": 20252415,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 3391000,
+          "observation_primary_median_ns": 3479000,
+          "forecast_ns": {
+            "shared": 2860717.6172180264,
+            "public_prices": 5771575,
+            "binary_hot": 3541606.61052246,
+            "binary_work_hot": 3545285.8223644714
+          },
+          "signed_relative_error": {
+            "shared": -0.15637935204422693,
+            "public_prices": 0.7020274255381893,
+            "binary_hot": 0.04441362740267185,
+            "binary_work_hot": 0.045498620573421134
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.17771841988559167,
+            "public_prices": 0.6589752802529463,
+            "binary_hot": 0.01799557646520844,
+            "binary_work_hot": 0.019053125140693128
+          }
+        },
+        {
+          "case": "loop-large-cluster",
+          "solver": "bundles",
+          "independent_native_ns": [
+            31524000,
+            31514000,
+            31279000
+          ],
+          "observation_primary_ns": [
+            31147000,
+            31433000,
+            31524000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 31147000,
+              "elapsed_ns": 3739194453,
+              "forecast_ns": {
+                "shared": 30713610.119062837,
+                "public_prices": 156908734,
+                "binary_hot": 29292022.865479473,
+                "binary_work_hot": 29292022.865479473
+              },
+              "instructions": 353285464,
+              "cycles_x16": 1413142216,
+              "bytes": 332285867,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 31433000,
+              "elapsed_ns": 3730143118,
+              "forecast_ns": {
+                "shared": 30713610.119062837,
+                "public_prices": 156908734,
+                "binary_hot": 29292022.865479473,
+                "binary_work_hot": 29292022.865479473
+              },
+              "instructions": 353285464,
+              "cycles_x16": 1413142216,
+              "bytes": 332285867,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 31524000,
+              "elapsed_ns": 3744246833,
+              "forecast_ns": {
+                "shared": 30713610.119062837,
+                "public_prices": 156908734,
+                "binary_hot": 29292022.865479473,
+                "binary_work_hot": 29292022.865479473
+              },
+              "instructions": 353285464,
+              "cycles_x16": 1413142216,
+              "bytes": 332285867,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 31514000,
+          "observation_primary_median_ns": 31433000,
+          "forecast_ns": {
+            "shared": 30713610.119062837,
+            "public_prices": 156908734,
+            "binary_hot": 29292022.865479473,
+            "binary_work_hot": 29292022.865479473
+          },
+          "signed_relative_error": {
+            "shared": -0.025397914607386052,
+            "public_prices": 3.9790167544583364,
+            "binary_hot": -0.0705076199314758,
+            "binary_work_hot": -0.0705076199314758
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.022886453120515515,
+            "public_prices": 3.9918472306175037,
+            "binary_hot": -0.06811240207808755,
+            "binary_work_hot": -0.06811240207808755
+          }
+        },
+        {
+          "case": "loop-large-cluster",
+          "solver": "residue",
+          "independent_native_ns": [
+            1330000,
+            1345000,
+            1149000
+          ],
+          "observation_primary_ns": [
+            1394000,
+            1326000,
+            1344000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1394000,
+              "elapsed_ns": 247205333,
+              "forecast_ns": {
+                "shared": 1384164.5349125324,
+                "public_prices": 188881,
+                "binary_hot": 1378075.5101030637,
+                "binary_work_hot": 1382828.6798513937
+              },
+              "instructions": 423290,
+              "cycles_x16": 1693520,
+              "bytes": 1023716,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1326000,
+              "elapsed_ns": 249668669,
+              "forecast_ns": {
+                "shared": 1384164.5349125324,
+                "public_prices": 188881,
+                "binary_hot": 1378075.5101030637,
+                "binary_work_hot": 1382828.6798513937
+              },
+              "instructions": 423290,
+              "cycles_x16": 1693520,
+              "bytes": 1023716,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 1344000,
+              "elapsed_ns": 249090924,
+              "forecast_ns": {
+                "shared": 1384164.5349125324,
+                "public_prices": 188881,
+                "binary_hot": 1378075.5101030637,
+                "binary_work_hot": 1382828.6798513937
+              },
+              "instructions": 423290,
+              "cycles_x16": 1693520,
+              "bytes": 1023716,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 1330000,
+          "observation_primary_median_ns": 1344000,
+          "forecast_ns": {
+            "shared": 1384164.5349125324,
+            "public_prices": 188881,
+            "binary_hot": 1378075.5101030637,
+            "binary_work_hot": 1382828.6798513937
+          },
+          "signed_relative_error": {
+            "shared": 0.040725214219949235,
+            "public_prices": -0.8579842105263158,
+            "binary_hot": 0.0361470000774915,
+            "binary_work_hot": 0.0397208119183412
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.029884326571824715,
+            "public_prices": -0.8594635416666667,
+            "binary_hot": 0.025353802160017702,
+            "binary_work_hot": 0.028890386794191647
+          }
+        },
+        {
+          "case": "loop-large-cluster",
+          "solver": "frontier",
+          "independent_native_ns": [
+            10941000,
+            11265000,
+            11143000
+          ],
+          "observation_primary_ns": [
+            10859000,
+            10641000,
+            10902000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 10859000,
+              "elapsed_ns": 1149748086,
+              "forecast_ns": {
+                "shared": 12487333.062074898,
+                "public_prices": 42811039,
+                "binary_hot": 11018701.377752071,
+                "binary_work_hot": 10785566.332102675
+              },
+              "instructions": 96389097,
+              "cycles_x16": 385556748,
+              "bytes": 144906574,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 10641000,
+              "elapsed_ns": 1130335575,
+              "forecast_ns": {
+                "shared": 12487333.062074898,
+                "public_prices": 42811039,
+                "binary_hot": 11018701.377752071,
+                "binary_work_hot": 10785566.332102675
+              },
+              "instructions": 96389097,
+              "cycles_x16": 385556748,
+              "bytes": 144906574,
+              "rep_bytes": 1984
+            },
+            {
+              "native_primary_ns": 10902000,
+              "elapsed_ns": 1130276265,
+              "forecast_ns": {
+                "shared": 12487330.459731402,
+                "public_prices": 42811027,
+                "binary_hot": 11018701.377752071,
+                "binary_work_hot": 10785564.37485228
+              },
+              "instructions": 96389071,
+              "cycles_x16": 385556644,
+              "bytes": 144906542,
+              "rep_bytes": 1984
+            }
+          ],
+          "independent_median_ns": 11143000,
+          "observation_primary_median_ns": 10859000,
+          "forecast_ns": {
+            "shared": 12487333.062074898,
+            "public_prices": 42811039,
+            "binary_hot": 11018701.377752071,
+            "binary_work_hot": 10785566.332102675
+          },
+          "signed_relative_error": {
+            "shared": 0.12064372808713064,
+            "public_prices": 2.841967064524814,
+            "binary_hot": -0.01115486154966605,
+            "binary_work_hot": -0.03207696920912906
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.14995239543925765,
+            "public_prices": 2.942447647112994,
+            "binary_hot": 0.014706821783964541,
+            "binary_work_hot": -0.0067624705679459884
+          }
+        }
+      ],
+      "request_counts": {
+        "native": 54,
+        "observe": 54
+      },
+      "caller_elapsed_ns": {
+        "native": 6224189713,
+        "observe": 63326992713
+      },
+      "caller_ratio": 10.174335236076375,
+      "complete_cells": 18,
+      "observation_samples": 54,
+      "overall": {
+        "shared": {
+          "cases": 18,
+          "within_20_percent": 15,
+          "median_abs_relative_error": 0.07389313811619896,
+          "max_abs_relative_error": 0.37730118815733327
+        },
+        "public_prices": {
+          "cases": 18,
+          "within_20_percent": 1,
+          "median_abs_relative_error": 1.4721660093284092,
+          "max_abs_relative_error": 5.070519066264309
+        },
+        "binary_hot": {
+          "cases": 18,
+          "within_20_percent": 17,
+          "median_abs_relative_error": 0.04518342557773569,
+          "max_abs_relative_error": 0.40054222950805496
+        },
+        "binary_work_hot": {
+          "cases": 18,
+          "within_20_percent": 17,
+          "median_abs_relative_error": 0.045193431192344424,
+          "max_abs_relative_error": 0.400325715068401
+        }
+      },
+      "by_solver": {
+        "bundles": {
+          "shared": {
+            "cases": 6,
+            "within_20_percent": 3,
+            "median_abs_relative_error": 0.19355011583323423,
+            "max_abs_relative_error": 0.37730118815733327
+          },
+          "public_prices": {
+            "cases": 6,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 3.460260461986516,
+            "max_abs_relative_error": 5.070519066264309
+          },
+          "binary_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.05173002885553979,
+            "max_abs_relative_error": 0.10816089441333265
+          },
+          "binary_work_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.05173002885553979,
+            "max_abs_relative_error": 0.10816089441333265
+          }
+        },
+        "residue": {
+          "shared": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.042656058865075064,
+            "max_abs_relative_error": 0.08157646263244422
+          },
+          "public_prices": {
+            "cases": 6,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 0.9057414861975392,
+            "max_abs_relative_error": 0.9324478764478764
+          },
+          "binary_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.03861656795809998,
+            "max_abs_relative_error": 0.07638450875230274
+          },
+          "binary_work_hot": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.040835100897635424,
+            "max_abs_relative_error": 0.07939268724861881
+          }
+        },
+        "frontier": {
+          "shared": {
+            "cases": 6,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.07389313811619896,
+            "max_abs_relative_error": 0.15637935204422693
+          },
+          "public_prices": {
+            "cases": 6,
+            "within_20_percent": 1,
+            "median_abs_relative_error": 1.4721660093284092,
+            "max_abs_relative_error": 2.841967064524814
+          },
+          "binary_hot": {
+            "cases": 6,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.08213606844238197,
+            "max_abs_relative_error": 0.40054222950805496
+          },
+          "binary_work_hot": {
+            "cases": 6,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.08698062333888323,
+            "max_abs_relative_error": 0.400325715068401
+          }
+        }
+      }
+    }
+  },
+  "requests": 216,
+  "all_cells_complete": true
+}
