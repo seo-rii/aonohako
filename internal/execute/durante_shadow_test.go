@@ -154,6 +154,9 @@ func TestValidateRemoteShadow(t *testing.T) {
 			b.Response.SidecarErrors = []model.SidecarError{{Path: "output"}}
 		}),
 		"nested steps": mutate(func(b *model.WorkMeasurementShadow) { b.Response.Steps = []model.StepResult{{ID: "step"}} }),
+		"worker confirmation on shadow": mutate(func(b *model.WorkMeasurementShadow) {
+			b.Response.WorkMeasurementConfirmation = &model.WorkMeasurementConfirmation{Version: 1}
+		}),
 		"unavailable despite execution": mutate(func(b *model.WorkMeasurementShadow) {
 			b.Response.WorkMeasurementJudgment = nil
 			b.Agreement, b.Unavailable = model.ShadowUnavailable, "missing judgment"

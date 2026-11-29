@@ -2,6 +2,7 @@
 import argparse
 import base64
 from contextlib import ExitStack
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -30,7 +31,28 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_result(transport, name, route, verdict, expected_stdout, result, stdout, events):
+def check_receipt(plan, ms, receipt):
+    require(receipt.get("version") == 1 and receipt.get("termination_source") in
+            ("durante_work_clock", "durante_work_clock_final"), "unexpected confirmation source")
+    clock = receipt["clock"]
+    require(clock.get("version") == 1 and clock.get("model_binding") == plan["upper_binding"] and
+            clock.get("state") == "observed" and clock.get("metric") == "model_weighted_nanoseconds_v1" and
+            clock.get("budget") == ms * 1_000_000, "confirmation clock identity or nominal budget mismatch")
+    progress = clock["progress"]
+    counts = [progress[key] for key in ("instructions", "movs_bytes", "stos_bytes")]
+    require(all(type(n) is int and 0 <= n < 2**64 for n in counts) and
+            progress.get("overflow_mask", 0) == 0, "invalid or overflowing coin panel counters")
+    policy = plan["upper_policy"]
+    numerator = counts[0] * policy["instruction_ns_numerator"] + sum(counts[1:]) * policy["rep_byte_ns_numerator"]
+    require(numerator > clock["budget"] * policy["ns_denominator"], "progress did not strictly cross the budget")
+    raw = receipt.get("raw_cpu_time_ns")
+    require(type(raw) is int and 0 < raw <= plan["protocol"]["raw_limits"]["cpu_time_ms"] * 1_000_000,
+            "missing or out-of-envelope first-attempt target CPU on Linux")
+
+
+def check_result(plan, transport, case, result, stdout, events, *, receipts):
+    name, size, _, ms, route, verdict = case
+    expected_stdout = plan["inputs"][size]["expected_stdout"]
     targets = re.findall(r"\[001\].*?filename=(\S+)/(drrun|Main) pid=(\d+)", "\n".join(events))
     expected = {"native": ["Main"], "measured": ["drrun"], "confirmed": ["drrun", "Main"]}[route]
     if transport.endswith("-observe"):
@@ -45,7 +67,14 @@ def check_result(transport, name, route, verdict, expected_stdout, result, stdou
     require((result.get("verdict_source") == "durante_judge") == (route == "measured") and
                 ("work_measurement_judgment" in result) == (route == "measured"),
                 f"{transport}/{name}: wrong verdict authority")
+    has_receipt = receipts and route == "confirmed"
+    require(("work_measurement_confirmation" in result) == has_receipt,
+            f"{transport}/{name}: wrong confirmation receipt presence")
+    if has_receipt:
+        check_receipt(plan, ms, result["work_measurement_confirmation"])
     if route != "measured":
+        require("work_measurement" not in result and "work_measurement_execution" not in result,
+                f"{transport}/{name}: first-attempt measurement at top level")
         allowed_sources = ("cpu_time", "cpu_time_final", "cpu_time_cgroup", "cpu_time_cgroup_final") if status == "Time Limit Exceeded" else ("stdout",)
         require(result.get("verdict_source") in allowed_sources and result.get("cpu_time_ns", 0) > 0,
                 f"{transport}/{name}: missing ordinary CPU or stdout verdict")
@@ -55,22 +84,30 @@ def check_result(transport, name, route, verdict, expected_stdout, result, stdou
     require(result.get("score") == expected_score, f"{transport}/{name}: score")
 
 
-def replay():
+def replay(evidence, *, receipts):
     plan = json.loads((ROOT / "plan.json").read_bytes())
-    evidence = ROOT / "evidence" / "confirmation.tar.gz"
     with tarfile.open(evidence) as archive:
         host = json.load(archive.extractfile("output/platform.json"))
         rows = list(map(json.loads, archive.extractfile("output/trials.jsonl")))
         traces = list(map(json.loads, archive.extractfile("output/exec-trace.txt")))
+        if receipts:
+            lifecycle = json.load(archive.extractfile("lifecycle.json"))
+            require((lifecycle["instance_http"], lifecycle["boot_disk_http"], lifecycle["key_removed"]) ==
+                    (404, 404, True) and lifecycle["guest_exit"] == 0, "incomplete guest lifecycle")
+            require(lifecycle["cpu_platform"] == "AMD Milan" and lifecycle["threads_per_core"] == 1 and
+                    lifecycle["boot_sha256"] == host["boot_sha256"] and
+                    lifecycle["controller_sha256"] == host["controller"] and
+                    lifecycle["controller_commit"] == "243b6755fe0bcb069bfd1410f7eb2b70af25ddaa" and
+                    lifecycle["plan_sha256"] == hashlib.sha256((ROOT / "plan.json").read_bytes()).hexdigest(),
+                    "unexpected guest or controller identity")
     require(host["affinity"] == [1] and host["siblings"] == "1", "unexpected CPU placement")
     cells = [(transport, case) for transport in ("remote", "embedded", "remote-observe", "embedded-observe")
              for case in CASES if not transport.endswith("-observe") or case[0] == "rescue"]
     for (transport, case), row, trace in zip(cells, rows, traces, strict=True):
-        name, size, _, _, route, verdict = case
+        name = case[0]
         require((transport, name) == (row["transport"], row["name"]) == tuple(trace[:2]), "different test order")
-        check_result(transport, name, route, verdict, plan["inputs"][size]["expected_stdout"],
-                     row["result"], row["stdout"], trace[2])
-    print(f"Verified {len(cells)} public confirmation requests and their CPU 1 process traces.")
+        check_result(plan, transport, case, row["result"], row["stdout"], trace[2], receipts=receipts)
+    print(f"{evidence.name}: verified {len(cells)} public requests and their CPU 1 process traces.")
 
 
 def main(args):
@@ -118,7 +155,8 @@ def main(args):
         traces = stack.enter_context((out / "exec-trace.txt").open("x"))
         rows = stack.enter_context((out / "trials.jsonl").open("x"))
         for transport, endpoint in endpoints.items():
-            for name, size, solver, ms, route, verdict in CASES:
+            for case in CASES:
+                name, size, solver, ms, _, _ = case
                 if transport.endswith("-observe") and name != "rescue":
                     continue
                 blob = (ROOT / "bin" / solver).read_bytes()
@@ -135,13 +173,14 @@ def main(args):
                 traces.write(json.dumps([transport, name, events]) + "\n")
                 rows.write(json.dumps(dict(transport=transport, name=name, result=result, stdout=stdout)) + "\n")
                 rows.flush()
-                check_result(transport, name, route, verdict, plan["inputs"][size]["expected_stdout"],
-                             result, stdout, events)
+                check_result(plan, transport, case, result, stdout, events, receipts=True)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--verify"]:
-        replay()
+    if sys.argv[1:] in (["--verify"], ["--verify-receipt"]):
+        if sys.argv[1:] == ["--verify"]:
+            replay(ROOT / "evidence" / "confirmation.tar.gz", receipts=False)
+        replay(ROOT / "evidence" / "confirmation-receipt.tar.gz", receipts=True)
         sys.exit(0)
     parser = argparse.ArgumentParser()
     parser.add_argument("phase")

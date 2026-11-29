@@ -300,6 +300,12 @@ func TestFitRejectsInvalidOrIncompleteEvidence(t *testing.T) {
 		"extra replay on metered phase": func(d *Dataset) {
 			d.Samples[0].Metered.WorkMeasurementObservation = &model.WorkMeasurementObservation{Version: 1, State: "unavailable"}
 		},
+		"native control ran after a clock crossing": func(d *Dataset) {
+			d.Samples[0].NativeBefore.WorkMeasurementConfirmation = &model.WorkMeasurementConfirmation{Version: 1}
+		},
+		"confirmation on metered phase": func(d *Dataset) {
+			d.Samples[0].Metered.WorkMeasurementConfirmation = &model.WorkMeasurementConfirmation{Version: 1}
+		},
 		"nominal limits":  func(d *Dataset) { d.Samples[0].Metered.WorkMeasurementExecution.NominalLimits.TimeMs-- },
 		"raw limits":      func(d *Dataset) { d.Samples[0].Metered.WorkMeasurementExecution.RawLimits.CPUTimeMs-- },
 		"missing counter": func(d *Dataset) { d.Samples[0].Metered.WorkMeasurement.Instructions = nil },

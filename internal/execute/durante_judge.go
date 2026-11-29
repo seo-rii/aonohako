@@ -160,6 +160,11 @@ func applyWorkMeasurementJudgment(response model.RunResponse, judgment *model.Wo
 // that an older runner returned without a judgment block. The time estimate the
 // recomputation relies on is itself re-verified by validateRemoteWorkMeasurementTime.
 func validateRemoteWorkMeasurementJudge(req *model.RunRequest, response model.RunResponse, cfg durante.Config, tuning ...config.RuntimeTuningConfig) error {
+	// Only the caller that deliberately ran both attempts can join their receipts.
+	// Workers receive an explicit measurement or a separately admitted native run.
+	if response.WorkMeasurementConfirmation != nil {
+		return fmt.Errorf("invalid remote result: unsolicited native clock confirmation")
+	}
 	j := response.WorkMeasurementJudgment
 	if !req.WorkMeasurementJudge {
 		if j != nil {
