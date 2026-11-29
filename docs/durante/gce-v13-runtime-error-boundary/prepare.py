@@ -38,7 +38,7 @@ def derive(binaries, candidate):
 
 def guest(raw):
     edits = {
-        b'from transfer_panel import endpoint_arm, environment_for, ordinary, schedule': b'from dc_panel import ordinary, schedule\nfrom completed_panel import environment_for',
+        b'from transfer_panel import endpoint_arm, environment_for, ordinary, schedule': b'from dc_panel import ordinary, schedule\nfrom exit_panel import environment_for',
         b'enumerate([*plan["protocol"]["arms"], "diagnostic"])': b'enumerate(plan["protocol"]["arms"])',
         b'    out = ROOT/"output"': b'    fixed_path = ROOT/"bin"/"re-controller"\n    api.require(sha(fixed_path.read_bytes()) == plan["corrected_controller"], "wrong corrected controller")\n    fixed = argparse.Namespace(server=str(fixed_path),**options)\n    out = ROOT/"output"',
         b'api.server(controller,port+1': b'api.server(fixed if arm=="candidate" else controller,port+1',
@@ -71,7 +71,7 @@ def build(before, controller, output):
         files.update({"bin/" + n: v for n, v in binaries.items()})
         files["bin/re-controller"] = fixed
         files["guest.py"] = guest(files["guest.py"])
-        files["baseline-controller-env.json"] = files["controller-env.json"]
+        files["exit_panel.py"] = (HERE / "exit_panel.py").read_bytes()
         write_guest(folder, output, plan, files, parent, request_builder=ordinary)
         (HERE / "registration.json").write_bytes((folder / "registration.json").read_bytes())
 

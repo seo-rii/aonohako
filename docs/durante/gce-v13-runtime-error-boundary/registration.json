@@ -1,7 +1,7 @@
 {
-  "archive_sha256": "d72e746ce72bf7efbfa941f4fed770a64d5aecad66fc0375482d3b0c06afcdc2",
+  "archive_sha256": "01d848d2f86cf455ec00c7a4d39fa2cb9f187653a0d358c5c89b036e2d344084",
   "payload": {
-    "baseline-controller-env.json": "4306edef160f710a718bd0360efcabd2c159923c432ba8f39b102672c5c21849",
+    "baseline-controller-env.json": "2e4de1e959581ba342f3f6ef6d4178ea02b74027eaf22d39b43828069032530a",
     "bin/accumulator": "9e108b0d141214314af8425125d2f238625aef08d756bf7321478100395979de",
     "bin/amount-first": "066a8e9ddbf033919dd676cfd983d8b249d82aa39fe8881f92ce10cf1e13fb8d",
     "bin/antidiagonal": "740217894a807af78c9f45cb9d00fae7794a047bddfa79660b33dd679cddc83b",
@@ -40,7 +40,7 @@
     "dc_panel.py": "634b95720ce68dae0b1630b4fe6031a4c0db0313b7216cf1835eae26567c3e54",
     "diagnostic-controller-env.json": "2909b06ab867ef465f182b7f13eae81917269a16653e778e071a5dd59c4a1fe4",
     "diagnostic-worker-env.json": "2d89d6b8fd53b26996a4d9f4b44cc3af9238f1592395330c8b4a74c504ffdd41",
-    "guest.py": "2b78cd587e8b7e2be927b60bec5816ccbd1feab960321dba582d03e5442e3637",
+    "guest.py": "0719b077ebd49ca46c50e2f1d42c5b1a10c8d6d4aba484a5a5887c15f6b8be43",
     "panel.py": "fef8567a8fca253b6dc7d850c3d86157c7c480cb7dc8d07b4a53b3bed108fe74",
     "pilot_panel.py": "8d280280173e7cc6e5bd5a9ffb3cbffd1a77e763ab7a465a76fe5141fd60a84f",
     "plan.json": "9acfc69c149891e7e66823d3fb5b384014c9bcc08ac663f4c2a60f79eadd0e9d",
@@ -50,7 +50,8 @@
     "worker-env.json": "637c8856692259a11b228acaaa9ab6294528719c1d12487c3a7c01840f7887d9",
     "bin/pointer_nonzero": "2830065c20dde6d5d0d4979d83fee9a12e9293549f6525e5e1c84644c6820ed6",
     "bin/block_jumps_nonzero": "02e22e720b1157725da2260d17037ec4324adf796042816687579b4eff91ae2a",
-    "bin/re-controller": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437"
+    "bin/re-controller": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437",
+    "exit_panel.py": "9bd0a2036e698ff5a7aa1c66dbed6ed97e0eff48b518fc6e07a9c9b46a49acef"
   },
   "base_files": {
     "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
