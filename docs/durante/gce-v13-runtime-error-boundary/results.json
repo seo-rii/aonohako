@@ -1,0 +1,1103 @@
+{
+  "passes": true,
+  "failures": [],
+  "boots": {
+    "primary": {
+      "corrected_routes": {
+        "confirmed:3:Runtime Error": 3,
+        "confirmed:3:Time Limit Exceeded": 6,
+        "direct:None:Runtime Error": 9
+      },
+      "original_false_direct_on_unanimous_tle": 3,
+      "mixed_native_cells": [
+        [
+          "holdout",
+          "pointer_nonzero"
+        ]
+      ],
+      "cost": {
+        "native": {
+          "target_cpu_ns": 792173000,
+          "elapsed_ns": 3223719698,
+          "native_disagreements": 0
+        },
+        "baseline": {
+          "target_cpu_ns": 2242842000,
+          "elapsed_ns": 5187487721,
+          "native_disagreements": 6
+        },
+        "candidate": {
+          "target_cpu_ns": 2919679000,
+          "elapsed_ns": 6602331611,
+          "native_disagreements": 0
+        }
+      }
+    },
+    "repeat": {
+      "corrected_routes": {
+        "confirmed:3:Runtime Error": 4,
+        "confirmed:3:Time Limit Exceeded": 5,
+        "direct:None:Runtime Error": 9
+      },
+      "original_false_direct_on_unanimous_tle": 3,
+      "mixed_native_cells": [
+        [
+          "holdout",
+          "pointer_nonzero"
+        ]
+      ],
+      "cost": {
+        "native": {
+          "target_cpu_ns": 778282000,
+          "elapsed_ns": 3081033828,
+          "native_disagreements": 0
+        },
+        "baseline": {
+          "target_cpu_ns": 2219087000,
+          "elapsed_ns": 5140899298,
+          "native_disagreements": 5
+        },
+        "candidate": {
+          "target_cpu_ns": 2879238000,
+          "elapsed_ns": 6585412386,
+          "native_disagreements": 0
+        }
+      }
+    }
+  },
+  "nominal": [
+    {
+      "boot": "primary",
+      "key": "linear",
+      "solver": "pointer_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 32015000,
+            "elapsed_ns": 173866600
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 110753000,
+            "final_cpu_ns": 110753000,
+            "elapsed_ns": 266956256
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Runtime Error",
+            "version": 3,
+            "first_cpu_ns": 111095000,
+            "final_cpu_ns": 31441000,
+            "elapsed_ns": 378424596
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 31270000,
+            "elapsed_ns": 151443595
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 109712000,
+            "final_cpu_ns": 109712000,
+            "elapsed_ns": 269789744
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Runtime Error",
+            "version": 3,
+            "first_cpu_ns": 109712000,
+            "final_cpu_ns": 31201000,
+            "elapsed_ns": 369242465
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 32368000,
+            "elapsed_ns": 173499538
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 110404000,
+            "final_cpu_ns": 110404000,
+            "elapsed_ns": 275238970
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Runtime Error",
+            "version": 3,
+            "first_cpu_ns": 110184000,
+            "final_cpu_ns": 31673000,
+            "elapsed_ns": 394522345
+          }
+        }
+      ]
+    },
+    {
+      "boot": "primary",
+      "key": "linear",
+      "solver": "block_jumps_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 88929000,
+            "final_cpu_ns": 88929000,
+            "elapsed_ns": 248740938
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 9763000,
+            "elapsed_ns": 154676257
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 88225000,
+            "final_cpu_ns": 88225000,
+            "elapsed_ns": 256929658
+          }
+        },
+        {
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 85428000,
+            "final_cpu_ns": 85428000,
+            "elapsed_ns": 240280513
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 9479000,
+            "elapsed_ns": 155587291
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 88369000,
+            "final_cpu_ns": 88369000,
+            "elapsed_ns": 255269568
+          }
+        },
+        {
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 85588000,
+            "final_cpu_ns": 85588000,
+            "elapsed_ns": 246805615
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 10234000,
+            "elapsed_ns": 139897813
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 85788000,
+            "final_cpu_ns": 85788000,
+            "elapsed_ns": 241901333
+          }
+        }
+      ]
+    },
+    {
+      "boot": "primary",
+      "key": "permuted",
+      "solver": "pointer_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 184392000,
+            "final_cpu_ns": 96761000,
+            "elapsed_ns": 538837687
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 96627000,
+            "elapsed_ns": 225230746
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 186541000,
+            "final_cpu_ns": 186541000,
+            "elapsed_ns": 345480672
+          }
+        },
+        {
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 188613000,
+            "final_cpu_ns": 96252000,
+            "elapsed_ns": 528111549
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 97770000,
+            "elapsed_ns": 226036082
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 185143000,
+            "final_cpu_ns": 185143000,
+            "elapsed_ns": 346080604
+          }
+        },
+        {
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 196334000,
+            "final_cpu_ns": 97358000,
+            "elapsed_ns": 545605498
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 96666000,
+            "elapsed_ns": 243720022
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 188593000,
+            "final_cpu_ns": 188593000,
+            "elapsed_ns": 353573070
+          }
+        }
+      ]
+    },
+    {
+      "boot": "primary",
+      "key": "permuted",
+      "solver": "block_jumps_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 91032000,
+            "final_cpu_ns": 91032000,
+            "elapsed_ns": 254923038
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89319000,
+            "final_cpu_ns": 89319000,
+            "elapsed_ns": 249731164
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 13880000,
+            "elapsed_ns": 140115023
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 90644000,
+            "final_cpu_ns": 90644000,
+            "elapsed_ns": 251274405
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89468000,
+            "final_cpu_ns": 89468000,
+            "elapsed_ns": 252672651
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 13812000,
+            "elapsed_ns": 148091736
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 92278000,
+            "final_cpu_ns": 92278000,
+            "elapsed_ns": 265861887
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 92806000,
+            "final_cpu_ns": 92806000,
+            "elapsed_ns": 259656264
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 15280000,
+            "elapsed_ns": 153149230
+          }
+        }
+      ]
+    },
+    {
+      "boot": "primary",
+      "key": "holdout",
+      "solver": "pointer_nonzero",
+      "unanimous_native": false,
+      "trials": [
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 179310000,
+            "final_cpu_ns": 179310000,
+            "elapsed_ns": 340561561
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 186736000,
+            "final_cpu_ns": 97320000,
+            "elapsed_ns": 540002761
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 97224000,
+            "elapsed_ns": 230508805
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 188042000,
+            "final_cpu_ns": 188042000,
+            "elapsed_ns": 359090097
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 173468000,
+            "final_cpu_ns": 96576000,
+            "elapsed_ns": 509993303
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 97139000,
+            "elapsed_ns": 239285019
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 178515000,
+            "final_cpu_ns": 178515000,
+            "elapsed_ns": 347114259
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 183417000,
+            "final_cpu_ns": 96877000,
+            "elapsed_ns": 532452331
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 97079000,
+            "elapsed_ns": 238279905
+          }
+        }
+      ]
+    },
+    {
+      "boot": "primary",
+      "key": "holdout",
+      "solver": "block_jumps_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 13280000,
+            "elapsed_ns": 142690320
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89256000,
+            "final_cpu_ns": 89256000,
+            "elapsed_ns": 246659802
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 88137000,
+            "final_cpu_ns": 88137000,
+            "elapsed_ns": 263645082
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 13981000,
+            "elapsed_ns": 138384335
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89785000,
+            "final_cpu_ns": 89785000,
+            "elapsed_ns": 248007883
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 90694000,
+            "final_cpu_ns": 90694000,
+            "elapsed_ns": 249621339
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 14306000,
+            "elapsed_ns": 149257381
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 90452000,
+            "final_cpu_ns": 90452000,
+            "elapsed_ns": 262774914
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89900000,
+            "final_cpu_ns": 89900000,
+            "elapsed_ns": 253985510
+          }
+        }
+      ]
+    },
+    {
+      "boot": "repeat",
+      "key": "linear",
+      "solver": "pointer_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 110112000,
+            "final_cpu_ns": 110112000,
+            "elapsed_ns": 275047807
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 31480000,
+            "elapsed_ns": 169921887
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Runtime Error",
+            "version": 3,
+            "first_cpu_ns": 109274000,
+            "final_cpu_ns": 31193000,
+            "elapsed_ns": 389019041
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 109188000,
+            "final_cpu_ns": 109188000,
+            "elapsed_ns": 276252726
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 31102000,
+            "elapsed_ns": 157903971
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Runtime Error",
+            "version": 3,
+            "first_cpu_ns": 108490000,
+            "final_cpu_ns": 31215000,
+            "elapsed_ns": 379407128
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 110289000,
+            "final_cpu_ns": 110289000,
+            "elapsed_ns": 276037482
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 31627000,
+            "elapsed_ns": 157848211
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Runtime Error",
+            "version": 3,
+            "first_cpu_ns": 110704000,
+            "final_cpu_ns": 31567000,
+            "elapsed_ns": 394993840
+          }
+        }
+      ]
+    },
+    {
+      "boot": "repeat",
+      "key": "linear",
+      "solver": "block_jumps_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 8794000,
+            "elapsed_ns": 126481750
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 84466000,
+            "final_cpu_ns": 84466000,
+            "elapsed_ns": 232358533
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 84831000,
+            "final_cpu_ns": 84831000,
+            "elapsed_ns": 245523148
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 9417000,
+            "elapsed_ns": 135258855
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 86676000,
+            "final_cpu_ns": 86676000,
+            "elapsed_ns": 252610015
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 84554000,
+            "final_cpu_ns": 84554000,
+            "elapsed_ns": 237198252
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 8755000,
+            "elapsed_ns": 123203126
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 84773000,
+            "final_cpu_ns": 84773000,
+            "elapsed_ns": 244681281
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 85686000,
+            "final_cpu_ns": 85686000,
+            "elapsed_ns": 248078647
+          }
+        }
+      ]
+    },
+    {
+      "boot": "repeat",
+      "key": "permuted",
+      "solver": "pointer_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 96898000,
+            "elapsed_ns": 228352471
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 183106000,
+            "final_cpu_ns": 97196000,
+            "elapsed_ns": 535531864
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 177598000,
+            "final_cpu_ns": 177598000,
+            "elapsed_ns": 347255215
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 96475000,
+            "elapsed_ns": 214673186
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 179563000,
+            "final_cpu_ns": 96573000,
+            "elapsed_ns": 540579335
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 187109000,
+            "final_cpu_ns": 187109000,
+            "elapsed_ns": 351743539
+          }
+        },
+        {
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 97221000,
+            "elapsed_ns": 231290104
+          },
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 180669000,
+            "final_cpu_ns": 96864000,
+            "elapsed_ns": 533311785
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 182397000,
+            "final_cpu_ns": 182397000,
+            "elapsed_ns": 350892143
+          }
+        }
+      ]
+    },
+    {
+      "boot": "repeat",
+      "key": "permuted",
+      "solver": "block_jumps_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89754000,
+            "final_cpu_ns": 89754000,
+            "elapsed_ns": 251162494
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 90884000,
+            "final_cpu_ns": 90884000,
+            "elapsed_ns": 249660079
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 12874000,
+            "elapsed_ns": 138636818
+          }
+        },
+        {
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 91952000,
+            "final_cpu_ns": 91952000,
+            "elapsed_ns": 257162174
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 88541000,
+            "final_cpu_ns": 88541000,
+            "elapsed_ns": 257701538
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 12889000,
+            "elapsed_ns": 137831834
+          }
+        },
+        {
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89597000,
+            "final_cpu_ns": 89597000,
+            "elapsed_ns": 260686773
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89573000,
+            "final_cpu_ns": 89573000,
+            "elapsed_ns": 242138257
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 12839000,
+            "elapsed_ns": 148122121
+          }
+        }
+      ]
+    },
+    {
+      "boot": "repeat",
+      "key": "holdout",
+      "solver": "pointer_nonzero",
+      "unanimous_native": false,
+      "trials": [
+        {
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Runtime Error",
+            "version": 3,
+            "first_cpu_ns": 178627000,
+            "final_cpu_ns": 94945000,
+            "elapsed_ns": 528136172
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 181478000,
+            "final_cpu_ns": 181478000,
+            "elapsed_ns": 339449408
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 95464000,
+            "elapsed_ns": 230529138
+          }
+        },
+        {
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 183719000,
+            "final_cpu_ns": 97110000,
+            "elapsed_ns": 529000350
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 184078000,
+            "final_cpu_ns": 184078000,
+            "elapsed_ns": 353498967
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 96379000,
+            "elapsed_ns": 219481838
+          }
+        },
+        {
+          "candidate": {
+            "route": "confirmed",
+            "verdict": "Time Limit Exceeded",
+            "version": 3,
+            "first_cpu_ns": 175547000,
+            "final_cpu_ns": 96656000,
+            "elapsed_ns": 514519221
+          },
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 184899000,
+            "final_cpu_ns": 184899000,
+            "elapsed_ns": 354676689
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Time Limit Exceeded",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 96942000,
+            "elapsed_ns": 228492714
+          }
+        }
+      ]
+    },
+    {
+      "boot": "repeat",
+      "key": "holdout",
+      "solver": "block_jumps_nonzero",
+      "unanimous_native": true,
+      "trials": [
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 88124000,
+            "final_cpu_ns": 88124000,
+            "elapsed_ns": 247192701
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 14487000,
+            "elapsed_ns": 149602671
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 89934000,
+            "final_cpu_ns": 89934000,
+            "elapsed_ns": 249701232
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 91325000,
+            "final_cpu_ns": 91325000,
+            "elapsed_ns": 247814290
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 12303000,
+            "elapsed_ns": 138697473
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 91112000,
+            "final_cpu_ns": 91112000,
+            "elapsed_ns": 248181784
+          }
+        },
+        {
+          "baseline": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 88421000,
+            "final_cpu_ns": 88421000,
+            "elapsed_ns": 240738410
+          },
+          "native": {
+            "route": "native",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": null,
+            "final_cpu_ns": 12336000,
+            "elapsed_ns": 144705660
+          },
+          "candidate": {
+            "route": "direct",
+            "verdict": "Runtime Error",
+            "version": null,
+            "first_cpu_ns": 87956000,
+            "final_cpu_ns": 87956000,
+            "elapsed_ns": 244369364
+          }
+        }
+      ]
+    }
+  ],
+  "total_requests": 522
+}

@@ -218,6 +218,15 @@ guests reduced median held-out timing error to about 17%. The exported roles
 use the previously qualified clock price and its native-confirmation rules.
 [Fourteen-case role settings, full-clock comparisons and reproduction](durante/gce-v13-connectivity-64ms/README.md)
 
+The corrected controller for normal nonzero contestant exits has SHA-256
+`83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437`.
+It uses the same fourteen-case role exports and sealed worker. On two pinned
+Milan guests it preserved fast ACs across all fourteen cases and matched all
+36 independent 96 ms native decisions for two nonzero-exit programs; the
+earlier controller issued direct RE on eleven native timeouts. The role and
+controller identities and the separate native control are included in the
+[ordinary exit qualification](durante/gce-v13-runtime-error-boundary/README.md).
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
