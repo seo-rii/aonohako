@@ -1,0 +1,2882 @@
+{
+  "primary": {
+    "trials": 168,
+    "http_requests": 411,
+    "routes": {
+      "timed_out": 36,
+      "fallback": 75,
+      "accepted": 57
+    },
+    "clock_outcomes": {
+      "correct_tle": 36,
+      "correct_ac": 90,
+      "false_ac": 42
+    },
+    "meter_outcomes": {
+      "correct_tle": 36,
+      "correct_ac": 57
+    },
+    "hybrid_outcomes": {
+      "correct_tle": 77,
+      "correct_ac": 90,
+      "false_ac": 1
+    },
+    "clock_terminations": {
+      "durante_work_clock": 36,
+      "stdout": 132
+    },
+    "cells": {
+      "correct_tle": 12,
+      "all_fallback": 25,
+      "correct_ac": 19,
+      "mixed_hybrid": 1
+    },
+    "meter_criterion": true,
+    "median_hybrid_over_native_cpu": "5933951063/1423175264",
+    "total_hybrid_over_native_cpu": "15277965/4392812",
+    "total_hybrid_cpu_ns": 15277965000,
+    "total_control_cpu_ns": 4392812000,
+    "groups": [
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      }
+    ],
+    "steal_ticks": 0
+  },
+  "repeat": {
+    "trials": 168,
+    "http_requests": 411,
+    "routes": {
+      "accepted": 57,
+      "fallback": 75,
+      "timed_out": 36
+    },
+    "clock_outcomes": {
+      "correct_ac": 90,
+      "false_ac": 42,
+      "correct_tle": 36
+    },
+    "meter_outcomes": {
+      "correct_ac": 57,
+      "correct_tle": 36
+    },
+    "hybrid_outcomes": {
+      "correct_ac": 90,
+      "correct_tle": 78
+    },
+    "clock_terminations": {
+      "stdout": 132,
+      "durante_work_clock": 36
+    },
+    "cells": {
+      "correct_ac": 19,
+      "all_fallback": 25,
+      "correct_tle": 12
+    },
+    "meter_criterion": true,
+    "median_hybrid_over_native_cpu": "642453289/154791400",
+    "total_hybrid_over_native_cpu": "3130661/891502",
+    "total_hybrid_cpu_ns": 15653305000,
+    "total_control_cpu_ns": 4457510000,
+    "groups": [
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "bit-vector",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s32a64",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16carry",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "s16a32",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full16",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "full-table",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 116,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 58,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 37,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "3600",
+        "solver": "two-row",
+        "limit_ms": 22,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "bit-vector",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s32a64",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16carry",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "s16a32",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full16",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "fallback",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "full-table",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 48,
+        "samples": [
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "accepted",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 24,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 15,
+        "samples": [
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            0
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            1
+          ],
+          [
+            "Accepted",
+            "fallback",
+            "Accepted",
+            2
+          ]
+        ]
+      },
+      {
+        "size": "2400",
+        "solver": "two-row",
+        "limit_ms": 9,
+        "samples": [
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            0
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            1
+          ],
+          [
+            "Time Limit Exceeded",
+            "timed_out",
+            "Time Limit Exceeded",
+            2
+          ]
+        ]
+      }
+    ],
+    "steal_ticks": 0
+  }
+}
