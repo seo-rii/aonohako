@@ -1,0 +1,300 @@
+{
+  "passes": true,
+  "http_requests": 16,
+  "target_executions": 20,
+  "routes": {
+    "direct": 8,
+    "confirmed": 4,
+    "native": 4
+  },
+  "outcomes": [
+    {
+      "rep": 0,
+      "cell": [
+        "20011",
+        "radix",
+        22,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 50910000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "20011",
+        "radix",
+        22,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 48734000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "20011",
+        "block2048",
+        22,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "confirmed",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": 56567000,
+      "final_cpu_ns": 23341000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "26003",
+        "radix",
+        116,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 84679000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "26003",
+        "radix",
+        116,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 83618000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "26003",
+        "block2048",
+        116,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "confirmed",
+      "verdict": "Accepted",
+      "first_cpu_ns": 159503000,
+      "final_cpu_ns": 41771000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "20011",
+        "block8",
+        1,
+        "tight"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 9648000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "20011",
+        "radix",
+        22,
+        "unregistered"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "native",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 6235000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "20011",
+        "radix",
+        22,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 48748000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "20011",
+        "block2048",
+        22,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "confirmed",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": 54931000,
+      "final_cpu_ns": 22874000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "26003",
+        "radix",
+        116,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 83444000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "26003",
+        "radix",
+        116,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 84337000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "26003",
+        "block2048",
+        116,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "confirmed",
+      "verdict": "Accepted",
+      "first_cpu_ns": 158651000,
+      "final_cpu_ns": 41160000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "20011",
+        "block8",
+        1,
+        "tight"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 9270000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "20011",
+        "radix",
+        22,
+        "unregistered"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "native",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 6119000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "20011",
+        "radix",
+        22,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 48398000,
+      "matches": true
+    }
+  ]
+}
