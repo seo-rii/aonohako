@@ -1,6 +1,7 @@
 """Rebuild two successor fixtures and extend the installed seven-case role files."""
 import argparse
 import json
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -12,13 +13,12 @@ sys.path.insert(0, str(PREVIOUS))
 from prepare_three import REGISTRY, derive as prior_plan, environment as prior_environment, load, sha
 from prepare_pilot import encode, read_archive, registered_parent, write_guest
 from three_panel import ordinary
-from fixtures import cases
 
 
 def derive(binaries):
     spec = load(HERE / "protocol.json")
     parent, prior = registered_parent(spec["parent"], PREVIOUS.name)
-    fixtures = cases()
+    fixtures = runpy.run_path(str(HERE / "fixtures.py"))["cases"]()
     if list(fixtures) != spec["keys"] or any(v["limits_ms"] != spec["limits_ms"] for v in fixtures.values()):
         raise ValueError("different successor case order or deadlines")
     cells = []

@@ -1,0 +1,7 @@
+{
+  "commit": "15bce8d0432c84e653db8723c7798c36c4bbf48c",
+  "sha256": "f0364817fe4636d0e6b12a85709c2d23e3f4bbac661d1d2e632cab395e9def24",
+  "go": "go1.26.11",
+  "cgo": false,
+  "build": ["go", "build", "-trimpath", "-buildvcs=false", "-tags", "durante_v13", "-o", "controller", "./cmd/server"]
+}
