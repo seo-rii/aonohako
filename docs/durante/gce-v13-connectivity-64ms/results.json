@@ -1,0 +1,2551 @@
+{
+  "passes": true,
+  "accuracy": {
+    "passes": true,
+    "families": {
+      "dynamic-connectivity-pilot": {
+        "primary": {
+          "trials": 84,
+          "routes": {
+            "direct": 48,
+            "confirmed": 36
+          },
+          "direct_ac": 36,
+          "direct_wa": 12,
+          "confirmed_outcomes": {
+            "Accepted": 24,
+            "Time Limit Exceeded": 12
+          },
+          "agreements": 84,
+          "first_cpu_ns": 4658285000,
+          "candidate_final_cpu_ns": 4054125000,
+          "native_cpu_ns": 1804299000,
+          "candidate_elapsed_ns": 22813917855,
+          "native_elapsed_ns": 11285468752
+        },
+        "repeat": {
+          "trials": 84,
+          "routes": {
+            "direct": 48,
+            "confirmed": 36
+          },
+          "direct_ac": 36,
+          "direct_wa": 12,
+          "confirmed_outcomes": {
+            "Time Limit Exceeded": 12,
+            "Accepted": 24
+          },
+          "agreements": 84,
+          "first_cpu_ns": 4641530000,
+          "candidate_final_cpu_ns": 4022331000,
+          "native_cpu_ns": 1795572000,
+          "candidate_elapsed_ns": 22960429462,
+          "native_elapsed_ns": 11659235483
+        }
+      }
+    },
+    "swapped_id_failures": [],
+    "boots": {
+      "primary": {
+        "trials": 84,
+        "routes": {
+          "direct": 48,
+          "confirmed": 36
+        },
+        "direct_ac": 36,
+        "direct_wa": 12,
+        "confirmed_outcomes": {
+          "Accepted": 24,
+          "Time Limit Exceeded": 12
+        },
+        "agreements": 84,
+        "first_cpu_ns": 4658285000,
+        "candidate_final_cpu_ns": 4054125000,
+        "native_cpu_ns": 1804299000,
+        "candidate_elapsed_ns": 22813917855,
+        "native_elapsed_ns": 11285468752
+      },
+      "repeat": {
+        "trials": 84,
+        "routes": {
+          "direct": 48,
+          "confirmed": 36
+        },
+        "direct_ac": 36,
+        "direct_wa": 12,
+        "confirmed_outcomes": {
+          "Time Limit Exceeded": 12,
+          "Accepted": 24
+        },
+        "agreements": 84,
+        "first_cpu_ns": 4641530000,
+        "candidate_final_cpu_ns": 4022331000,
+        "native_cpu_ns": 1795572000,
+        "candidate_elapsed_ns": 22960429462,
+        "native_elapsed_ns": 11659235483
+      }
+    },
+    "cases": [
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-ordered",
+        "limit_ms": 64,
+        "failures": [],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_labels": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_scan": {
+            "native": {
+              "Time Limit Exceeded": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Time Limit Exceeded",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6,
+              "Time Limit Exceeded": 3
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1138426000,
+            "candidate_final_cpu_ns": 973529000,
+            "native_cpu_ns": 419173000,
+            "candidate_elapsed_ns": 5629507074,
+            "native_elapsed_ns": 2784586260
+          },
+          "repeat": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 3,
+              "Accepted": 6
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1133863000,
+            "candidate_final_cpu_ns": 966200000,
+            "native_cpu_ns": 417186000,
+            "candidate_elapsed_ns": 5646334229,
+            "native_elapsed_ns": 2865122881
+          }
+        },
+        "passes": true
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-shuffled",
+        "limit_ms": 64,
+        "failures": [],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_labels": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_scan": {
+            "native": {
+              "Time Limit Exceeded": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Time Limit Exceeded",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6,
+              "Time Limit Exceeded": 3
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1195849000,
+            "candidate_final_cpu_ns": 1014942000,
+            "native_cpu_ns": 453636000,
+            "candidate_elapsed_ns": 5739081571,
+            "native_elapsed_ns": 2804073639
+          },
+          "repeat": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 3,
+              "Accepted": 6
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1194758000,
+            "candidate_final_cpu_ns": 1006836000,
+            "native_cpu_ns": 454141000,
+            "candidate_elapsed_ns": 5788163855,
+            "native_elapsed_ns": 2934235886
+          }
+        },
+        "passes": true
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-braided",
+        "limit_ms": 64,
+        "failures": [],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_labels": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_scan": {
+            "native": {
+              "Time Limit Exceeded": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Time Limit Exceeded",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6,
+              "Time Limit Exceeded": 3
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1082714000,
+            "candidate_final_cpu_ns": 973734000,
+            "native_cpu_ns": 402447000,
+            "candidate_elapsed_ns": 5545345502,
+            "native_elapsed_ns": 2760299218
+          },
+          "repeat": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 3,
+              "Accepted": 6
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1074700000,
+            "candidate_final_cpu_ns": 965306000,
+            "native_cpu_ns": 399329000,
+            "candidate_elapsed_ns": 5636250068,
+            "native_elapsed_ns": 2868792297
+          }
+        },
+        "passes": true
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-tree",
+        "limit_ms": 64,
+        "failures": [],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_labels": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "component_scan": {
+            "native": {
+              "Time Limit Exceeded": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Time Limit Exceeded",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6,
+              "Time Limit Exceeded": 3
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1241296000,
+            "candidate_final_cpu_ns": 1091920000,
+            "native_cpu_ns": 529043000,
+            "candidate_elapsed_ns": 5899983708,
+            "native_elapsed_ns": 2936509635
+          },
+          "repeat": {
+            "trials": 21,
+            "routes": {
+              "direct": 12,
+              "confirmed": 9
+            },
+            "direct_ac": 9,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 3,
+              "Accepted": 6
+            },
+            "agreements": 21,
+            "first_cpu_ns": 1238209000,
+            "candidate_final_cpu_ns": 1083989000,
+            "native_cpu_ns": 524916000,
+            "candidate_elapsed_ns": 5889681310,
+            "native_elapsed_ns": 2991084419
+          }
+        },
+        "passes": true
+      }
+    ]
+  },
+  "wrong_submission": {
+    "cells": [
+      {
+        "input": "holdout",
+        "native": {
+          "Time Limit Exceeded": 6
+        },
+        "trials": [
+          {
+            "boot": "primary",
+            "rep": 0,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 180575000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 175184000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 176066000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 0,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 184317000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 181750000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 183008000,
+            "agrees": true
+          }
+        ]
+      },
+      {
+        "input": "linear",
+        "native": {
+          "Wrong Answer": 6
+        },
+        "trials": [
+          {
+            "boot": "primary",
+            "rep": 0,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109326000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 1,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109540000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 2,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 111776000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 0,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 108806000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 1,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109397000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 2,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 108640000,
+            "agrees": true
+          }
+        ]
+      },
+      {
+        "input": "permuted",
+        "native": {
+          "Time Limit Exceeded": 6
+        },
+        "trials": [
+          {
+            "boot": "primary",
+            "rep": 0,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 175674000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 179124000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 181176000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 0,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 176063000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 180119000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 182968000,
+            "agrees": true
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "passes": true
+  },
+  "controls": [],
+  "unanimously_slow": [
+    [
+      "dc-braided",
+      "component_scan",
+      64,
+      "correct"
+    ],
+    [
+      "dc-ordered",
+      "component_scan",
+      64,
+      "correct"
+    ],
+    [
+      "dc-shuffled",
+      "component_scan",
+      64,
+      "correct"
+    ],
+    [
+      "dc-tree",
+      "component_scan",
+      64,
+      "correct"
+    ]
+  ],
+  "boots": {
+    "primary": {
+      "all": {
+        "trials": 225,
+        "routes": {
+          "direct": 108,
+          "confirmed": 66,
+          "native": 51
+        },
+        "direct_ac": 66,
+        "direct_wa": 42,
+        "confirmed_outcomes": {
+          "Accepted": 33,
+          "Time Limit Exceeded": 30,
+          "Wrong Answer": 3
+        },
+        "agreements": 225,
+        "first_cpu_ns": 7586667000,
+        "candidate_final_cpu_ns": 9682583000,
+        "native_cpu_ns": 4521787000,
+        "candidate_elapsed_ns": 52199845884,
+        "native_elapsed_ns": 30393927892,
+        "target_cpu_ns": 17269250000,
+        "confirmation_reasons": {
+          "virtual_clock": 54,
+          "completed_cpu": 12
+        }
+      },
+      "dynamic_connectivity": {
+        "trials": 84,
+        "routes": {
+          "direct": 48,
+          "confirmed": 36
+        },
+        "direct_ac": 36,
+        "direct_wa": 12,
+        "confirmed_outcomes": {
+          "Accepted": 24,
+          "Time Limit Exceeded": 12
+        },
+        "agreements": 84,
+        "first_cpu_ns": 4658285000,
+        "candidate_final_cpu_ns": 4054125000,
+        "native_cpu_ns": 1804299000,
+        "candidate_elapsed_ns": 22813917855,
+        "native_elapsed_ns": 11285468752,
+        "target_cpu_ns": 8712410000,
+        "confirmation_reasons": {
+          "virtual_clock": 33,
+          "completed_cpu": 3
+        }
+      },
+      "incorrect_pointer": {
+        "trials": 9,
+        "routes": {
+          "confirmed": 9
+        },
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {
+          "Wrong Answer": 3,
+          "Time Limit Exceeded": 6
+        },
+        "agreements": 9,
+        "first_cpu_ns": 1398441000,
+        "candidate_final_cpu_ns": 674588000,
+        "native_cpu_ns": 676004000,
+        "candidate_elapsed_ns": 4306526944,
+        "native_elapsed_ns": 1852589290,
+        "target_cpu_ns": 2073029000,
+        "confirmation_reasons": {
+          "completed_cpu": 9
+        }
+      }
+    },
+    "repeat": {
+      "all": {
+        "trials": 225,
+        "routes": {
+          "native": 51,
+          "confirmed": 66,
+          "direct": 108
+        },
+        "direct_ac": 66,
+        "direct_wa": 42,
+        "confirmed_outcomes": {
+          "Time Limit Exceeded": 30,
+          "Wrong Answer": 3,
+          "Accepted": 33
+        },
+        "agreements": 225,
+        "first_cpu_ns": 7566899000,
+        "candidate_final_cpu_ns": 9591071000,
+        "native_cpu_ns": 4455442000,
+        "candidate_elapsed_ns": 52412695663,
+        "native_elapsed_ns": 31105869304,
+        "target_cpu_ns": 17157970000,
+        "confirmation_reasons": {
+          "completed_cpu": 12,
+          "virtual_clock": 54
+        }
+      },
+      "dynamic_connectivity": {
+        "trials": 84,
+        "routes": {
+          "direct": 48,
+          "confirmed": 36
+        },
+        "direct_ac": 36,
+        "direct_wa": 12,
+        "confirmed_outcomes": {
+          "Time Limit Exceeded": 12,
+          "Accepted": 24
+        },
+        "agreements": 84,
+        "first_cpu_ns": 4641530000,
+        "candidate_final_cpu_ns": 4022331000,
+        "native_cpu_ns": 1795572000,
+        "candidate_elapsed_ns": 22960429462,
+        "native_elapsed_ns": 11659235483,
+        "target_cpu_ns": 8663861000,
+        "confirmation_reasons": {
+          "virtual_clock": 33,
+          "completed_cpu": 3
+        }
+      },
+      "incorrect_pointer": {
+        "trials": 9,
+        "routes": {
+          "confirmed": 9
+        },
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {
+          "Time Limit Exceeded": 6,
+          "Wrong Answer": 3
+        },
+        "agreements": 9,
+        "first_cpu_ns": 1415068000,
+        "candidate_final_cpu_ns": 673789000,
+        "native_cpu_ns": 674633000,
+        "candidate_elapsed_ns": 4343967891,
+        "native_elapsed_ns": 1882318332,
+        "target_cpu_ns": 2088857000,
+        "confirmation_reasons": {
+          "completed_cpu": 9
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "primary": {
+      "trials": 72,
+      "routes": {
+        "direct": 72
+      },
+      "direct_ac": 72,
+      "direct_wa": 0,
+      "confirmed_outcomes": {},
+      "agreements": 72,
+      "first_cpu_ns": 0,
+      "candidate_final_cpu_ns": 14889168000,
+      "native_cpu_ns": 2376680000,
+      "candidate_elapsed_ns": 25240976670,
+      "native_elapsed_ns": 10636297851
+    },
+    "repeat": {
+      "trials": 72,
+      "routes": {
+        "direct": 72
+      },
+      "direct_ac": 72,
+      "direct_wa": 0,
+      "confirmed_outcomes": {},
+      "agreements": 72,
+      "first_cpu_ns": 0,
+      "candidate_final_cpu_ns": 14854969000,
+      "native_cpu_ns": 2381432000,
+      "candidate_elapsed_ns": 25210946178,
+      "native_elapsed_ns": 10833531360
+    }
+  },
+  "timing_accuracy": {
+    "passes_accuracy_test": true,
+    "boots": {
+      "primary": {
+        "cells": [
+          {
+            "input": "dc-ordered",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              4126000,
+              4022000,
+              4214000
+            ],
+            "complete_work_units": [
+              19691070,
+              19691048,
+              19691048
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4126000,
+            "original": {
+              "median_ns": 8745563,
+              "signed_error_percent": 111.96226369365003,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3510560,
+              "signed_error_percent": -14.916141541444498,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              4675000,
+              4722000,
+              4854000
+            ],
+            "complete_work_units": [
+              31645187,
+              31645187,
+              31645187
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4722000,
+            "original": {
+              "median_ns": 14054862,
+              "signed_error_percent": 197.6463786531131,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 5641768,
+              "signed_error_percent": 19.478356628547225,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              22384000,
+              22842000,
+              22600000
+            ],
+            "complete_work_units": [
+              152636902,
+              152636902,
+              152636902
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 22600000,
+            "original": {
+              "median_ns": 67792002,
+              "signed_error_percent": 199.96461061946903,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 27212413,
+              "signed_error_percent": 20.408907079646017,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              31520000,
+              31300000,
+              31081000
+            ],
+            "complete_work_units": [
+              422752206,
+              422752206,
+              422752206
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 31300000,
+            "original": {
+              "median_ns": 187760743,
+              "signed_error_percent": 499.8745782747604,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 75369109,
+              "signed_error_percent": 140.79587539936102,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              6939000,
+              8402000,
+              6918000
+            ],
+            "complete_work_units": [
+              49342410,
+              49342410,
+              49342410
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 6939000,
+            "original": {
+              "median_ns": 21914889,
+              "signed_error_percent": 215.82200605274537,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 8796864,
+              "signed_error_percent": 26.774232598357113,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              96317000,
+              97491000,
+              96170000
+            ],
+            "complete_work_units": [
+              743723899,
+              743723899,
+              743723899
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 96317000,
+            "original": {
+              "median_ns": 330316789,
+              "signed_error_percent": 242.94754716197556,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 132592585,
+              "signed_error_percent": 37.66270232669207,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              4554000,
+              4447000,
+              4543000
+            ],
+            "complete_work_units": [
+              19640496,
+              19640496,
+              19640496
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4543000,
+            "original": {
+              "median_ns": 8723111,
+              "signed_error_percent": 92.01212854941669,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3501547,
+              "signed_error_percent": -22.924345146379046,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              4430000,
+              4466000,
+              4528000
+            ],
+            "complete_work_units": [
+              31277952,
+              31277952,
+              31277952
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4466000,
+            "original": {
+              "median_ns": 13891759,
+              "signed_error_percent": 211.05595611285267,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 5576296,
+              "signed_error_percent": 24.861083743842364,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              28016000,
+              29124000,
+              28335000
+            ],
+            "complete_work_units": [
+              152621464,
+              152621464,
+              152621464
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 28335000,
+            "original": {
+              "median_ns": 67785145,
+              "signed_error_percent": 139.22761602258691,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 27209660,
+              "signed_error_percent": -3.971554614434445,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              37145000,
+              36654000,
+              36911000
+            ],
+            "complete_work_units": [
+              413673356,
+              413673334,
+              413673334
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 36911000,
+            "original": {
+              "median_ns": 183728461,
+              "signed_error_percent": 397.76072444528734,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 73750510,
+              "signed_error_percent": 99.80631789981307,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              7755000,
+              7812000,
+              7778000
+            ],
+            "complete_work_units": [
+              49312919,
+              49312919,
+              49312919
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 7778000,
+            "original": {
+              "median_ns": 21901791,
+              "signed_error_percent": 181.58641038827463,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 8791606,
+              "signed_error_percent": 13.031704808434045,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              109196000,
+              108125000,
+              108924000
+            ],
+            "complete_work_units": [
+              740505356,
+              740505356,
+              740505356
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 108924000,
+            "original": {
+              "median_ns": 328887309,
+              "signed_error_percent": 201.94200451691088,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 132018776,
+              "signed_error_percent": 21.20265138995997,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              5350000,
+              5322000,
+              5056000
+            ],
+            "complete_work_units": [
+              21705059,
+              21705059,
+              21705059
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 5322000,
+            "original": {
+              "median_ns": 9640064,
+              "signed_error_percent": 81.13611424276587,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3869622,
+              "signed_error_percent": -27.290078917700114,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              5134000,
+              4921000,
+              5091000
+            ],
+            "complete_work_units": [
+              34252556,
+              34252556,
+              34252556
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 5091000,
+            "original": {
+              "median_ns": 15212896,
+              "signed_error_percent": 198.81940679630722,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 6106615,
+              "signed_error_percent": 19.94922412099784,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              12991000,
+              12576000,
+              12625000
+            ],
+            "complete_work_units": [
+              71066293,
+              71066293,
+              71066293
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 12625000,
+            "original": {
+              "median_ns": 31563313,
+              "signed_error_percent": 150.0064396039604,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 12669841,
+              "signed_error_percent": 0.3551762376237624,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              34531000,
+              35155000,
+              34689000
+            ],
+            "complete_work_units": [
+              360567452,
+              360567452,
+              360567452
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 34689000,
+            "original": {
+              "median_ns": 160142068,
+              "signed_error_percent": 361.6508633860878,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 64282687,
+              "signed_error_percent": 85.31144455014558,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              6348000,
+              6574000,
+              6528000
+            ],
+            "complete_work_units": [
+              39695121,
+              39695121,
+              39695121
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 6528000,
+            "original": {
+              "median_ns": 17630152,
+              "signed_error_percent": 170.06973039215686,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 7076926,
+              "signed_error_percent": 8.408792892156862,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              92262000,
+              92202000,
+              89433000
+            ],
+            "complete_work_units": [
+              611921243,
+              611921243,
+              611921243
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 92202000,
+            "original": {
+              "median_ns": 271778089,
+              "signed_error_percent": 194.76376759723217,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 109094544,
+              "signed_error_percent": 18.32123381271556,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              5771000,
+              5534000,
+              5764000
+            ],
+            "complete_work_units": [
+              23294767,
+              23294767,
+              23294767
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 5764000,
+            "original": {
+              "median_ns": 10346115,
+              "signed_error_percent": 79.4954024982651,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 4153038,
+              "signed_error_percent": -27.948681471200555,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              6408000,
+              6499000,
+              6413000
+            ],
+            "complete_work_units": [
+              39684257,
+              39684257,
+              39684257
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 6413000,
+            "original": {
+              "median_ns": 17625327,
+              "signed_error_percent": 174.83747076251365,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 7074989,
+              "signed_error_percent": 10.32261032278185,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              26509000,
+              26296000,
+              28316000
+            ],
+            "complete_work_units": [
+              144987340,
+              144987340,
+              144987340
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 26509000,
+            "original": {
+              "median_ns": 64394533,
+              "signed_error_percent": 142.9157380512279,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 25848633,
+              "signed_error_percent": -2.4911049077671734,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              61229000,
+              61335000,
+              61121000
+            ],
+            "complete_work_units": [
+              627087088,
+              627087088,
+              627087088
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 61229000,
+            "original": {
+              "median_ns": 278513833,
+              "signed_error_percent": 354.87241829851865,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 111798341,
+              "signed_error_percent": 82.59050613271489,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              4411000,
+              4325000,
+              4014000
+            ],
+            "complete_work_units": [
+              20199025,
+              20199025,
+              20199025
+            ],
+            "new_graph": true,
+            "new_solver": true,
+            "native_median_ns": 4325000,
+            "original": {
+              "median_ns": 8971175,
+              "signed_error_percent": 107.42601156069364,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3601123,
+              "signed_error_percent": -16.737040462427746,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              183811000,
+              161824000,
+              176992000
+            ],
+            "complete_work_units": [
+              1004945552,
+              1004945552,
+              1004945552
+            ],
+            "new_graph": true,
+            "new_solver": true,
+            "native_median_ns": 176992000,
+            "original": {
+              "median_ns": 446335513,
+              "signed_error_percent": 152.17835438889892,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 179163703,
+              "signed_error_percent": 1.2270063053697342,
+              "deadline_comparison": "agrees"
+            }
+          }
+        ],
+        "groups": {
+          "known": {
+            "original": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 198.23289272471015,
+              "worst_absolute_error_percent": 499.8745782747604,
+              "deadline_comparisons": {
+                "agrees": 7,
+                "false_timeout": 5
+              }
+            },
+            "revised": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 5,
+              "median_absolute_error_percent": 21.66662611301253,
+              "worst_absolute_error_percent": 140.79587539936102,
+              "deadline_comparisons": {
+                "agrees": 9,
+                "false_timeout": 3
+              }
+            }
+          },
+          "held_out": {
+            "original": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 178.21194057539412,
+              "worst_absolute_error_percent": 354.87241829851865,
+              "deadline_comparisons": {
+                "agrees": 10,
+                "false_timeout": 2
+              }
+            },
+            "revised": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 7,
+              "median_absolute_error_percent": 17.529137137571652,
+              "worst_absolute_error_percent": 82.59050613271489,
+              "deadline_comparisons": {
+                "agrees": 11,
+                "false_timeout": 1
+              }
+            }
+          },
+          "new_graph": {
+            "original": {
+              "total_pairs": 6,
+              "complete_pairs": 6,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 147.5470462200634,
+              "worst_absolute_error_percent": 354.87241829851865,
+              "deadline_comparisons": {
+                "agrees": 4,
+                "false_timeout": 2
+              }
+            },
+            "revised": {
+              "total_pairs": 6,
+              "complete_pairs": 6,
+              "within_20_percent": 4,
+              "median_absolute_error_percent": 13.529825392604797,
+              "worst_absolute_error_percent": 82.59050613271489,
+              "deadline_comparisons": {
+                "agrees": 5,
+                "false_timeout": 1
+              }
+            }
+          },
+          "new_solver": {
+            "original": {
+              "total_pairs": 8,
+              "complete_pairs": 8,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 188.1750889927534,
+              "worst_absolute_error_percent": 242.94754716197556,
+              "deadline_comparisons": {
+                "agrees": 8
+              }
+            },
+            "revised": {
+              "total_pairs": 8,
+              "complete_pairs": 8,
+              "within_20_percent": 5,
+              "median_absolute_error_percent": 17.529137137571652,
+              "worst_absolute_error_percent": 37.66270232669207,
+              "deadline_comparisons": {
+                "agrees": 8
+              }
+            }
+          }
+        },
+        "held_out_improves": true
+      },
+      "repeat": {
+        "cells": [
+          {
+            "input": "dc-ordered",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              4334000,
+              4294000,
+              4266000
+            ],
+            "complete_work_units": [
+              19691048,
+              19691048,
+              19691048
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4294000,
+            "original": {
+              "median_ns": 8745563,
+              "signed_error_percent": 103.6693758733116,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3510560,
+              "signed_error_percent": -18.24499301350722,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              4980000,
+              4771000,
+              4816000
+            ],
+            "complete_work_units": [
+              31645187,
+              31645187,
+              31645187
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4816000,
+            "original": {
+              "median_ns": 14054862,
+              "signed_error_percent": 191.83683554817276,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 5641768,
+              "signed_error_percent": 17.146345514950166,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              22576000,
+              23898000,
+              22288000
+            ],
+            "complete_work_units": [
+              152636902,
+              152636902,
+              152636902
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 22576000,
+            "original": {
+              "median_ns": 67792002,
+              "signed_error_percent": 200.28349574769666,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 27212413,
+              "signed_error_percent": 20.536910878809355,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              31190000,
+              31133000,
+              31418000
+            ],
+            "complete_work_units": [
+              422752206,
+              422752206,
+              422752206
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 31190000,
+            "original": {
+              "median_ns": 187760743,
+              "signed_error_percent": 501.9901987816608,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 75369109,
+              "signed_error_percent": 141.64510740621995,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              6874000,
+              6717000,
+              6989000
+            ],
+            "complete_work_units": [
+              49342410,
+              49342410,
+              49342410
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 6874000,
+            "original": {
+              "median_ns": 21914889,
+              "signed_error_percent": 218.80839394821064,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 8796864,
+              "signed_error_percent": 27.97299970904859,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-ordered",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              99303000,
+              98973000,
+              97395000
+            ],
+            "complete_work_units": [
+              743723899,
+              743723899,
+              743723899
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 98973000,
+            "original": {
+              "median_ns": 330316789,
+              "signed_error_percent": 233.74434340678772,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 132592585,
+              "signed_error_percent": 33.96844088791893,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              4506000,
+              4562000,
+              4443000
+            ],
+            "complete_work_units": [
+              19640496,
+              19640496,
+              19640496
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4506000,
+            "original": {
+              "median_ns": 8723111,
+              "signed_error_percent": 93.58879272081668,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3501547,
+              "signed_error_percent": -22.291455836662227,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              4705000,
+              4805000,
+              4594000
+            ],
+            "complete_work_units": [
+              31277952,
+              31277952,
+              31277952
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 4705000,
+            "original": {
+              "median_ns": 13891759,
+              "signed_error_percent": 195.2552391073326,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 5576296,
+              "signed_error_percent": 18.518512221041444,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              28819000,
+              28620000,
+              28197000
+            ],
+            "complete_work_units": [
+              152621464,
+              152621464,
+              152621464
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 28620000,
+            "original": {
+              "median_ns": 67785145,
+              "signed_error_percent": 136.84537037037038,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 27209660,
+              "signed_error_percent": -4.927812718378756,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              36795000,
+              36936000,
+              36908000
+            ],
+            "complete_work_units": [
+              413673334,
+              413673334,
+              413673334
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 36908000,
+            "original": {
+              "median_ns": 183728461,
+              "signed_error_percent": 397.8011840251436,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 73750510,
+              "signed_error_percent": 99.82255879484123,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              7887000,
+              7875000,
+              7874000
+            ],
+            "complete_work_units": [
+              49312919,
+              49312919,
+              49312919
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 7875000,
+            "original": {
+              "median_ns": 21901791,
+              "signed_error_percent": 178.11798095238095,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 8791606,
+              "signed_error_percent": 11.639441269841269,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-shuffled",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              109370000,
+              108889000,
+              113584000
+            ],
+            "complete_work_units": [
+              740505356,
+              740505356,
+              740505356
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 109370000,
+            "original": {
+              "median_ns": 328887309,
+              "signed_error_percent": 200.71071500411446,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 132018776,
+              "signed_error_percent": 20.708399012526286,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              5034000,
+              5122000,
+              5135000
+            ],
+            "complete_work_units": [
+              21705059,
+              21705059,
+              21705059
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 5122000,
+            "original": {
+              "median_ns": 9640064,
+              "signed_error_percent": 88.20898086684889,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3869622,
+              "signed_error_percent": -24.450956657555643,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              5057000,
+              5011000,
+              4961000
+            ],
+            "complete_work_units": [
+              34252556,
+              34252556,
+              34252556
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 5011000,
+            "original": {
+              "median_ns": 15212896,
+              "signed_error_percent": 203.59002195170623,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 6106615,
+              "signed_error_percent": 21.864198762722012,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              12604000,
+              12685000,
+              13670000
+            ],
+            "complete_work_units": [
+              71066293,
+              71066293,
+              71066293
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 12685000,
+            "original": {
+              "median_ns": 31563313,
+              "signed_error_percent": 148.8239101300749,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 12669841,
+              "signed_error_percent": -0.11950335041387465,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              34814000,
+              34692000,
+              34699000
+            ],
+            "complete_work_units": [
+              360567452,
+              360567452,
+              360567452
+            ],
+            "new_graph": false,
+            "new_solver": false,
+            "native_median_ns": 34699000,
+            "original": {
+              "median_ns": 160142068,
+              "signed_error_percent": 361.51781895731864,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 64282687,
+              "signed_error_percent": 85.25803913657454,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              6200000,
+              6247000,
+              6460000
+            ],
+            "complete_work_units": [
+              39695121,
+              39695121,
+              39695121
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 6247000,
+            "original": {
+              "median_ns": 17630152,
+              "signed_error_percent": 182.21789659036338,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 7076926,
+              "signed_error_percent": 13.285192892588443,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-braided",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              87080000,
+              91438000,
+              90376000
+            ],
+            "complete_work_units": [
+              611921243,
+              611921243,
+              611921243
+            ],
+            "new_graph": false,
+            "new_solver": true,
+            "native_median_ns": 90376000,
+            "original": {
+              "median_ns": 271778089,
+              "signed_error_percent": 200.71931596884127,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 109094544,
+              "signed_error_percent": 20.71185270425777,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "rollback",
+            "ample_native_cpu_ns": [
+              5219000,
+              5396000,
+              5380000
+            ],
+            "complete_work_units": [
+              23294767,
+              23294767,
+              23294767
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 5380000,
+            "original": {
+              "median_ns": 10346115,
+              "signed_error_percent": 92.30697026022305,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 4153038,
+              "signed_error_percent": -22.805985130111523,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "block_dsu",
+            "ample_native_cpu_ns": [
+              6204000,
+              6501000,
+              6042000
+            ],
+            "complete_work_units": [
+              39684257,
+              39684257,
+              39684257
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 6204000,
+            "original": {
+              "median_ns": 17625327,
+              "signed_error_percent": 184.09617988394584,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 7074989,
+              "signed_error_percent": 14.03915215989684,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "search",
+            "ample_native_cpu_ns": [
+              28365000,
+              26485000,
+              27822000
+            ],
+            "complete_work_units": [
+              144987340,
+              144987340,
+              144987340
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 27822000,
+            "original": {
+              "median_ns": 64394533,
+              "signed_error_percent": 131.45184745884552,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 25848633,
+              "signed_error_percent": -7.092829415570412,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "rebuild",
+            "ample_native_cpu_ns": [
+              61489000,
+              61305000,
+              61154000
+            ],
+            "complete_work_units": [
+              627087088,
+              627087088,
+              627087088
+            ],
+            "new_graph": true,
+            "new_solver": false,
+            "native_median_ns": 61305000,
+            "original": {
+              "median_ns": 278513833,
+              "signed_error_percent": 354.3085115406574,
+              "deadline_comparison": "false_timeout"
+            },
+            "revised": {
+              "median_ns": 111798341,
+              "signed_error_percent": 82.36414811189952,
+              "deadline_comparison": "false_timeout"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "component_labels",
+            "ample_native_cpu_ns": [
+              4075000,
+              4354000,
+              4138000
+            ],
+            "complete_work_units": [
+              20199025,
+              20199025,
+              20199041
+            ],
+            "new_graph": true,
+            "new_solver": true,
+            "native_median_ns": 4138000,
+            "original": {
+              "median_ns": 8971175,
+              "signed_error_percent": 116.79978250362494,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 3601123,
+              "signed_error_percent": -12.974311261478976,
+              "deadline_comparison": "agrees"
+            }
+          },
+          {
+            "input": "dc-tree",
+            "solver": "component_scan",
+            "ample_native_cpu_ns": [
+              160344000,
+              186054000,
+              174236000
+            ],
+            "complete_work_units": [
+              1004945552,
+              1004945552,
+              1004945552
+            ],
+            "new_graph": true,
+            "new_solver": true,
+            "native_median_ns": 174236000,
+            "original": {
+              "median_ns": 446335513,
+              "signed_error_percent": 156.16721745219127,
+              "deadline_comparison": "agrees"
+            },
+            "revised": {
+              "median_ns": 179163703,
+              "signed_error_percent": 2.828177299754356,
+              "deadline_comparison": "agrees"
+            }
+          }
+        ],
+        "groups": {
+          "known": {
+            "original": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 193.54603732775269,
+              "worst_absolute_error_percent": 501.9901987816608,
+              "deadline_comparisons": {
+                "agrees": 7,
+                "false_timeout": 5
+              }
+            },
+            "revised": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 5,
+              "median_absolute_error_percent": 21.200554820765685,
+              "worst_absolute_error_percent": 141.64510740621995,
+              "deadline_comparisons": {
+                "agrees": 9,
+                "false_timeout": 3
+              }
+            }
+          },
+          "held_out": {
+            "original": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 183.1570382371546,
+              "worst_absolute_error_percent": 354.3085115406574,
+              "deadline_comparisons": {
+                "agrees": 10,
+                "false_timeout": 2
+              }
+            },
+            "revised": {
+              "total_pairs": 12,
+              "complete_pairs": 12,
+              "within_20_percent": 6,
+              "median_absolute_error_percent": 17.373775586211565,
+              "worst_absolute_error_percent": 82.36414811189952,
+              "deadline_comparisons": {
+                "agrees": 11,
+                "false_timeout": 1
+              }
+            }
+          },
+          "new_graph": {
+            "original": {
+              "total_pairs": 6,
+              "complete_pairs": 6,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 143.8095324555184,
+              "worst_absolute_error_percent": 354.3085115406574,
+              "deadline_comparisons": {
+                "agrees": 4,
+                "false_timeout": 2
+              }
+            },
+            "revised": {
+              "total_pairs": 6,
+              "complete_pairs": 6,
+              "within_20_percent": 4,
+              "median_absolute_error_percent": 13.506731710687909,
+              "worst_absolute_error_percent": 82.36414811189952,
+              "deadline_comparisons": {
+                "agrees": 5,
+                "false_timeout": 1
+              }
+            }
+          },
+          "new_solver": {
+            "original": {
+              "total_pairs": 8,
+              "complete_pairs": 8,
+              "within_20_percent": 0,
+              "median_absolute_error_percent": 191.46430579723892,
+              "worst_absolute_error_percent": 233.74434340678772,
+              "deadline_comparisons": {
+                "agrees": 8
+              }
+            },
+            "revised": {
+              "total_pairs": 8,
+              "complete_pairs": 8,
+              "within_20_percent": 4,
+              "median_absolute_error_percent": 16.996795952557363,
+              "worst_absolute_error_percent": 33.96844088791893,
+              "deadline_comparisons": {
+                "agrees": 8
+              }
+            }
+          }
+        },
+        "held_out_improves": true
+      }
+    }
+  },
+  "all_boots": {
+    "primary": {
+      "trials": 297,
+      "routes": {
+        "direct": 180,
+        "confirmed": 66,
+        "native": 51
+      },
+      "direct_ac": 138,
+      "direct_wa": 42,
+      "confirmed_outcomes": {
+        "Accepted": 33,
+        "Time Limit Exceeded": 30,
+        "Wrong Answer": 3
+      },
+      "agreements": 297,
+      "first_cpu_ns": 7586667000,
+      "candidate_final_cpu_ns": 24571751000,
+      "native_cpu_ns": 6898467000,
+      "candidate_elapsed_ns": 77440822554,
+      "native_elapsed_ns": 41030225743
+    },
+    "repeat": {
+      "trials": 297,
+      "routes": {
+        "direct": 180,
+        "native": 51,
+        "confirmed": 66
+      },
+      "direct_ac": 138,
+      "direct_wa": 42,
+      "confirmed_outcomes": {
+        "Time Limit Exceeded": 30,
+        "Wrong Answer": 3,
+        "Accepted": 33
+      },
+      "agreements": 297,
+      "first_cpu_ns": 7566899000,
+      "candidate_final_cpu_ns": 24446040000,
+      "native_cpu_ns": 6836874000,
+      "candidate_elapsed_ns": 77623641841,
+      "native_elapsed_ns": 41939400664
+    }
+  },
+  "previous_ten_pass": true,
+  "discovery_joint_pass": false
+}

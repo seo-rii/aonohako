@@ -199,6 +199,16 @@ sealed v13 worker. Both controller builds passed the ten-case gates.
 
 A proposed dynamic-connectivity extension agreed with all 180 native controls, but all 90 requests at 32 ms required native confirmation. The joint 32/64 ms release gate withheld the sixteen-entry configuration. [Dynamic-connectivity and genuine wrong-submission trials](durante/gce-v13-dynamic-connectivity/README.md)
 
+The fourteen-case configuration adds four exact dynamic-connectivity inputs at
+64 ms to the integrated controller. On two fresh CPU-pinned Milan guests, all
+168 new candidate verdicts agreed with independent native runs. The controller
+returned 72 AC and 24 WA directly. It confirmed 48 AC and 24 TLE through a
+native retry. Export the public controller and sealed worker settings together
+using the study's replay commands. An offline price comparison on the same
+guests reduced median held-out timing error to about 17%. The exported roles
+use the previously qualified clock price and its native-confirmation rules.
+[Fourteen-case role settings, full-clock comparisons and reproduction](durante/gce-v13-connectivity-64ms/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
