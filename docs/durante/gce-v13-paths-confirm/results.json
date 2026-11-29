@@ -1,0 +1,636 @@
+{
+  "primary": {
+    "http_requests": 36,
+    "target_executions": 51,
+    "totals": {
+      "old": {
+        "routes": {
+          "confirmed": 6,
+          "direct": 6
+        },
+        "public_comparison": {
+          "false_tle": 1,
+          "false_ac": 3,
+          "agree": 8
+        },
+        "direct_comparison": {
+          "false_ac": 3,
+          "agree": 3
+        },
+        "median_request_elapsed_ns": 268013549.5
+      },
+      "corrected": {
+        "routes": {
+          "confirmed": 9,
+          "direct": 3
+        },
+        "public_comparison": {
+          "agree": 11,
+          "false_ac": 1
+        },
+        "direct_comparison": {
+          "agree": 3
+        },
+        "median_request_elapsed_ns": 271186812.5
+      }
+    },
+    "cells": [
+      {
+        "cell": [
+          "18017",
+          "block2048",
+          25
+        ],
+        "native_mixed": false,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "294368\n"
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            }
+          ]
+        }
+      },
+      {
+        "cell": [
+          "24223",
+          "block8",
+          13
+        ],
+        "native_mixed": false,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ]
+        }
+      },
+      {
+        "cell": [
+          "24223",
+          "radix",
+          61
+        ],
+        "native_mixed": false,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "1432546\n"
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            }
+          ]
+        }
+      },
+      {
+        "cell": [
+          "28517",
+          "ordered_set",
+          39
+        ],
+        "native_mixed": false,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "24543525\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "24543525\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "24543525\n"
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "24543525\n"
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "repeat": {
+    "http_requests": 36,
+    "target_executions": 51,
+    "totals": {
+      "old": {
+        "routes": {
+          "confirmed": 6,
+          "direct": 6
+        },
+        "public_comparison": {
+          "agree": 8,
+          "false_ac": 4
+        },
+        "direct_comparison": {
+          "agree": 3,
+          "false_ac": 3
+        },
+        "median_request_elapsed_ns": 273855464.0
+      },
+      "corrected": {
+        "routes": {
+          "confirmed": 9,
+          "direct": 3
+        },
+        "public_comparison": {
+          "agree": 12
+        },
+        "direct_comparison": {
+          "agree": 3
+        },
+        "median_request_elapsed_ns": 271326943.5
+      }
+    },
+    "cells": [
+      {
+        "cell": [
+          "18017",
+          "block2048",
+          25
+        ],
+        "native_mixed": true,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": "294368\n"
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "confirmed",
+              "source": "stdout",
+              "stdout": "294368\n"
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": "294368\n"
+            }
+          ]
+        }
+      },
+      {
+        "cell": [
+          "24223",
+          "block8",
+          13
+        ],
+        "native_mixed": false,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ]
+        }
+      },
+      {
+        "cell": [
+          "24223",
+          "radix",
+          61
+        ],
+        "native_mixed": false,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "control",
+              "source": "stdout",
+              "stdout": "1432546\n"
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "1432546\n"
+            }
+          ]
+        }
+      },
+      {
+        "cell": [
+          "28517",
+          "ordered_set",
+          39
+        ],
+        "native_mixed": false,
+        "arms": {
+          "native": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time_final",
+              "stdout": "24543525\n"
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "control",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ],
+          "old": [
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "24543525\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "24543525\n"
+            },
+            {
+              "verdict": "Accepted",
+              "authority": "direct",
+              "source": "durante_judge",
+              "stdout": "24543525\n"
+            }
+          ],
+          "corrected": [
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": "24543525\n"
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            },
+            {
+              "verdict": "Time Limit Exceeded",
+              "authority": "confirmed",
+              "source": "cpu_time",
+              "stdout": ""
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
