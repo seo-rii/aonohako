@@ -11,8 +11,8 @@ import tarfile
 from prepare_pilot import HERE, encode, read_archive, sha
 
 
-def exported(role):
-    return subprocess.check_output([sys.executable, "-B", HERE / "replay_pilot.py", "--" + role + "-env"])
+def exported(role, exporter=HERE / "replay_pilot.py"):
+    return subprocess.check_output([sys.executable, "-B", exporter, "--" + role + "-env"])
 
 
 def select(plan, result):
@@ -30,18 +30,18 @@ def select(plan, result):
     return cells
 
 
-def build(source, destination, folder):
-    parent = json.loads((HERE / "registration.json").read_bytes())
+def build(source, destination, folder, *, study=HERE, select_cells=select, exporter=HERE / "replay_pilot.py"):
+    parent = json.loads((study / "registration.json").read_bytes())
     blobs = read_archive(source, parent)
     plan = json.loads(blobs["plan.json"])
-    result = json.loads((HERE / "results.json").read_bytes())
+    result = json.loads((study / "results.json").read_bytes())
     if not any(r["qualified"] for r in result["nominees"].values()):
         raise ValueError("no qualified worker environment for a third-boot trial")
-    cells = select(plan, result)
+    cells = select_cells(plan, result)
     plan["protocol"] = dict(plan["protocol"], arms=["candidate"], cells=cells, repetitions=2)
     plan["exports"] = {}
     for role in ("controller", "worker"):
-        raw = exported(role)
+        raw = exported(role, exporter)
         plan["exports"][role] = sha(raw)
         blobs[role+"-env.json"] = raw
     blobs["smoke_panel.py"] = (HERE / "smoke_panel.py").read_bytes()

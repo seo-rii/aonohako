@@ -299,7 +299,7 @@ def main(folder=HERE, study_replay=replay):
                 "reconstructed worker settings differ from the sealed operator environment")
         result = export_environment(plan, result, json.loads(operator), args.controller_env)
     elif args.verify:
-        count = sum(phase["public_requests"] for phase in result["boots"].values())
+        count = sum(phase["public_requests"] for phase in result.get("whole_panel", result["boots"]).values())
         print(f"Verified {count} paired-arm public requests and both nominal case gates.")
         return
     print(json.dumps(result, indent=2, sort_keys=True))

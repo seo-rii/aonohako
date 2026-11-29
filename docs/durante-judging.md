@@ -159,6 +159,10 @@ provides matching settings for the tested v13 controller with native timeout
 confirmation and its sealed worker. Ordinary requests use native judging by
 default. [Graph inputs, operator commands and measured verdicts](durante/gce-v13-paths-pilot/README.md)
 
+The `minimum-coins-pilot` exporter applies the same ordinary controller and sealed worker to
+two exact minimum-coins inputs at 14 ms and 48 ms. Its model, problem ID and registry
+are specific to that pilot. [Coin inputs, operator commands and boundary measurements](durante/gce-v13-coin-pilot/README.md)
+
 For the historical v12 settings above, use `--engine v12`. The helper leaves automatic judging off.
 Enable it on the updated controller and forward to the matching sealed worker
 with its original schema-1 settings, automatic judging off and ingress
