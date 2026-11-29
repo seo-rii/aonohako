@@ -1,0 +1,23 @@
+{
+  "paths-small": {
+    "stdin": "853 1706 15 193627021\n",
+    "expected_stdout": "28858\n",
+    "incorrect_stdout": "4525\n",
+    "input_sha256": "17024c64963d9ec1d8f311930f14ad9788b5985d0d3c8b99d60fe1886fcf4580",
+    "stdout_sha256": "716c8e7d0c3f553fea86a4fe602079f3b3066ebd30a230d4f5a9d25dd3b987c0"
+  },
+  "paths-medium": {
+    "stdin": "4993 9986 15 193627021\n",
+    "expected_stdout": "279888\n",
+    "incorrect_stdout": "39300\n",
+    "input_sha256": "8dddb5c84926b974e0a2b015bff1bb230dc42ce730e01896691e9d1334d1d3f2",
+    "stdout_sha256": "b393ca3a821aa9f72ade4857c8229f273f0c4867f0a70ca58f2355756fd5ddbb"
+  },
+  "paths-large": {
+    "stdin": "24007 48014 15 193627021\n",
+    "expected_stdout": "1858588\n",
+    "incorrect_stdout": "239178\n",
+    "input_sha256": "e728a650a1f06902279c4bedaefb12fb7d232254ae5bfcbc38962a3b53bd65e5",
+    "stdout_sha256": "b1533f85afcde922582f3f6202553de8a19d8e4282a10dd049a708953a854c17"
+  }
+}
