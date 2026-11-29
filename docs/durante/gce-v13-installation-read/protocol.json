@@ -1,0 +1,46 @@
+{
+  "baseline": "860b37c96472ce451d1d10a74083aee4577d9c77",
+  "go": "go1.26.11",
+  "build": [
+    "-trimpath",
+    "-buildvcs=false",
+    "-tags",
+    "durante_v13"
+  ],
+  "rounds": 8,
+  "iterations": 128,
+  "cells": [
+    "manifest",
+    "launcher",
+    "client",
+    "snapshot",
+    "two_snapshots"
+  ],
+  "cpu": 1,
+  "gogc": 100,
+  "fixtures": {
+    "dynamorio/.durante-runtime.json": {
+      "bytes": 1286,
+      "sha256": "da8ed212cbc485d30886397d4710f29c6f639eef2e5592f8b297a7b61c19a025"
+    },
+    "dynamorio/bin64/drrun": {
+      "bytes": 1004920,
+      "sha256": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b"
+    },
+    "dynamorio/lib64/release/libdynamorio.so": {
+      "bytes": 2129456,
+      "sha256": "621b4ac63d0b2641574e42dba1cbd0bf71f4ec102d22fe1a2cc5305405ff6b0f"
+    },
+    "lib/libdurante.so": {
+      "bytes": 95088,
+      "sha256": "a7098cd6b5fa0da85ca1ef5659a1a0af61191e3aefcad8b09b18ab6ad8933c99"
+    }
+  },
+  "adoption": {
+    "snapshot_median_ns_ratio_max": 0.98,
+    "snapshot_pairs_faster_min": 6,
+    "snapshot_median_bytes_ratio_max": 0.5,
+    "each_read_fewer_allocations_every_pair": true
+  },
+  "design": "One SMT-disabled AMD Milan boot, all guest and benchmark processes pinned to CPU 1. Read all fixture files into the ordinary page cache before the first pair. Alternate the first arm each round. Each arm is a fresh Go benchmark process with GOMAXPROCS=1, GOGC=100 and five fixed-order cells. Report the median of the eight within-round candidate/baseline ratios per cell, in addition to each arm median. The snapshot measures one verification with hashing and ELF and manifest parsing. Two consecutive full snapshots measure both verification calls in isolation. Go ns/op is elapsed time per operation. B/op and allocs/op come from the Go allocation counters."
+}

@@ -234,11 +234,24 @@ func installationFile(path string, maximum int64) ([]byte, error) {
 		return nil, err
 	}
 	defer f.Close()
-	data, err := io.ReadAll(io.LimitReader(f, maximum+1))
-	if err != nil || int64(len(data)) > maximum || int64(len(data)) != info.Size() {
-		return nil, fmt.Errorf("runtime installation file changed or exceeds bound")
+	return readInstallationData(f, info.Size())
+}
+
+func readInstallationData(r io.Reader, size int64) ([]byte, error) {
+	// One extra byte detects growth after Lstat. EOF on exactly size bytes
+	// verifies the same length even when a read returns data and EOF together.
+	data := make([]byte, size+1)
+	for n := 0; n < len(data); {
+		count, err := r.Read(data[n:])
+		n += count
+		if err == io.EOF && int64(n) == size {
+			return data[:n:n], nil
+		}
+		if err != nil || count == 0 {
+			break
+		}
 	}
-	return data, nil
+	return nil, fmt.Errorf("runtime installation file changed or exceeds bound")
 }
 
 // verifyRuntimeInstallation checks the pinned builder inputs and actual release
