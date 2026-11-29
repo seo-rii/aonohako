@@ -69,6 +69,9 @@ func newRemoteRunner(cfg config.Config) Runner {
 
 func (r *remoteRunner) Run(ctx context.Context, req *model.RunRequest, hooks Hooks) model.RunResponse {
 	req = automaticJudgeRequest(req, r.workMeasurement, r.runtimeTuning, r.runtimeTuningProfiles)
+	if req != nil && req.NativeOnClockTimeout != nil {
+		return runWithNativeClockConfirmation(ctx, req, hooks, r.run)
+	}
 	if req != nil && req.Pipeline != nil {
 		// Pipeline logs and diagnostics may contain private resources or artifacts.
 		// Enforce the secrecy boundary again at the control plane even when the

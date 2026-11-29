@@ -335,7 +335,10 @@ type SidecarError struct {
 type RunRequest struct {
 	// SkipAutoJudge preserves a native admission decision through payload URL
 	// resolution and queueing. Remote runners convey it in an HTTP header.
-	SkipAutoJudge           bool                      `json:"-"`
+	SkipAutoJudge bool `json:"-"`
+	// NativeOnClockTimeout is the original ordinary request saved by local auto-admission.
+	// Only the admitting controller owns the second attempt.
+	NativeOnClockTimeout    *RunRequest               `json:"-"`
 	WorkMeasurement         bool                      `json:"work_measurement,omitempty"`
 	WorkMeasurementLimits   *durante.ResourceLimits   `json:"work_measurement_limits,omitempty"`
 	WorkMeasurementClock    *durante.WorkClockRequest `json:"work_measurement_clock,omitempty"`

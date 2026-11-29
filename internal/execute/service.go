@@ -198,6 +198,13 @@ func (s *Service) Run(ctx context.Context, req *model.RunRequest, hooks Hooks) m
 		return model.RunResponse{Status: model.RunStatusInitFail, Reason: "nil request"}
 	}
 	req = automaticJudgeRequest(req, s.workMeasurement, s.runtimeTuning, s.runtimeTuningProfiles)
+	if req.NativeOnClockTimeout != nil {
+		return runWithNativeClockConfirmation(ctx, req, hooks, s.runAdmitted)
+	}
+	return s.runAdmitted(ctx, req, hooks)
+}
+
+func (s *Service) runAdmitted(ctx context.Context, req *model.RunRequest, hooks Hooks) model.RunResponse {
 	if err := validateJudgeCaseMode(req, s.workMeasurement); err != nil {
 		return model.RunResponse{Status: model.RunStatusInitFail, Reason: err.Error()}
 	}
