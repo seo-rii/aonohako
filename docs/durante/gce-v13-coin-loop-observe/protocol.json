@@ -1,0 +1,119 @@
+{
+  "durante_freeze": "623e885a6932108ebd9dfbdaaa8540a97bfa605d",
+  "durante_registration_sha256": "1321ef94261089a84d48466fae4024ce5e23829ef68d30fa22288bbfea47873b",
+  "durante_results_sha256": "9d4156fbdf320cb0e99a53b51171b87eb06f74dfe154be90acf6a19f2aa74e6d",
+  "standalone_primary_raw_sha256": "76e3492a5ac38dfa9d98f3d7e09aeaf5078a861d1ffdc68c2ec7b2460ebe889f",
+  "public_parent_archive_sha256": "eefb20c32589f3b2aba54f9f706b342163ff0751827278ff0c5edb6485b88c3b",
+  "site_models": {
+    "bundles": {
+      "elf_sha256": "2cf1597ad21c7855d1c990f821b5e12e138e4edb5e2fed2544094b41b6555c20",
+      "site": 16830,
+      "training_cases": 11,
+      "binary_hot": [
+        1321561.2096953033,
+        0.6627514739765148
+      ],
+      "binary_work_hot": [
+        1321561.2096953033,
+        0.0,
+        0.6627514739765148
+      ]
+    },
+    "frontier": {
+      "elf_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+      "site": 16013,
+      "training_cases": 4,
+      "binary_hot": [
+        2400613.9162430107,
+        1.51837187744285
+      ],
+      "binary_work_hot": [
+        2380909.6635562046,
+        0.7521107029996099,
+        0.0
+      ]
+    },
+    "residue": {
+      "elf_sha256": "cce5b02b3bc7c1eb0364b5423e8331d76ae9a460704f55bb2b62bd91a65ebb9b",
+      "site": 17887,
+      "training_cases": 11,
+      "binary_hot": [
+        1335918.9234393705,
+        9.733684290855056
+      ],
+      "binary_work_hot": [
+        1306945.1073475033,
+        1.0599513059451238,
+        0.0
+      ]
+    }
+  },
+  "cases": {
+    "loop-small-dense": {
+      "stdin": "217956 6\n7 127 521 1291 1799 2053\n",
+      "expected_stdout": "110\n",
+      "input_sha256": "9e6ac5ed2847c8652427fd289d86f4b3446427fdb3c1ec0b27c6887a195a247c",
+      "stdout_sha256": "e00e6031fc5e7ef95c526573343419859e112cebd550f10e2089bf393f5ed2bd",
+      "visits": {
+        "bundles": 11117702,
+        "residue": 1695,
+        "frontier": 1276548
+      }
+    },
+    "loop-small-modular": {
+      "stdin": "217956 6\n257 514 1028 1542 1799 2053\n",
+      "expected_stdout": "110\n",
+      "input_sha256": "7147d555a1a09b8129d276ad91eec8eacf6f99224101c66353f8a897a303aa47",
+      "stdout_sha256": "e00e6031fc5e7ef95c526573343419859e112cebd550f10e2089bf393f5ed2bd",
+      "visits": {
+        "bundles": 9373366,
+        "residue": 703,
+        "frontier": 254526
+      }
+    },
+    "loop-small-cluster": {
+      "stdin": "217956 6\n1799 1847 1933 1999 2029 2053\n",
+      "expected_stdout": "108\n",
+      "input_sha256": "8ec4da8493f04b924d718ecb2cccad72ac428ea47acf64928e7d01576780d6e6",
+      "stdout_sha256": "ce678067b339bdf19e0ed36e1f3a8c007439b2135a412cfda3ea1169e32dd1fc",
+      "visits": {
+        "bundles": 7849461,
+        "residue": 10880,
+        "frontier": 1183110
+      }
+    },
+    "loop-large-dense": {
+      "stdin": "1004417 6\n43 197 911 3221 4608 5003\n",
+      "expected_stdout": "203\n",
+      "input_sha256": "6e9b8bad9da21539cda38e388133c3a5a011f3eec5f4c55a9d5f6273caecfa81",
+      "stdout_sha256": "fac89bae5eac39640ce768446a28ff0770328c8c93ff079036e6ecad6ecbc20f",
+      "visits": {
+        "bundles": 58267863,
+        "residue": 1867,
+        "frontier": 5951208
+      }
+    },
+    "loop-large-modular": {
+      "stdin": "1004417 6\n768 1536 2304 3840 4608 5003\n",
+      "expected_stdout": "204\n",
+      "input_sha256": "839cebf1f5e5e34993eadadb8bb527ba292f4add66d996d8ce78da5310980807",
+      "stdout_sha256": "d7e8500765bd1614fd80b297021a89a0311296f37726c145efaa641bb8de9f7e",
+      "visits": {
+        "bundles": 49231190,
+        "residue": 844,
+        "frontier": 751458
+      }
+    },
+    "loop-large-cluster": {
+      "stdin": "1004417 6\n4608 4691 4777 4861 4973 5003\n",
+      "expected_stdout": "201\n",
+      "input_sha256": "583c441d425b0121b1657502a4fad3b2154674558fb436a9b0888400c702841c",
+      "stdout_sha256": "14993db977ff54ff86b0c447cbf330d1718c108468ea0f0fe2ec1fbfdb73af2b",
+      "visits": {
+        "bundles": 42203545,
+        "residue": 4331,
+        "frontier": 5675874
+      }
+    }
+  }
+}
