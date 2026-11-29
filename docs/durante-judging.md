@@ -251,6 +251,12 @@ caller time of native-only controls. Operators can apply the frozen estimates
 to a saved ordinary `/execute` response with `replay_observe.py --estimate-response FILE`.
 [Single-response diagnostic estimates and accuracy](durante/gce-v13-coin-observe-transfer/README.md#estimate-from-a-single-response)
 
+On six additional inventories, the same shared estimate was within ±20% on
+15/18 solver/input pairs on both boots. Joining a previously measured loop
+count and historical prices for each of the three known executables reached
+17/18. The frontier solver on the small modular inventory exceeded 40% error
+on both boots. [Public transfer and per-solver errors](durante/gce-v13-coin-loop-observe/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
