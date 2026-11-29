@@ -1,0 +1,45 @@
+{
+  "archive_sha256": "35c4ee9d0eef0e8f3a19e857535e697d072f98f46e09133158385ec90818bf24",
+  "payload": {
+    "bin/bundles": "2cf1597ad21c7855d1c990f821b5e12e138e4edb5e2fed2544094b41b6555c20",
+    "bin/frontier": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "bin/residue": "cce5b02b3bc7c1eb0364b5423e8331d76ae9a460704f55bb2b62bd91a65ebb9b",
+    "controller": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437",
+    "guest.py": "40e5393f05bce93c0bdd5a6919511000937b094924fb7a29ea1a13d60903f994",
+    "observe_panel.py": "b4a112380b43c7fdeda8d439ed6a525aeb09092cce3258fe2c5f395e920e85ea",
+    "plan.json": "1aea132bb287ae4d86e546e7dbe6f4f428296da8b45f0a81805d60e589623d1f"
+  },
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "expected_rows": {
+    ".": 108
+  },
+  "request_sha256": {
+    "[\"loop-small-dense\",\"bundles\"]": "7cfd1fc1dbf645d572bdbc524ac2a2f0b7359adb1f2d1b863ea3b3b9b06878a1",
+    "[\"loop-small-dense\",\"residue\"]": "62eb8eb0789f18ea5179c639e96b478345da0bea52632e48bf50f30351bbe9d9",
+    "[\"loop-small-dense\",\"frontier\"]": "5b84aa65a738371aad801e4b7d79db873025592fd7e0eee2662fb8932af00454",
+    "[\"loop-small-modular\",\"bundles\"]": "741b1c9c5491ec950c03a06691d5bda05e398acb89d22cb2e7db7ed875f39152",
+    "[\"loop-small-modular\",\"residue\"]": "64d2abd731c4d59840ab2b7455544e9a642e21d061951f7d4f6f8c747e67a98f",
+    "[\"loop-small-modular\",\"frontier\"]": "466ded8d93ce15adb3f9cb86bb1280aa4dae556864470840280b64a24453d9e2",
+    "[\"loop-small-cluster\",\"bundles\"]": "0dae58a03a86ca636d74dcfb7f4f1b8f6305c33118b1e66e0e5e2a379b118e70",
+    "[\"loop-small-cluster\",\"residue\"]": "5c6f6970d98fe67820c29768ecdfb2a0c7b9aaacd098b577e5727a76c5258076",
+    "[\"loop-small-cluster\",\"frontier\"]": "0d477eab0d6463034eedf2ba2c75834d1f6160e5ea1d29e5ec65cfcafdcd1e6f",
+    "[\"loop-large-dense\",\"bundles\"]": "dc1e092807b03fa16de4b5fcda1f14e51901a24d773525f3af687d1202799d1f",
+    "[\"loop-large-dense\",\"residue\"]": "c60c47f43fbe1af111d8280bec0ed2fa64e8007a3670a7a9f29dbdb6a9b1948d",
+    "[\"loop-large-dense\",\"frontier\"]": "bac8cbded546ae623b4986a8ee82e025e3e373b51745c03e4d922be9a80e9bf6",
+    "[\"loop-large-modular\",\"bundles\"]": "42ddee66039456cb47d5e4af572f6e93d06829f2d6aac7326e8841151bdedc77",
+    "[\"loop-large-modular\",\"residue\"]": "c7f1bf4831f5095f67d21c77546682b606b0c8ebb55870761af06e4d7a3fdd5c",
+    "[\"loop-large-modular\",\"frontier\"]": "e1304da05a613c1e8411be07a7360daef76b45cd2e30329552d4d19ea97a3048",
+    "[\"loop-large-cluster\",\"bundles\"]": "9b3ededcf5c91a85781137cb29fdbeebcb7c36e8153f22d8d138846b4e8a9d0f",
+    "[\"loop-large-cluster\",\"residue\"]": "90e28ab4a4f3ed98679afa1d04c127b2060f0781ff25c0355e2758bcb3945b23",
+    "[\"loop-large-cluster\",\"frontier\"]": "3879b3e2e366dfdb7b99bb3669d3ed44da016d6b2e9049482435f386ccca2c77"
+  }
+}
