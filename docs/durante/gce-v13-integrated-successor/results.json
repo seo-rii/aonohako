@@ -1,0 +1,1617 @@
+{
+  "passes": true,
+  "previous_passes": true,
+  "integrated": {
+    "passes": true,
+    "accuracy": {
+      "baseline": {
+        "passes": false,
+        "families": {
+          "functional-successor-pilot": {
+            "primary": {
+              "trials": 54,
+              "routes": {
+                "direct": 54
+              },
+              "direct_ac": 45,
+              "direct_wa": 9,
+              "confirmed_outcomes": {},
+              "agreements": 48,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 5266598000,
+              "native_cpu_ns": 1254138000,
+              "candidate_elapsed_ns": 13837274215,
+              "native_elapsed_ns": 8384223190
+            },
+            "repeat": {
+              "trials": 54,
+              "routes": {
+                "direct": 54
+              },
+              "direct_ac": 45,
+              "direct_wa": 9,
+              "confirmed_outcomes": {},
+              "agreements": 48,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 5289798000,
+              "native_cpu_ns": 1250377000,
+              "candidate_elapsed_ns": 13708400905,
+              "native_elapsed_ns": 8382306246
+            }
+          }
+        },
+        "swapped_id_failures": [],
+        "boots": {
+          "primary": {
+            "trials": 54,
+            "routes": {
+              "direct": 54
+            },
+            "direct_ac": 45,
+            "direct_wa": 9,
+            "confirmed_outcomes": {},
+            "agreements": 48,
+            "first_cpu_ns": 0,
+            "candidate_final_cpu_ns": 5266598000,
+            "native_cpu_ns": 1254138000,
+            "candidate_elapsed_ns": 13837274215,
+            "native_elapsed_ns": 8384223190
+          },
+          "repeat": {
+            "trials": 54,
+            "routes": {
+              "direct": 54
+            },
+            "direct_ac": 45,
+            "direct_wa": 9,
+            "confirmed_outcomes": {},
+            "agreements": 48,
+            "first_cpu_ns": 0,
+            "candidate_final_cpu_ns": 5289798000,
+            "native_cpu_ns": 1250377000,
+            "candidate_elapsed_ns": 13708400905,
+            "native_elapsed_ns": 8382306246
+          }
+        },
+        "cases": [
+          {
+            "problem_id": "functional-successor-pilot",
+            "input": "linear",
+            "limit_ms": 96,
+            "failures": [],
+            "mixed_native": [],
+            "disagreements": [],
+            "solvers": {
+              "binary_lifting": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "cycles": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "block_jumps": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "pointer": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "rolling": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              }
+            },
+            "boots": {
+              "primary": {
+                "trials": 18,
+                "routes": {
+                  "direct": 18
+                },
+                "direct_ac": 15,
+                "direct_wa": 3,
+                "confirmed_outcomes": {},
+                "agreements": 18,
+                "first_cpu_ns": 0,
+                "candidate_final_cpu_ns": 1569599000,
+                "native_cpu_ns": 250994000,
+                "candidate_elapsed_ns": 4325747352,
+                "native_elapsed_ns": 2617469104
+              },
+              "repeat": {
+                "trials": 18,
+                "routes": {
+                  "direct": 18
+                },
+                "direct_ac": 15,
+                "direct_wa": 3,
+                "confirmed_outcomes": {},
+                "agreements": 18,
+                "first_cpu_ns": 0,
+                "candidate_final_cpu_ns": 1578791000,
+                "native_cpu_ns": 251192000,
+                "candidate_elapsed_ns": 4327888306,
+                "native_elapsed_ns": 2626105728
+              }
+            },
+            "passes": true
+          },
+          {
+            "problem_id": "functional-successor-pilot",
+            "input": "permuted",
+            "limit_ms": 96,
+            "failures": [
+              "pointer/correct: direct decision on a mixed or mismatched native control",
+              "pointer/correct: disagrees with unanimous native controls"
+            ],
+            "mixed_native": [],
+            "disagreements": [
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "primary",
+                "repetition": 0,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "primary",
+                "repetition": 1,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "primary",
+                "repetition": 2,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "repeat",
+                "repetition": 0,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "repeat",
+                "repetition": 1,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "repeat",
+                "repetition": 2,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              }
+            ],
+            "solvers": {
+              "binary_lifting": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "cycles": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "block_jumps": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "pointer": {
+                "native": {
+                  "Time Limit Exceeded": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "rolling": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              }
+            },
+            "boots": {
+              "primary": {
+                "trials": 18,
+                "routes": {
+                  "direct": 18
+                },
+                "direct_ac": 15,
+                "direct_wa": 3,
+                "confirmed_outcomes": {},
+                "agreements": 15,
+                "first_cpu_ns": 0,
+                "candidate_final_cpu_ns": 1851598000,
+                "native_cpu_ns": 506095000,
+                "candidate_elapsed_ns": 4756733339,
+                "native_elapsed_ns": 2875008597
+              },
+              "repeat": {
+                "trials": 18,
+                "routes": {
+                  "direct": 18
+                },
+                "direct_ac": 15,
+                "direct_wa": 3,
+                "confirmed_outcomes": {},
+                "agreements": 15,
+                "first_cpu_ns": 0,
+                "candidate_final_cpu_ns": 1871457000,
+                "native_cpu_ns": 501652000,
+                "candidate_elapsed_ns": 4715287207,
+                "native_elapsed_ns": 2918495217
+              }
+            },
+            "passes": false
+          },
+          {
+            "problem_id": "functional-successor-pilot",
+            "input": "holdout",
+            "limit_ms": 96,
+            "failures": [
+              "pointer/correct: direct decision on a mixed or mismatched native control",
+              "pointer/correct: disagrees with unanimous native controls"
+            ],
+            "mixed_native": [],
+            "disagreements": [
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "primary",
+                "repetition": 0,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "primary",
+                "repetition": 1,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "primary",
+                "repetition": 2,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "repeat",
+                "repetition": 0,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "repeat",
+                "repetition": 1,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              },
+              {
+                "solver": "pointer",
+                "mode": "correct",
+                "phase": "repeat",
+                "repetition": 2,
+                "native": "Time Limit Exceeded",
+                "candidate": "Accepted",
+                "route": "direct"
+              }
+            ],
+            "solvers": {
+              "binary_lifting": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "cycles": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "block_jumps": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "pointer": {
+                "native": {
+                  "Time Limit Exceeded": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "rolling": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              }
+            },
+            "boots": {
+              "primary": {
+                "trials": 18,
+                "routes": {
+                  "direct": 18
+                },
+                "direct_ac": 15,
+                "direct_wa": 3,
+                "confirmed_outcomes": {},
+                "agreements": 15,
+                "first_cpu_ns": 0,
+                "candidate_final_cpu_ns": 1845401000,
+                "native_cpu_ns": 497049000,
+                "candidate_elapsed_ns": 4754793524,
+                "native_elapsed_ns": 2891745489
+              },
+              "repeat": {
+                "trials": 18,
+                "routes": {
+                  "direct": 18
+                },
+                "direct_ac": 15,
+                "direct_wa": 3,
+                "confirmed_outcomes": {},
+                "agreements": 15,
+                "first_cpu_ns": 0,
+                "candidate_final_cpu_ns": 1839550000,
+                "native_cpu_ns": 497533000,
+                "candidate_elapsed_ns": 4665225392,
+                "native_elapsed_ns": 2837705301
+              }
+            },
+            "passes": false
+          }
+        ]
+      },
+      "candidate": {
+        "passes": true,
+        "families": {
+          "functional-successor-pilot": {
+            "primary": {
+              "trials": 54,
+              "routes": {
+                "direct": 37,
+                "confirmed": 17
+              },
+              "direct_ac": 28,
+              "direct_wa": 9,
+              "confirmed_outcomes": {
+                "Accepted": 11,
+                "Time Limit Exceeded": 6
+              },
+              "agreements": 54,
+              "first_cpu_ns": 2254457000,
+              "candidate_final_cpu_ns": 3854912000,
+              "native_cpu_ns": 1254138000,
+              "candidate_elapsed_ns": 16233868561,
+              "native_elapsed_ns": 8384223190
+            },
+            "repeat": {
+              "trials": 54,
+              "routes": {
+                "direct": 39,
+                "confirmed": 15
+              },
+              "direct_ac": 30,
+              "direct_wa": 9,
+              "confirmed_outcomes": {
+                "Time Limit Exceeded": 6,
+                "Accepted": 9
+              },
+              "agreements": 54,
+              "first_cpu_ns": 2034391000,
+              "candidate_final_cpu_ns": 4025586000,
+              "native_cpu_ns": 1250377000,
+              "candidate_elapsed_ns": 15947544701,
+              "native_elapsed_ns": 8382306246
+            }
+          }
+        },
+        "swapped_id_failures": [],
+        "boots": {
+          "primary": {
+            "trials": 54,
+            "routes": {
+              "direct": 37,
+              "confirmed": 17
+            },
+            "direct_ac": 28,
+            "direct_wa": 9,
+            "confirmed_outcomes": {
+              "Accepted": 11,
+              "Time Limit Exceeded": 6
+            },
+            "agreements": 54,
+            "first_cpu_ns": 2254457000,
+            "candidate_final_cpu_ns": 3854912000,
+            "native_cpu_ns": 1254138000,
+            "candidate_elapsed_ns": 16233868561,
+            "native_elapsed_ns": 8384223190
+          },
+          "repeat": {
+            "trials": 54,
+            "routes": {
+              "direct": 39,
+              "confirmed": 15
+            },
+            "direct_ac": 30,
+            "direct_wa": 9,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 6,
+              "Accepted": 9
+            },
+            "agreements": 54,
+            "first_cpu_ns": 2034391000,
+            "candidate_final_cpu_ns": 4025586000,
+            "native_cpu_ns": 1250377000,
+            "candidate_elapsed_ns": 15947544701,
+            "native_elapsed_ns": 8382306246
+          }
+        },
+        "cases": [
+          {
+            "problem_id": "functional-successor-pilot",
+            "input": "linear",
+            "limit_ms": 96,
+            "failures": [],
+            "mixed_native": [],
+            "disagreements": [],
+            "solvers": {
+              "binary_lifting": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "cycles": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "confirmed",
+                    "verdict": "Accepted",
+                    "trials": 2
+                  },
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 4
+                  }
+                ]
+              },
+              "block_jumps": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "pointer": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "confirmed",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "rolling": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              }
+            },
+            "boots": {
+              "primary": {
+                "trials": 18,
+                "routes": {
+                  "direct": 13,
+                  "confirmed": 5
+                },
+                "direct_ac": 10,
+                "direct_wa": 3,
+                "confirmed_outcomes": {
+                  "Accepted": 5
+                },
+                "agreements": 18,
+                "first_cpu_ns": 525477000,
+                "candidate_final_cpu_ns": 1180566000,
+                "native_cpu_ns": 250994000,
+                "candidate_elapsed_ns": 4945056689,
+                "native_elapsed_ns": 2617469104
+              },
+              "repeat": {
+                "trials": 18,
+                "routes": {
+                  "direct": 15,
+                  "confirmed": 3
+                },
+                "direct_ac": 12,
+                "direct_wa": 3,
+                "confirmed_outcomes": {
+                  "Accepted": 3
+                },
+                "agreements": 18,
+                "first_cpu_ns": 330131000,
+                "candidate_final_cpu_ns": 1342242000,
+                "native_cpu_ns": 251192000,
+                "candidate_elapsed_ns": 4786367447,
+                "native_elapsed_ns": 2626105728
+              }
+            },
+            "passes": true
+          },
+          {
+            "problem_id": "functional-successor-pilot",
+            "input": "permuted",
+            "limit_ms": 96,
+            "failures": [],
+            "mixed_native": [],
+            "disagreements": [],
+            "solvers": {
+              "binary_lifting": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "cycles": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "confirmed",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "block_jumps": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "pointer": {
+                "native": {
+                  "Time Limit Exceeded": 6
+                },
+                "candidate": [
+                  {
+                    "route": "confirmed",
+                    "verdict": "Time Limit Exceeded",
+                    "trials": 6
+                  }
+                ]
+              },
+              "rolling": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              }
+            },
+            "boots": {
+              "primary": {
+                "trials": 18,
+                "routes": {
+                  "direct": 12,
+                  "confirmed": 6
+                },
+                "direct_ac": 9,
+                "direct_wa": 3,
+                "confirmed_outcomes": {
+                  "Accepted": 3,
+                  "Time Limit Exceeded": 3
+                },
+                "agreements": 18,
+                "first_cpu_ns": 871446000,
+                "candidate_final_cpu_ns": 1335618000,
+                "native_cpu_ns": 506095000,
+                "candidate_elapsed_ns": 5634547551,
+                "native_elapsed_ns": 2875008597
+              },
+              "repeat": {
+                "trials": 18,
+                "routes": {
+                  "direct": 12,
+                  "confirmed": 6
+                },
+                "direct_ac": 9,
+                "direct_wa": 3,
+                "confirmed_outcomes": {
+                  "Time Limit Exceeded": 3,
+                  "Accepted": 3
+                },
+                "agreements": 18,
+                "first_cpu_ns": 847619000,
+                "candidate_final_cpu_ns": 1338159000,
+                "native_cpu_ns": 501652000,
+                "candidate_elapsed_ns": 5529382322,
+                "native_elapsed_ns": 2918495217
+              }
+            },
+            "passes": true
+          },
+          {
+            "problem_id": "functional-successor-pilot",
+            "input": "holdout",
+            "limit_ms": 96,
+            "failures": [],
+            "mixed_native": [],
+            "disagreements": [],
+            "solvers": {
+              "binary_lifting": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "cycles": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "confirmed",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "block_jumps": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              },
+              "pointer": {
+                "native": {
+                  "Time Limit Exceeded": 6
+                },
+                "candidate": [
+                  {
+                    "route": "confirmed",
+                    "verdict": "Time Limit Exceeded",
+                    "trials": 6
+                  }
+                ]
+              },
+              "rolling": {
+                "native": {
+                  "Accepted": 6
+                },
+                "candidate": [
+                  {
+                    "route": "direct",
+                    "verdict": "Accepted",
+                    "trials": 6
+                  }
+                ]
+              }
+            },
+            "boots": {
+              "primary": {
+                "trials": 18,
+                "routes": {
+                  "direct": 12,
+                  "confirmed": 6
+                },
+                "direct_ac": 9,
+                "direct_wa": 3,
+                "confirmed_outcomes": {
+                  "Accepted": 3,
+                  "Time Limit Exceeded": 3
+                },
+                "agreements": 18,
+                "first_cpu_ns": 857534000,
+                "candidate_final_cpu_ns": 1338728000,
+                "native_cpu_ns": 497049000,
+                "candidate_elapsed_ns": 5654264321,
+                "native_elapsed_ns": 2891745489
+              },
+              "repeat": {
+                "trials": 18,
+                "routes": {
+                  "direct": 12,
+                  "confirmed": 6
+                },
+                "direct_ac": 9,
+                "direct_wa": 3,
+                "confirmed_outcomes": {
+                  "Time Limit Exceeded": 3,
+                  "Accepted": 3
+                },
+                "agreements": 18,
+                "first_cpu_ns": 856641000,
+                "candidate_final_cpu_ns": 1345185000,
+                "native_cpu_ns": 497533000,
+                "candidate_elapsed_ns": 5631794932,
+                "native_elapsed_ns": 2837705301
+              }
+            },
+            "passes": true
+          }
+        ]
+      }
+    },
+    "original_counterexample": [
+      {
+        "phase": "primary",
+        "rep": 0,
+        "reproduced_and_corrected": true,
+        "first_cpu_ns": 186589000
+      },
+      {
+        "phase": "primary",
+        "rep": 1,
+        "reproduced_and_corrected": true,
+        "first_cpu_ns": 183655000
+      },
+      {
+        "phase": "primary",
+        "rep": 2,
+        "reproduced_and_corrected": true,
+        "first_cpu_ns": 183797000
+      },
+      {
+        "phase": "repeat",
+        "rep": 0,
+        "reproduced_and_corrected": true,
+        "first_cpu_ns": 181321000
+      },
+      {
+        "phase": "repeat",
+        "rep": 1,
+        "reproduced_and_corrected": true,
+        "first_cpu_ns": 180931000
+      },
+      {
+        "phase": "repeat",
+        "rep": 2,
+        "reproduced_and_corrected": true,
+        "first_cpu_ns": 180586000
+      }
+    ],
+    "control_failures": [],
+    "boots": {
+      "primary": {
+        "all": {
+          "baseline": {
+            "trials": 162,
+            "routes": {
+              "direct": 96,
+              "confirmed": 21,
+              "native": 45
+            },
+            "direct_ac": 66,
+            "direct_wa": 30,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 12,
+              "Accepted": 9
+            },
+            "agreements": 156,
+            "first_cpu_ns": 1518735000,
+            "candidate_final_cpu_ns": 8793822000,
+            "native_cpu_ns": 3227134000,
+            "candidate_elapsed_ns": 34448149545,
+            "native_elapsed_ns": 23064903575,
+            "target_cpu_ns": 10312557000,
+            "confirmation_reasons": {
+              "virtual_clock": 21
+            }
+          },
+          "candidate": {
+            "trials": 162,
+            "routes": {
+              "direct": 79,
+              "confirmed": 38,
+              "native": 45
+            },
+            "direct_ac": 49,
+            "direct_wa": 30,
+            "confirmed_outcomes": {
+              "Accepted": 20,
+              "Time Limit Exceeded": 18
+            },
+            "agreements": 162,
+            "first_cpu_ns": 3778362000,
+            "candidate_final_cpu_ns": 7398716000,
+            "native_cpu_ns": 3227134000,
+            "candidate_elapsed_ns": 36990846587,
+            "native_elapsed_ns": 23064903575,
+            "target_cpu_ns": 11177078000,
+            "confirmation_reasons": {
+              "completed_cpu": 17,
+              "virtual_clock": 21
+            }
+          }
+        },
+        "successor": {
+          "baseline": {
+            "trials": 54,
+            "routes": {
+              "direct": 54
+            },
+            "direct_ac": 45,
+            "direct_wa": 9,
+            "confirmed_outcomes": {},
+            "agreements": 48,
+            "first_cpu_ns": 0,
+            "candidate_final_cpu_ns": 5266598000,
+            "native_cpu_ns": 1254138000,
+            "candidate_elapsed_ns": 13837274215,
+            "native_elapsed_ns": 8384223190,
+            "target_cpu_ns": 5266598000,
+            "confirmation_reasons": {}
+          },
+          "candidate": {
+            "trials": 54,
+            "routes": {
+              "direct": 37,
+              "confirmed": 17
+            },
+            "direct_ac": 28,
+            "direct_wa": 9,
+            "confirmed_outcomes": {
+              "Accepted": 11,
+              "Time Limit Exceeded": 6
+            },
+            "agreements": 54,
+            "first_cpu_ns": 2254457000,
+            "candidate_final_cpu_ns": 3854912000,
+            "native_cpu_ns": 1254138000,
+            "candidate_elapsed_ns": 16233868561,
+            "native_elapsed_ns": 8384223190,
+            "target_cpu_ns": 6109369000,
+            "confirmation_reasons": {
+              "completed_cpu": 17
+            }
+          }
+        },
+        "by_input": {
+          "linear": {
+            "baseline": {
+              "trials": 18,
+              "routes": {
+                "direct": 18
+              },
+              "direct_ac": 15,
+              "direct_wa": 3,
+              "confirmed_outcomes": {},
+              "agreements": 18,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 1569599000,
+              "native_cpu_ns": 250994000,
+              "candidate_elapsed_ns": 4325747352,
+              "native_elapsed_ns": 2617469104,
+              "target_cpu_ns": 1569599000,
+              "confirmation_reasons": {}
+            },
+            "candidate": {
+              "trials": 18,
+              "routes": {
+                "direct": 13,
+                "confirmed": 5
+              },
+              "direct_ac": 10,
+              "direct_wa": 3,
+              "confirmed_outcomes": {
+                "Accepted": 5
+              },
+              "agreements": 18,
+              "first_cpu_ns": 525477000,
+              "candidate_final_cpu_ns": 1180566000,
+              "native_cpu_ns": 250994000,
+              "candidate_elapsed_ns": 4945056689,
+              "native_elapsed_ns": 2617469104,
+              "target_cpu_ns": 1706043000,
+              "confirmation_reasons": {
+                "completed_cpu": 5
+              }
+            }
+          },
+          "permuted": {
+            "baseline": {
+              "trials": 18,
+              "routes": {
+                "direct": 18
+              },
+              "direct_ac": 15,
+              "direct_wa": 3,
+              "confirmed_outcomes": {},
+              "agreements": 15,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 1851598000,
+              "native_cpu_ns": 506095000,
+              "candidate_elapsed_ns": 4756733339,
+              "native_elapsed_ns": 2875008597,
+              "target_cpu_ns": 1851598000,
+              "confirmation_reasons": {}
+            },
+            "candidate": {
+              "trials": 18,
+              "routes": {
+                "direct": 12,
+                "confirmed": 6
+              },
+              "direct_ac": 9,
+              "direct_wa": 3,
+              "confirmed_outcomes": {
+                "Accepted": 3,
+                "Time Limit Exceeded": 3
+              },
+              "agreements": 18,
+              "first_cpu_ns": 871446000,
+              "candidate_final_cpu_ns": 1335618000,
+              "native_cpu_ns": 506095000,
+              "candidate_elapsed_ns": 5634547551,
+              "native_elapsed_ns": 2875008597,
+              "target_cpu_ns": 2207064000,
+              "confirmation_reasons": {
+                "completed_cpu": 6
+              }
+            }
+          },
+          "holdout": {
+            "baseline": {
+              "trials": 18,
+              "routes": {
+                "direct": 18
+              },
+              "direct_ac": 15,
+              "direct_wa": 3,
+              "confirmed_outcomes": {},
+              "agreements": 15,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 1845401000,
+              "native_cpu_ns": 497049000,
+              "candidate_elapsed_ns": 4754793524,
+              "native_elapsed_ns": 2891745489,
+              "target_cpu_ns": 1845401000,
+              "confirmation_reasons": {}
+            },
+            "candidate": {
+              "trials": 18,
+              "routes": {
+                "direct": 12,
+                "confirmed": 6
+              },
+              "direct_ac": 9,
+              "direct_wa": 3,
+              "confirmed_outcomes": {
+                "Accepted": 3,
+                "Time Limit Exceeded": 3
+              },
+              "agreements": 18,
+              "first_cpu_ns": 857534000,
+              "candidate_final_cpu_ns": 1338728000,
+              "native_cpu_ns": 497049000,
+              "candidate_elapsed_ns": 5654264321,
+              "native_elapsed_ns": 2891745489,
+              "target_cpu_ns": 2196262000,
+              "confirmation_reasons": {
+                "completed_cpu": 6
+              }
+            }
+          }
+        }
+      },
+      "repeat": {
+        "all": {
+          "baseline": {
+            "trials": 162,
+            "routes": {
+              "native": 45,
+              "confirmed": 21,
+              "direct": 96
+            },
+            "direct_ac": 66,
+            "direct_wa": 30,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 12,
+              "Accepted": 9
+            },
+            "agreements": 156,
+            "first_cpu_ns": 1529935000,
+            "candidate_final_cpu_ns": 8798017000,
+            "native_cpu_ns": 3221482000,
+            "candidate_elapsed_ns": 34361586765,
+            "native_elapsed_ns": 22999571483,
+            "target_cpu_ns": 10327952000,
+            "confirmation_reasons": {
+              "virtual_clock": 21
+            }
+          },
+          "candidate": {
+            "trials": 162,
+            "routes": {
+              "native": 45,
+              "confirmed": 36,
+              "direct": 81
+            },
+            "direct_ac": 51,
+            "direct_wa": 30,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 18,
+              "Accepted": 18
+            },
+            "agreements": 162,
+            "first_cpu_ns": 3566987000,
+            "candidate_final_cpu_ns": 7533129000,
+            "native_cpu_ns": 3221482000,
+            "candidate_elapsed_ns": 36584578285,
+            "native_elapsed_ns": 22999571483,
+            "target_cpu_ns": 11100116000,
+            "confirmation_reasons": {
+              "virtual_clock": 21,
+              "completed_cpu": 15
+            }
+          }
+        },
+        "successor": {
+          "baseline": {
+            "trials": 54,
+            "routes": {
+              "direct": 54
+            },
+            "direct_ac": 45,
+            "direct_wa": 9,
+            "confirmed_outcomes": {},
+            "agreements": 48,
+            "first_cpu_ns": 0,
+            "candidate_final_cpu_ns": 5289798000,
+            "native_cpu_ns": 1250377000,
+            "candidate_elapsed_ns": 13708400905,
+            "native_elapsed_ns": 8382306246,
+            "target_cpu_ns": 5289798000,
+            "confirmation_reasons": {}
+          },
+          "candidate": {
+            "trials": 54,
+            "routes": {
+              "direct": 39,
+              "confirmed": 15
+            },
+            "direct_ac": 30,
+            "direct_wa": 9,
+            "confirmed_outcomes": {
+              "Time Limit Exceeded": 6,
+              "Accepted": 9
+            },
+            "agreements": 54,
+            "first_cpu_ns": 2034391000,
+            "candidate_final_cpu_ns": 4025586000,
+            "native_cpu_ns": 1250377000,
+            "candidate_elapsed_ns": 15947544701,
+            "native_elapsed_ns": 8382306246,
+            "target_cpu_ns": 6059977000,
+            "confirmation_reasons": {
+              "completed_cpu": 15
+            }
+          }
+        },
+        "by_input": {
+          "linear": {
+            "baseline": {
+              "trials": 18,
+              "routes": {
+                "direct": 18
+              },
+              "direct_ac": 15,
+              "direct_wa": 3,
+              "confirmed_outcomes": {},
+              "agreements": 18,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 1578791000,
+              "native_cpu_ns": 251192000,
+              "candidate_elapsed_ns": 4327888306,
+              "native_elapsed_ns": 2626105728,
+              "target_cpu_ns": 1578791000,
+              "confirmation_reasons": {}
+            },
+            "candidate": {
+              "trials": 18,
+              "routes": {
+                "direct": 15,
+                "confirmed": 3
+              },
+              "direct_ac": 12,
+              "direct_wa": 3,
+              "confirmed_outcomes": {
+                "Accepted": 3
+              },
+              "agreements": 18,
+              "first_cpu_ns": 330131000,
+              "candidate_final_cpu_ns": 1342242000,
+              "native_cpu_ns": 251192000,
+              "candidate_elapsed_ns": 4786367447,
+              "native_elapsed_ns": 2626105728,
+              "target_cpu_ns": 1672373000,
+              "confirmation_reasons": {
+                "completed_cpu": 3
+              }
+            }
+          },
+          "permuted": {
+            "baseline": {
+              "trials": 18,
+              "routes": {
+                "direct": 18
+              },
+              "direct_ac": 15,
+              "direct_wa": 3,
+              "confirmed_outcomes": {},
+              "agreements": 15,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 1871457000,
+              "native_cpu_ns": 501652000,
+              "candidate_elapsed_ns": 4715287207,
+              "native_elapsed_ns": 2918495217,
+              "target_cpu_ns": 1871457000,
+              "confirmation_reasons": {}
+            },
+            "candidate": {
+              "trials": 18,
+              "routes": {
+                "direct": 12,
+                "confirmed": 6
+              },
+              "direct_ac": 9,
+              "direct_wa": 3,
+              "confirmed_outcomes": {
+                "Time Limit Exceeded": 3,
+                "Accepted": 3
+              },
+              "agreements": 18,
+              "first_cpu_ns": 847619000,
+              "candidate_final_cpu_ns": 1338159000,
+              "native_cpu_ns": 501652000,
+              "candidate_elapsed_ns": 5529382322,
+              "native_elapsed_ns": 2918495217,
+              "target_cpu_ns": 2185778000,
+              "confirmation_reasons": {
+                "completed_cpu": 6
+              }
+            }
+          },
+          "holdout": {
+            "baseline": {
+              "trials": 18,
+              "routes": {
+                "direct": 18
+              },
+              "direct_ac": 15,
+              "direct_wa": 3,
+              "confirmed_outcomes": {},
+              "agreements": 15,
+              "first_cpu_ns": 0,
+              "candidate_final_cpu_ns": 1839550000,
+              "native_cpu_ns": 497533000,
+              "candidate_elapsed_ns": 4665225392,
+              "native_elapsed_ns": 2837705301,
+              "target_cpu_ns": 1839550000,
+              "confirmation_reasons": {}
+            },
+            "candidate": {
+              "trials": 18,
+              "routes": {
+                "direct": 12,
+                "confirmed": 6
+              },
+              "direct_ac": 9,
+              "direct_wa": 3,
+              "confirmed_outcomes": {
+                "Time Limit Exceeded": 3,
+                "Accepted": 3
+              },
+              "agreements": 18,
+              "first_cpu_ns": 856641000,
+              "candidate_final_cpu_ns": 1345185000,
+              "native_cpu_ns": 497533000,
+              "candidate_elapsed_ns": 5631794932,
+              "native_elapsed_ns": 2837705301,
+              "target_cpu_ns": 2201826000,
+              "confirmation_reasons": {
+                "completed_cpu": 6
+              }
+            }
+          }
+        }
+      }
+    },
+    "ample_pointer": {
+      "primary": {
+        "linear": {
+          "native_ample_cpu_ns": [
+            31876000,
+            31805000,
+            31720000
+          ],
+          "measured_estimates_ns": [
+            51562929,
+            51562931,
+            51562929
+          ],
+          "completed_counter_ranges": {
+            "instructions": [
+              116094392,
+              116094396
+            ],
+            "movs_bytes": [
+              0,
+              0
+            ],
+            "stos_bytes": [
+              1984,
+              1984
+            ]
+          },
+          "native_median_ns": 31805000,
+          "model_median_ns": 51562929,
+          "native_over_ordered": 1.0,
+          "native_over_estimate": 0.6168191104892432
+        },
+        "permuted": {
+          "native_ample_cpu_ns": [
+            108962000,
+            106363000,
+            108748000
+          ],
+          "measured_estimates_ns": [
+            51562479,
+            51562477,
+            51562477
+          ],
+          "completed_counter_ranges": {
+            "instructions": [
+              116093375,
+              116093379
+            ],
+            "movs_bytes": [
+              0,
+              0
+            ],
+            "stos_bytes": [
+              1984,
+              1984
+            ]
+          },
+          "native_median_ns": 108748000,
+          "model_median_ns": 51562477,
+          "native_over_ordered": 3.419210815909448,
+          "native_over_estimate": 2.1090530619776082
+        },
+        "holdout": {
+          "native_ample_cpu_ns": [
+            102501000,
+            104367000,
+            102486000
+          ],
+          "measured_estimates_ns": [
+            51303056,
+            51303056,
+            51303056
+          ],
+          "completed_counter_ranges": {
+            "instructions": [
+              115509277,
+              115509277
+            ],
+            "movs_bytes": [
+              0,
+              0
+            ],
+            "stos_bytes": [
+              1984,
+              1984
+            ]
+          },
+          "native_median_ns": 102501000,
+          "model_median_ns": 51303056,
+          "native_over_ordered": 3.222795157994026,
+          "native_over_estimate": 1.9979511551904432
+        }
+      },
+      "repeat": {
+        "linear": {
+          "native_ample_cpu_ns": [
+            31264000,
+            31597000,
+            31780000
+          ],
+          "measured_estimates_ns": [
+            51562929,
+            51562929,
+            51562929
+          ],
+          "completed_counter_ranges": {
+            "instructions": [
+              116094392,
+              116094392
+            ],
+            "movs_bytes": [
+              0,
+              0
+            ],
+            "stos_bytes": [
+              1984,
+              1984
+            ]
+          },
+          "native_median_ns": 31597000,
+          "model_median_ns": 51562929,
+          "native_over_ordered": 1.0,
+          "native_over_estimate": 0.6127852046574003
+        },
+        "permuted": {
+          "native_ample_cpu_ns": [
+            103905000,
+            108150000,
+            100370000
+          ],
+          "measured_estimates_ns": [
+            51562477,
+            51562477,
+            51562477
+          ],
+          "completed_counter_ranges": {
+            "instructions": [
+              116093375,
+              116093375
+            ],
+            "movs_bytes": [
+              0,
+              0
+            ],
+            "stos_bytes": [
+              1984,
+              1984
+            ]
+          },
+          "native_median_ns": 103905000,
+          "model_median_ns": 51562477,
+          "native_over_ordered": 3.288445105547995,
+          "native_over_estimate": 2.015128171596566
+        },
+        "holdout": {
+          "native_ample_cpu_ns": [
+            100983000,
+            102866000,
+            102078000
+          ],
+          "measured_estimates_ns": [
+            51303056,
+            51303056,
+            51303058
+          ],
+          "completed_counter_ranges": {
+            "instructions": [
+              115509277,
+              115509281
+            ],
+            "movs_bytes": [
+              0,
+              0
+            ],
+            "stos_bytes": [
+              1984,
+              1984
+            ]
+          },
+          "native_median_ns": 102078000,
+          "model_median_ns": 51303056,
+          "native_over_ordered": 3.2306231604266227,
+          "native_over_estimate": 1.9897060323268072
+        }
+      }
+    },
+    "pointer_weighting_bound": {
+      "primary": {
+        "permuted_counters_never_larger": true,
+        "fastest_permuted_ns": 106363000,
+        "slowest_ordered_ns": 31876000,
+        "minimum_native_ratio": 3.336773748274564,
+        "nonnegative_weight_relative_error_floor": 0.5388276824919161
+      },
+      "repeat": {
+        "permuted_counters_never_larger": true,
+        "fastest_permuted_ns": 100370000,
+        "slowest_ordered_ns": 31780000,
+        "minimum_native_ratio": 3.158275645059786,
+        "nonnegative_weight_relative_error_floor": 0.5190314037079077
+      }
+    }
+  }
+}

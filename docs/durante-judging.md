@@ -192,6 +192,11 @@ measured AC or WA on those three inputs when its scheduled target CPU exceeds
 96 ms. The independently timed native retry supplies the final verdict.
 [Ten-case role settings and CPU-pinned qualification](durante/gce-v13-completed-successor/README.md)
 
+For the integrated public controller with the verified-size file reader, use the
+matching exporter below. Its two additional CPU-pinned guests used the same
+sealed v13 worker. Both controller builds passed the ten-case gates.
+[Integrated controller build and matching settings](durante/gce-v13-integrated-successor/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
