@@ -5,21 +5,14 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 import json
 from pathlib import Path
-import re
-import runpy
 from statistics import median
-import sys
 import tarfile
 
 import prepare
-from panel import AC, TLE, request, route, schedule, sha
+from panel import AC, TLE, route, sha
+from receipt_checks import require, trace_pid, verified_trials
 
 HERE = Path(__file__).resolve().parent
-TRANSFER = HERE.parent / "gce-v13-judge-transfer"
-sys.path.insert(0, str(TRANSFER))
-transfer = runpy.run_path(str(TRANSFER / "verify.py"))
-checks = transfer["V13"]
-require = checks.require
 FROZEN = "b130979a5a598dca08a6d90755ba22079624fb78"
 REGISTRATION = "a4dccfdab2eb22f00ef2fa7f3f7b3f7066235647f6b6d5b7e2fa270a0be6020d"
 
@@ -56,23 +49,6 @@ def registered(payload):
                 require(sha(data) == digest == reg["payload"]["bin/"+name], "different ELF")
                 artifacts[name] = dict(name="Main",mode="exec",data_b64=base64.b64encode(data).decode())
     return plan, reg, artifacts
-
-
-def trace_pid(lines, measured):
-    targets = []
-    for line in lines:
-        hit = checks.TRACE.search(line)
-        require(hit is not None, "malformed execution trace")
-        cpu, path, pid = hit.groups()
-        if Path(path).name in {"server","Main","drrun","libdynamorio.so"}:
-            require(int(cpu) == 1, "trial left the registered CPU")
-            targets.append((path,int(pid)))
-    expected = ["server","drrun","libdynamorio.so"] if measured else ["server","Main"]
-    require([Path(p).name for p,_ in targets] == expected and len({pid for _,pid in targets}) == 1 and
-            targets[0][0] == "/opt/durante/server", "wrong clock or native trace")
-    if measured:
-        require(targets[1][0] == "/opt/durante/dynamorio/bin64/drrun", "unexpected measured launcher")
-    return targets[0][1]
 
 
 def summarize(trials):
@@ -131,57 +107,9 @@ def summarize(trials):
 
 
 def check_boot(phase, item, plan, reg, artifacts):
-    platform = item["platform"]
-    cleanup = item["cleanup"]
-    archive = HERE/"evidence"/(phase+".tar.gz")
-    require(item["registration_commit"] == FROZEN and item["archive_sha256"] == reg["archive_sha256"] and
-            item["base_archive_sha256"] == reg["base_archive_sha256"] and sha(archive.read_bytes()) == item["raw_sha256"] and
-            item["exit"] == 0 and cleanup["instance_http"] == cleanup["boot_disk_http"] == 404 and cleanup["key_removed"] and
-            platform["machine_type"] == "n2d-standard-4" and platform["cpu_platform"] == "AMD Milan" and
-            platform["threads_per_core"] == 1 and not platform["external_ip"] and not platform["service_account"], "guest identity or cleanup")
-    clock = dict(policy=plan["policy"], model_binding=plan["binding"],runtime_options_id=read(HERE.parent/
-        "gce-v13-judge-transfer/evidence/primary/v13/counter-probe.json")["rows"][0]["receipt"]["work_measurement_execution"]["time_estimate"]["runtime_options_id"])
-    with tarfile.open(archive) as tar:
-        host = json.load(tar.extractfile("output/platform.json"))
-        rows = list(map(json.loads,tar.extractfile("output/trials.jsonl")))
-        windows = list(map(json.loads,tar.extractfile("output/exec-trace.txt")))
-    require(host["phase"] == phase and host["boot_sha256"] == item["boot_sha256"] and host["cpus"] == [1] and
-            host["siblings"] == host["cpuset"] == "1" and host["plan_sha256"] == reg["payload"]["plan.json"], "CPU or guest trace")
-    require(len(rows) == reg["expected_rows"]["."], "incomplete journal")
-    events = iter(windows)
-    for index,(row,(cell,order)) in enumerate(zip(rows,schedule(plan,phase),strict=True)):
-        require(row["index"] == index and row["cell"] == cell, "changed schedule")
-        _, size, solver, limit = cell
-        group = row["requests"]
-        choice = route(group["clock"]["receipt"],plan["upper"],limit)
-        if choice == "fallback":
-            order.append("fallback")
-        require(choice == row["route"] and list(group) == order, "wrong fallback or request order")
-        processes = []
-        for kind in order:
-            record = group[kind]
-            idx, arm, lines = next(events)
-            require(idx == index and arm == kind, "misattributed trace")
-            processes.append(trace_pid(lines,kind == "clock"))
-            if artifacts:
-                wire = json.dumps(request(plan,cell,artifacts[solver],kind)).encode()
-                require(sha(wire) == record["request_sha256"], "request differs from registered payload")
-            require(re.fullmatch("[0-9a-f]{64}",record["request_sha256"]) is not None, "request identity missing")
-            oracle=sha(plan["inputs"][size]["expected_stdout"].encode())
-            sample=dict(receipt=record["receipt"],limit_ms=limit,stdout_sha256=sha(record["stdout"].encode()))
-            require(sample["receipt"]["status"] in (AC,TLE), "unverified result")
-            if kind == "clock":
-                checks.check_judge(sample,clock,{"installed_files":plan["runtime"]["files"]},oracle)
-                transfer["check_measured_cpu"](sample["receipt"])
-            else:
-                checks.check_native(sample,oracle)
-        require(len(processes) == len(set(processes)), "native comparison or fallback reused another run")
-        if choice == "fallback":
-            require(group["native"]["request_sha256"] == group["fallback"]["request_sha256"], "independent native bodies differ")
-    require(next(events,None) is None, "unexpected trace window")
-    result = summarize(rows)
-    result["steal_ticks"] = int(host["after"].split()[8])-int(host["before"].split()[8])
-    return result
+    rows, steal = verified_trials(phase, item, plan, reg, artifacts, evidence=HERE/"evidence",
+                                  registration_commit=FROZEN, route=route, statuses=(AC,TLE))
+    return dict(**summarize(rows), steal_ticks=steal)
 
 
 def replay(payload=None):

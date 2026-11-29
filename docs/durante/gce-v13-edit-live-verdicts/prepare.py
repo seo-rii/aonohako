@@ -59,7 +59,7 @@ def build(edit_overlay, destination, compiler):
     plan["binaries"]={name:sha(elf) for name,elf in bins.items()}
     payload={"bin/"+name:elf for name,elf in bins.items()}
     payload.update({k:(HERE/k).read_bytes() for k in ("guest.py","verdict.py")}, **{"panel.py":(LIVE/"panel.py").read_bytes(),"plan.json":encode(plan)})
-    with destination.open("xb") as raw, gzip.GzipFile(fileobj=raw,filename="",mtime=0) as gz, tarfile.open(fileobj=gz,mode="w|") as tar:
+    with destination.open("xb") as raw, gzip.GzipFile(fileobj=raw,filename="",mode="wb",mtime=0) as gz, tarfile.open(fileobj=gz,mode="w|") as tar:
         for name,data in sorted(payload.items()):
             entry=tarfile.TarInfo(name)
             entry.size,entry.mode=len(data),(0o755 if name.startswith("bin/") else 0o644)
