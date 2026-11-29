@@ -1,0 +1,14 @@
+{
+  "problem_id": "shortest-paths-cutoffs",
+  "source_study": "gce-v13-paths-live",
+  "selection": "The previous ample primary and repeat triplicates both flagged a potential false TLE at 25 ms for block2048 on 18017 vertices. The repeat alone flagged a potential false AC at 39 ms for ordered_set on 28517 vertices. Freeze those two candidates, their immediate integer neighbors and an ample control. Run both solvers on both graphs, separately reporting the two preselected centers and their replicate outcomes.",
+  "solvers": ["block2048", "ordered_set"],
+  "centers": [{"size":"18017","solver":"block2048","limit_ms":25,"hypothesis":"false_tle"}, {"size":"28517","solver":"ordered_set","limit_ms":39,"hypothesis":"false_ac"}],
+  "ample_ms": 3000,
+  "repetitions": 3,
+  "nominal_wall_ms": 60000,
+  "nominal_memory_mb": 768,
+  "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms":120000,"wall_time_ms":170000,"memory_mb":1024},
+  "decision": "Describe a center as a consistent direct misjudgment only when the specified erroneous direct route is observed against the opposite native verdict on all three trials of each of two new independent boots. Report any paired direct error and mixed native verdicts separately even when this stronger criterion fails. Check in-flight versus final reconciliation provenance and fresh native reruns. Retain the original ELF, input bytes and lower/upper prices exactly. No production admission."
+}
