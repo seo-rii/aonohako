@@ -45,3 +45,5 @@ python3 -B replay_three.py --verify
 python3 -B prepare_three.py /path/to/graph-edit.tar.gz /path/to/coin-pilot.tar.gz /tmp/shared-three.tar.gz
 python3 -B replay_three.py --verify --payload /tmp/shared-three.tar.gz
 ```
+
+A [retrospective rejudge analysis](rejudge/README.md) accounts for the target CPU spent on repeated, byte-identical requests after an earlier verified upper-clock crossing.

@@ -1,0 +1,243 @@
+{
+  "unstable": {
+    "a7ccf0c3316b300e93e2bc5705e9e079c88cec7f3f39c3d86b75c908be533fec": {
+      "routes": [
+        "confirmed"
+      ],
+      "verdicts": [
+        "Accepted",
+        "Time Limit Exceeded"
+      ],
+      "cell": [
+        "2130071",
+        "accumulator",
+        14,
+        "correct"
+      ]
+    }
+  },
+  "boots": {
+    "primary": {
+      "by_visit": [
+        {
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 49,
+          "repeat_without_hint": 0,
+          "proposed_hits": 0,
+          "hits_with_confirmed_route": 0,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 0,
+          "candidate_first_cpu_ns": 1599697000,
+          "candidate_final_cpu_ns": 1871862000,
+          "independent_native_cpu_ns": 817622000,
+          "observed_first_cpu_ns_on_confirmed_hits": 0,
+          "stable_first_cpu_ns_on_confirmed_hits": 0,
+          "candidate_elapsed_ns": 11610985387,
+          "independent_native_elapsed_ns": 6017550899
+        },
+        {
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 0,
+          "repeat_without_hint": 23,
+          "proposed_hits": 26,
+          "hits_with_confirmed_route": 26,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 1,
+          "candidate_first_cpu_ns": 1597618000,
+          "candidate_final_cpu_ns": 1855213000,
+          "independent_native_cpu_ns": 819336000,
+          "observed_first_cpu_ns_on_confirmed_hits": 1597618000,
+          "stable_first_cpu_ns_on_confirmed_hits": 1554523000,
+          "candidate_elapsed_ns": 11723008396,
+          "independent_native_elapsed_ns": 6008760121
+        },
+        {
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 0,
+          "repeat_without_hint": 23,
+          "proposed_hits": 26,
+          "hits_with_confirmed_route": 26,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 1,
+          "candidate_first_cpu_ns": 1594599000,
+          "candidate_final_cpu_ns": 1849122000,
+          "independent_native_cpu_ns": 816765000,
+          "observed_first_cpu_ns_on_confirmed_hits": 1594599000,
+          "stable_first_cpu_ns_on_confirmed_hits": 1552096000,
+          "candidate_elapsed_ns": 11747227637,
+          "independent_native_elapsed_ns": 5931501951
+        }
+      ],
+      "scenarios": [
+        {
+          "visits_per_body": 1,
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 49,
+          "repeat_without_hint": 0,
+          "proposed_hits": 0,
+          "hits_with_confirmed_route": 0,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 0,
+          "candidate_first_cpu_ns": 1599697000,
+          "candidate_final_cpu_ns": 1871862000,
+          "independent_native_cpu_ns": 817622000,
+          "observed_first_cpu_ns_on_confirmed_hits": 0,
+          "stable_first_cpu_ns_on_confirmed_hits": 0,
+          "candidate_elapsed_ns": 11610985387,
+          "independent_native_elapsed_ns": 6017550899
+        },
+        {
+          "visits_per_body": 2,
+          "registered": 98,
+          "excluded_native": 22,
+          "first_visits": 49,
+          "repeat_without_hint": 23,
+          "proposed_hits": 26,
+          "hits_with_confirmed_route": 26,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 1,
+          "candidate_first_cpu_ns": 3197315000,
+          "candidate_final_cpu_ns": 3727075000,
+          "independent_native_cpu_ns": 1636958000,
+          "observed_first_cpu_ns_on_confirmed_hits": 1597618000,
+          "stable_first_cpu_ns_on_confirmed_hits": 1554523000,
+          "candidate_elapsed_ns": 23333993783,
+          "independent_native_elapsed_ns": 12026311020
+        },
+        {
+          "visits_per_body": 3,
+          "registered": 147,
+          "excluded_native": 33,
+          "first_visits": 49,
+          "repeat_without_hint": 46,
+          "proposed_hits": 52,
+          "hits_with_confirmed_route": 52,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 2,
+          "candidate_first_cpu_ns": 4791914000,
+          "candidate_final_cpu_ns": 5576197000,
+          "independent_native_cpu_ns": 2453723000,
+          "observed_first_cpu_ns_on_confirmed_hits": 3192217000,
+          "stable_first_cpu_ns_on_confirmed_hits": 3106619000,
+          "candidate_elapsed_ns": 35081221420,
+          "independent_native_elapsed_ns": 17957812971
+        }
+      ]
+    },
+    "repeat": {
+      "by_visit": [
+        {
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 49,
+          "repeat_without_hint": 0,
+          "proposed_hits": 0,
+          "hits_with_confirmed_route": 0,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 0,
+          "candidate_first_cpu_ns": 1610456000,
+          "candidate_final_cpu_ns": 1894390000,
+          "independent_native_cpu_ns": 829451000,
+          "observed_first_cpu_ns_on_confirmed_hits": 0,
+          "stable_first_cpu_ns_on_confirmed_hits": 0,
+          "candidate_elapsed_ns": 11836751352,
+          "independent_native_elapsed_ns": 6179702715
+        },
+        {
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 0,
+          "repeat_without_hint": 23,
+          "proposed_hits": 26,
+          "hits_with_confirmed_route": 26,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 1,
+          "candidate_first_cpu_ns": 1620094000,
+          "candidate_final_cpu_ns": 1892846000,
+          "independent_native_cpu_ns": 837087000,
+          "observed_first_cpu_ns_on_confirmed_hits": 1620094000,
+          "stable_first_cpu_ns_on_confirmed_hits": 1577501000,
+          "candidate_elapsed_ns": 11923032918,
+          "independent_native_elapsed_ns": 6191476967
+        },
+        {
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 0,
+          "repeat_without_hint": 23,
+          "proposed_hits": 26,
+          "hits_with_confirmed_route": 26,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 1,
+          "candidate_first_cpu_ns": 1634870000,
+          "candidate_final_cpu_ns": 1929646000,
+          "independent_native_cpu_ns": 847477000,
+          "observed_first_cpu_ns_on_confirmed_hits": 1634870000,
+          "stable_first_cpu_ns_on_confirmed_hits": 1592389000,
+          "candidate_elapsed_ns": 11950213150,
+          "independent_native_elapsed_ns": 6178540269
+        }
+      ],
+      "scenarios": [
+        {
+          "visits_per_body": 1,
+          "registered": 49,
+          "excluded_native": 11,
+          "first_visits": 49,
+          "repeat_without_hint": 0,
+          "proposed_hits": 0,
+          "hits_with_confirmed_route": 0,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 0,
+          "candidate_first_cpu_ns": 1610456000,
+          "candidate_final_cpu_ns": 1894390000,
+          "independent_native_cpu_ns": 829451000,
+          "observed_first_cpu_ns_on_confirmed_hits": 0,
+          "stable_first_cpu_ns_on_confirmed_hits": 0,
+          "candidate_elapsed_ns": 11836751352,
+          "independent_native_elapsed_ns": 6179702715
+        },
+        {
+          "visits_per_body": 2,
+          "registered": 98,
+          "excluded_native": 22,
+          "first_visits": 49,
+          "repeat_without_hint": 23,
+          "proposed_hits": 26,
+          "hits_with_confirmed_route": 26,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 1,
+          "candidate_first_cpu_ns": 3230550000,
+          "candidate_final_cpu_ns": 3787236000,
+          "independent_native_cpu_ns": 1666538000,
+          "observed_first_cpu_ns_on_confirmed_hits": 1620094000,
+          "stable_first_cpu_ns_on_confirmed_hits": 1577501000,
+          "candidate_elapsed_ns": 23759784270,
+          "independent_native_elapsed_ns": 12371179682
+        },
+        {
+          "visits_per_body": 3,
+          "registered": 147,
+          "excluded_native": 33,
+          "first_visits": 49,
+          "repeat_without_hint": 46,
+          "proposed_hits": 52,
+          "hits_with_confirmed_route": 52,
+          "hits_with_direct_route": 0,
+          "unstable_hits": 2,
+          "candidate_first_cpu_ns": 4865420000,
+          "candidate_final_cpu_ns": 5716882000,
+          "independent_native_cpu_ns": 2514015000,
+          "observed_first_cpu_ns_on_confirmed_hits": 3254964000,
+          "stable_first_cpu_ns_on_confirmed_hits": 3169890000,
+          "candidate_elapsed_ns": 35709997420,
+          "independent_native_elapsed_ns": 18549719951
+        }
+      ]
+    }
+  }
+}
