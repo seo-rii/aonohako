@@ -1,0 +1,29 @@
+{
+  "sizes": [2240, 3584],
+  "strings": {
+    "2240": {"second": 3456, "seed_first": 995557, "seed_second": 1889231, "alphabet": "abcdefghij"},
+    "3584": {"second": 5504, "seed_first": 972197, "seed_second": 557153, "alphabet": "abcdefghijklm"}
+  },
+  "problems": {
+    "edit-envelope": {"solvers": ["two-row", "one-row", "full-table", "antidiagonal", "small-s16a32", "small-s32a32", "small-s32a64", "small-s16carry", "small-s32carry"]},
+    "edit-envelope-slow": {"solvers": ["full16"]}
+  },
+  "phases": ["primary", "repeat"],
+  "ample_ms": 3000,
+  "factors": ["3/4", "1", "5/4", "2", "3", "7/2", "4"],
+  "reference_repeats_before": 5,
+  "reference_repeats_after": 3,
+  "alternative_repeats": 3,
+  "cpu": 1,
+  "controlled_payload": {
+    "repository": "seo-rii/durante",
+    "commit": "7ac5f13625c2fd5cdaefcf2d0790cf61cc288387",
+    "sha256": "bc18f036054bad5aa47774234f7732ee5ac896b40e92add7e52830859c004361",
+    "solvers": ["small-s16a32","small-s32a32","small-s32a64","small-s16carry","small-s32carry"],
+    "selection": "Exclude small-s16a64 because it is byte-identical to the slow full16 reference. All five included controls must differ from both references and from every original solver."
+  },
+  "historical_expansion": ["31534771763/33481620526","1"],
+  "historical_training": "Use only ample complete receipts from both guests and both sizes of Aonohako e2c48787341613b00a6c458c409d4b1bada2d322, gce-v13-edit-memory. In each of four panels compute r = native_ns / v13_estimate_ns for the five initial two-row and three full16 alternatives. Let a and b be the minimum and maximum r among those eight controls. Across all three ample repetitions of one-row, full-table, and antidiagonal, freeze lower = min(1, all r/a) and upper = max(1, all r/b). Freeze before collecting these new cases. No new controlled ELF, final-order control, or bounded request trains those multipliers.",
+  "candidates": "For each new input and boot, the two-row and full16 controls each run five times before alternatives on identical stdin. Point uses two-row median native_ns / median v13_estimate_ns. Fast-only uses min/max individual r across the first five two-row controls. Dual uses min/max individual r across all ten controls. Expanded dual multiplies those two endpoints by the historical lower and upper, respectively. For each completed shadow and actually submitted deadline d, issue AC if its raw v13 estimate times the upper endpoint <= d, TLE if the estimate times the lower endpoint > d, otherwise defer. Report per-request outcomes as well as per-cell consensus and the final-order native reference drift.",
+  "qualification": "For each boot separately on the five held-out solvers with matched source, require zero incorrect issued requests, zero differing predictions within any triplicate cell, zero issuance on mixed native cells, and at least one unanimously correct AC and one unanimously correct TLE. Evaluate the identical criteria on all eight held-out solvers. Require the five control digests to differ from each other and every historical solver. Report coverage, per-factor results, and changes vs point and the unexpanded dual. Native CPU supplies all observed verdicts. Do not adjust endpoints or register deciding cases after seeing outcomes."
+}
