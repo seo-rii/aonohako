@@ -93,13 +93,14 @@ def first_attempt(receipt, model, nominal_ms, raw_ms):
     return cpu
 
 
-def receipt_route(plan, cell, arm, response, stdout, events, *, allow_timeout_prefix=False, check_first=first_attempt):
+def receipt_route(plan, cell, arm, response, stdout, events, *, allow_timeout_prefix=False, check_first=first_attempt, solver_stdout=None):
     size, _, ms, mode = cell
     calls = attempts(events)
     oracle = plan["inputs"][size]["expected_stdout"]
     expected = plan["protocol"]["wrong_expected_stdout"] if mode == "wrong" else oracle
-    timeout_output = oracle.startswith(stdout) if allow_timeout_prefix else stdout == ""
-    require(response["status"] in (AC, WA, TLE) and (stdout == oracle or (response["status"] == TLE and timeout_output)),
+    actual_output = oracle if solver_stdout is None else solver_stdout
+    timeout_output = actual_output.startswith(stdout) if allow_timeout_prefix else stdout == ""
+    require(response["status"] in (AC, WA, TLE) and (stdout == actual_output or (response["status"] == TLE and timeout_output)),
             "unexpected solver output or public verdict")
     sample = dict(limit_ms=ms, stdout_sha256=sha(stdout.encode()))
     measured_arm = arm != "native" and arm in plan["models"]
