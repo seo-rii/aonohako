@@ -10,7 +10,7 @@ FREEZE = "827587a5ec4186dae1092b3d8847f67f68ec307a"
 REGISTRATION = "0199b4e5fe19d18258383863a1b14630876464d9c72ab8d910fa9bb52077e962"
 
 
-def replay(payload=None):
+def verified_panel(payload=None):
     plan, parent, coin = derive()
     _, reg = check_registration(HERE, REGISTRATION, payload, plan, parent, request_builder=ordinary)
     files = reg["payload"]
@@ -35,6 +35,11 @@ def replay(payload=None):
         for key in ("instance_id", "boot_disk_id", "boot_sha256"):
             require({guest[key] for guest in hosts}.isdisjoint(guest[key] for guest in history),
                     "reused an earlier study's instance, boot disk or boot")
+    return plan, reg, pairs, roles
+
+
+def replay(payload=None):
+    plan, _, pairs, roles = verified_panel(payload)
     return score(plan, pairs), roles
 
 
