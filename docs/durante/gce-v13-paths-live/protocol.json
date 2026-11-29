@@ -1,0 +1,14 @@
+{
+  "problem_id": "shortest-paths-live",
+  "training": "Use only the primary v13 shortest-paths boundary archive and its single registered graph. For each of the 12 alternative correct solvers with a 30-second ample limit, pair its three completed native CPU observations with each of its two complete work counts. Freeze the extrema of these 72 within-solver ns/W combinations. W counts retired instructions plus requested REP bytes. Scale nominal limits from the median native block8 sample divided by the historical vertex count, rounded upward after applying each factor.",
+  "inputs": [[18017, 90011, 7, 69691], [28517, 300101, 1023, 741103]],
+  "solvers": ["block8", "block2048", "ordered_set", "radix"],
+  "factors": ["1/5", "1/2", "1", "2"],
+  "ample_ms": 3000,
+  "repetitions": 3,
+  "nominal_wall_ms": 60000,
+  "nominal_memory_mb": 768,
+  "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms": 120000, "wall_time_ms": 170000, "memory_mb": 1024},
+  "qualification": "On each fresh CPU1 Milan guest separately, require zero incorrect direct decisions, zero direct decisions on mixed-native cells, stable triplicate routes, and at least one direct AC and one direct in-flight TLE among the 32 bounded cells. For each deferred request execute a fresh native rerun. Report hybrid disagreement, request CPU costs and ample-only whole-millisecond counterexample intervals separately. The 3000 ms controls do not count toward the gate. This experiment registers no production cases."
+}
