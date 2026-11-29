@@ -1,0 +1,926 @@
+{
+  "phases": {
+    "primary": {
+      "by_solver": {
+        "indexed_heap": {
+          "trials": 93,
+          "http_requests": 237,
+          "routes": {
+            "timed_out": 12,
+            "fallback": 51,
+            "accepted": 30
+          },
+          "clock_outcomes": {
+            "correct_tle": 12,
+            "false_ac": 28,
+            "correct_ac": 53
+          },
+          "meter_outcomes": {
+            "correct_tle": 12,
+            "correct_ac": 30
+          },
+          "hybrid_outcomes": {
+            "correct_tle": 39,
+            "correct_ac": 52,
+            "false_tle": 1,
+            "false_ac": 1
+          },
+          "clock_terminations": {
+            "durante_work_clock": 12,
+            "stdout": 81
+          },
+          "cells": {
+            "correct_tle": 4,
+            "all_fallback": 17,
+            "mixed_native": 1,
+            "mixed_hybrid": 1,
+            "correct_ac": 10
+          },
+          "meter_criterion": true,
+          "median_hybrid_over_native_cpu": "20171/2994",
+          "total_hybrid_over_native_cpu": "7218481/1273759",
+          "total_hybrid_cpu_ns": 7218481000,
+          "total_control_cpu_ns": 1273759000,
+          "direct_fraction": "14/31",
+          "direct_precision": "1",
+          "inflight_direct_timeouts": 12,
+          "fallback_cpu_ns": 556370000,
+          "direct_errors": 0,
+          "native_mixed": [
+            {
+              "cell": [
+                "20011",
+                "indexed_heap",
+                8
+              ],
+              "native": {
+                "Accepted": 2,
+                "Time Limit Exceeded": 1
+              },
+              "routes": {
+                "fallback": 3
+              }
+            }
+          ],
+          "clock_cpu_ns": 6662111000,
+          "by_graph": {
+            "20011": {
+              "trials": 36,
+              "routes": {
+                "timed_out": 6,
+                "fallback": 27,
+                "accepted": 3
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_tle": 6,
+                "correct_ac": 3
+              },
+              "hybrid_outcomes": {
+                "correct_tle": 18,
+                "correct_ac": 16,
+                "false_tle": 1,
+                "false_ac": 1
+              },
+              "total_control_cpu_ns": 272426000,
+              "total_hybrid_cpu_ns": 2006416000
+            },
+            "26003": {
+              "trials": 57,
+              "routes": {
+                "timed_out": 6,
+                "fallback": 24,
+                "accepted": 27
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_tle": 6,
+                "correct_ac": 27
+              },
+              "hybrid_outcomes": {
+                "correct_tle": 21,
+                "correct_ac": 36
+              },
+              "total_control_cpu_ns": 1001333000,
+              "total_hybrid_cpu_ns": 5212065000
+            }
+          },
+          "native_pairs": {
+            "both_tle": 27,
+            "both_ac": 22,
+            "fallback_tle": 1,
+            "fallback_ac": 1
+          },
+          "qualifies": true
+        },
+        "delta_stepping": {
+          "trials": 93,
+          "http_requests": 234,
+          "routes": {
+            "timed_out": 9,
+            "fallback": 48,
+            "accepted": 36
+          },
+          "clock_outcomes": {
+            "correct_tle": 9,
+            "false_ac": 28,
+            "correct_ac": 56
+          },
+          "meter_outcomes": {
+            "correct_tle": 9,
+            "correct_ac": 36
+          },
+          "hybrid_outcomes": {
+            "correct_tle": 36,
+            "correct_ac": 55,
+            "false_ac": 1,
+            "false_tle": 1
+          },
+          "clock_terminations": {
+            "durante_work_clock": 9,
+            "stdout": 84
+          },
+          "cells": {
+            "correct_tle": 3,
+            "all_fallback": 16,
+            "mixed_native": 1,
+            "correct_ac": 12,
+            "mixed_hybrid": 1
+          },
+          "meter_criterion": true,
+          "median_hybrid_over_native_cpu": "49958/6619",
+          "total_hybrid_over_native_cpu": "7231338/1221355",
+          "total_hybrid_cpu_ns": 7231338000,
+          "total_control_cpu_ns": 1221355000,
+          "direct_fraction": "15/31",
+          "direct_precision": "1",
+          "inflight_direct_timeouts": 9,
+          "fallback_cpu_ns": 503386000,
+          "direct_errors": 0,
+          "native_mixed": [
+            {
+              "cell": [
+                "20011",
+                "delta_stepping",
+                7
+              ],
+              "native": {
+                "Accepted": 2,
+                "Time Limit Exceeded": 1
+              },
+              "routes": {
+                "fallback": 3
+              }
+            }
+          ],
+          "clock_cpu_ns": 6727952000,
+          "by_graph": {
+            "20011": {
+              "trials": 36,
+              "routes": {
+                "timed_out": 3,
+                "fallback": 24,
+                "accepted": 9
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_tle": 3,
+                "correct_ac": 9
+              },
+              "hybrid_outcomes": {
+                "correct_tle": 15,
+                "correct_ac": 20,
+                "false_ac": 1
+              },
+              "total_control_cpu_ns": 235633000,
+              "total_hybrid_cpu_ns": 1912621000
+            },
+            "26003": {
+              "trials": 57,
+              "routes": {
+                "timed_out": 6,
+                "fallback": 24,
+                "accepted": 27
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_tle": 6,
+                "correct_ac": 27
+              },
+              "hybrid_outcomes": {
+                "correct_tle": 21,
+                "correct_ac": 35,
+                "false_tle": 1
+              },
+              "total_control_cpu_ns": 985722000,
+              "total_hybrid_cpu_ns": 5318717000
+            }
+          },
+          "native_pairs": {
+            "both_tle": 27,
+            "both_ac": 19,
+            "fallback_ac": 1,
+            "fallback_tle": 1
+          },
+          "qualifies": true
+        }
+      },
+      "bounded": {
+        "trials": 186,
+        "http_requests": 471,
+        "routes": {
+          "timed_out": 21,
+          "fallback": 99,
+          "accepted": 66
+        },
+        "clock_outcomes": {
+          "correct_tle": 21,
+          "false_ac": 56,
+          "correct_ac": 109
+        },
+        "meter_outcomes": {
+          "correct_tle": 21,
+          "correct_ac": 66
+        },
+        "hybrid_outcomes": {
+          "correct_tle": 75,
+          "correct_ac": 107,
+          "false_tle": 2,
+          "false_ac": 2
+        },
+        "clock_terminations": {
+          "durante_work_clock": 21,
+          "stdout": 165
+        },
+        "cells": {
+          "correct_tle": 7,
+          "all_fallback": 33,
+          "mixed_native": 2,
+          "mixed_hybrid": 2,
+          "correct_ac": 22
+        },
+        "meter_criterion": true,
+        "median_hybrid_over_native_cpu": "781074645/111243218",
+        "total_hybrid_over_native_cpu": "14449819/2495114",
+        "total_hybrid_cpu_ns": 14449819000,
+        "total_control_cpu_ns": 2495114000,
+        "direct_fraction": "29/62",
+        "direct_precision": "1",
+        "inflight_direct_timeouts": 21,
+        "fallback_cpu_ns": 1059756000,
+        "direct_errors": 0,
+        "native_mixed": [
+          {
+            "cell": [
+              "20011",
+              "delta_stepping",
+              7
+            ],
+            "native": {
+              "Accepted": 2,
+              "Time Limit Exceeded": 1
+            },
+            "routes": {
+              "fallback": 3
+            }
+          },
+          {
+            "cell": [
+              "20011",
+              "indexed_heap",
+              8
+            ],
+            "native": {
+              "Accepted": 2,
+              "Time Limit Exceeded": 1
+            },
+            "routes": {
+              "fallback": 3
+            }
+          }
+        ],
+        "clock_cpu_ns": 13390063000
+      },
+      "ample": {
+        "trials": 12,
+        "http_requests": 24,
+        "routes": {
+          "accepted": 12
+        },
+        "clock_outcomes": {
+          "correct_ac": 12
+        },
+        "meter_outcomes": {
+          "correct_ac": 12
+        },
+        "hybrid_outcomes": {
+          "correct_ac": 12
+        },
+        "clock_terminations": {
+          "stdout": 12
+        },
+        "cells": {
+          "correct_ac": 4
+        },
+        "meter_criterion": false,
+        "median_hybrid_over_native_cpu": "1940733519/355244164",
+        "total_hybrid_over_native_cpu": "40393/8222",
+        "total_hybrid_cpu_ns": 848253000,
+        "total_control_cpu_ns": 172662000,
+        "direct_fraction": "1",
+        "direct_precision": "1",
+        "inflight_direct_timeouts": 0,
+        "fallback_cpu_ns": 0,
+        "direct_errors": 0,
+        "native_mixed": [],
+        "clock_cpu_ns": 848253000
+      },
+      "disagreements": [
+        {
+          "cell": [
+            1,
+            "20011",
+            "indexed_heap",
+            8
+          ],
+          "route": "fallback",
+          "control": "Accepted",
+          "issued": "Time Limit Exceeded"
+        },
+        {
+          "cell": [
+            2,
+            "20011",
+            "indexed_heap",
+            8
+          ],
+          "route": "fallback",
+          "control": "Time Limit Exceeded",
+          "issued": "Accepted"
+        },
+        {
+          "cell": [
+            1,
+            "20011",
+            "delta_stepping",
+            7
+          ],
+          "route": "fallback",
+          "control": "Time Limit Exceeded",
+          "issued": "Accepted"
+        },
+        {
+          "cell": [
+            1,
+            "26003",
+            "delta_stepping",
+            23
+          ],
+          "route": "fallback",
+          "control": "Accepted",
+          "issued": "Time Limit Exceeded"
+        }
+      ],
+      "steal_ticks": 0,
+      "http_requests": 495
+    },
+    "repeat": {
+      "by_solver": {
+        "indexed_heap": {
+          "trials": 93,
+          "http_requests": 237,
+          "routes": {
+            "accepted": 30,
+            "fallback": 51,
+            "timed_out": 12
+          },
+          "clock_outcomes": {
+            "correct_ac": 51,
+            "false_ac": 30,
+            "correct_tle": 12
+          },
+          "meter_outcomes": {
+            "correct_ac": 30,
+            "correct_tle": 12
+          },
+          "hybrid_outcomes": {
+            "correct_ac": 50,
+            "false_tle": 1,
+            "correct_tle": 39,
+            "false_ac": 3
+          },
+          "clock_terminations": {
+            "stdout": 81,
+            "durante_work_clock": 12
+          },
+          "cells": {
+            "correct_ac": 10,
+            "all_fallback": 17,
+            "mixed_native": 2,
+            "mixed_hybrid": 1,
+            "correct_tle": 4
+          },
+          "meter_criterion": true,
+          "median_hybrid_over_native_cpu": "29348/4093",
+          "total_hybrid_over_native_cpu": "3644287/639005",
+          "total_hybrid_cpu_ns": 7288574000,
+          "total_control_cpu_ns": 1278010000,
+          "direct_fraction": "14/31",
+          "direct_precision": "1",
+          "inflight_direct_timeouts": 12,
+          "fallback_cpu_ns": 553145000,
+          "direct_errors": 0,
+          "native_mixed": [
+            {
+              "cell": [
+                "20011",
+                "indexed_heap",
+                8
+              ],
+              "native": {
+                "Time Limit Exceeded": 2,
+                "Accepted": 1
+              },
+              "routes": {
+                "fallback": 3
+              }
+            },
+            {
+              "cell": [
+                "26003",
+                "indexed_heap",
+                23
+              ],
+              "native": {
+                "Accepted": 2,
+                "Time Limit Exceeded": 1
+              },
+              "routes": {
+                "fallback": 3
+              }
+            }
+          ],
+          "clock_cpu_ns": 6735429000,
+          "by_graph": {
+            "20011": {
+              "trials": 36,
+              "routes": {
+                "accepted": 3,
+                "fallback": 27,
+                "timed_out": 6
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_ac": 3,
+                "correct_tle": 6
+              },
+              "hybrid_outcomes": {
+                "correct_ac": 16,
+                "false_ac": 2,
+                "correct_tle": 18
+              },
+              "total_control_cpu_ns": 260067000,
+              "total_hybrid_cpu_ns": 2019880000
+            },
+            "26003": {
+              "trials": 57,
+              "routes": {
+                "accepted": 27,
+                "fallback": 24,
+                "timed_out": 6
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_ac": 27,
+                "correct_tle": 6
+              },
+              "hybrid_outcomes": {
+                "correct_ac": 34,
+                "false_tle": 1,
+                "correct_tle": 21,
+                "false_ac": 1
+              },
+              "total_control_cpu_ns": 1017943000,
+              "total_hybrid_cpu_ns": 5268694000
+            }
+          },
+          "native_pairs": {
+            "both_ac": 20,
+            "fallback_tle": 1,
+            "both_tle": 27,
+            "fallback_ac": 3
+          },
+          "qualifies": true
+        },
+        "delta_stepping": {
+          "trials": 93,
+          "http_requests": 234,
+          "routes": {
+            "accepted": 36,
+            "fallback": 48,
+            "timed_out": 9
+          },
+          "clock_outcomes": {
+            "correct_ac": 56,
+            "false_ac": 28,
+            "correct_tle": 9
+          },
+          "meter_outcomes": {
+            "correct_ac": 36,
+            "correct_tle": 9
+          },
+          "hybrid_outcomes": {
+            "correct_ac": 56,
+            "correct_tle": 37
+          },
+          "clock_terminations": {
+            "stdout": 84,
+            "durante_work_clock": 9
+          },
+          "cells": {
+            "correct_ac": 12,
+            "all_fallback": 16,
+            "correct_tle": 3,
+            "mixed_native": 1,
+            "mixed_hybrid": 1
+          },
+          "meter_criterion": true,
+          "median_hybrid_over_native_cpu": "49457/6478",
+          "total_hybrid_over_native_cpu": "3616732/614899",
+          "total_hybrid_cpu_ns": 7233464000,
+          "total_control_cpu_ns": 1229798000,
+          "direct_fraction": "15/31",
+          "direct_precision": "1",
+          "inflight_direct_timeouts": 9,
+          "fallback_cpu_ns": 493163000,
+          "direct_errors": 0,
+          "native_mixed": [
+            {
+              "cell": [
+                "20011",
+                "delta_stepping",
+                7
+              ],
+              "native": {
+                "Accepted": 2,
+                "Time Limit Exceeded": 1
+              },
+              "routes": {
+                "fallback": 3
+              }
+            }
+          ],
+          "clock_cpu_ns": 6740301000,
+          "by_graph": {
+            "20011": {
+              "trials": 36,
+              "routes": {
+                "accepted": 9,
+                "fallback": 24,
+                "timed_out": 3
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_ac": 9,
+                "correct_tle": 3
+              },
+              "hybrid_outcomes": {
+                "correct_ac": 20,
+                "correct_tle": 16
+              },
+              "total_control_cpu_ns": 235952000,
+              "total_hybrid_cpu_ns": 1937586000
+            },
+            "26003": {
+              "trials": 57,
+              "routes": {
+                "accepted": 27,
+                "fallback": 24,
+                "timed_out": 6
+              },
+              "direct_errors": 0,
+              "meter_outcomes": {
+                "correct_ac": 27,
+                "correct_tle": 6
+              },
+              "hybrid_outcomes": {
+                "correct_ac": 36,
+                "correct_tle": 21
+              },
+              "total_control_cpu_ns": 993846000,
+              "total_hybrid_cpu_ns": 5295878000
+            }
+          },
+          "native_pairs": {
+            "both_ac": 20,
+            "both_tle": 28
+          },
+          "qualifies": true
+        }
+      },
+      "bounded": {
+        "trials": 186,
+        "http_requests": 471,
+        "routes": {
+          "accepted": 66,
+          "fallback": 99,
+          "timed_out": 21
+        },
+        "clock_outcomes": {
+          "correct_ac": 107,
+          "false_ac": 58,
+          "correct_tle": 21
+        },
+        "meter_outcomes": {
+          "correct_ac": 66,
+          "correct_tle": 21
+        },
+        "hybrid_outcomes": {
+          "correct_ac": 106,
+          "correct_tle": 76,
+          "false_tle": 1,
+          "false_ac": 3
+        },
+        "clock_terminations": {
+          "stdout": 165,
+          "durante_work_clock": 21
+        },
+        "cells": {
+          "correct_ac": 22,
+          "all_fallback": 33,
+          "correct_tle": 7,
+          "mixed_native": 3,
+          "mixed_hybrid": 2
+        },
+        "meter_criterion": true,
+        "median_hybrid_over_native_cpu": "6326481/854128",
+        "total_hybrid_over_native_cpu": "7261019/1253904",
+        "total_hybrid_cpu_ns": 14522038000,
+        "total_control_cpu_ns": 2507808000,
+        "direct_fraction": "29/62",
+        "direct_precision": "1",
+        "inflight_direct_timeouts": 21,
+        "fallback_cpu_ns": 1046308000,
+        "direct_errors": 0,
+        "native_mixed": [
+          {
+            "cell": [
+              "20011",
+              "delta_stepping",
+              7
+            ],
+            "native": {
+              "Accepted": 2,
+              "Time Limit Exceeded": 1
+            },
+            "routes": {
+              "fallback": 3
+            }
+          },
+          {
+            "cell": [
+              "20011",
+              "indexed_heap",
+              8
+            ],
+            "native": {
+              "Time Limit Exceeded": 2,
+              "Accepted": 1
+            },
+            "routes": {
+              "fallback": 3
+            }
+          },
+          {
+            "cell": [
+              "26003",
+              "indexed_heap",
+              23
+            ],
+            "native": {
+              "Accepted": 2,
+              "Time Limit Exceeded": 1
+            },
+            "routes": {
+              "fallback": 3
+            }
+          }
+        ],
+        "clock_cpu_ns": 13475730000
+      },
+      "ample": {
+        "trials": 12,
+        "http_requests": 24,
+        "routes": {
+          "accepted": 12
+        },
+        "clock_outcomes": {
+          "correct_ac": 12
+        },
+        "meter_outcomes": {
+          "correct_ac": 12
+        },
+        "hybrid_outcomes": {
+          "correct_ac": 12
+        },
+        "clock_terminations": {
+          "stdout": 12
+        },
+        "cells": {
+          "correct_ac": 4
+        },
+        "meter_criterion": false,
+        "median_hybrid_over_native_cpu": "1816678057/348799036",
+        "total_hybrid_over_native_cpu": "207444/44255",
+        "total_hybrid_cpu_ns": 829776000,
+        "total_control_cpu_ns": 177020000,
+        "direct_fraction": "1",
+        "direct_precision": "1",
+        "inflight_direct_timeouts": 0,
+        "fallback_cpu_ns": 0,
+        "direct_errors": 0,
+        "native_mixed": [],
+        "clock_cpu_ns": 829776000
+      },
+      "disagreements": [
+        {
+          "cell": [
+            0,
+            "26003",
+            "indexed_heap",
+            23
+          ],
+          "route": "fallback",
+          "control": "Accepted",
+          "issued": "Time Limit Exceeded"
+        },
+        {
+          "cell": [
+            0,
+            "20011",
+            "indexed_heap",
+            8
+          ],
+          "route": "fallback",
+          "control": "Time Limit Exceeded",
+          "issued": "Accepted"
+        },
+        {
+          "cell": [
+            1,
+            "26003",
+            "indexed_heap",
+            23
+          ],
+          "route": "fallback",
+          "control": "Time Limit Exceeded",
+          "issued": "Accepted"
+        },
+        {
+          "cell": [
+            1,
+            "20011",
+            "indexed_heap",
+            8
+          ],
+          "route": "fallback",
+          "control": "Time Limit Exceeded",
+          "issued": "Accepted"
+        }
+      ],
+      "steal_ticks": 0,
+      "http_requests": 495
+    }
+  },
+  "mixed_native_across_boots": [
+    {
+      "cell": [
+        "20011",
+        "delta_stepping",
+        7
+      ],
+      "native": {
+        "Accepted": 4,
+        "Time Limit Exceeded": 2
+      },
+      "routes": {
+        "fallback": 6
+      }
+    },
+    {
+      "cell": [
+        "20011",
+        "indexed_heap",
+        8
+      ],
+      "native": {
+        "Accepted": 3,
+        "Time Limit Exceeded": 3
+      },
+      "routes": {
+        "fallback": 6
+      }
+    },
+    {
+      "cell": [
+        "26003",
+        "indexed_heap",
+        23
+      ],
+      "native": {
+        "Accepted": 5,
+        "Time Limit Exceeded": 1
+      },
+      "routes": {
+        "fallback": 6
+      }
+    }
+  ],
+  "ample_intervals": [
+    {
+      "size": "20011",
+      "solver": "indexed_heap",
+      "native_ns": [
+        7205000,
+        8459000,
+        7767000,
+        8018000,
+        7849000,
+        7911000
+      ],
+      "work": [
+        31051650,
+        31051624,
+        31051624,
+        31051624,
+        31051624,
+        31051650
+      ],
+      "hypothetical_false_direct_ms": {}
+    },
+    {
+      "size": "20011",
+      "solver": "delta_stepping",
+      "native_ns": [
+        6551000,
+        7080000,
+        6585000,
+        6867000,
+        6924000,
+        6696000
+      ],
+      "work": [
+        23812909,
+        23812909,
+        23812909,
+        23812909,
+        23812909,
+        23812935
+      ],
+      "hypothetical_false_direct_ms": {}
+    },
+    {
+      "size": "26003",
+      "solver": "indexed_heap",
+      "native_ns": [
+        22213000,
+        21801000,
+        21567000,
+        22170000,
+        21943000,
+        21853000
+      ],
+      "work": [
+        86520182,
+        86520198,
+        86520208,
+        86520182,
+        86520182,
+        86520182
+      ],
+      "hypothetical_false_direct_ms": {}
+    },
+    {
+      "size": "26003",
+      "solver": "delta_stepping",
+      "native_ns": [
+        21354000,
+        20998000,
+        21082000,
+        22338000,
+        22700000,
+        21751000
+      ],
+      "work": [
+        79960675,
+        79960675,
+        79960675,
+        79960675,
+        79960675,
+        79960675
+      ],
+      "hypothetical_false_direct_ms": {}
+    }
+  ],
+  "live_criterion_met": true
+}

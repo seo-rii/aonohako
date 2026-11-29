@@ -1,0 +1,12 @@
+{
+  "problem_id": "shortest-paths-holdouts",
+  "solvers": ["indexed_heap", "delta_stepping"],
+  "inputs": [[20011,40009,15,728489],[26003,312113,511,905137]],
+  "reference_vertices": 24223,
+  "reference_solvers": ["radix","ordered_set"],
+  "repetitions": 3, "ample_ms": 3000, "nominal_wall_ms": 60000, "nominal_memory_mb": 768, "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms":120000,"wall_time_ms":170000,"memory_mb":1024},
+  "pricing": "Copy the previously corrected lower and upper prices, model binding, runtime and controller from the registered gce-v13-paths-margin plan. Never refit them on the new inputs or programs.",
+  "grid": "For each new graph and each of the two reference implementations, scale the primary reference graph's ample median native time and median work count by the ratio of total directed edges. Round predicted native milliseconds to nearest and round scaled lower/upper work prices up to whole milliseconds. Test each of those six centers and its immediate positive neighbors, plus 1 ms and twice the greatest center. Deduplicate deadlines. Run three repetitions on each guest. Use the ample budget separately for exact output checks and whole-millisecond gaps.",
+  "criterion": "For each held-out solver on each guest require at least 25 percent direct bounded decisions, at least one direct correct accept and one in-flight direct work timeout, no direct disagreements and stable routes within each triplicate. For every bounded cell with mixed native controls across both guests require all six trials to defer. Separately check all integer deadlines using the six ample native completions and six complete work counts of each graph and solver, and report any unanimously predicted gaps even when outside the live grid. Keep fallback-versus-control disagreements separate."
+}

@@ -50,6 +50,10 @@ def write_registered_guest(overlay, destination, plan, parent, folder):
     with tarfile.open(overlay) as src:
         payload = {k:src.extractfile(k).read() for k in required}
     require(all(sha(data) == parent["payload"][k] for k,data in payload.items()),"different original bytes")
+    write_guest(payload, destination, plan, parent, folder)
+
+
+def write_guest(payload, destination, plan, parent, folder):
     payload["plan.json"] = encoded(plan)
     with destination.open("xb") as raw, gzip.GzipFile(fileobj=raw,mode="wb",filename="",mtime=0) as gz, tarfile.open(fileobj=gz,mode="w|") as out:
         for name,data in sorted(payload.items()):
