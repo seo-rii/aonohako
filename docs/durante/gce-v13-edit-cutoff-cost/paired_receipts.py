@@ -10,7 +10,7 @@ from verdict import AC, TLE, WA
 ARMS = ("baseline", "adaptive")
 
 
-def checked_rows(phase, info, plan, reg, artifacts, *, evidence, freeze, routing, request, fixture_stdout):
+def checked_rows(phase, info, plan, reg, artifacts, *, evidence, freeze, routing, request, fixture_stdout, immediate_fallback=False):
     path = evidence/(phase+".tar.gz")
     cleanup = info["cleanup"]
     host = info["platform"]
@@ -33,7 +33,7 @@ def checked_rows(phase, info, plan, reg, artifacts, *, evidence, freeze, routing
         processes = set()
         oracle = plan["inputs"][size]["expected_stdout"]
         actual = fixture_stdout(solver, oracle)
-        for label in order:
+        for position, label in enumerate(order):
             measured = label in ARMS
             record = records[label]
             receipt = record["receipt"]
@@ -58,7 +58,10 @@ def checked_rows(phase, info, plan, reg, artifacts, *, evidence, freeze, routing
                 choice = routing.decision(receipt, price, plan["upper"], limit)
                 require(choice == row["routes"][label], "changed route")
                 if choice == "fallback":
-                    order.append(label+"_fallback")
+                    if immediate_fallback:
+                        order.insert(position + 1, label+"_fallback")
+                    else:
+                        order.append(label+"_fallback")
             else:
                 checks.check_native(sample, sha(oracle.encode()))
                 require(record["request_sha256"] == records["native"]["request_sha256"], "different native request")
