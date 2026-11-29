@@ -163,6 +163,7 @@ def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE):
             group = pairs[(phase, rep, *cell)]
             require(arm not in group, "duplicate arm")
             group[arm] = receipt_route(plan, cell, arm, row["result"], row["stdout"], events)
+            group[arm]["elapsed_ns"] = row["elapsed_ns"]
     require(all(set(arms) == {"native", "candidate"} for arms in pairs.values()), "unpaired public calls")
     return pairs
 
@@ -294,7 +295,7 @@ def main(folder=HERE, study_replay=replay):
                 "reconstructed worker settings differ from the sealed operator environment")
         result = export_environment(plan, result, json.loads(operator), args.controller_env)
     elif args.verify:
-        count = sum(phase["public_requests"] for phase in result["boots"].values())
+        count = sum(phase["public_requests"] for phase in result.get("whole_panel", result["boots"]).values())
         print(f"Verified {count} paired-arm public requests and both nominal case gates.")
         return
     print(json.dumps(result, indent=2, sort_keys=True))

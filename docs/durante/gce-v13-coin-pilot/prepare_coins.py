@@ -56,7 +56,8 @@ def derive():
     if set(binaries) != set(proto["solvers"]) or len(set(binaries.values())) != len(binaries):
         raise ValueError("duplicate or missing submitted binary")
     model = dict(policy=coin["upper_policy"], binding=coin["upper_binding"], price=coin["upper"])
-    return dict(protocol=proto, solver_build_sha256=sha((HERE / "solver-build.json").read_bytes()), runtime=coin["runtime"], runtime_options_id=coin["runtime_options_id"],
+    return dict(protocol=proto, solver_build_sha256=sha((HERE / "solver-build.json").read_bytes()), runtime=coin["runtime"],
+                runtime_options_id=coin["runtime_options_id"],
                 models=dict(candidate=model), inputs=inputs, binaries=binaries), parent
 
 
