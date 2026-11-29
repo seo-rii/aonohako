@@ -51,21 +51,21 @@ def replay(payload=None):
     return score(plan, triples), roles
 
 
-def main():
+def main(folder=HERE, study_replay=replay, label="completed CPU configuration"):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--payload", type=Path)
     mode = cli.add_mutually_exclusive_group()
     for option in ("verify", "controller-env", "worker-env"):
         mode.add_argument("--" + option, action="store_true")
     args = cli.parse_args()
-    result, roles = replay(args.payload)
+    result, roles = study_replay(args.payload)
     if args.verify or args.controller_env or args.worker_env:
-        require(result == load(HERE / "results.json"), "published results differ from verified receipts")
+        require(result == load(folder / "results.json"), "published results differ from verified receipts")
     if args.controller_env or args.worker_env:
         require(result["passes"], "completed CPU configuration failed its preregistered gate")
         sys.stdout.buffer.write(roles["controller" if args.controller_env else "worker"])
     elif args.verify:
-        print(f"Verified 972 public requests; completed CPU configuration passed: {result['passes']}.")
+        print(f"Verified 972 public requests; {label} passed: {result['passes']}.")
     else:
         print(json.dumps(result, indent=2))
 
