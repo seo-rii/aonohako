@@ -112,7 +112,7 @@ func TestSummaryRequiresInputProvenanceForHistoricalTimeComparisons(t *testing.T
 		if err := json.NewEncoder(&input).Encode(item); err != nil {
 			t.Fatal(err)
 		}
-		if err := summarize(&input, &output, nil); err != nil {
+		if err := summarize(&input, &output, nil, nil); err != nil {
 			t.Fatal(err)
 		}
 		var summary struct {
@@ -175,7 +175,7 @@ func TestSummaryCountsDirectionalDisagreementsAndRawStopsSeparately(t *testing.T
 	}})
 	add("42", model.RunResponse{Status: model.RunStatusRE})
 	add("separate", timedResponse(t, model.RunStatusWA, 1_000_000))
-	if err := summarize(&input, &output, nil); err != nil {
+	if err := summarize(&input, &output, nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	if strings.Contains(output.String(), "private-submission-output") {
@@ -236,7 +236,7 @@ func TestSummaryRejectsInconsistentRecordsWithoutPartialOutput(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			err := summarize(&in, &out, nil)
+			err := summarize(&in, &out, nil, nil)
 			if err == nil || !strings.Contains(err.Error(), "line 2") || out.Len() != 0 || strings.Contains(err.Error(), "private-submission-output") {
 				t.Fatalf("invalid result: %v output=%s", err, &out)
 			}
@@ -381,7 +381,7 @@ func TestSummaryWithin20PercentBounds(t *testing.T) {
 	add("mixed", sampled)
 	add("sampled-only", sampled)
 	add("mixed", rawStop(t, "durante_work_clock", model.RunStatusInitFail))
-	if err := summarize(&input, &output, nil); err != nil {
+	if err := summarize(&input, &output, nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	var report struct {

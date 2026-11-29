@@ -44,7 +44,7 @@ func TestObservedAndAppliedVerdictGuards(t *testing.T) {
 		{&verdictGuard{LowerNs: 249_999, UpperNs: 200_000}, guardEvaluation{CorrectAC: 1, CorrectTLE: 1, FalseAC: 1, FalseTLE: 1, Deferred: 2}},
 	} {
 		var out bytes.Buffer
-		if err := summarize(bytes.NewReader(input.Bytes()), &out, test.guard); err != nil {
+		if err := summarize(bytes.NewReader(input.Bytes()), &out, test.guard, nil); err != nil {
 			t.Fatal(err)
 		}
 		var report struct{ Problems map[string]counts }
