@@ -104,7 +104,7 @@ def build(ordinary_overlay, held_overlay, controller, destination):
     write_guest(HERE, destination, plan, blobs, parent)
 
 
-def write_guest(folder, destination, plan, blobs, parent):
+def write_guest(folder, destination, plan, blobs, parent, *, request_builder=pilot_panel.ordinary):
     proto = plan["protocol"]
     blobs["plan.json"] = encode(plan)
     with destination.open("xb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0) as gz, tarfile.open(fileobj=gz, mode="w|") as out:
@@ -117,7 +117,7 @@ def write_guest(folder, destination, plan, blobs, parent):
     for cell in proto["cells"]:
         binary = blobs["bin/" + cell[1]]
         artifact = dict(name="Main", mode="exec", data_b64=base64.b64encode(binary).decode())
-        body = pilot_panel.ordinary(plan, cell, artifact)
+        body = request_builder(plan, cell, artifact)
         identities[json.dumps(cell, separators=(",", ":"))] = sha(json.dumps(body).encode())
     rows = len(proto["cells"]) * len(proto["arms"]) * proto["repetitions"]
     reg = dict(archive_sha256=sha(destination.read_bytes()), payload={k: sha(v) for k, v in blobs.items()},

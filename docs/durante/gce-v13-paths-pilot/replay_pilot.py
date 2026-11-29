@@ -43,7 +43,7 @@ def registered(payload):
     return check_registration(HERE, REGISTRATION_SHA256, payload, *derive())
 
 
-def check_registration(folder, digest, payload, plan, parent):
+def check_registration(folder, digest, payload, plan, parent, *, request_builder=None):
     reg = read(folder / "registration.json")
     files = reg["payload"]
     require(sha((folder / "registration.json").read_bytes()) == digest and
@@ -54,7 +54,8 @@ def check_registration(folder, digest, payload, plan, parent):
     require(set(reg["request_sha256"]) == {cell_key(cell) for cell in plan["protocol"]["cells"]},
             "incomplete registered request digests")
     if payload is not None:
-        from pilot_panel import ordinary
+        if request_builder is None:
+            from pilot_panel import ordinary as request_builder
 
         require(sha(payload.read_bytes()) == reg["archive_sha256"], "different overlay")
         with tarfile.open(payload) as src:
@@ -66,7 +67,7 @@ def check_registration(folder, digest, payload, plan, parent):
             binary = blobs["bin/" + solver]
             require(sha(binary) == plan["binaries"][solver], "different contestant")
             artifact = dict(name="Main", mode="exec", data_b64=base64.b64encode(binary).decode())
-            body = ordinary(plan, cell, artifact)
+            body = request_builder(plan, cell, artifact)
             require(not any(key.startswith("work_measurement") for key in body) and
                     sha(json.dumps(body).encode()) == reg["request_sha256"][cell_key(cell)],
                     "different ordinary request")
