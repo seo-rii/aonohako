@@ -1,13 +1,12 @@
 import random
+import runpy
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from fixtures import fixtures
-
-
 HERE = Path(__file__).resolve().parent
+fixtures = runpy.run_path(str(HERE / "fixtures.py"))["fixtures"]
 SOLVERS = ("rollback", "block_dsu", "search", "rebuild")
 
 

@@ -1,0 +1,1910 @@
+{
+  "passes": false,
+  "accuracy": {
+    "passes": false,
+    "families": {
+      "dynamic-connectivity-pilot": {
+        "primary": {
+          "trials": 90,
+          "routes": {
+            "confirmed": 63,
+            "direct": 27
+          },
+          "direct_ac": 18,
+          "direct_wa": 9,
+          "confirmed_outcomes": {
+            "Accepted": 48,
+            "Wrong Answer": 9,
+            "Time Limit Exceeded": 6
+          },
+          "agreements": 90,
+          "first_cpu_ns": 4910285000,
+          "candidate_final_cpu_ns": 2443590000,
+          "native_cpu_ns": 1232158000,
+          "candidate_elapsed_ns": 23968104130,
+          "native_elapsed_ns": 11248302498
+        },
+        "repeat": {
+          "trials": 90,
+          "routes": {
+            "direct": 27,
+            "confirmed": 63
+          },
+          "direct_ac": 18,
+          "direct_wa": 9,
+          "confirmed_outcomes": {
+            "Accepted": 48,
+            "Wrong Answer": 9,
+            "Time Limit Exceeded": 6
+          },
+          "agreements": 90,
+          "first_cpu_ns": 4916770000,
+          "candidate_final_cpu_ns": 2442092000,
+          "native_cpu_ns": 1234004000,
+          "candidate_elapsed_ns": 24102729134,
+          "native_elapsed_ns": 11607825916
+        }
+      }
+    },
+    "swapped_id_failures": [],
+    "boots": {
+      "primary": {
+        "trials": 90,
+        "routes": {
+          "confirmed": 63,
+          "direct": 27
+        },
+        "direct_ac": 18,
+        "direct_wa": 9,
+        "confirmed_outcomes": {
+          "Accepted": 48,
+          "Wrong Answer": 9,
+          "Time Limit Exceeded": 6
+        },
+        "agreements": 90,
+        "first_cpu_ns": 4910285000,
+        "candidate_final_cpu_ns": 2443590000,
+        "native_cpu_ns": 1232158000,
+        "candidate_elapsed_ns": 23968104130,
+        "native_elapsed_ns": 11248302498
+      },
+      "repeat": {
+        "trials": 90,
+        "routes": {
+          "direct": 27,
+          "confirmed": 63
+        },
+        "direct_ac": 18,
+        "direct_wa": 9,
+        "confirmed_outcomes": {
+          "Accepted": 48,
+          "Wrong Answer": 9,
+          "Time Limit Exceeded": 6
+        },
+        "agreements": 90,
+        "first_cpu_ns": 4916770000,
+        "candidate_final_cpu_ns": 2442092000,
+        "native_cpu_ns": 1234004000,
+        "candidate_elapsed_ns": 24102729134,
+        "native_elapsed_ns": 11607825916
+      }
+    },
+    "cases": [
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-ordered",
+        "limit_ms": 32,
+        "failures": [
+          "primary: missing required direct correct or wrong answer",
+          "repeat: missing required direct correct or wrong answer"
+        ],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 15,
+            "routes": {
+              "confirmed": 15
+            },
+            "direct_ac": 0,
+            "direct_wa": 0,
+            "confirmed_outcomes": {
+              "Accepted": 12,
+              "Wrong Answer": 3
+            },
+            "agreements": 15,
+            "first_cpu_ns": 898941000,
+            "candidate_final_cpu_ns": 201831000,
+            "native_cpu_ns": 200593000,
+            "candidate_elapsed_ns": 4174619234,
+            "native_elapsed_ns": 1875066776
+          },
+          "repeat": {
+            "trials": 15,
+            "routes": {
+              "confirmed": 15
+            },
+            "direct_ac": 0,
+            "direct_wa": 0,
+            "confirmed_outcomes": {
+              "Wrong Answer": 3,
+              "Accepted": 12
+            },
+            "agreements": 15,
+            "first_cpu_ns": 901716000,
+            "candidate_final_cpu_ns": 200870000,
+            "native_cpu_ns": 201977000,
+            "candidate_elapsed_ns": 4158260706,
+            "native_elapsed_ns": 1954415605
+          }
+        },
+        "passes": false
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-ordered",
+        "limit_ms": 64,
+        "failures": [],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 15,
+            "routes": {
+              "direct": 9,
+              "confirmed": 6
+            },
+            "direct_ac": 6,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6
+            },
+            "agreements": 15,
+            "first_cpu_ns": 741660000,
+            "candidate_final_cpu_ns": 596030000,
+            "native_cpu_ns": 200815000,
+            "candidate_elapsed_ns": 3821319239,
+            "native_elapsed_ns": 1885274957
+          },
+          "repeat": {
+            "trials": 15,
+            "routes": {
+              "direct": 9,
+              "confirmed": 6
+            },
+            "direct_ac": 6,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6
+            },
+            "agreements": 15,
+            "first_cpu_ns": 739869000,
+            "candidate_final_cpu_ns": 595182000,
+            "native_cpu_ns": 201143000,
+            "candidate_elapsed_ns": 3830819884,
+            "native_elapsed_ns": 1928671160
+          }
+        },
+        "passes": true
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-shuffled",
+        "limit_ms": 32,
+        "failures": [
+          "primary: missing required direct correct or wrong answer",
+          "repeat: missing required direct correct or wrong answer"
+        ],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Time Limit Exceeded": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Time Limit Exceeded",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 15,
+            "routes": {
+              "confirmed": 15
+            },
+            "direct_ac": 0,
+            "direct_wa": 0,
+            "confirmed_outcomes": {
+              "Accepted": 9,
+              "Time Limit Exceeded": 3,
+              "Wrong Answer": 3
+            },
+            "agreements": 15,
+            "first_cpu_ns": 919464000,
+            "candidate_final_cpu_ns": 224638000,
+            "native_cpu_ns": 225129000,
+            "candidate_elapsed_ns": 4211296315,
+            "native_elapsed_ns": 1886193378
+          },
+          "repeat": {
+            "trials": 15,
+            "routes": {
+              "confirmed": 15
+            },
+            "direct_ac": 0,
+            "direct_wa": 0,
+            "confirmed_outcomes": {
+              "Wrong Answer": 3,
+              "Time Limit Exceeded": 3,
+              "Accepted": 9
+            },
+            "agreements": 15,
+            "first_cpu_ns": 919797000,
+            "candidate_final_cpu_ns": 224492000,
+            "native_cpu_ns": 223978000,
+            "candidate_elapsed_ns": 4281828437,
+            "native_elapsed_ns": 1945596313
+          }
+        },
+        "passes": false
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-shuffled",
+        "limit_ms": 64,
+        "failures": [],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 15,
+            "routes": {
+              "direct": 9,
+              "confirmed": 6
+            },
+            "direct_ac": 6,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6
+            },
+            "agreements": 15,
+            "first_cpu_ns": 767473000,
+            "candidate_final_cpu_ns": 634549000,
+            "native_cpu_ns": 235749000,
+            "candidate_elapsed_ns": 3850832434,
+            "native_elapsed_ns": 1908880916
+          },
+          "repeat": {
+            "trials": 15,
+            "routes": {
+              "direct": 9,
+              "confirmed": 6
+            },
+            "direct_ac": 6,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6
+            },
+            "agreements": 15,
+            "first_cpu_ns": 768960000,
+            "candidate_final_cpu_ns": 635985000,
+            "native_cpu_ns": 236187000,
+            "candidate_elapsed_ns": 3897130277,
+            "native_elapsed_ns": 1969290256
+          }
+        },
+        "passes": true
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-braided",
+        "limit_ms": 32,
+        "failures": [
+          "primary: missing required direct correct or wrong answer",
+          "repeat: missing required direct correct or wrong answer"
+        ],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Time Limit Exceeded": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Time Limit Exceeded",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 15,
+            "routes": {
+              "confirmed": 15
+            },
+            "direct_ac": 0,
+            "direct_wa": 0,
+            "confirmed_outcomes": {
+              "Accepted": 9,
+              "Time Limit Exceeded": 3,
+              "Wrong Answer": 3
+            },
+            "agreements": 15,
+            "first_cpu_ns": 947657000,
+            "candidate_final_cpu_ns": 183096000,
+            "native_cpu_ns": 182510000,
+            "candidate_elapsed_ns": 4205074246,
+            "native_elapsed_ns": 1827335096
+          },
+          "repeat": {
+            "trials": 15,
+            "routes": {
+              "confirmed": 15
+            },
+            "direct_ac": 0,
+            "direct_wa": 0,
+            "confirmed_outcomes": {
+              "Wrong Answer": 3,
+              "Time Limit Exceeded": 3,
+              "Accepted": 9
+            },
+            "agreements": 15,
+            "first_cpu_ns": 950467000,
+            "candidate_final_cpu_ns": 182251000,
+            "native_cpu_ns": 183092000,
+            "candidate_elapsed_ns": 4236176178,
+            "native_elapsed_ns": 1899995935
+          }
+        },
+        "passes": false
+      },
+      {
+        "problem_id": "dynamic-connectivity-pilot",
+        "input": "dc-braided",
+        "limit_ms": 64,
+        "failures": [],
+        "mixed_native": [],
+        "disagreements": [],
+        "solvers": {
+          "rollback": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "block_dsu": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "direct",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "search": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          },
+          "rebuild": {
+            "native": {
+              "Accepted": 6
+            },
+            "candidate": [
+              {
+                "route": "confirmed",
+                "verdict": "Accepted",
+                "trials": 6
+              }
+            ]
+          }
+        },
+        "boots": {
+          "primary": {
+            "trials": 15,
+            "routes": {
+              "direct": 9,
+              "confirmed": 6
+            },
+            "direct_ac": 6,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6
+            },
+            "agreements": 15,
+            "first_cpu_ns": 635090000,
+            "candidate_final_cpu_ns": 603446000,
+            "native_cpu_ns": 187362000,
+            "candidate_elapsed_ns": 3704962662,
+            "native_elapsed_ns": 1865551375
+          },
+          "repeat": {
+            "trials": 15,
+            "routes": {
+              "direct": 9,
+              "confirmed": 6
+            },
+            "direct_ac": 6,
+            "direct_wa": 3,
+            "confirmed_outcomes": {
+              "Accepted": 6
+            },
+            "agreements": 15,
+            "first_cpu_ns": 635961000,
+            "candidate_final_cpu_ns": 603312000,
+            "native_cpu_ns": 187627000,
+            "candidate_elapsed_ns": 3698513652,
+            "native_elapsed_ns": 1909856647
+          }
+        },
+        "passes": true
+      }
+    ]
+  },
+  "wrong_submission": {
+    "cells": [
+      {
+        "input": "holdout",
+        "native": {
+          "Time Limit Exceeded": 5,
+          "Wrong Answer": 1
+        },
+        "trials": [
+          {
+            "boot": "primary",
+            "rep": 0,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 184645000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 183747000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 184011000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 0,
+            "native": "Wrong Answer",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 176627000,
+            "agrees": false
+          },
+          {
+            "boot": "repeat",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 189028000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 183333000,
+            "agrees": true
+          }
+        ]
+      },
+      {
+        "input": "linear",
+        "native": {
+          "Wrong Answer": 6
+        },
+        "trials": [
+          {
+            "boot": "primary",
+            "rep": 0,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109203000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 1,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109039000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 2,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109366000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 0,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 108667000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 1,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109242000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 2,
+            "native": "Wrong Answer",
+            "candidate": "Wrong Answer",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 109371000,
+            "agrees": true
+          }
+        ]
+      },
+      {
+        "input": "permuted",
+        "native": {
+          "Time Limit Exceeded": 5,
+          "Wrong Answer": 1
+        },
+        "trials": [
+          {
+            "boot": "primary",
+            "rep": 0,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 182617000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 185716000,
+            "agrees": true
+          },
+          {
+            "boot": "primary",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 188016000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 0,
+            "native": "Wrong Answer",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 176938000,
+            "agrees": false
+          },
+          {
+            "boot": "repeat",
+            "rep": 1,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 186220000,
+            "agrees": true
+          },
+          {
+            "boot": "repeat",
+            "rep": 2,
+            "native": "Time Limit Exceeded",
+            "candidate": "Time Limit Exceeded",
+            "route": "confirmed",
+            "confirmation": "completed_cpu",
+            "first_cpu_ns": 181863000,
+            "agrees": true
+          }
+        ]
+      }
+    ],
+    "failures": [],
+    "passes": true
+  },
+  "controls": [],
+  "unanimously_slow": [
+    [
+      "dc-braided",
+      "rebuild",
+      32,
+      "correct"
+    ],
+    [
+      "dc-shuffled",
+      "rebuild",
+      32,
+      "correct"
+    ]
+  ],
+  "boots": {
+    "primary": {
+      "all": {
+        "trials": 249,
+        "routes": {
+          "confirmed": 93,
+          "direct": 87,
+          "native": 69
+        },
+        "direct_ac": 48,
+        "direct_wa": 39,
+        "confirmed_outcomes": {
+          "Accepted": 57,
+          "Wrong Answer": 12,
+          "Time Limit Exceeded": 24
+        },
+        "agreements": 249,
+        "first_cpu_ns": 7865276000,
+        "candidate_final_cpu_ns": 8548614000,
+        "native_cpu_ns": 4421447000,
+        "candidate_elapsed_ns": 55860432926,
+        "native_elapsed_ns": 32718701081,
+        "target_cpu_ns": 16413890000,
+        "confirmation_reasons": {
+          "completed_cpu": 42,
+          "virtual_clock": 51
+        }
+      },
+      "dynamic_connectivity": {
+        "trials": 90,
+        "routes": {
+          "confirmed": 63,
+          "direct": 27
+        },
+        "direct_ac": 18,
+        "direct_wa": 9,
+        "confirmed_outcomes": {
+          "Accepted": 48,
+          "Wrong Answer": 9,
+          "Time Limit Exceeded": 6
+        },
+        "agreements": 90,
+        "first_cpu_ns": 4910285000,
+        "candidate_final_cpu_ns": 2443590000,
+        "native_cpu_ns": 1232158000,
+        "candidate_elapsed_ns": 23968104130,
+        "native_elapsed_ns": 11248302498,
+        "target_cpu_ns": 7353875000,
+        "confirmation_reasons": {
+          "completed_cpu": 33,
+          "virtual_clock": 30
+        }
+      },
+      "incorrect_pointer": {
+        "trials": 9,
+        "routes": {
+          "confirmed": 9
+        },
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {
+          "Wrong Answer": 3,
+          "Time Limit Exceeded": 6
+        },
+        "agreements": 9,
+        "first_cpu_ns": 1436360000,
+        "candidate_final_cpu_ns": 675947000,
+        "native_cpu_ns": 675026000,
+        "candidate_elapsed_ns": 4335608476,
+        "native_elapsed_ns": 1865365826,
+        "target_cpu_ns": 2112307000,
+        "confirmation_reasons": {
+          "completed_cpu": 9
+        }
+      }
+    },
+    "repeat": {
+      "all": {
+        "trials": 249,
+        "routes": {
+          "native": 69,
+          "confirmed": 93,
+          "direct": 87
+        },
+        "direct_ac": 48,
+        "direct_wa": 39,
+        "confirmed_outcomes": {
+          "Time Limit Exceeded": 24,
+          "Wrong Answer": 12,
+          "Accepted": 57
+        },
+        "agreements": 247,
+        "first_cpu_ns": 7860250000,
+        "candidate_final_cpu_ns": 8486118000,
+        "native_cpu_ns": 4394568000,
+        "candidate_elapsed_ns": 55637990564,
+        "native_elapsed_ns": 33070251858,
+        "target_cpu_ns": 16346368000,
+        "confirmation_reasons": {
+          "completed_cpu": 42,
+          "virtual_clock": 51
+        }
+      },
+      "dynamic_connectivity": {
+        "trials": 90,
+        "routes": {
+          "direct": 27,
+          "confirmed": 63
+        },
+        "direct_ac": 18,
+        "direct_wa": 9,
+        "confirmed_outcomes": {
+          "Accepted": 48,
+          "Wrong Answer": 9,
+          "Time Limit Exceeded": 6
+        },
+        "agreements": 90,
+        "first_cpu_ns": 4916770000,
+        "candidate_final_cpu_ns": 2442092000,
+        "native_cpu_ns": 1234004000,
+        "candidate_elapsed_ns": 24102729134,
+        "native_elapsed_ns": 11607825916,
+        "target_cpu_ns": 7358862000,
+        "confirmation_reasons": {
+          "virtual_clock": 30,
+          "completed_cpu": 33
+        }
+      },
+      "incorrect_pointer": {
+        "trials": 9,
+        "routes": {
+          "confirmed": 9
+        },
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {
+          "Time Limit Exceeded": 6,
+          "Wrong Answer": 3
+        },
+        "agreements": 7,
+        "first_cpu_ns": 1421289000,
+        "candidate_final_cpu_ns": 674235000,
+        "native_cpu_ns": 668640000,
+        "candidate_elapsed_ns": 4271399804,
+        "native_elapsed_ns": 1820969517,
+        "target_cpu_ns": 2095524000,
+        "confirmation_reasons": {
+          "completed_cpu": 9
+        }
+      }
+    }
+  },
+  "timing_accuracy": {
+    "primary": {
+      "cells": [
+        {
+          "input": "dc-ordered",
+          "solver": "rollback",
+          "ample_native_cpu_ns": [
+            4591000,
+            4174000,
+            4141000
+          ],
+          "native_median_ns": 4174000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                8745563,
+                8745563,
+                8745573
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8745563,
+              "signed_error_percent": 109.52474844274077,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                8745563,
+                8745563,
+                8745563
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8745563,
+              "signed_error_percent": 109.52474844274077,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-ordered",
+          "solver": "block_dsu",
+          "ample_native_cpu_ns": [
+            4638000,
+            4810000,
+            4784000
+          ],
+          "native_median_ns": 4784000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                14054862,
+                14054862,
+                14054862
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 14054862,
+              "signed_error_percent": 193.78892140468227,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                14054862,
+                14054862,
+                14054872
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 14054862,
+              "signed_error_percent": 193.78892140468227,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-ordered",
+          "solver": "search",
+          "ample_native_cpu_ns": [
+            22323000,
+            22417000,
+            22486000
+          ],
+          "native_median_ns": 22417000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "known_over_20_percent_from_crossings"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-ordered",
+          "solver": "rebuild",
+          "ample_native_cpu_ns": [
+            31172000,
+            31285000,
+            31833000
+          ],
+          "native_median_ns": 31285000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "rollback",
+          "ample_native_cpu_ns": [
+            4466000,
+            4638000,
+            4543000
+          ],
+          "native_median_ns": 4543000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                8723121,
+                8723111,
+                8723111
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8723111,
+              "signed_error_percent": 92.01212854941669,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                8723111,
+                8723111,
+                8723111
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8723111,
+              "signed_error_percent": 92.01212854941669,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "block_dsu",
+          "ample_native_cpu_ns": [
+            4583000,
+            4765000,
+            4599000
+          ],
+          "native_median_ns": 4599000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                13891759,
+                13891759,
+                13891759
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 13891759,
+              "signed_error_percent": 202.06042617960426,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                13891759,
+                13891769,
+                13891759
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 13891759,
+              "signed_error_percent": 202.06042617960426,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "search",
+          "ample_native_cpu_ns": [
+            28262000,
+            28570000,
+            28386000
+          ],
+          "native_median_ns": 28386000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "rebuild",
+          "ample_native_cpu_ns": [
+            36668000,
+            37050000,
+            36656000
+          ],
+          "native_median_ns": 36668000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "rollback",
+          "ample_native_cpu_ns": [
+            4978000,
+            4971000,
+            5113000
+          ],
+          "native_median_ns": 4978000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                9640073,
+                9640064,
+                9640072
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 9640072,
+              "signed_error_percent": 93.65351546805947,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                9640064,
+                9640073,
+                9640073
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 9640073,
+              "signed_error_percent": 93.65353555644838,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "block_dsu",
+          "ample_native_cpu_ns": [
+            4914000,
+            4915000,
+            5134000
+          ],
+          "native_median_ns": 4915000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                15212896,
+                15212896,
+                15212896
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 15212896,
+              "signed_error_percent": 209.5197558494405,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                15212896,
+                15212906,
+                15212896
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 15212896,
+              "signed_error_percent": 209.5197558494405,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "search",
+          "ample_native_cpu_ns": [
+            12993000,
+            12617000,
+            12312000
+          ],
+          "native_median_ns": 12617000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                31563313,
+                31563313,
+                31563323
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 31563313,
+              "signed_error_percent": 150.16495997463738,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                31563313,
+                31563323,
+                31563313
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 31563313,
+              "signed_error_percent": 150.16495997463738,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "rebuild",
+          "ample_native_cpu_ns": [
+            34434000,
+            34315000,
+            34456000
+          ],
+          "native_median_ns": 34434000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        }
+      ],
+      "largest_limit_counts": {
+        "within_20_percent": 0,
+        "outside_20_percent": 7,
+        "known_over_20_percent_from_crossings": 5,
+        "unresolved": 0
+      }
+    },
+    "repeat": {
+      "cells": [
+        {
+          "input": "dc-ordered",
+          "solver": "rollback",
+          "ample_native_cpu_ns": [
+            4295000,
+            4423000,
+            4440000
+          ],
+          "native_median_ns": 4423000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                8745563,
+                8745563,
+                8745563
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8745563,
+              "signed_error_percent": 97.729210942799,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                8745563,
+                8745573,
+                8745563
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8745563,
+              "signed_error_percent": 97.729210942799,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-ordered",
+          "solver": "block_dsu",
+          "ample_native_cpu_ns": [
+            4640000,
+            4721000,
+            4667000
+          ],
+          "native_median_ns": 4667000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                14054872,
+                14054872,
+                14054862
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 14054872,
+              "signed_error_percent": 201.15431754874652,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                14054874,
+                14054862,
+                14054862
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 14054862,
+              "signed_error_percent": 201.15410327833726,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-ordered",
+          "solver": "search",
+          "ample_native_cpu_ns": [
+            22724000,
+            22573000,
+            22437000
+          ],
+          "native_median_ns": 22573000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "known_over_20_percent_from_crossings"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-ordered",
+          "solver": "rebuild",
+          "ample_native_cpu_ns": [
+            32159000,
+            31125000,
+            31372000
+          ],
+          "native_median_ns": 31372000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "rollback",
+          "ample_native_cpu_ns": [
+            4463000,
+            4528000,
+            4510000
+          ],
+          "native_median_ns": 4510000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                8723111,
+                8723111,
+                8723111
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8723111,
+              "signed_error_percent": 93.41709534368071,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                8723111,
+                8723111,
+                8723121
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 8723111,
+              "signed_error_percent": 93.41709534368071,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "block_dsu",
+          "ample_native_cpu_ns": [
+            4554000,
+            4438000,
+            4494000
+          ],
+          "native_median_ns": 4494000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                13891769,
+                13891759,
+                13891759
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 13891759,
+              "signed_error_percent": 209.11791277258567,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                13891759,
+                13891759,
+                13891769
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 13891759,
+              "signed_error_percent": 209.11791277258567,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "search",
+          "ample_native_cpu_ns": [
+            28301000,
+            28143000,
+            27578000
+          ],
+          "native_median_ns": 28143000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-shuffled",
+          "solver": "rebuild",
+          "ample_native_cpu_ns": [
+            36470000,
+            36906000,
+            36873000
+          ],
+          "native_median_ns": 36873000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "rollback",
+          "ample_native_cpu_ns": [
+            4924000,
+            5112000,
+            5108000
+          ],
+          "native_median_ns": 5108000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                9640064,
+                9640073,
+                9640073
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 9640073,
+              "signed_error_percent": 88.725,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                9640064,
+                9640064,
+                9640064
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 9640064,
+              "signed_error_percent": 88.72482380579483,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "block_dsu",
+          "ample_native_cpu_ns": [
+            4834000,
+            5138000,
+            5105000
+          ],
+          "native_median_ns": 5105000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                15212896,
+                15212896,
+                15212908
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 15212896,
+              "signed_error_percent": 197.99992164544565,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                15212896,
+                15212896,
+                15212896
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 15212896,
+              "signed_error_percent": 197.99992164544565,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "search",
+          "ample_native_cpu_ns": [
+            12494000,
+            12651000,
+            12824000
+          ],
+          "native_median_ns": 12651000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [
+                31563313,
+                31563313,
+                31563313
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 31563313,
+              "signed_error_percent": 149.49263299343926,
+              "classification": "outside_20_percent"
+            },
+            "64": {
+              "terminal_estimates_ns": [
+                31563313,
+                31563313,
+                31563313
+              ],
+              "virtual_crossings": 0,
+              "missing": 0,
+              "median_estimate_ns": 31563313,
+              "signed_error_percent": 149.49263299343926,
+              "classification": "outside_20_percent"
+            }
+          }
+        },
+        {
+          "input": "dc-braided",
+          "solver": "rebuild",
+          "ample_native_cpu_ns": [
+            35065000,
+            34440000,
+            34707000
+          ],
+          "native_median_ns": 34707000,
+          "limits": {
+            "32": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 32000000,
+              "classification": "unresolved"
+            },
+            "64": {
+              "terminal_estimates_ns": [],
+              "virtual_crossings": 3,
+              "missing": 0,
+              "strict_lower_bound_ns": 64000000,
+              "classification": "known_over_20_percent_from_crossings"
+            }
+          }
+        }
+      ],
+      "largest_limit_counts": {
+        "within_20_percent": 0,
+        "outside_20_percent": 7,
+        "known_over_20_percent_from_crossings": 5,
+        "unresolved": 0
+      }
+    }
+  },
+  "previous_passes": true,
+  "all_boots": {
+    "primary": {
+      "trials": 249,
+      "routes": {
+        "confirmed": 93,
+        "direct": 87,
+        "native": 69
+      },
+      "direct_ac": 48,
+      "direct_wa": 39,
+      "confirmed_outcomes": {
+        "Accepted": 57,
+        "Wrong Answer": 12,
+        "Time Limit Exceeded": 24
+      },
+      "agreements": 249,
+      "first_cpu_ns": 7865276000,
+      "candidate_final_cpu_ns": 8548614000,
+      "native_cpu_ns": 4421447000,
+      "candidate_elapsed_ns": 55860432926,
+      "native_elapsed_ns": 32718701081,
+      "target_cpu_ns": 16413890000,
+      "confirmation_reasons": {
+        "completed_cpu": 42,
+        "virtual_clock": 51
+      }
+    },
+    "repeat": {
+      "trials": 249,
+      "routes": {
+        "native": 69,
+        "confirmed": 93,
+        "direct": 87
+      },
+      "direct_ac": 48,
+      "direct_wa": 39,
+      "confirmed_outcomes": {
+        "Time Limit Exceeded": 24,
+        "Wrong Answer": 12,
+        "Accepted": 57
+      },
+      "agreements": 247,
+      "first_cpu_ns": 7860250000,
+      "candidate_final_cpu_ns": 8486118000,
+      "native_cpu_ns": 4394568000,
+      "candidate_elapsed_ns": 55637990564,
+      "native_elapsed_ns": 33070251858,
+      "target_cpu_ns": 16346368000,
+      "confirmation_reasons": {
+        "completed_cpu": 42,
+        "virtual_clock": 51
+      }
+    }
+  }
+}
