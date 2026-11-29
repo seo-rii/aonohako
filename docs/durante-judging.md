@@ -235,6 +235,13 @@ took 1.837× and 1.790× the native caller elapsed time. The exporter verifies b
 boots before emitting the matching public and private roles.
 [Seventeen-case settings and per-solver results](durante/gce-v13-paths-size39/README.md)
 
+The twenty-case configuration adds three minimum-coin inputs at 120 ms to the
+seventeen entries above. Two pinned Milan guests reproduced all 72 new native
+verdicts. On the largest binary-bundle case the virtual clock crossed 120 ms
+six times, and each independent native retry accepted the submission. Native
+CPU medians were 106.426 and 106.614 ms at the ample limit. Use the matching
+roles from the [twenty-case export and public-judge verification](durante/gce-v13-coins-size120/README.md).
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
