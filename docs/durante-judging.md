@@ -227,6 +227,14 @@ earlier controller issued direct RE on eleven native timeouts. The role and
 controller identities and the separate native control are included in the
 [ordinary exit qualification](durante/gce-v13-runtime-error-boundary/README.md).
 
+The same corrected controller and sealed v13 worker also qualified a seventeen-case
+opt-in configuration. It adds three shortest-path inputs at 39 ms to the fourteen
+existing entries. The 72 new candidate verdicts agreed with independent native
+judgments across two pinned Milan guests. The 36 candidate requests on each boot
+took 1.837× and 1.790× the native caller elapsed time. The exporter verifies both
+boots before emitting the matching public and private roles.
+[Seventeen-case settings and per-solver results](durante/gce-v13-paths-size39/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.

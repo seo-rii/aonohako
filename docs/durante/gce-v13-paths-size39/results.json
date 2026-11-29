@@ -1,0 +1,1032 @@
+{
+  "passes": true,
+  "requests": 774,
+  "boots": {
+    "primary": {
+      "passes": true,
+      "failures": [],
+      "nominal": {
+        "paths-small/radix/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            511647,
+            511637,
+            511637
+          ]
+        },
+        "paths-small/block8/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            718427,
+            718437,
+            718427
+          ]
+        },
+        "paths-small/indexed_heap/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            571095,
+            571105,
+            571095
+          ]
+        },
+        "paths-small/hop_count/39": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            437409,
+            437418,
+            437418
+          ]
+        },
+        "paths-medium/radix/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            2896504,
+            2896514,
+            2896504
+          ]
+        },
+        "paths-medium/block8/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v2/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            11035862,
+            11035853,
+            11035853
+          ]
+        },
+        "paths-medium/indexed_heap/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            3473544,
+            3473534,
+            3473534
+          ]
+        },
+        "paths-medium/hop_count/39": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            2497115,
+            2497115,
+            2497125
+          ]
+        },
+        "paths-large/radix/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v2/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            13578122,
+            13578122,
+            13578122
+          ]
+        },
+        "paths-large/block8/39": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            39383715,
+            39436503,
+            39722217
+          ]
+        },
+        "paths-large/indexed_heap/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v2/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            16679480,
+            16679491,
+            16679480
+          ]
+        },
+        "paths-large/hop_count/39": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "v2/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            11109822,
+            11109822,
+            11109822
+          ]
+        }
+      },
+      "nominal_cost": {
+        "native": {
+          "caller_elapsed_ns": 4095671442,
+          "target_cpu_ns": 239113000,
+          "judgments": {
+            "native/Accepted": 24,
+            "native/Time Limit Exceeded": 3,
+            "native/Wrong Answer": 9
+          }
+        },
+        "baseline": {
+          "caller_elapsed_ns": 4135739186,
+          "target_cpu_ns": 238461000,
+          "judgments": {
+            "native/Accepted": 24,
+            "native/Time Limit Exceeded": 3,
+            "native/Wrong Answer": 9
+          }
+        },
+        "candidate": {
+          "caller_elapsed_ns": 7523073415,
+          "target_cpu_ns": 1776569000,
+          "judgments": {
+            "direct/Accepted": 15,
+            "direct/Wrong Answer": 6,
+            "v1/Time Limit Exceeded": 3,
+            "v2/Accepted": 9,
+            "v2/Wrong Answer": 3
+          }
+        }
+      },
+      "ample_native_cpu_ns": {
+        "paths-small/radix/1000": {
+          "native": [
+            1286000,
+            1384000,
+            1395000
+          ],
+          "baseline": [
+            1278000,
+            1238000,
+            1448000
+          ],
+          "candidate": [
+            1283000,
+            1287000,
+            1307000
+          ]
+        },
+        "paths-small/block8/1000": {
+          "native": [
+            1341000,
+            1352000,
+            1503000
+          ],
+          "baseline": [
+            1556000,
+            1339000,
+            1464000
+          ],
+          "candidate": [
+            1327000,
+            1396000,
+            1461000
+          ]
+        },
+        "paths-small/indexed_heap/1000": {
+          "native": [
+            1483000,
+            1305000,
+            1329000
+          ],
+          "baseline": [
+            1296000,
+            1244000,
+            1246000
+          ],
+          "candidate": [
+            1494000,
+            1370000,
+            1348000
+          ]
+        },
+        "paths-small/hop_count/1000": {
+          "native": [
+            1130000,
+            1330000,
+            1325000
+          ],
+          "baseline": [
+            1293000,
+            1259000,
+            1284000
+          ],
+          "candidate": [
+            1279000,
+            1300000,
+            1130000
+          ]
+        },
+        "paths-medium/radix/1000": {
+          "native": [
+            2353000,
+            2355000,
+            2279000
+          ],
+          "baseline": [
+            2230000,
+            2343000,
+            2252000
+          ],
+          "candidate": [
+            2239000,
+            2473000,
+            2396000
+          ]
+        },
+        "paths-medium/block8/1000": {
+          "native": [
+            4519000,
+            4218000,
+            4215000
+          ],
+          "baseline": [
+            4195000,
+            4284000,
+            4335000
+          ],
+          "candidate": [
+            4236000,
+            4352000,
+            4382000
+          ]
+        },
+        "paths-medium/indexed_heap/1000": {
+          "native": [
+            2566000,
+            2491000,
+            2529000
+          ],
+          "baseline": [
+            2632000,
+            2752000,
+            2602000
+          ],
+          "candidate": [
+            2564000,
+            2368000,
+            2610000
+          ]
+        },
+        "paths-medium/hop_count/1000": {
+          "native": [
+            2196000,
+            2171000,
+            2167000
+          ],
+          "baseline": [
+            2092000,
+            2183000,
+            2080000
+          ],
+          "candidate": [
+            2214000,
+            2031000,
+            2147000
+          ]
+        },
+        "paths-large/radix/1000": {
+          "native": [
+            7635000,
+            7510000,
+            7481000
+          ],
+          "baseline": [
+            7664000,
+            7193000,
+            7579000
+          ],
+          "candidate": [
+            7692000,
+            7658000,
+            7268000
+          ]
+        },
+        "paths-large/block8/1000": {
+          "native": [
+            54044000,
+            57380000,
+            53419000
+          ],
+          "baseline": [
+            54168000,
+            53066000,
+            53726000
+          ],
+          "candidate": [
+            53885000,
+            53039000,
+            53728000
+          ]
+        },
+        "paths-large/indexed_heap/1000": {
+          "native": [
+            8736000,
+            11948000,
+            9897000
+          ],
+          "baseline": [
+            9583000,
+            8679000,
+            9264000
+          ],
+          "candidate": [
+            8680000,
+            9327000,
+            10092000
+          ]
+        },
+        "paths-large/hop_count/1000": {
+          "native": [
+            6365000,
+            6276000,
+            6329000
+          ],
+          "baseline": [
+            6003000,
+            5982000,
+            6563000
+          ],
+          "candidate": [
+            6688000,
+            6930000,
+            5995000
+          ]
+        }
+      },
+      "retained_and_neighbor": {
+        "20011/radix/22": {
+          "direct/Accepted": 6
+        },
+        "26003/radix/116": {
+          "direct/Accepted": 6
+        },
+        "2879/block-myers/21": {
+          "direct/Accepted": 6
+        },
+        "2879/block-myers/33": {
+          "direct/Accepted": 6
+        },
+        "2879/block-myers/66": {
+          "direct/Accepted": 6
+        },
+        "2130071/residue/14": {
+          "direct/Accepted": 6
+        },
+        "3610093/residue/48": {
+          "direct/Accepted": 6
+        },
+        "linear/block_jumps/96": {
+          "direct/Accepted": 6
+        },
+        "permuted/block_jumps/96": {
+          "direct/Accepted": 6
+        },
+        "holdout/block_jumps/96": {
+          "direct/Accepted": 6
+        },
+        "dc-ordered/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "dc-shuffled/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "dc-braided/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "dc-tree/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "paths-large/block8/40": {
+          "native/Time Limit Exceeded": 9
+        },
+        "linear/pointer_off_by_one/96": {
+          "v2/Wrong Answer": 6
+        },
+        "dc-ordered/component_scan/64": {
+          "v1/Time Limit Exceeded": 6
+        },
+        "permuted/pointer_nonzero/96": {
+          "v3/Time Limit Exceeded": 6
+        },
+        "linear/block_jumps_nonzero/96": {
+          "direct/Runtime Error": 6
+        }
+      },
+      "routes": {
+        "direct": 111,
+        "native": 243,
+        "v1": 9,
+        "v2": 18,
+        "v3": 6
+      }
+    },
+    "repeat": {
+      "passes": true,
+      "failures": [],
+      "nominal": {
+        "paths-small/radix/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            511637,
+            511637,
+            511637
+          ]
+        },
+        "paths-small/block8/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            718437,
+            718437,
+            718427
+          ]
+        },
+        "paths-small/indexed_heap/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            571095,
+            571095,
+            571095
+          ]
+        },
+        "paths-small/hop_count/39": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            437409,
+            437418,
+            437418
+          ]
+        },
+        "paths-medium/radix/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            2896514,
+            2896514,
+            2896504
+          ]
+        },
+        "paths-medium/block8/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v2/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            11035853,
+            11035853,
+            11035853
+          ]
+        },
+        "paths-medium/indexed_heap/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            3473544,
+            3473534,
+            3473534
+          ]
+        },
+        "paths-medium/hop_count/39": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            2497115,
+            2497115,
+            2497115
+          ]
+        },
+        "paths-large/radix/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v2/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            13578131,
+            13578122,
+            13578122
+          ]
+        },
+        "paths-large/block8/39": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            39150770,
+            39702207,
+            39077974
+          ]
+        },
+        "paths-large/indexed_heap/39": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v2/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            16679490,
+            16679480,
+            16679480
+          ]
+        },
+        "paths-large/hop_count/39": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "v2/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            11109822,
+            11109822,
+            11109822
+          ]
+        }
+      },
+      "nominal_cost": {
+        "native": {
+          "caller_elapsed_ns": 4245970562,
+          "target_cpu_ns": 244478000,
+          "judgments": {
+            "native/Accepted": 24,
+            "native/Time Limit Exceeded": 3,
+            "native/Wrong Answer": 9
+          }
+        },
+        "baseline": {
+          "caller_elapsed_ns": 4228838028,
+          "target_cpu_ns": 243234000,
+          "judgments": {
+            "native/Accepted": 24,
+            "native/Time Limit Exceeded": 3,
+            "native/Wrong Answer": 9
+          }
+        },
+        "candidate": {
+          "caller_elapsed_ns": 7602110307,
+          "target_cpu_ns": 1823020000,
+          "judgments": {
+            "direct/Accepted": 15,
+            "direct/Wrong Answer": 6,
+            "v1/Time Limit Exceeded": 3,
+            "v2/Accepted": 9,
+            "v2/Wrong Answer": 3
+          }
+        }
+      },
+      "ample_native_cpu_ns": {
+        "paths-small/radix/1000": {
+          "native": [
+            1430000,
+            1474000,
+            1390000
+          ],
+          "baseline": [
+            1608000,
+            1459000,
+            1418000
+          ],
+          "candidate": [
+            1344000,
+            1578000,
+            1358000
+          ]
+        },
+        "paths-small/block8/1000": {
+          "native": [
+            1548000,
+            1531000,
+            1485000
+          ],
+          "baseline": [
+            1410000,
+            1513000,
+            1605000
+          ],
+          "candidate": [
+            1523000,
+            1473000,
+            1494000
+          ]
+        },
+        "paths-small/indexed_heap/1000": {
+          "native": [
+            1440000,
+            1471000,
+            1506000
+          ],
+          "baseline": [
+            1374000,
+            1501000,
+            1428000
+          ],
+          "candidate": [
+            1539000,
+            1420000,
+            1429000
+          ]
+        },
+        "paths-small/hop_count/1000": {
+          "native": [
+            1305000,
+            1523000,
+            1294000
+          ],
+          "baseline": [
+            1391000,
+            1390000,
+            1439000
+          ],
+          "candidate": [
+            1294000,
+            1356000,
+            1323000
+          ]
+        },
+        "paths-medium/radix/1000": {
+          "native": [
+            2352000,
+            2515000,
+            2385000
+          ],
+          "baseline": [
+            2665000,
+            2592000,
+            2561000
+          ],
+          "candidate": [
+            2393000,
+            2662000,
+            2485000
+          ]
+        },
+        "paths-medium/block8/1000": {
+          "native": [
+            4496000,
+            4564000,
+            4305000
+          ],
+          "baseline": [
+            4235000,
+            4577000,
+            4564000
+          ],
+          "candidate": [
+            4268000,
+            4354000,
+            4307000
+          ]
+        },
+        "paths-medium/indexed_heap/1000": {
+          "native": [
+            2887000,
+            2839000,
+            2759000
+          ],
+          "baseline": [
+            2527000,
+            2772000,
+            2504000
+          ],
+          "candidate": [
+            2723000,
+            2768000,
+            2665000
+          ]
+        },
+        "paths-medium/hop_count/1000": {
+          "native": [
+            2393000,
+            2365000,
+            2301000
+          ],
+          "baseline": [
+            2331000,
+            2062000,
+            2222000
+          ],
+          "candidate": [
+            2294000,
+            2359000,
+            2313000
+          ]
+        },
+        "paths-large/radix/1000": {
+          "native": [
+            7631000,
+            8772000,
+            7360000
+          ],
+          "baseline": [
+            7425000,
+            8915000,
+            8008000
+          ],
+          "candidate": [
+            8807000,
+            8706000,
+            8504000
+          ]
+        },
+        "paths-large/block8/1000": {
+          "native": [
+            55754000,
+            54866000,
+            55050000
+          ],
+          "baseline": [
+            55772000,
+            55568000,
+            57294000
+          ],
+          "candidate": [
+            55972000,
+            57421000,
+            57789000
+          ]
+        },
+        "paths-large/indexed_heap/1000": {
+          "native": [
+            9189000,
+            8722000,
+            10032000
+          ],
+          "baseline": [
+            9827000,
+            9937000,
+            10068000
+          ],
+          "candidate": [
+            9128000,
+            11185000,
+            9375000
+          ]
+        },
+        "paths-large/hop_count/1000": {
+          "native": [
+            6965000,
+            6979000,
+            7525000
+          ],
+          "baseline": [
+            6772000,
+            6345000,
+            7573000
+          ],
+          "candidate": [
+            7274000,
+            7321000,
+            7878000
+          ]
+        }
+      },
+      "retained_and_neighbor": {
+        "20011/radix/22": {
+          "direct/Accepted": 6
+        },
+        "26003/radix/116": {
+          "direct/Accepted": 6
+        },
+        "2879/block-myers/21": {
+          "direct/Accepted": 6
+        },
+        "2879/block-myers/33": {
+          "direct/Accepted": 6
+        },
+        "2879/block-myers/66": {
+          "direct/Accepted": 6
+        },
+        "2130071/residue/14": {
+          "direct/Accepted": 6
+        },
+        "3610093/residue/48": {
+          "direct/Accepted": 6
+        },
+        "linear/block_jumps/96": {
+          "direct/Accepted": 6
+        },
+        "permuted/block_jumps/96": {
+          "direct/Accepted": 6
+        },
+        "holdout/block_jumps/96": {
+          "direct/Accepted": 6
+        },
+        "dc-ordered/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "dc-shuffled/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "dc-braided/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "dc-tree/rollback/64": {
+          "direct/Accepted": 6
+        },
+        "paths-large/block8/40": {
+          "native/Time Limit Exceeded": 9
+        },
+        "linear/pointer_off_by_one/96": {
+          "v2/Wrong Answer": 6
+        },
+        "dc-ordered/component_scan/64": {
+          "v1/Time Limit Exceeded": 6
+        },
+        "permuted/pointer_nonzero/96": {
+          "v3/Time Limit Exceeded": 6
+        },
+        "linear/block_jumps_nonzero/96": {
+          "direct/Runtime Error": 6
+        }
+      },
+      "routes": {
+        "direct": 111,
+        "native": 243,
+        "v1": 9,
+        "v2": 18,
+        "v3": 6
+      }
+    }
+  }
+}
