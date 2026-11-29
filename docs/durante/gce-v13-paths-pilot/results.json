@@ -1,0 +1,273 @@
+{
+  "boots": {
+    "primary": {
+      "candidate_control_outcomes": {
+        "tight": {
+          "confirmed": {
+            "Time Limit Exceeded": 3
+          }
+        },
+        "unregistered": {
+          "native": {
+            "Accepted": 3
+          }
+        },
+        "wrong": {
+          "direct": {
+            "Wrong Answer": 6
+          }
+        }
+      },
+      "candidate_routes": {
+        "confirmed": 15,
+        "direct": 30,
+        "native": 3
+      },
+      "confirmed_first_meter_cpu_ns": 1451415000,
+      "confirmed_native_cpu_ns": 513752000,
+      "direct_meter_cpu_ns": 2248896000,
+      "native_control_cpu_ns": 1028699000,
+      "ordinary_native_cpu_ns": 18735000,
+      "public_requests": 96,
+      "target_executions": 111
+    },
+    "repeat": {
+      "candidate_control_outcomes": {
+        "tight": {
+          "confirmed": {
+            "Time Limit Exceeded": 3
+          }
+        },
+        "unregistered": {
+          "native": {
+            "Accepted": 3
+          }
+        },
+        "wrong": {
+          "direct": {
+            "Wrong Answer": 6
+          }
+        }
+      },
+      "candidate_routes": {
+        "confirmed": 15,
+        "direct": 30,
+        "native": 3
+      },
+      "confirmed_first_meter_cpu_ns": 1479851000,
+      "confirmed_native_cpu_ns": 523516000,
+      "direct_meter_cpu_ns": 2282919000,
+      "native_control_cpu_ns": 1058872000,
+      "ordinary_native_cpu_ns": 21320000,
+      "public_requests": 96,
+      "target_executions": 111
+    }
+  },
+  "global_failures": [],
+  "nominees": {
+    "20011": {
+      "failures": [],
+      "qualified": true,
+      "solvers": {
+        "block2048": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Time Limit Exceeded": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Time Limit Exceeded": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "block8": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Time Limit Exceeded": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Time Limit Exceeded": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "delta_stepping": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        },
+        "indexed_heap": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        },
+        "ordered_set": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        },
+        "radix": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        }
+      }
+    },
+    "26003": {
+      "failures": [],
+      "qualified": true,
+      "solvers": {
+        "block2048": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "block8": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "delta_stepping": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        },
+        "indexed_heap": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        },
+        "ordered_set": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        },
+        "radix": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        }
+      }
+    }
+  }
+}
