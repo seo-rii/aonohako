@@ -1,6 +1,5 @@
 """Build the registered public overlay using the unchanged #232 worker and controller."""
 import argparse
-import base64
 import json
 from pathlib import Path
 import sys
@@ -17,7 +16,9 @@ from replay_observe import registration as base_registration, require
 
 def plan():
     prior, registration = base_registration(None)
-    frozen = json.loads((HERE/"protocol.json").read_bytes())
+    protocol = (HERE/"protocol.json").read_bytes()
+    require(sha(protocol) == "8782997beb0a3d32a96c98c5bf4a6bd85f94afcdb640abb432073271af742908", "changed model registration")
+    frozen = json.loads(protocol)
     require(frozen["public_parent_archive_sha256"] == registration["archive_sha256"], "unknown public source")
     cases, sites, solvers = frozen["cases"], frozen["site_models"], prior["solvers"]
     require(set(sites) == set(solvers) and len(cases) == 6 and
@@ -50,7 +51,9 @@ def verify_sources(folder):
     registered = folder/"registration.json"
     results = folder/"results.json"
     require(sha(registered.read_bytes()) == frozen["durante_registration_sha256"] and
-            sha(results.read_bytes()) == frozen["durante_results_sha256"], "different standalone source")
+            sha(results.read_bytes()) == frozen["durante_results_sha256"] and
+            sha((folder/"evidence/primary/guest.tar.gz").read_bytes()) == frozen["standalone_primary_raw_sha256"],
+            "different standalone source")
     reg = json.loads(registered.read_bytes())
     primary = json.loads(results.read_bytes())["primary"]
     p, _ = plan()

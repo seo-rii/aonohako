@@ -168,10 +168,13 @@ def one(p, row, trace):
     return record
 
 
-def accuracy(cells):
+PUBLIC_MODELS = ("shared", "public_prices")
+
+
+def accuracy(cells, models=PUBLIC_MODELS):
     complete = [c for c in cells if c["complete"]]
     result = {}
-    for model in ("shared", "public_prices"):
+    for model in models:
         errors = [abs(row["signed_relative_error"][model]) for row in complete]
         result[model] = dict(cases=len(complete), within_20_percent=sum(e<=0.2 for e in errors),
                              median_abs_relative_error=median(errors) if errors else None,
@@ -179,10 +182,10 @@ def accuracy(cells):
     return result
 
 
-def summarize(p, paired):
+def summarize(p, paired, models=PUBLIC_MODELS):
     cells, elapsed, total = [], Counter(), Counter()
     for case,solver in p["protocol"]["cells"]:
-        arms = {arm: [paired[case,solver,rep,arm] for rep in range(3)] for arm in p["arms"]}
+        arms = {arm: [paired[case,solver,rep,arm] for rep in range(p["repetitions"])] for arm in p["arms"]}
         for arm, rows in arms.items():
             elapsed[arm] += sum(r["elapsed_ns"] for r in rows)
             total[arm] += len(rows)
@@ -194,29 +197,27 @@ def summarize(p, paired):
                  complete=not missing, unavailable_reasons=missing, observation_samples=obs,
                  independent_median_ns=median(controls), observation_primary_median_ns=median(inside))
         if not missing:
-            c["forecast_ns"] = {m:median(r["forecast_ns"][m] for r in obs) for m in ("shared","public_prices")}
+            c["forecast_ns"] = {m:median(r["forecast_ns"][m] for r in obs) for m in models}
             c["signed_relative_error"] = {m:ns/median(controls)-1 for m,ns in c["forecast_ns"].items()}
             c["relative_to_observation_primary"] = {m:ns/median(inside)-1 for m,ns in c["forecast_ns"].items()}
         cells.append(c)
     return dict(cells=cells, request_counts=dict(total), caller_elapsed_ns=dict(elapsed),
                 caller_ratio=elapsed["observe"]/elapsed["native"], complete_cells=sum(c["complete"] for c in cells),
                 observation_samples=sum("forecast_ns" in r for c in cells for r in c["observation_samples"]),
-                overall=accuracy(cells), by_solver={s:accuracy([c for c in cells if c["solver"]==s]) for s in p["solvers"]})
+                overall=accuracy(cells, models), by_solver={s:accuracy([c for c in cells if c["solver"]==s], models) for s in p["solvers"]})
 
 
-def replay(payload=None):
-    p, reg = registration(payload)
-    hosts = read("evidence/infrastructure.json")
+def registered_boots(p, reg, evidence, freeze):
+    hosts = json.loads((evidence/"infrastructure.json").read_bytes())
     seen = {key: set() for key in ("instance_id","boot_disk_id","boot_sha256")}
-    result = {}
     for phase in ("primary","repeat"):
         host = hosts[phase]
-        archive = HERE/"evidence"/(phase+".tar.gz")
+        archive = evidence/(phase+".tar.gz")
         platform, cleanup = host["platform"],host["cleanup"]
         for key, records in seen.items():
             require(host[key] and host[key] not in records, "same cloud resource or boot")
             records.add(host[key])
-        require(host["exit"] == 0 and host["registration_commit"] == FREEZE and host["archive_sha256"] == reg["archive_sha256"]
+        require(host["exit"] == 0 and host["registration_commit"] == freeze and host["archive_sha256"] == reg["archive_sha256"]
                 and host["base_archive_sha256"] == reg["base_archive_sha256"] and sha(archive.read_bytes()) == host["raw_sha256"]
                 and platform["threads_per_core"] == 1 and platform["cpu_platform"] == "AMD Milan" and not platform["external_ip"]
                 and not platform["service_account"] and platform["disk_auto_delete"] and platform["machine_type"] == "n2d-standard-4"
@@ -229,7 +230,8 @@ def replay(payload=None):
                 and guest["affinity"]==[1] and guest["files"]==p["runtime"]["files"] and
                 guest["controller_sha256"]==p["controller_sha256"] and guest["plan_sha256"]==reg["payload"]["plan.json"],
                 "loaded runtime or CPU placement")
-        require(len(rows) == reg["expected_rows"]["."] == 72, "public request count")
+        require(len(rows) == reg["expected_rows"]["."] == len(p["protocol"]["cells"])*len(p["arms"])*p["repetitions"],
+                "public request count")
         paired={}
         for i, (row,(idx,events),(rep,cell,arm)) in enumerate(zip(rows,traces,schedule(p,phase),strict=True)):
             require(i==idx==row["index"] and row["arm"]==arm and row["rep"]==rep and row["cell"]==cell and
@@ -237,7 +239,12 @@ def replay(payload=None):
             key=(*cell,rep,arm)
             require(key not in paired, "repeated request tuple")
             paired[key]=one(p,row,events)
-        result[phase]=summarize(p,paired)
+        yield phase, paired, rows
+
+
+def replay(payload=None):
+    p, reg = registration(payload)
+    result = {phase: summarize(p, paired) for phase, paired, _ in registered_boots(p, reg, HERE/"evidence", FREEZE)}
     return dict(boots=result,requests=144,all_cells_complete=all(b["complete_cells"]==12 for b in result.values()))
 
 
