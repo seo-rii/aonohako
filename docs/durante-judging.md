@@ -197,6 +197,8 @@ matching exporter below. Its two additional CPU-pinned guests used the same
 sealed v13 worker. Both controller builds passed the ten-case gates.
 [Integrated controller build and matching settings](durante/gce-v13-integrated-successor/README.md)
 
+A proposed dynamic-connectivity extension agreed with all 180 native controls, but all 90 requests at 32 ms required native confirmation. The joint 32/64 ms release gate withheld the sixteen-entry configuration. [Dynamic-connectivity and genuine wrong-submission trials](durante/gce-v13-dynamic-connectivity/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
