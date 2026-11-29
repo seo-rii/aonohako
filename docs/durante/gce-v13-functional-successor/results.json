@@ -1,0 +1,1505 @@
+{
+  "passes": false,
+  "families": {
+    "edit-distance-shared-pilot": {
+      "primary": {
+        "trials": 0,
+        "routes": {},
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {},
+        "agreements": 0,
+        "first_cpu_ns": 0,
+        "candidate_final_cpu_ns": 0,
+        "native_cpu_ns": 0,
+        "candidate_elapsed_ns": 0,
+        "native_elapsed_ns": 0
+      },
+      "repeat": {
+        "trials": 0,
+        "routes": {},
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {},
+        "agreements": 0,
+        "first_cpu_ns": 0,
+        "candidate_final_cpu_ns": 0,
+        "native_cpu_ns": 0,
+        "candidate_elapsed_ns": 0,
+        "native_elapsed_ns": 0
+      }
+    },
+    "functional-successor-pilot": {
+      "primary": {
+        "trials": 90,
+        "routes": {
+          "confirmed": 36,
+          "direct": 54
+        },
+        "direct_ac": 42,
+        "direct_wa": 12,
+        "confirmed_outcomes": {
+          "Accepted": 20,
+          "Time Limit Exceeded": 10,
+          "Wrong Answer": 6
+        },
+        "agreements": 86,
+        "first_cpu_ns": 2674269000,
+        "candidate_final_cpu_ns": 6191670000,
+        "native_cpu_ns": 1786088000,
+        "candidate_elapsed_ns": 26335883240,
+        "native_elapsed_ns": 13852903561
+      },
+      "repeat": {
+        "trials": 90,
+        "routes": {
+          "direct": 54,
+          "confirmed": 36
+        },
+        "direct_ac": 42,
+        "direct_wa": 12,
+        "confirmed_outcomes": {
+          "Time Limit Exceeded": 9,
+          "Wrong Answer": 6,
+          "Accepted": 21
+        },
+        "agreements": 87,
+        "first_cpu_ns": 2674126000,
+        "candidate_final_cpu_ns": 6057646000,
+        "native_cpu_ns": 1771499000,
+        "candidate_elapsed_ns": 26026994254,
+        "native_elapsed_ns": 13638351901
+      }
+    },
+    "minimum-coins-pilot": {
+      "primary": {
+        "trials": 0,
+        "routes": {},
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {},
+        "agreements": 0,
+        "first_cpu_ns": 0,
+        "candidate_final_cpu_ns": 0,
+        "native_cpu_ns": 0,
+        "candidate_elapsed_ns": 0,
+        "native_elapsed_ns": 0
+      },
+      "repeat": {
+        "trials": 0,
+        "routes": {},
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {},
+        "agreements": 0,
+        "first_cpu_ns": 0,
+        "candidate_final_cpu_ns": 0,
+        "native_cpu_ns": 0,
+        "candidate_elapsed_ns": 0,
+        "native_elapsed_ns": 0
+      }
+    },
+    "shortest-paths-pilot": {
+      "primary": {
+        "trials": 0,
+        "routes": {},
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {},
+        "agreements": 0,
+        "first_cpu_ns": 0,
+        "candidate_final_cpu_ns": 0,
+        "native_cpu_ns": 0,
+        "candidate_elapsed_ns": 0,
+        "native_elapsed_ns": 0
+      },
+      "repeat": {
+        "trials": 0,
+        "routes": {},
+        "direct_ac": 0,
+        "direct_wa": 0,
+        "confirmed_outcomes": {},
+        "agreements": 0,
+        "first_cpu_ns": 0,
+        "candidate_final_cpu_ns": 0,
+        "native_cpu_ns": 0,
+        "candidate_elapsed_ns": 0,
+        "native_elapsed_ns": 0
+      }
+    }
+  },
+  "boots": {
+    "primary": {
+      "trials": 90,
+      "routes": {
+        "confirmed": 36,
+        "direct": 54
+      },
+      "direct_ac": 42,
+      "direct_wa": 12,
+      "confirmed_outcomes": {
+        "Accepted": 20,
+        "Time Limit Exceeded": 10,
+        "Wrong Answer": 6
+      },
+      "agreements": 86,
+      "first_cpu_ns": 2674269000,
+      "candidate_final_cpu_ns": 6191670000,
+      "native_cpu_ns": 1786088000,
+      "candidate_elapsed_ns": 26335883240,
+      "native_elapsed_ns": 13852903561
+    },
+    "repeat": {
+      "trials": 90,
+      "routes": {
+        "direct": 54,
+        "confirmed": 36
+      },
+      "direct_ac": 42,
+      "direct_wa": 12,
+      "confirmed_outcomes": {
+        "Time Limit Exceeded": 9,
+        "Wrong Answer": 6,
+        "Accepted": 21
+      },
+      "agreements": 87,
+      "first_cpu_ns": 2674126000,
+      "candidate_final_cpu_ns": 6057646000,
+      "native_cpu_ns": 1771499000,
+      "candidate_elapsed_ns": 26026994254,
+      "native_elapsed_ns": 13638351901
+    }
+  },
+  "cases": [
+    {
+      "problem_id": "functional-successor-pilot",
+      "input": "linear",
+      "limit_ms": 24,
+      "failures": [
+        "primary: missing required direct correct or wrong answer",
+        "repeat: missing required direct correct or wrong answer"
+      ],
+      "mixed_native": [],
+      "disagreements": [],
+      "solvers": {
+        "binary_lifting": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "cycles": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "block_jumps": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "pointer": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Time Limit Exceeded",
+              "trials": 6
+            }
+          ]
+        }
+      },
+      "boots": {
+        "primary": {
+          "trials": 15,
+          "routes": {
+            "confirmed": 15
+          },
+          "direct_ac": 0,
+          "direct_wa": 0,
+          "confirmed_outcomes": {
+            "Accepted": 9,
+            "Time Limit Exceeded": 3,
+            "Wrong Answer": 3
+          },
+          "agreements": 15,
+          "first_cpu_ns": 940206000,
+          "candidate_final_cpu_ns": 232671000,
+          "native_cpu_ns": 223268000,
+          "candidate_elapsed_ns": 4778330090,
+          "native_elapsed_ns": 2207001644
+        },
+        "repeat": {
+          "trials": 15,
+          "routes": {
+            "confirmed": 15
+          },
+          "direct_ac": 0,
+          "direct_wa": 0,
+          "confirmed_outcomes": {
+            "Wrong Answer": 3,
+            "Time Limit Exceeded": 3,
+            "Accepted": 9
+          },
+          "agreements": 15,
+          "first_cpu_ns": 939994000,
+          "candidate_final_cpu_ns": 219493000,
+          "native_cpu_ns": 220805000,
+          "candidate_elapsed_ns": 4691991367,
+          "native_elapsed_ns": 2159055565
+        }
+      },
+      "passes": false
+    },
+    {
+      "problem_id": "functional-successor-pilot",
+      "input": "linear",
+      "limit_ms": 48,
+      "failures": [],
+      "mixed_native": [],
+      "disagreements": [],
+      "solvers": {
+        "binary_lifting": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "cycles": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "block_jumps": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "pointer": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        }
+      },
+      "boots": {
+        "primary": {
+          "trials": 15,
+          "routes": {
+            "direct": 12,
+            "confirmed": 3
+          },
+          "direct_ac": 9,
+          "direct_wa": 3,
+          "confirmed_outcomes": {
+            "Accepted": 3
+          },
+          "agreements": 15,
+          "first_cpu_ns": 307736000,
+          "candidate_final_cpu_ns": 1199239000,
+          "native_cpu_ns": 246081000,
+          "candidate_elapsed_ns": 4214689157,
+          "native_elapsed_ns": 2255010591
+        },
+        "repeat": {
+          "trials": 15,
+          "routes": {
+            "direct": 12,
+            "confirmed": 3
+          },
+          "direct_ac": 9,
+          "direct_wa": 3,
+          "confirmed_outcomes": {
+            "Accepted": 3
+          },
+          "agreements": 15,
+          "first_cpu_ns": 306469000,
+          "candidate_final_cpu_ns": 1193975000,
+          "native_cpu_ns": 242256000,
+          "candidate_elapsed_ns": 4154557019,
+          "native_elapsed_ns": 2239832602
+        }
+      },
+      "passes": true
+    },
+    {
+      "problem_id": "functional-successor-pilot",
+      "input": "linear",
+      "limit_ms": 96,
+      "failures": [],
+      "mixed_native": [],
+      "disagreements": [],
+      "solvers": {
+        "binary_lifting": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "cycles": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "block_jumps": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "pointer": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        }
+      },
+      "boots": {
+        "primary": {
+          "trials": 15,
+          "routes": {
+            "direct": 15
+          },
+          "direct_ac": 12,
+          "direct_wa": 3,
+          "confirmed_outcomes": {},
+          "agreements": 15,
+          "first_cpu_ns": 0,
+          "candidate_final_cpu_ns": 1421670000,
+          "native_cpu_ns": 241263000,
+          "candidate_elapsed_ns": 3826318105,
+          "native_elapsed_ns": 2246294279
+        },
+        "repeat": {
+          "trials": 15,
+          "routes": {
+            "direct": 15
+          },
+          "direct_ac": 12,
+          "direct_wa": 3,
+          "confirmed_outcomes": {},
+          "agreements": 15,
+          "first_cpu_ns": 0,
+          "candidate_final_cpu_ns": 1423569000,
+          "native_cpu_ns": 239401000,
+          "candidate_elapsed_ns": 3818481748,
+          "native_elapsed_ns": 2220187046
+        }
+      },
+      "passes": true
+    },
+    {
+      "problem_id": "functional-successor-pilot",
+      "input": "permuted",
+      "limit_ms": 24,
+      "failures": [
+        "cycles/correct: disagrees with unanimous native controls",
+        "primary: missing required direct correct or wrong answer",
+        "repeat: missing required direct correct or wrong answer"
+      ],
+      "mixed_native": [],
+      "disagreements": [
+        {
+          "solver": "cycles",
+          "mode": "correct",
+          "phase": "primary",
+          "repetition": 2,
+          "native": "Accepted",
+          "candidate": "Time Limit Exceeded",
+          "route": "confirmed"
+        }
+      ],
+      "solvers": {
+        "binary_lifting": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "cycles": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Accepted",
+              "trials": 5
+            },
+            {
+              "route": "confirmed",
+              "verdict": "Time Limit Exceeded",
+              "trials": 1
+            }
+          ]
+        },
+        "block_jumps": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "pointer": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Time Limit Exceeded",
+              "trials": 6
+            }
+          ]
+        }
+      },
+      "boots": {
+        "primary": {
+          "trials": 15,
+          "routes": {
+            "confirmed": 15
+          },
+          "direct_ac": 0,
+          "direct_wa": 0,
+          "confirmed_outcomes": {
+            "Accepted": 8,
+            "Time Limit Exceeded": 4,
+            "Wrong Answer": 3
+          },
+          "agreements": 14,
+          "first_cpu_ns": 943045000,
+          "candidate_final_cpu_ns": 263406000,
+          "native_cpu_ns": 262556000,
+          "candidate_elapsed_ns": 4843900416,
+          "native_elapsed_ns": 2254437295
+        },
+        "repeat": {
+          "trials": 15,
+          "routes": {
+            "confirmed": 15
+          },
+          "direct_ac": 0,
+          "direct_wa": 0,
+          "confirmed_outcomes": {
+            "Wrong Answer": 3,
+            "Time Limit Exceeded": 3,
+            "Accepted": 9
+          },
+          "agreements": 15,
+          "first_cpu_ns": 943018000,
+          "candidate_final_cpu_ns": 261164000,
+          "native_cpu_ns": 262262000,
+          "candidate_elapsed_ns": 4816165964,
+          "native_elapsed_ns": 2210005069
+        }
+      },
+      "passes": false
+    },
+    {
+      "problem_id": "functional-successor-pilot",
+      "input": "permuted",
+      "limit_ms": 48,
+      "failures": [],
+      "mixed_native": [],
+      "disagreements": [],
+      "solvers": {
+        "binary_lifting": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "cycles": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "block_jumps": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "pointer": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": [
+            {
+              "route": "confirmed",
+              "verdict": "Time Limit Exceeded",
+              "trials": 6
+            }
+          ]
+        }
+      },
+      "boots": {
+        "primary": {
+          "trials": 15,
+          "routes": {
+            "direct": 12,
+            "confirmed": 3
+          },
+          "direct_ac": 9,
+          "direct_wa": 3,
+          "confirmed_outcomes": {
+            "Time Limit Exceeded": 3
+          },
+          "agreements": 15,
+          "first_cpu_ns": 483282000,
+          "candidate_final_cpu_ns": 1293055000,
+          "native_cpu_ns": 331686000,
+          "candidate_elapsed_ns": 4495416532,
+          "native_elapsed_ns": 2361129590
+        },
+        "repeat": {
+          "trials": 15,
+          "routes": {
+            "direct": 12,
+            "confirmed": 3
+          },
+          "direct_ac": 9,
+          "direct_wa": 3,
+          "confirmed_outcomes": {
+            "Time Limit Exceeded": 3
+          },
+          "agreements": 15,
+          "first_cpu_ns": 484645000,
+          "candidate_final_cpu_ns": 1274771000,
+          "native_cpu_ns": 334176000,
+          "candidate_elapsed_ns": 4435528756,
+          "native_elapsed_ns": 2349255418
+        }
+      },
+      "passes": true
+    },
+    {
+      "problem_id": "functional-successor-pilot",
+      "input": "permuted",
+      "limit_ms": 96,
+      "failures": [
+        "pointer/correct: direct decision on a mixed or mismatched native control",
+        "pointer/correct: disagrees with unanimous native controls"
+      ],
+      "mixed_native": [],
+      "disagreements": [
+        {
+          "solver": "pointer",
+          "mode": "correct",
+          "phase": "primary",
+          "repetition": 0,
+          "native": "Time Limit Exceeded",
+          "candidate": "Accepted",
+          "route": "direct"
+        },
+        {
+          "solver": "pointer",
+          "mode": "correct",
+          "phase": "primary",
+          "repetition": 1,
+          "native": "Time Limit Exceeded",
+          "candidate": "Accepted",
+          "route": "direct"
+        },
+        {
+          "solver": "pointer",
+          "mode": "correct",
+          "phase": "primary",
+          "repetition": 2,
+          "native": "Time Limit Exceeded",
+          "candidate": "Accepted",
+          "route": "direct"
+        },
+        {
+          "solver": "pointer",
+          "mode": "correct",
+          "phase": "repeat",
+          "repetition": 0,
+          "native": "Time Limit Exceeded",
+          "candidate": "Accepted",
+          "route": "direct"
+        },
+        {
+          "solver": "pointer",
+          "mode": "correct",
+          "phase": "repeat",
+          "repetition": 1,
+          "native": "Time Limit Exceeded",
+          "candidate": "Accepted",
+          "route": "direct"
+        },
+        {
+          "solver": "pointer",
+          "mode": "correct",
+          "phase": "repeat",
+          "repetition": 2,
+          "native": "Time Limit Exceeded",
+          "candidate": "Accepted",
+          "route": "direct"
+        }
+      ],
+      "solvers": {
+        "binary_lifting": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "cycles": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "block_jumps": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        },
+        "pointer": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": [
+            {
+              "route": "direct",
+              "verdict": "Accepted",
+              "trials": 6
+            }
+          ]
+        }
+      },
+      "boots": {
+        "primary": {
+          "trials": 15,
+          "routes": {
+            "direct": 15
+          },
+          "direct_ac": 12,
+          "direct_wa": 3,
+          "confirmed_outcomes": {},
+          "agreements": 12,
+          "first_cpu_ns": 0,
+          "candidate_final_cpu_ns": 1781629000,
+          "native_cpu_ns": 481234000,
+          "candidate_elapsed_ns": 4177228940,
+          "native_elapsed_ns": 2529030162
+        },
+        "repeat": {
+          "trials": 15,
+          "routes": {
+            "direct": 15
+          },
+          "direct_ac": 12,
+          "direct_wa": 3,
+          "confirmed_outcomes": {},
+          "agreements": 12,
+          "first_cpu_ns": 0,
+          "candidate_final_cpu_ns": 1684674000,
+          "native_cpu_ns": 472599000,
+          "candidate_elapsed_ns": 4110269400,
+          "native_elapsed_ns": 2460016201
+        }
+      },
+      "passes": false
+    }
+  ],
+  "controls": {
+    "pairs_per_boot": 78,
+    "failures": []
+  },
+  "all_boots": {
+    "primary": {
+      "trials": 168,
+      "routes": {
+        "confirmed": 57,
+        "direct": 96,
+        "native": 15
+      },
+      "direct_ac": 63,
+      "direct_wa": 33,
+      "confirmed_outcomes": {
+        "Accepted": 29,
+        "Time Limit Exceeded": 22,
+        "Wrong Answer": 6
+      },
+      "agreements": 164,
+      "first_cpu_ns": 4212682000,
+      "candidate_final_cpu_ns": 8805762000,
+      "native_cpu_ns": 2813660000,
+      "candidate_elapsed_ns": 42270820113,
+      "native_elapsed_ns": 23804342349
+    },
+    "repeat": {
+      "trials": 168,
+      "routes": {
+        "native": 15,
+        "confirmed": 57,
+        "direct": 96
+      },
+      "direct_ac": 63,
+      "direct_wa": 33,
+      "confirmed_outcomes": {
+        "Time Limit Exceeded": 21,
+        "Accepted": 30,
+        "Wrong Answer": 6
+      },
+      "agreements": 165,
+      "first_cpu_ns": 4194812000,
+      "candidate_final_cpu_ns": 8627687000,
+      "native_cpu_ns": 2786867000,
+      "candidate_elapsed_ns": 41612066007,
+      "native_elapsed_ns": 23320508067
+    }
+  },
+  "counter_observations": [
+    {
+      "input": "linear",
+      "solver": "binary_lifting",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 55002768.0,
+      "ranges": {
+        "instructions": [
+          54348512,
+          55329730
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "binary_lifting",
+      "limit_ms": 48,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 88763733.0,
+      "ranges": {
+        "instructions": [
+          88761749,
+          88761749
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "binary_lifting",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 88763733.0,
+      "ranges": {
+        "instructions": [
+          88761749,
+          88761771
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "block_jumps",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 55046770.0,
+      "ranges": {
+        "instructions": [
+          54680021,
+          55321536
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "block_jumps",
+      "limit_ms": 48,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 85098824.0,
+      "ranges": {
+        "instructions": [
+          85096840,
+          85096862
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "block_jumps",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 85098824.0,
+      "ranges": {
+        "instructions": [
+          85096840,
+          85096840
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "cycles",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 54932014.0,
+      "ranges": {
+        "instructions": [
+          54471491,
+          55559279
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "cycles",
+      "limit_ms": 48,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 96405510.0,
+      "ranges": {
+        "instructions": [
+          96403502,
+          96403502
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          2008,
+          2008
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "cycles",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 96405510.0,
+      "ranges": {
+        "instructions": [
+          96403502,
+          96403502
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          2008,
+          2008
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "pointer",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 54702498.0,
+      "ranges": {
+        "instructions": [
+          54418189,
+          55374826
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "pointer",
+      "limit_ms": 48,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 109365447.0,
+      "ranges": {
+        "instructions": [
+          109187267,
+          109478207
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "linear",
+      "solver": "pointer",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 116096354.0,
+      "ranges": {
+        "instructions": [
+          116094370,
+          116094370
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "binary_lifting",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 54398169.5,
+      "ranges": {
+        "instructions": [
+          54129700,
+          55622066
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "binary_lifting",
+      "limit_ms": 48,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 88762716.0,
+      "ranges": {
+        "instructions": [
+          88760732,
+          88760754
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "binary_lifting",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 88762716.0,
+      "ranges": {
+        "instructions": [
+          88760732,
+          88760758
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "block_jumps",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 55398730.0,
+      "ranges": {
+        "instructions": [
+          54342873,
+          55634358
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "block_jumps",
+      "limit_ms": 48,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 85097807.0,
+      "ranges": {
+        "instructions": [
+          85095823,
+          85095845
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "block_jumps",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 85097807.0,
+      "ranges": {
+        "instructions": [
+          85095823,
+          85095845
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "cycles",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 54549873.0,
+      "ranges": {
+        "instructions": [
+          54195274,
+          55431576
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "cycles",
+      "limit_ms": 48,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 96404504.0,
+      "ranges": {
+        "instructions": [
+          96402485,
+          96402511
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          2008,
+          2008
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "cycles",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 96404493.0,
+      "ranges": {
+        "instructions": [
+          96402485,
+          96402507
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          2008,
+          2008
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "pointer",
+      "limit_ms": 24,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 54710866.0,
+      "ranges": {
+        "instructions": [
+          54420776,
+          55361886
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "pointer",
+      "limit_ms": 48,
+      "observation": "crossing_prefix",
+      "trials": 6,
+      "median_instruction_plus_rep": 108169285.0,
+      "ranges": {
+        "instructions": [
+          108132457,
+          108443906
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    },
+    {
+      "input": "permuted",
+      "solver": "pointer",
+      "limit_ms": 96,
+      "observation": "complete",
+      "trials": 6,
+      "median_instruction_plus_rep": 116095337.0,
+      "ranges": {
+        "instructions": [
+          116093353,
+          116093375
+        ],
+        "movs_bytes": [
+          0,
+          0
+        ],
+        "stos_bytes": [
+          1984,
+          1984
+        ]
+      }
+    }
+  ],
+  "layout_comparison_96ms": {
+    "binary_lifting": {
+      "linear": {
+        "native_outcomes": {
+          "Accepted": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": 12736500.0,
+        "completed_work_median": 88763733.0
+      },
+      "permuted": {
+        "native_outcomes": {
+          "Accepted": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": 13745500.0,
+        "completed_work_median": 88762716.0
+      },
+      "permuted_over_linear_native_cpu": 1.0792211361048953,
+      "permuted_over_linear_work": 0.9999885426179631
+    },
+    "cycles": {
+      "linear": {
+        "native_outcomes": {
+          "Accepted": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": 14020500.0,
+        "completed_work_median": 96405510.0
+      },
+      "permuted": {
+        "native_outcomes": {
+          "Accepted": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": 20395500.0,
+        "completed_work_median": 96404493.0
+      },
+      "permuted_over_linear_native_cpu": 1.4546913448165186,
+      "permuted_over_linear_work": 0.999989450810436
+    },
+    "block_jumps": {
+      "linear": {
+        "native_outcomes": {
+          "Accepted": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": 9183000.0,
+        "completed_work_median": 85098824.0
+      },
+      "permuted": {
+        "native_outcomes": {
+          "Accepted": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": 13763500.0,
+        "completed_work_median": 85097807.0
+      },
+      "permuted_over_linear_native_cpu": 1.4988021343787434,
+      "permuted_over_linear_work": 0.9999880491885528
+    },
+    "pointer": {
+      "linear": {
+        "native_outcomes": {
+          "Accepted": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": 31499000.0,
+        "completed_work_median": 116096354.0
+      },
+      "permuted": {
+        "native_outcomes": {
+          "Time Limit Exceeded": 6
+        },
+        "candidate_routes": {
+          "direct": 6
+        },
+        "completed_native_median_ns": null,
+        "completed_work_median": 116095337.0
+      },
+      "permuted_over_linear_native_cpu": null,
+      "permuted_over_linear_work": 0.9999912400349799
+    }
+  }
+}

@@ -1,6 +1,7 @@
 """Summarize complete work and in-flight prefixes independently for the new problem."""
 from collections import defaultdict
 import json
+from statistics import median
 import tarfile
 
 from prepare_successor import HERE, load
@@ -26,6 +27,8 @@ def counters():
                     value = result["work_measurement_confirmation"]["clock"]["progress"]
                 groups[key, solver, ms, kind].append(value)
     return [dict(input=key, solver=solver, limit_ms=ms, observation=kind, trials=len(values),
+                 median_instruction_plus_rep=median(sum(v[k] for k in ("instructions", "movs_bytes", "stos_bytes"))
+                                                   for v in values),
                  ranges={k: [min(x[k] for x in values), max(x[k] for x in values)]
                          for k in ("instructions", "movs_bytes", "stos_bytes")})
             for (key, solver, ms, kind), values in sorted(groups.items())]

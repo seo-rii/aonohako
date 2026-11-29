@@ -1,8 +1,9 @@
 """Apply the registered successor accuracy gates and replay positive and negative controls."""
 from collections import Counter
+from statistics import median
 
 from prepare_successor import HERE, load
-from replay_shared import AC, PHASES, TLE, WA, evaluate, require, resource_cost
+from replay_shared import AC, PHASES, WA, evaluate, require, resource_cost
 
 
 def score(plan, pairs):
@@ -42,4 +43,29 @@ def score(plan, pairs):
     result["controls"] = dict(pairs_per_boot=len(controls) * 3, failures=failures)
     result["passes"] = result["passes"] and not failures
     result["all_boots"] = {phase: resource_cost([p for k, p in pairs.items() if k[0] == phase]) for phase in PHASES}
+    return result
+
+
+def layout_comparison(solvers, pairs, counters):
+    """Compare uncensored CPU and completed work at the common 96 ms deadline."""
+    result = {}
+    for solver in solvers:
+        layouts = {}
+        for key in ("linear", "permuted"):
+            samples = [p for (_, _, study_key, name, ms, mode), p in pairs.items()
+                       if (study_key, name, ms, mode) == (key, solver, 96, "correct")]
+            require(len(samples) == 6, "incomplete 96 ms solver comparison")
+            completed = [p["native"]["final_cpu_ns"] for p in samples if p["native"]["verdict"] == AC]
+            direct = [row for row in counters if row["input"] == key and row["solver"] == solver and
+                      row["limit_ms"] == 96 and row["observation"] == "complete"]
+            layouts[key] = dict(native_outcomes=dict(Counter(p["native"]["verdict"] for p in samples)),
+                                candidate_routes=dict(Counter(p["candidate"]["route"] for p in samples)),
+                                completed_native_median_ns=median(completed) if len(completed) == 6 else None,
+                                completed_work_median=direct[0]["median_instruction_plus_rep"]
+                                if len(direct) == 1 and direct[0]["trials"] == 6 else None)
+        for field, label in (("completed_native_median_ns", "permuted_over_linear_native_cpu"),
+                             ("completed_work_median", "permuted_over_linear_work")):
+            a, b = layouts["linear"][field], layouts["permuted"][field]
+            layouts[label] = b / a if a and b else None
+        result[solver] = layouts
     return result
