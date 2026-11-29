@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import io
+from math import ceil
 import json
 from collections import Counter
 from fractions import Fraction
@@ -62,7 +63,7 @@ def plan():
     for n, m, seed_a, seed_b, alphabet in proto["inputs"]:
         a = tools["text"](n, seed_a, alphabet)
         b = tools["text"](m, seed_b, alphabet)
-        limits = [-(int((-n*m*ns*Fraction(f)) // 1_000_000)) for f in proto["factors"]]
+        limits = [ceil(n * m * ns * Fraction(f) / 1_000_000) for f in proto["factors"]]
         result["inputs"][str(n)] = dict(stdin=f"{a}\n{b}\n", expected_stdout=f"{tools['bit_distance'](a,b)}\n", limits_ms=limits)
     binaries = old["binaries"] | read(WRONG / "plan.json")["binaries"]
     result["binaries"] = {k:binaries[k] for k in proto["solvers"]}

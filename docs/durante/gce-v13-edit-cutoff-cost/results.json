@@ -1,0 +1,200 @@
+{
+  "primary": {
+    "trials": 168,
+    "requests": 636,
+    "native_cpu_ns": 3508172000,
+    "adaptive_over_baseline_cpu": "6050309/6914008",
+    "direct_retained": "33/35",
+    "qualifies": true,
+    "baseline": {
+      "direct": {
+        "timed_out": 36,
+        "accepted": 39,
+        "wrong_answer": 30
+      },
+      "fallbacks": 63,
+      "total_cpu_ns": 13828016000,
+      "over_native": "3457004/877043",
+      "in_flight_tle": 36,
+      "terminations": {
+        "durante_work_clock": 36,
+        "stdout": 132
+      },
+      "wrong_direct": 0,
+      "mixed_native_with_direct": 0,
+      "by_factor": {
+        "3/4": {
+          "direct": 39,
+          "in_flight_tle": 30,
+          "cpu_ns": 2673718000,
+          "native_cpu_ns": 554707000,
+          "fallbacks": 3
+        },
+        "5/4": {
+          "fallbacks": 24,
+          "cpu_ns": 3611949000,
+          "native_cpu_ns": 801476000,
+          "direct": 18,
+          "in_flight_tle": 6
+        },
+        "2": {
+          "fallbacks": 30,
+          "cpu_ns": 4092889000,
+          "native_cpu_ns": 979223000,
+          "direct": 12
+        },
+        "4": {
+          "direct": 36,
+          "cpu_ns": 3449460000,
+          "native_cpu_ns": 1172766000,
+          "fallbacks": 6
+        }
+      },
+      "disagreements": []
+    },
+    "adaptive": {
+      "direct": {
+        "timed_out": 30,
+        "accepted": 39,
+        "wrong_answer": 30
+      },
+      "fallbacks": 69,
+      "total_cpu_ns": 12100618000,
+      "over_native": "6050309/1754086",
+      "in_flight_tle": 30,
+      "terminations": {
+        "durante_work_clock": 90,
+        "stdout": 78
+      },
+      "wrong_direct": 0,
+      "mixed_native_with_direct": 0,
+      "by_factor": {
+        "3/4": {
+          "direct": 39,
+          "in_flight_tle": 30,
+          "cpu_ns": 2682032000,
+          "native_cpu_ns": 554707000,
+          "fallbacks": 3
+        },
+        "5/4": {
+          "fallbacks": 30,
+          "cpu_ns": 2746049000,
+          "native_cpu_ns": 801476000,
+          "direct": 12
+        },
+        "2": {
+          "fallbacks": 30,
+          "cpu_ns": 3226659000,
+          "native_cpu_ns": 979223000,
+          "direct": 12
+        },
+        "4": {
+          "direct": 36,
+          "cpu_ns": 3445878000,
+          "native_cpu_ns": 1172766000,
+          "fallbacks": 6
+        }
+      },
+      "disagreements": []
+    }
+  },
+  "repeat": {
+    "trials": 168,
+    "requests": 636,
+    "native_cpu_ns": 3521061000,
+    "adaptive_over_baseline_cpu": "12109187/13844765",
+    "direct_retained": "33/35",
+    "qualifies": true,
+    "baseline": {
+      "direct": {
+        "timed_out": 36,
+        "wrong_answer": 30,
+        "accepted": 39
+      },
+      "fallbacks": 63,
+      "total_cpu_ns": 13844765000,
+      "over_native": "13844765/3521061",
+      "in_flight_tle": 36,
+      "terminations": {
+        "stdout": 132,
+        "durante_work_clock": 36
+      },
+      "wrong_direct": 0,
+      "mixed_native_with_direct": 0,
+      "by_factor": {
+        "4": {
+          "fallbacks": 6,
+          "cpu_ns": 3457559000,
+          "native_cpu_ns": 1181750000,
+          "direct": 36
+        },
+        "2": {
+          "fallbacks": 30,
+          "cpu_ns": 4094485000,
+          "native_cpu_ns": 986017000,
+          "direct": 12
+        },
+        "5/4": {
+          "direct": 18,
+          "in_flight_tle": 6,
+          "cpu_ns": 3615357000,
+          "native_cpu_ns": 800110000,
+          "fallbacks": 24
+        },
+        "3/4": {
+          "direct": 39,
+          "in_flight_tle": 30,
+          "cpu_ns": 2677364000,
+          "native_cpu_ns": 553184000,
+          "fallbacks": 3
+        }
+      },
+      "disagreements": []
+    },
+    "adaptive": {
+      "direct": {
+        "timed_out": 30,
+        "wrong_answer": 30,
+        "accepted": 39
+      },
+      "fallbacks": 69,
+      "total_cpu_ns": 12109187000,
+      "over_native": "12109187/3521061",
+      "in_flight_tle": 30,
+      "terminations": {
+        "stdout": 78,
+        "durante_work_clock": 90
+      },
+      "wrong_direct": 0,
+      "mixed_native_with_direct": 0,
+      "by_factor": {
+        "4": {
+          "fallbacks": 6,
+          "cpu_ns": 3445764000,
+          "native_cpu_ns": 1181750000,
+          "direct": 36
+        },
+        "2": {
+          "fallbacks": 30,
+          "cpu_ns": 3232007000,
+          "native_cpu_ns": 986017000,
+          "direct": 12
+        },
+        "5/4": {
+          "fallbacks": 30,
+          "cpu_ns": 2754159000,
+          "native_cpu_ns": 800110000,
+          "direct": 12
+        },
+        "3/4": {
+          "direct": 39,
+          "in_flight_tle": 30,
+          "cpu_ns": 2677257000,
+          "native_cpu_ns": 553184000,
+          "fallbacks": 3
+        }
+      },
+      "disagreements": []
+    }
+  }
+}
