@@ -1,0 +1,11 @@
+{
+  "primary_training": "gce-v13-edit-memory/evidence/primary.tar.gz at e2c48787341613b00a6c458c409d4b1bada2d322. Use every initial two-row and every ample alternative. Freeze minimum and maximum native CPU ns per W across both input sizes and all five solvers. W = instructions + requested MOVS/STOS bytes. Fit nominal CPU ns per DP cell as the median of the 10 initial two-row observations divided individually by the input's cell count.",
+  "new_inputs": [[2400, 3552, 683191, 569543, "abcdefghij"], [3600, 5800, 381791, 111611, "abcdefghijklm"]],
+  "solvers": ["two-row", "full-table", "full16", "s16a32", "s16carry", "s32a64", "bit-vector"],
+  "factors": ["3/4", "5/4", "2", "4"],
+  "repetitions": 3,
+  "nominal_wall_ms": 60000, "nominal_memory_mb": 768, "output_bytes": 8388608,
+  "raw_limits": {"cpu_time_ms": 120000, "wall_time_ms": 170000, "memory_mb": 1024},
+  "protocol": "A single explicit public v13 deciding request runs the lower-price online clock. Issue its TLE only if the clock crossed, and issue AC on normal output-checked exit only when W times the upper price also meets the actual whole-ms deadline. Otherwise submit another ordinary native HTTP request and use its actual verdict. Collect a separate ordinary native request as the comparison for every trial. Alternate initial request order and reverse solver/limit order on repeat. Record all receipts and execution traces. Each clock is scoped to exact input and limits on the isolated guest.",
+  "criteria": "On each boot report each of 56 input/solver/deadline cells, all three decisions, false AC and false TLE, live and terminal work-clock stops, native disagreement, fallback frequency and measured CPU cost vs ordinary native. For meter-only issuance require zero wrong or mixed issued cells and at least one native-unanimous AC and TLE. For hybrid agreement compare actual fallback responses to the independent native comparisons, including disagreement near a deadline. No deployment or registry promotion."
+}
