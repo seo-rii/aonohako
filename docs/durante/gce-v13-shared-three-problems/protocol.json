@@ -1,0 +1,26 @@
+{
+  "origins": {
+    "gce-v13-shared-graph-edit": {"commit": "8118cf7c356311af30da341587615694735e0c0a", "registration_sha256": "7c305755699b7ec1d245b0c056e66c3482d3a2da688f8203bd93bd2c08a49b7d"},
+    "gce-v13-coin-pilot": {"commit": "87f7814129e02b24284499c97a7d3ae244d6ca48", "registration_sha256": "e857e8a62c8b4bc21a2328c90053e9d8dd2a4447abb7146593e7611e5eead916"}
+  },
+  "coin_journals": {
+    "primary": "cb3feb65bd615d003ea01fe237a9af66ca8cae977b42d7c796d4ad90c8e1f10d",
+    "repeat": "bf2856e9ddad8a5eab41ffca347fff19bd144ffd684126ecace770f8566de6d1"
+  },
+  "control_problem_ids": {
+    "swap-graph": "shortest-paths-pilot",
+    "swap-edit": "edit-distance-shared-pilot",
+    "swap-coins": "minimum-coins-pilot",
+    "unregistered": "unregistered-shared-pilot"
+  },
+  "controls": [
+    ["20011", "radix", 22, "swap-edit"], ["2879", "block-myers", 66, "swap-graph"],
+    ["20011", "radix", 22, "swap-coins"], ["2879", "block-myers", 66, "swap-coins"],
+    ["2130071", "residue", 14, "swap-graph"], ["3610093", "residue", 48, "swap-edit"],
+    ["20011", "radix", 22, "unregistered"], ["2879", "block-myers", 66, "unregistered"],
+    ["2130071", "residue", 14, "unregistered"],
+    ["2130071", "residue", 13, "off-limit"], ["3610093", "residue", 23, "off-limit"]
+  ],
+  "design": "Use the previous five graph/edit registry entries, two historical nominal coin entries and all eighteen exact submitted ELF files. Keep the same graph price 444139/1000000, sealed worker, controller and role settings. Each guest serves sixty paired cells three times, alternating candidate and native order. Collect each phase on a new private SMT-off n2d-standard-4 Milan guest fixed to CPU 1. Retain every ordinary HTTP request digest, verdict, output, exec chain, target CPU, caller elapsed time and teardown identity.",
+  "release_gate": "Qualify all seven nominal cases together. Each case on each boot must issue at least one direct AC and one direct WA. Each wrong output must receive six independent WA control and candidate verdicts. All registered requests must use measured or confirmed judging; require zero direct verdicts in cells with mixed native outcomes over both boots and zero incorrect direct verdicts. Candidate and control must agree on all unanimous cells, including confirmations. Report confirmed discrepancies on mixed cells separately. All eleven routing controls must use native-only AC for both arms in every repetition. Reconstruct the exact seven-entry role configurations and match their hashes to those installed. On any failed gate withhold both exports. Report CPU including first measured and final native execution, and caller elapsed time by problem and scope without a speed threshold."
+}
