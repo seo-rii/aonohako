@@ -247,8 +247,9 @@ controller and sealed worker retained all 144 native AC verdicts for twelve
 coin solver/input pairs. A frozen cycles-and-bytes estimate was within ±20% of
 independent native CPU on 10/12 pairs on one guest and 9/12 on the next. All
 72 secondary measurements completed. The paired requests took about 12.5× the
-caller time of native-only controls.
-[Public observation accuracy and overhead](durante/gce-v13-coin-observe-transfer/README.md)
+caller time of native-only controls. Operators can apply the frozen estimates
+to a saved ordinary `/execute` response with `replay_observe.py --estimate-response FILE`.
+[Single-response diagnostic estimates and accuracy](durante/gce-v13-coin-observe-transfer/README.md#estimate-from-a-single-response)
 
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot

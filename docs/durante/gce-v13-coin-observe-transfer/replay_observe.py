@@ -3,6 +3,7 @@ import argparse
 import base64
 from collections import Counter
 import json
+import re
 from statistics import median
 import sys
 import tarfile
@@ -51,14 +52,25 @@ def prices(p, report):
     return dict(shared=shared, public_prices=(num+den-1)//den)
 
 
+def uint64(value):
+    return type(value) is int and 0 <= value < 2**64
+
+
 def check_full_report(p, report):
     unchanged = p["runtime"]["files"]
     install = report["installation"]
     expected = {"launcher_sha256": "dynamorio/bin64/drrun", "client_sha256": "lib/libdurante.so",
                 "release_core_sha256": "dynamorio/lib64/release/libdynamorio.so"}
     require(install["source_commit"] == p["runtime"]["upstream"] and install["unchanged_before_after"] is True and
-            all(install[k] == unchanged[v] for k,v in expected.items()), "worker installation")
-    require(report["schema"] == report["client_version"] == 1 and report["complete"] is True and
+            all(install[k] == unchanged[v] for k,v in expected.items()) and
+            install["runtime_source_commit"] == "6847bb210bea0ca11d1bf47704383d6a075da490" and
+            install["runtime_patch_sha256"] == "bc899631e407d25e36bccdee29cf9a8451f479ea925a0f5d3d59781f9cf0e159" and
+            install["runtime_code_replay_patch_sha256"] == "aad0137aadca8a0932ca22f67ea95260880eb6bb93a229fd540c01241dc80d9d",
+            "worker installation")
+    require(all(uint64(report[k]) for k in ("schema", "client_version", "processes", "images", "signals_observed")) and
+            report["schema"] == report["client_version"] == 1 and report["complete"] is True and
+            report.get("reason", "") == "" and not any(k in report for k in
+                ("host_glibc_version", "disallowed_cpu_features", "runtime_determinism")) and
             report["quality"] == "uninterrupted" and report["authority"] == "diagnostic_only" and
             report["family"] == "cpp" and report["scope"] == "process_tree_user_code" and
             report["metric"] == "bb_entry_app_instructions" and report["cpuid_profile"] == "x86-64-v2" and
@@ -67,19 +79,61 @@ def check_full_report(p, report):
             report["integrity_verified"] is False and report["target_libc_attested"] is False,
             "unexpected report scope, identity or diagnostic authority")
     contract = report["measurement_contract"]
-    require(contract == dict(version=1, backend="dynamorio", counter_integrity="application_mutable",
+    require(uint64(contract["version"]) and contract["trusted_verdict_eligible"] is False and
+            contract == dict(version=1, backend="dynamorio", counter_integrity="application_mutable",
                              trusted_verdict_eligible=False, instruction_semantics="basic_block_entry",
                              simd_weighting="one_per_instruction", cpu_time_conversion=None), "diagnostic contract")
     rep = report["rep_breakdown"]
-    require(report["rep_bytes_enabled"] is True and rep["version"] == 1 and report["unsupported_rep_entries"] == 0 and
+    require(set(rep) == {"version", "movs_entries", "stos_entries", "movs_bytes", "stos_bytes"} and
+            all(uint64(x) for x in rep.values()) and
+            all(uint64(report[k]) for k in ("rep_entries", "rep_bytes", "unsupported_rep_entries")) and
+            all(rep[k+"_bytes"] == 0 or rep[k+"_entries"] > 0 for k in ("movs", "stos")) and
+            report["rep_bytes_enabled"] is True and rep["version"] == 1 and report["unsupported_rep_entries"] == 0 and
             report["rep_telemetry_status"] == "movs_stos_only" and
             rep["movs_bytes"]+rep["stos_bytes"] == report["rep_bytes"] and
             rep["movs_entries"]+rep["stos_entries"] == report["rep_entries"], "incomplete REP telemetry")
     latency, operand = report["latency_bound"], report["memory_operand_bytes"]
-    values = (report["instructions"], latency["cycles_x16"], operand["bytes"], rep["movs_bytes"], rep["stos_bytes"])
-    require(latency["version"] == operand["version"] == 1 and all(type(x) is int and 0 <= x < 2**64 for x in values)
-            and 0 < report["instructions"] <= latency["cycles_x16"]//4 and operand["bytes"] > 0,
+    require(set(latency) == {"version", "cycles_x16"} and set(operand) == {"version", "bytes"} and
+            all(uint64(x) for x in (*latency.values(), *operand.values(), report["instructions"])) and
+            latency["version"] == operand["version"] == 1 and 0 < report["instructions"] <= latency["cycles_x16"]//4,
             "missing or incompatible optional counters")
+
+
+def response_object(pairs):
+    fields = dict(pairs)
+    require(len(fields) == len(pairs), "duplicate JSON field")
+    return fields
+
+
+def estimate_response(p, response):
+    """Price an ordinary response using only a completed standalone observation."""
+    require(isinstance(response, dict), "expected a single /execute response object")
+    require(not any(k.startswith("work_measurement") and k != "work_measurement_observation" for k in response),
+            "expected an ordinary native primary verdict")
+    obs = response.get("work_measurement_observation")
+    require(isinstance(obs, dict), "missing work_measurement_observation")
+    require(uint64(obs.get("version")) and obs["version"] == 1 and obs.get("authority") == "diagnostic_only" and
+            "steps" not in obs and obs.get("state") == "complete" and obs.get("reason", "") == "",
+            "expected a complete diagnostic v1 observation")
+    if "stdin_sha256" in obs:
+        require(isinstance(obs["stdin_sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", obs["stdin_sha256"]),
+                "invalid observed stdin digest")
+
+    # The native controller records which output evidence the measured replay matched.
+    source = response.get("verdict_source")
+    if response.get("status") == "Time Limit Exceeded":
+        require(source in ("cpu_time", "cpu_time_cgroup", "cpu_time_final", "cpu_time_cgroup_final") and
+                obs.get("output_check") == "expected_output", "expected a native CPU timeout with verified replay output")
+    else:
+        require(response.get("status") in ("Accepted", "Wrong Answer") and
+                uint64(response.get("exit_code")) and response["exit_code"] == 0 and
+                source in ("stdout", "spj", "file_output") and obs.get("output_check") == "native_output",
+                "expected matching native and measured output")
+    try:
+        check_full_report(p, obs["report"])
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f"invalid or missing observation report field: {exc}") from exc
+    return dict(authority="diagnostic_only", model_reference=p["durante_freeze"], forecast_ns=prices(p, obs["report"]))
 
 
 def one(p, row, trace):
@@ -106,8 +160,9 @@ def one(p, row, trace):
             require(obs["state"] == "complete" and obs["output_check"] == "native_output" and
                     calls == ["native", "measured"], "native primary and secondary measured launches")
             report = obs["report"]
-            check_full_report(p,report)
-            record.update(forecast_ns=prices(p,report), instructions=report["instructions"],
+            estimate = estimate_response(p, r)
+            require(report["memory_operand_bytes"]["bytes"] > 0, "expected memory operands for the registered solver")
+            record.update(forecast_ns=estimate["forecast_ns"], instructions=report["instructions"],
                           cycles_x16=report["latency_bound"]["cycles_x16"], bytes=report["memory_operand_bytes"]["bytes"],
                           rep_bytes=report["rep_bytes"])
     return record
@@ -212,7 +267,17 @@ if __name__ == "__main__":
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--verify",action="store_true")
     output.add_argument("--standalone-results",type=lambda p: HERE.joinpath(p).resolve())
+    output.add_argument("--estimate-response", type=argparse.FileType("rb"), metavar="FILE",
+                        help="estimate from one ordinary /execute response (use - for stdin)")
     args=parser.parse_args()
+    if args.estimate_response is not None:
+        plan, _ = registration(args.payload)
+        try:
+            estimate = estimate_response(plan, json.load(args.estimate_response, object_pairs_hook=response_object))
+        except ValueError as exc:
+            parser.exit(2, f"cannot estimate response: {exc}\n")
+        sys.stdout.buffer.write(encode(estimate))
+        sys.exit(0)
     result=replay(args.payload)
     if args.verify:
         require(result==read("results.json"),"published scoring differs")
