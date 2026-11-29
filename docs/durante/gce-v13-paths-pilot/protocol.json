@@ -1,0 +1,150 @@
+{
+  "problem_id": "shortest-paths-pilot",
+  "controller_commit": "243b6755fe0bcb069bfd1410f7eb2b70af25ddaa",
+  "controller_sha256": "393cb8797b921c2d9c86a480d970dc80924e687e0ec1887304d4d75598d8b87e",
+  "holdouts": {
+    "commit": "86287ff27d63253cdf60da27a148673bc68da4ae",
+    "registration_sha256": "4c0e6af7b679e7bd0899be7f7d154111c7734493e2043bead93a3613ae7c07e6"
+  },
+  "ordinary_graphs": {
+    "commit": "939b1bdf062bbbbad01b3e7d312e0fc8455e8ec9",
+    "registration_sha256": "2c23cdceed75e373ff8e272181dab678dad687815d933fc85fb6d9df12cfae39"
+  },
+  "nominees": {
+    "20011": 22,
+    "26003": 116
+  },
+  "solvers": [
+    "radix",
+    "ordered_set",
+    "block8",
+    "block2048",
+    "indexed_heap",
+    "delta_stepping"
+  ],
+  "arms": [
+    "native",
+    "candidate"
+  ],
+  "repetitions": 3,
+  "phases": [
+    "primary",
+    "repeat"
+  ],
+  "nominal_wall_ms": 60000,
+  "nominal_memory_mb": 768,
+  "output_bytes": 8388608,
+  "raw_limits": {
+    "cpu_time_ms": 120000,
+    "wall_time_ms": 170000,
+    "memory_mb": 1024
+  },
+  "wrong_expected_stdout": "-1\n",
+  "cells": [
+    [
+      "20011",
+      "radix",
+      22,
+      "correct"
+    ],
+    [
+      "20011",
+      "ordered_set",
+      22,
+      "correct"
+    ],
+    [
+      "20011",
+      "block8",
+      22,
+      "correct"
+    ],
+    [
+      "20011",
+      "block2048",
+      22,
+      "correct"
+    ],
+    [
+      "20011",
+      "indexed_heap",
+      22,
+      "correct"
+    ],
+    [
+      "20011",
+      "delta_stepping",
+      22,
+      "correct"
+    ],
+    [
+      "26003",
+      "radix",
+      116,
+      "correct"
+    ],
+    [
+      "26003",
+      "ordered_set",
+      116,
+      "correct"
+    ],
+    [
+      "26003",
+      "block8",
+      116,
+      "correct"
+    ],
+    [
+      "26003",
+      "block2048",
+      116,
+      "correct"
+    ],
+    [
+      "26003",
+      "indexed_heap",
+      116,
+      "correct"
+    ],
+    [
+      "26003",
+      "delta_stepping",
+      116,
+      "correct"
+    ],
+    [
+      "20011",
+      "radix",
+      22,
+      "wrong"
+    ],
+    [
+      "26003",
+      "radix",
+      116,
+      "wrong"
+    ],
+    [
+      "20011",
+      "block8",
+      1,
+      "tight"
+    ],
+    [
+      "20011",
+      "radix",
+      22,
+      "unregistered"
+    ]
+  ],
+  "selection": "Freeze the maximum previously bounded deadline below the ample control for each held-out graph. Reuse four historical and two solver-holdout binaries unchanged. Treat the earlier ample-derived upper price as fixed. Reusing the graphs is a scope decision. This experiment adds ordinary calls, a native confirmation receipt and a six-solver comparison.",
+  "platform": "Two fresh private n2d-standard-4 AMD Milan guests with distinct instance, boot disk and boot identities. Disable SMT and pin worker, controller and targets to CPU 1. For each phase retain the payload and boot digests, public responses and SSE stdout, complete per-request exec traces, instance and disk HTTP 404 and key removal.",
+  "gates": {
+    "valid": "Require all 96 ordinary HTTP responses per boot, the registered per-cell request hash for both arms, exact identities, trace to validated verdict correspondence and independent native controls. Require intact counter, model, budget and raw target CPU receipts for every crossing; require the full report, model and judged output on direct decisions. Reject invalid or missing evidence.",
+    "nominee": "For each graph inspect six distinct correct solvers on both boots (three pairs per solver per boot). Require at least one directly accepted solver per boot. Require zero direct disagreements, zero direct verdicts on any solver with mixed native control verdicts across both boots, and no disagreement with unanimous native control verdicts. Show independently timed native-to-native disagreement separately. A withheld case is never exported.",
+    "wrong": "For each nominee use radix with the fixed wrong expected output and require six paired Wrong Answers with the correct actual graph output. On each boot require at least one direct Wrong Answer among the two nominees.",
+    "controls": "On each boot require all three 1 ms block8 confirmations to return native TLE with a verified measured-to-native trace and an independent native TLE. On each boot require all three unregistered requests to return native AC on both arms with a single native trace. Any global control failure withholds both cases.",
+    "scope": "Export only nominees passing all gates. Never export the 1 ms control, the unregistered identifier, or the wrong-output variant as separate cases. Preserve empty production defaults. The registry accepts unseen static x86-64 CPP20 submissions; the observed verdict agreement covers only these two inputs, six solver binaries, nominal resources, runtime and two boots."
+  }
+}

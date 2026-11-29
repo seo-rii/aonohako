@@ -148,7 +148,13 @@ keeps its historical schema-1 settings behind the controller.
 [Inversions](durante/gce-original-inversion-boundary/README.md) ·
 [Mixed-version HTTP verification](durante/gce-qualified-judge/withdrawal/README.md)
 
-Use `--engine v12` for the v12 worker. The helper leaves automatic judging off.
+The separate `shortest-paths-pilot` exporter lets operators opt into two exact
+CPP20 cases with 20,011 vertices at 22 ms and 26,003 vertices at 116 ms. It
+provides matching settings for the tested v13 controller with native timeout
+confirmation and its sealed worker. Ordinary requests use native judging by
+default. [Graph inputs, operator commands and measured verdicts](durante/gce-v13-paths-pilot/README.md)
+
+For the historical v12 settings above, use `--engine v12`. The helper leaves automatic judging off.
 Enable it on the updated controller and forward to the matching sealed worker
 with its original schema-1 settings, automatic judging off and ingress
 restricted to that controller. The sealed server's automatic path predates
