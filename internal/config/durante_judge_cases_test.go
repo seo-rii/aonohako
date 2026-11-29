@@ -80,6 +80,20 @@ func TestLoadDuranteJudgeCases(t *testing.T) {
 			t.Fatalf("scoped timeout confirmation: %v", err)
 		}
 	})
+	t.Run("completed CPU cases require local automatic native confirmation", func(t *testing.T) {
+		t.Setenv(env, strings.Replace(raw, `"time_ms":50`, `"time_ms":50,"confirm_completed_cpu":true`, 1))
+		for _, auto := range []string{"off", "on"} {
+			t.Setenv("AONOHAKO_DURANTE_JUDGE_AUTO", auto)
+			t.Setenv("AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT", "off")
+			if _, err := Load(); err == nil || !strings.Contains(err.Error(), "confirm_completed_cpu") {
+				t.Fatalf("unusable flagged policy auto=%s: %v", auto, err)
+			}
+		}
+		t.Setenv("AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT", "on")
+		if _, err := Load(); err != nil {
+			t.Fatal(err)
+		}
+	})
 	t.Run("legacy registry explicit only", func(t *testing.T) {
 		t.Setenv(env, legacy)
 		loaded, err := Load()

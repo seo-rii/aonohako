@@ -2,6 +2,7 @@ package execute
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -148,5 +149,128 @@ func TestRemoteRunnerRejectsWorkerClockConfirmation(t *testing.T) {
 	got := runner.Run(context.Background(), &model.RunRequest{}, Hooks{})
 	if got.Status != model.RunStatusInitFail || got.WorkMeasurementConfirmation != nil || !strings.Contains(got.Reason, "unsolicited native clock confirmation") {
 		t.Fatalf("accepted worker-generated confirmation: %+v", got)
+	}
+}
+
+func TestCompletedCPUConfirmation(t *testing.T) {
+	for _, tc := range []struct {
+		name, status              string
+		delta                     int
+		flagged, confirm, invalid bool
+	}{
+		{"below", model.RunStatusAccepted, -1, true, false, false},
+		{"equality", model.RunStatusWA, 0, true, false, false},
+		{"AC over", model.RunStatusAccepted, 1, true, true, false},
+		{"WA over", model.RunStatusWA, 1, true, true, false},
+		{"disabled", model.RunStatusAccepted, 1, false, false, false},
+		{"explicit raw CPU", model.RunStatusAccepted, 1, true, true, false},
+		{"missing CPU", model.RunStatusAccepted, 1, true, false, true},
+		{"zero raw CPU", model.RunStatusAccepted, 1, true, false, true},
+		{"wrong binding", model.RunStatusAccepted, 1, true, false, true},
+		{"inconsistent output", model.RunStatusAccepted, 1, true, false, true},
+		{"wrong limits", model.RunStatusWA, 1, true, false, true},
+		{"cancelled", model.RunStatusAccepted, 1, true, false, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req, cfg := autoJudgeFixture(t)
+			policy := &cfg.Execution.WorkMeasurement
+			policy.ConfirmAutoTimeout = true
+			if err := ApplyJudgeWorkLimits(req, cfg.Execution); err != nil {
+				t.Fatal(err)
+			}
+			clock := effectiveWorkClock(req, *policy, cfg.Execution.RuntimeTuning)
+			// Re-admit the original ordinary request against this test's exact registry.
+			original := *req.NativeOnClockTimeout
+			original.SkipAutoJudge = false
+			policy.JudgeCases, _ = durante.ParseJudgeCases(fmt.Sprintf(
+				`{"schema":2,"cases":[{"problem_id":%q,"source_language":"CPP20","stdin_sha256":"%x","time_ms":%d,"wall_time_ms":%d,"memory_mb":%d,"model_binding":%q,"confirm_completed_cpu":%t}]}`,
+				req.ProblemID, sha256.Sum256([]byte(req.Stdin)), req.Limits.TimeMs, req.Limits.WallTimeMs, req.Limits.MemoryMB, clock.ModelBinding(), tc.flagged))
+			if err := ApplyJudgeWorkLimits(&original, cfg.Execution); err != nil {
+				t.Fatal(err)
+			}
+			req = &original
+			if (req.CompletedCPUConfirmationClock != nil) != tc.flagged {
+				t.Fatal("incorrect admission")
+			}
+			data, err := json.Marshal(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var explicit model.RunRequest
+			if err = json.Unmarshal(data, &explicit); err != nil {
+				t.Fatal(err)
+			}
+			if err = ApplyJudgeWorkLimits(&explicit, cfg.Execution); err != nil || explicit.CompletedCPUConfirmationClock != nil || explicit.NativeOnClockTimeout != nil {
+				t.Fatal("transport exposed automatic confirmation", err)
+			}
+			measured := judgeResponse(req, *policy, tc.status, 1234, "stdout")
+			measured.MemoryKB = 1024
+			measured.WorkMeasurement.REPBreakdown = &durante.REPBreakdown{Version: 1}
+			measured.WorkMeasurementExecution.Clock = clock.Receipt(&durante.WorkClockProgress{Instructions: 1234})
+			measured = finishWorkMeasurementJudge(req, measured, *policy)
+			if measured.Status != tc.status {
+				t.Fatal(measured.Status, measured.Reason)
+			}
+			measured.CPUTimeNs = uint64(int(clock.Budget) + tc.delta)
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			switch tc.name {
+			case "explicit raw CPU":
+				raw := measured.CPUTimeNs
+				measured.RawCPUTimeNs = &raw
+				measured.CPUTimeNs = 1
+			case "missing CPU":
+				measured.CPUTimeNs = 0
+			case "zero raw CPU":
+				measured.RawCPUTimeNs = new(uint64)
+			case "wrong binding":
+				measured.WorkMeasurementExecution.Clock.ModelBinding = "other-model"
+			case "inconsistent output":
+				*measured.WorkMeasurementExecution.OutputMatches = false
+			case "wrong limits":
+				measured.WorkMeasurementExecution.NominalLimits.TimeMs++
+			}
+			calls := 0
+			var logs []string
+			got := runWithNativeClockConfirmation(ctx, req, Hooks{OnLog: func(_, text string) { logs = append(logs, text) }},
+				func(c context.Context, r *model.RunRequest, h Hooks) model.RunResponse {
+					calls++
+					if calls == 1 {
+						h.OnLog("stdout", "provisional")
+						if tc.name == "cancelled" {
+							cancel()
+						}
+						return measured
+					}
+					if r != req.NativeOnClockTimeout || !r.SkipAutoJudge || r.WorkMeasurementJudge || c != ctx {
+						t.Fatal("wrong native retry")
+					}
+					h.OnLog("stdout", "native")
+					return model.RunResponse{Status: model.RunStatusTLE, VerdictSource: "cpu_time", CPUTimeNs: 42}
+				})
+			switch {
+			case tc.invalid:
+				if calls != 1 || got.Status != model.RunStatusInitFail || len(logs) != 0 || got.WorkMeasurementConfirmation != nil {
+					t.Fatalf("invalid evidence %+v", got)
+				}
+			case tc.confirm:
+				c := got.WorkMeasurementConfirmation
+				if calls != 2 || got.Status != model.RunStatusTLE || got.CPUTimeNs != 42 || !reflect.DeepEqual(logs, []string{"native"}) ||
+					c == nil || c.Version != 2 || c.TerminationSource != "stdout" || c.Reason != "completed_cpu_exceeds_nominal" || c.MeasuredVerdict != tc.status ||
+					c.NominalTimeNs != clock.Budget || c.RawCPUTimeNs == nil || *c.RawCPUTimeNs != clock.Budget+1 ||
+					!reflect.DeepEqual(c.Clock, *measured.WorkMeasurementExecution.Clock) {
+					t.Fatalf("incorrect confirmation got %+v, receipt %+v", got, c)
+				}
+				wire, _ := json.Marshal(c)
+				var round model.WorkMeasurementConfirmation
+				if err := json.Unmarshal(wire, &round); err != nil || !reflect.DeepEqual(c, &round) {
+					t.Fatalf("v2 round trip %s: %v", wire, err)
+				}
+			default:
+				if calls != 1 || got.WorkMeasurementConfirmation != nil || got.Status != tc.status || !reflect.DeepEqual(logs, []string{"provisional"}) {
+					t.Fatal("changed direct result", got.Status, got.Reason)
+				}
+			}
+		})
 	}
 }

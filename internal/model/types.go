@@ -336,6 +336,9 @@ type RunRequest struct {
 	// SkipAutoJudge preserves a native admission decision through payload URL
 	// resolution and queueing. Remote runners convey it in an HTTP header.
 	SkipAutoJudge bool `json:"-"`
+	// CompletedCPUConfirmationClock is selected by the admitting controller only.
+	CompletedCPUConfirmationClock *durante.WorkClockRequest `json:"-"`
+
 	// NativeOnClockTimeout is the original ordinary request saved by local auto-admission.
 	// Only the admitting controller owns the second attempt.
 	NativeOnClockTimeout    *RunRequest               `json:"-"`
@@ -535,6 +538,9 @@ const (
 // admitting controller to run an ordinary native judgment. RawCPUTimeNs is
 // scheduled target CPU for that first attempt, including instrumentation.
 type WorkMeasurementConfirmation struct {
+	Reason            string                   `json:"reason,omitempty"`
+	MeasuredVerdict   string                   `json:"measured_verdict,omitempty"`
+	NominalTimeNs     uint64                   `json:"nominal_time_ns,omitempty"`
 	Version           int                      `json:"version"`
 	TerminationSource string                   `json:"termination_source"`
 	Clock             durante.WorkClockReceipt `json:"clock"`

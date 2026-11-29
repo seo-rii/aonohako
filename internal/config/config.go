@@ -737,6 +737,9 @@ func Load() (Config, error) {
 	if workMeasurement.ConfirmAutoTimeout && !workMeasurement.AutoJudge {
 		return Config{}, fmt.Errorf("AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT requires AONOHAKO_DURANTE_JUDGE_AUTO")
 	}
+	if workMeasurement.JudgeCases.RequiresCPUConfirmation() && !workMeasurement.ConfirmAutoTimeout {
+		return Config{}, fmt.Errorf("judge cases with confirm_completed_cpu require AONOHAKO_DURANTE_JUDGE_AUTO_CONFIRM_TIMEOUT")
+	}
 	execution := ExecutionConfig{
 		WorkMeasurement: workMeasurement,
 		Platform:        runtimePlatform,
