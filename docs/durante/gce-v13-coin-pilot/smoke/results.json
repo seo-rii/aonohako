@@ -1,0 +1,448 @@
+{
+  "passes": true,
+  "http_requests": 24,
+  "target_executions": 32,
+  "routes": {
+    "direct": 8,
+    "confirmed": 8,
+    "native": 8
+  },
+  "outcomes": [
+    {
+      "rep": 0,
+      "cell": [
+        "2130071",
+        "residue",
+        14,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 33394000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "2130071",
+        "residue",
+        14,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 31656000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "2130071",
+        "amount-first",
+        14,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "confirmed",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": 58147000,
+      "final_cpu_ns": 14956000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "2130071",
+        "coin-first",
+        14,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "confirmed",
+      "verdict": "Accepted",
+      "first_cpu_ns": 55878000,
+      "final_cpu_ns": 13397000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "2130071",
+        "accumulator",
+        13,
+        "correct"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted",
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 14014000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "3610093",
+        "residue",
+        48,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 32741000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "3610093",
+        "residue",
+        48,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 34070000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "3610093",
+        "accumulator",
+        48,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "confirmed",
+      "verdict": "Accepted",
+      "first_cpu_ns": 133482000,
+      "final_cpu_ns": 21744000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "3610093",
+        "amount-first",
+        48,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "confirmed",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": 117091000,
+      "final_cpu_ns": 49080000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "3610093",
+        "accumulator",
+        23,
+        "correct"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted",
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 21865000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "2130071",
+        "bundles",
+        1,
+        "tight"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 9310000,
+      "matches": true
+    },
+    {
+      "rep": 0,
+      "cell": [
+        "2130071",
+        "residue",
+        14,
+        "unregistered"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "native",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 1389000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "2130071",
+        "residue",
+        14,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 31551000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "2130071",
+        "amount-first",
+        14,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "confirmed",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": 56693000,
+      "final_cpu_ns": 15108000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "2130071",
+        "coin-first",
+        14,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "confirmed",
+      "verdict": "Accepted",
+      "first_cpu_ns": 57123000,
+      "final_cpu_ns": 12958000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "2130071",
+        "accumulator",
+        13,
+        "correct"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted",
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 13637000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "3610093",
+        "residue",
+        48,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 32445000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "3610093",
+        "residue",
+        48,
+        "wrong"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Wrong Answer"
+      ],
+      "route": "direct",
+      "verdict": "Wrong Answer",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 31987000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "3610093",
+        "accumulator",
+        48,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "confirmed",
+      "verdict": "Accepted",
+      "first_cpu_ns": 129769000,
+      "final_cpu_ns": 21276000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "3610093",
+        "amount-first",
+        48,
+        "correct"
+      ],
+      "expected_route": "confirmed",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "confirmed",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": 117973000,
+      "final_cpu_ns": 49279000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "3610093",
+        "accumulator",
+        23,
+        "correct"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted",
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 21292000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "2130071",
+        "bundles",
+        1,
+        "tight"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Time Limit Exceeded"
+      ],
+      "route": "native",
+      "verdict": "Time Limit Exceeded",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 6973000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "2130071",
+        "residue",
+        14,
+        "unregistered"
+      ],
+      "expected_route": "native",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "native",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 1268000,
+      "matches": true
+    },
+    {
+      "rep": 1,
+      "cell": [
+        "2130071",
+        "residue",
+        14,
+        "correct"
+      ],
+      "expected_route": "direct",
+      "expected_statuses": [
+        "Accepted"
+      ],
+      "route": "direct",
+      "verdict": "Accepted",
+      "first_cpu_ns": null,
+      "final_cpu_ns": 31527000,
+      "matches": true
+    }
+  ]
+}

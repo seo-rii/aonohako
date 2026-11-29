@@ -1,0 +1,403 @@
+{
+  "boots": {
+    "primary": {
+      "candidate_control_outcomes": {
+        "tight": {
+          "confirmed": {
+            "Time Limit Exceeded": 3
+          }
+        },
+        "unregistered": {
+          "native": {
+            "Accepted": 3
+          }
+        },
+        "wrong": {
+          "direct": {
+            "Wrong Answer": 6
+          }
+        }
+      },
+      "candidate_routes": {
+        "confirmed": 30,
+        "direct": 15,
+        "native": 3
+      },
+      "confirmed_first_meter_cpu_ns": 2966594000,
+      "confirmed_native_cpu_ns": 685298000,
+      "direct_meter_cpu_ns": 678693000,
+      "native_control_cpu_ns": 761391000,
+      "ordinary_native_cpu_ns": 3468000,
+      "public_requests": 96,
+      "target_executions": 126
+    },
+    "repeat": {
+      "candidate_control_outcomes": {
+        "tight": {
+          "confirmed": {
+            "Time Limit Exceeded": 3
+          }
+        },
+        "unregistered": {
+          "native": {
+            "Accepted": 3
+          }
+        },
+        "wrong": {
+          "direct": {
+            "Wrong Answer": 6
+          }
+        }
+      },
+      "candidate_routes": {
+        "confirmed": 30,
+        "direct": 15,
+        "native": 3
+      },
+      "confirmed_first_meter_cpu_ns": 2985980000,
+      "confirmed_native_cpu_ns": 692232000,
+      "direct_meter_cpu_ns": 685762000,
+      "native_control_cpu_ns": 770813000,
+      "ordinary_native_cpu_ns": 3857000,
+      "public_requests": 96,
+      "target_executions": 126
+    }
+  },
+  "boundary_probes": [
+    {
+      "cell": [
+        "2130071",
+        "accumulator",
+        12,
+        "correct"
+      ],
+      "direct_disagreements": 0,
+      "mixed": false,
+      "native_confirmation_disagreements": 0,
+      "native_controls": {
+        "Time Limit Exceeded": 6
+      },
+      "routes": {
+        "confirmed": 6
+      }
+    },
+    {
+      "cell": [
+        "2130071",
+        "accumulator",
+        13,
+        "correct"
+      ],
+      "direct_disagreements": 0,
+      "mixed": false,
+      "native_confirmation_disagreements": 0,
+      "native_controls": {
+        "Time Limit Exceeded": 6
+      },
+      "routes": {
+        "confirmed": 6
+      }
+    },
+    {
+      "cell": [
+        "3610093",
+        "accumulator",
+        21,
+        "correct"
+      ],
+      "direct_disagreements": 0,
+      "mixed": true,
+      "native_confirmation_disagreements": 2,
+      "native_controls": {
+        "Accepted": 2,
+        "Time Limit Exceeded": 4
+      },
+      "routes": {
+        "confirmed": 6
+      }
+    },
+    {
+      "cell": [
+        "3610093",
+        "accumulator",
+        22,
+        "correct"
+      ],
+      "direct_disagreements": 0,
+      "mixed": true,
+      "native_confirmation_disagreements": 1,
+      "native_controls": {
+        "Accepted": 5,
+        "Time Limit Exceeded": 1
+      },
+      "routes": {
+        "confirmed": 6
+      }
+    },
+    {
+      "cell": [
+        "3610093",
+        "accumulator",
+        23,
+        "correct"
+      ],
+      "direct_disagreements": 0,
+      "mixed": false,
+      "native_confirmation_disagreements": 0,
+      "native_controls": {
+        "Accepted": 6
+      },
+      "routes": {
+        "confirmed": 6
+      }
+    }
+  ],
+  "global_failures": [],
+  "nominees": {
+    "2130071": {
+      "cost": {
+        "candidate_cpu_ns": 2568471000,
+        "candidate_elapsed_ns": 9267317299,
+        "native_control_cpu_ns": 431763000,
+        "native_control_elapsed_ns": 4315949055
+      },
+      "failures": [],
+      "qualified": true,
+      "solvers": {
+        "accumulator": {
+          "agreements": 5,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {
+            "repeat": 1
+          },
+          "native_controls": {
+            "Accepted": 5,
+            "Time Limit Exceeded": 1
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "amount-first": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Time Limit Exceeded": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Time Limit Exceeded": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "bundles": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Time Limit Exceeded": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Time Limit Exceeded": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "coin-first": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "frontier": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Time Limit Exceeded": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Time Limit Exceeded": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "residue": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        }
+      }
+    },
+    "3610093": {
+      "cost": {
+        "candidate_cpu_ns": 5493765000,
+        "candidate_elapsed_ns": 11986875814,
+        "native_control_cpu_ns": 1025487000,
+        "native_control_elapsed_ns": 4970312147
+      },
+      "failures": [],
+      "qualified": true,
+      "solvers": {
+        "accumulator": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "amount-first": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Time Limit Exceeded": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Time Limit Exceeded": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "bundles": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Time Limit Exceeded": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Time Limit Exceeded": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "coin-first": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        },
+        "frontier": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "confirmed": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "confirmed": 6
+          }
+        },
+        "residue": {
+          "agreements": 6,
+          "candidate_outcomes": {
+            "direct": {
+              "Accepted": 6
+            }
+          },
+          "independent_pairs": 6,
+          "native_confirmation_disagreements": {},
+          "native_controls": {
+            "Accepted": 6
+          },
+          "routes": {
+            "direct": 6
+          }
+        }
+      }
+    }
+  },
+  "whole_panel": {
+    "primary": {
+      "candidate_cpu_ns": 5633786000,
+      "candidate_elapsed_ns": 16815305847,
+      "confirmed": 45,
+      "direct": 15,
+      "native_control_cpu_ns": 1030590000,
+      "native_control_elapsed_ns": 7800523264,
+      "native_only": 3,
+      "pairs": 63,
+      "public_requests": 126,
+      "target_executions": 171
+    },
+    "repeat": {
+      "candidate_cpu_ns": 5679995000,
+      "candidate_elapsed_ns": 17005023097,
+      "confirmed": 45,
+      "direct": 15,
+      "native_control_cpu_ns": 1041568000,
+      "native_control_elapsed_ns": 7910698170,
+      "native_only": 3,
+      "pairs": 63,
+      "public_requests": 126,
+      "target_executions": 171
+    }
+  }
+}

@@ -40,11 +40,14 @@ def cell_key(cell):
 def registered(payload):
     from prepare_pilot import derive
 
-    plan, parent = derive()
-    reg = read(HERE / "registration.json")
+    return check_registration(HERE, REGISTRATION_SHA256, payload, *derive())
+
+
+def check_registration(folder, digest, payload, plan, parent):
+    reg = read(folder / "registration.json")
     files = reg["payload"]
-    require(sha((HERE / "registration.json").read_bytes()) == REGISTRATION_SHA256 and
-            plan == read(HERE / "plan.json") and sha((HERE / "plan.json").read_bytes()) == files["plan.json"] and
+    require(sha((folder / "registration.json").read_bytes()) == digest and
+            plan == read(folder / "plan.json") and sha((folder / "plan.json").read_bytes()) == files["plan.json"] and
             all(reg[key] == parent[key] for key in ("base_files", "base_archive_sha256")) and
             sha((HERE / "pilot_panel.py").read_bytes()) == files["pilot_panel.py"] and
             files["controller"] == plan["protocol"]["controller_sha256"], "different pilot registration")
@@ -124,21 +127,21 @@ def receipt_route(plan, cell, arm, response, stdout, events):
     return dict(route=route, verdict=response["status"], first_cpu_ns=cpu, final_cpu_ns=response["cpu_time_ns"])
 
 
-def collect(plan, reg):
+def collect(plan, reg, *, folder=HERE, previous=PREVIOUS, freeze=FREEZE):
     from pilot_panel import schedule
 
-    hosts = read(HERE / "evidence/infrastructure.json")
+    hosts = read(folder / "evidence/infrastructure.json")
     require(set(hosts) == set(PHASES), "expected two independent guests")
-    previous = list(read(PREVIOUS / "evidence/infrastructure.json").values())
+    previous = list(read(previous / "evidence/infrastructure.json").values())
     for field in ("instance_id", "boot_disk_id", "boot_sha256"):
         ids = [item[field] for item in [*hosts.values(), *previous]]
         require(all(ids) and len(set(ids)) == len(ids), "reused instance, disk or boot")
     pairs = defaultdict(dict)
     for phase in PHASES:
         host = hosts[phase]
-        archive = HERE / "evidence" / (phase + ".tar.gz")
+        archive = folder / "evidence" / (phase + ".tar.gz")
         platform, cleanup = host["platform"], host["cleanup"]
-        require(host["exit"] == 0 and host["registration_commit"] == FREEZE and
+        require(host["exit"] == 0 and host["registration_commit"] == freeze and
                 sha(archive.read_bytes()) == host["raw_sha256"] and host["archive_sha256"] == reg["archive_sha256"] and
                 host["base_archive_sha256"] == reg["base_archive_sha256"] and platform["cpu_platform"] == "AMD Milan" and
                 platform["machine_type"] == "n2d-standard-4" and platform["threads_per_core"] == 1 and
@@ -160,6 +163,7 @@ def collect(plan, reg):
             group = pairs[(phase, rep, *cell)]
             require(arm not in group, "duplicate arm")
             group[arm] = receipt_route(plan, cell, arm, row["result"], row["stdout"], events)
+            group[arm]["elapsed_ns"] = row["elapsed_ns"]
     require(all(set(arms) == {"native", "candidate"} for arms in pairs.values()), "unpaired public calls")
     return pairs
 
@@ -274,24 +278,24 @@ def replay(payload=None):
     return plan, qualify(plan, collect(plan, reg))
 
 
-def main():
+def main(folder=HERE, study_replay=replay):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--payload", type=Path)
     actions = cli.add_mutually_exclusive_group()
     for option in ("verify", "controller-env", "worker-env"):
         actions.add_argument("--" + option, action="store_true")
     args = cli.parse_args()
-    plan, result = replay(args.payload)
+    plan, result = study_replay(args.payload)
     if args.verify or args.controller_env or args.worker_env:
-        require(result == read(HERE / "results.json"), "published pilot decisions differ from raw replay")
+        require(result == read(folder / "results.json"), "published pilot decisions differ from raw replay")
     if args.controller_env or args.worker_env:
         script = HERE.parent / "gce-v13-judge-transfer/verify.py"
         operator = subprocess.check_output([sys.executable, "-B", str(script), "--operator-env"])
-        require(sha(operator) == read(HERE / "registration.json")["base_files"]["operator.json"],
+        require(sha(operator) == read(folder / "registration.json")["base_files"]["operator.json"],
                 "reconstructed worker settings differ from the sealed operator environment")
         result = export_environment(plan, result, json.loads(operator), args.controller_env)
     elif args.verify:
-        count = sum(phase["public_requests"] for phase in result["boots"].values())
+        count = sum(phase["public_requests"] for phase in result.get("whole_panel", result["boots"]).values())
         print(f"Verified {count} paired-arm public requests and both nominal case gates.")
         return
     print(json.dumps(result, indent=2, sort_keys=True))
