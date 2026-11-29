@@ -14,8 +14,8 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 LIVE = HERE.parent / "gce-v13-edit-live"
 TRAIN = HERE.parent / "gce-v13-coin-reuse"
-sys.path.insert(0, str(LIVE))
-sys.path.insert(0, str(HERE.parents[2] / "scripts"))
+sys.path.append(str(LIVE))
+sys.path.append(str(HERE.parents[2] / "scripts"))
 from panel import sha
 from verify_durante_native_boundaries import model_binding, POLICY_FIELDS
 

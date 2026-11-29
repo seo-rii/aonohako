@@ -1,0 +1,2416 @@
+{
+  "primary": {
+    "bounded": {
+      "trials": 96,
+      "http_requests": 234,
+      "routes": {
+        "timed_out": 24,
+        "fallback": 42,
+        "accepted": 30
+      },
+      "clock_outcomes": {
+        "correct_tle": 24,
+        "correct_ac": 54,
+        "false_ac": 18
+      },
+      "meter_outcomes": {
+        "correct_tle": 24,
+        "correct_ac": 30
+      },
+      "hybrid_outcomes": {
+        "correct_tle": 42,
+        "correct_ac": 54
+      },
+      "clock_terminations": {
+        "durante_work_clock": 24,
+        "stdout": 72
+      },
+      "cells": {
+        "correct_tle": 8,
+        "all_fallback": 14,
+        "correct_ac": 10
+      },
+      "meter_criterion": true,
+      "median_hybrid_over_native_cpu": "1380037823/183907578",
+      "total_hybrid_over_native_cpu": "2077004/309173",
+      "total_hybrid_cpu_ns": 10385020000,
+      "total_control_cpu_ns": 1545865000,
+      "groups": [
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "ample": {
+      "trials": 24,
+      "http_requests": 48,
+      "routes": {
+        "accepted": 24
+      },
+      "clock_outcomes": {
+        "correct_ac": 24
+      },
+      "meter_outcomes": {
+        "correct_ac": 24
+      },
+      "hybrid_outcomes": {
+        "correct_ac": 24
+      },
+      "clock_terminations": {
+        "stdout": 24
+      },
+      "cells": {
+        "correct_ac": 8
+      },
+      "meter_criterion": false,
+      "median_hybrid_over_native_cpu": "1032869347/149146928",
+      "total_hybrid_over_native_cpu": "2627207/494041",
+      "total_hybrid_cpu_ns": 2627207000,
+      "total_control_cpu_ns": 494041000,
+      "groups": [
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "by_solver": {
+      "coin-first": {
+        "routes": {
+          "timed_out": 6,
+          "fallback": 6,
+          "accepted": 12
+        },
+        "meter_outcomes": {
+          "correct_tle": 6,
+          "correct_ac": 12
+        },
+        "hybrid_outcomes": {
+          "correct_tle": 6,
+          "correct_ac": 18
+        },
+        "cells": {
+          "correct_tle": 2,
+          "all_fallback": 2,
+          "correct_ac": 4
+        },
+        "clock_terminations": {
+          "durante_work_clock": 6,
+          "stdout": 18
+        }
+      },
+      "amount-first": {
+        "routes": {
+          "timed_out": 6,
+          "fallback": 12,
+          "accepted": 6
+        },
+        "meter_outcomes": {
+          "correct_tle": 6,
+          "correct_ac": 6
+        },
+        "hybrid_outcomes": {
+          "correct_tle": 18,
+          "correct_ac": 6
+        },
+        "cells": {
+          "correct_tle": 2,
+          "all_fallback": 4,
+          "correct_ac": 2
+        },
+        "clock_terminations": {
+          "durante_work_clock": 6,
+          "stdout": 18
+        }
+      },
+      "accumulator": {
+        "routes": {
+          "timed_out": 6,
+          "fallback": 12,
+          "accepted": 6
+        },
+        "meter_outcomes": {
+          "correct_tle": 6,
+          "correct_ac": 6
+        },
+        "hybrid_outcomes": {
+          "correct_tle": 6,
+          "correct_ac": 18
+        },
+        "cells": {
+          "correct_tle": 2,
+          "all_fallback": 4,
+          "correct_ac": 2
+        },
+        "clock_terminations": {
+          "durante_work_clock": 6,
+          "stdout": 18
+        }
+      },
+      "frontier": {
+        "routes": {
+          "timed_out": 6,
+          "fallback": 12,
+          "accepted": 6
+        },
+        "meter_outcomes": {
+          "correct_tle": 6,
+          "correct_ac": 6
+        },
+        "hybrid_outcomes": {
+          "correct_tle": 12,
+          "correct_ac": 12
+        },
+        "cells": {
+          "correct_tle": 2,
+          "all_fallback": 4,
+          "correct_ac": 2
+        },
+        "clock_terminations": {
+          "durante_work_clock": 6,
+          "stdout": 18
+        }
+      }
+    },
+    "steal_ticks": 0,
+    "ample_unanimous_counterexamples": [],
+    "total_http": 282,
+    "ample_counter_comparison": {
+      "edit": {
+        "requests": {
+          "correct_tle": 24,
+          "deferred": 48,
+          "correct_ac": 24
+        },
+        "cells": {
+          "correct_tle": 8,
+          "deferred": 16,
+          "correct_ac": 8
+        },
+        "changed_from_actual_route": 6
+      },
+      "coin": {
+        "requests": {
+          "correct_tle": 24,
+          "deferred": 42,
+          "correct_ac": 30
+        },
+        "cells": {
+          "correct_tle": 8,
+          "deferred": 14,
+          "correct_ac": 10
+        },
+        "changed_from_actual_route": 0
+      }
+    }
+  },
+  "repeat": {
+    "bounded": {
+      "trials": 96,
+      "http_requests": 234,
+      "routes": {
+        "accepted": 30,
+        "fallback": 42,
+        "timed_out": 24
+      },
+      "clock_outcomes": {
+        "correct_ac": 54,
+        "false_ac": 18,
+        "correct_tle": 24
+      },
+      "meter_outcomes": {
+        "correct_ac": 30,
+        "correct_tle": 24
+      },
+      "hybrid_outcomes": {
+        "correct_ac": 54,
+        "correct_tle": 42
+      },
+      "clock_terminations": {
+        "stdout": 72,
+        "durante_work_clock": 24
+      },
+      "cells": {
+        "correct_ac": 10,
+        "all_fallback": 14,
+        "correct_tle": 8
+      },
+      "meter_criterion": true,
+      "median_hybrid_over_native_cpu": "72728/9691",
+      "total_hybrid_over_native_cpu": "3435331/505839",
+      "total_hybrid_cpu_ns": 10305993000,
+      "total_control_cpu_ns": 1517517000,
+      "groups": [
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 72,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 24,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 9,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "fallback",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 36,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 18,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 12,
+          "samples": [
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "fallback",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 5,
+          "samples": [
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              0
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              1
+            ],
+            [
+              "Time Limit Exceeded",
+              "timed_out",
+              "Time Limit Exceeded",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "ample": {
+      "trials": 24,
+      "http_requests": 48,
+      "routes": {
+        "accepted": 24
+      },
+      "clock_outcomes": {
+        "correct_ac": 24
+      },
+      "meter_outcomes": {
+        "correct_ac": 24
+      },
+      "hybrid_outcomes": {
+        "correct_ac": 24
+      },
+      "clock_terminations": {
+        "stdout": 24
+      },
+      "cells": {
+        "correct_ac": 8
+      },
+      "meter_criterion": false,
+      "median_hybrid_over_native_cpu": "1938874949/266385216",
+      "total_hybrid_over_native_cpu": "2612551/487798",
+      "total_hybrid_cpu_ns": 2612551000,
+      "total_control_cpu_ns": 487798000,
+      "groups": [
+        {
+          "size": "2750059",
+          "solver": "frontier",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "accumulator",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "amount-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "2750059",
+          "solver": "coin-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "frontier",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "accumulator",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "amount-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        },
+        {
+          "size": "1350041",
+          "solver": "coin-first",
+          "limit_ms": 3000,
+          "samples": [
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              0
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              1
+            ],
+            [
+              "Accepted",
+              "accepted",
+              "Accepted",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "by_solver": {
+      "coin-first": {
+        "routes": {
+          "accepted": 12,
+          "fallback": 6,
+          "timed_out": 6
+        },
+        "meter_outcomes": {
+          "correct_ac": 12,
+          "correct_tle": 6
+        },
+        "hybrid_outcomes": {
+          "correct_ac": 18,
+          "correct_tle": 6
+        },
+        "cells": {
+          "correct_ac": 4,
+          "all_fallback": 2,
+          "correct_tle": 2
+        },
+        "clock_terminations": {
+          "stdout": 18,
+          "durante_work_clock": 6
+        }
+      },
+      "amount-first": {
+        "routes": {
+          "accepted": 6,
+          "fallback": 12,
+          "timed_out": 6
+        },
+        "meter_outcomes": {
+          "correct_ac": 6,
+          "correct_tle": 6
+        },
+        "hybrid_outcomes": {
+          "correct_ac": 6,
+          "correct_tle": 18
+        },
+        "cells": {
+          "correct_ac": 2,
+          "all_fallback": 4,
+          "correct_tle": 2
+        },
+        "clock_terminations": {
+          "stdout": 18,
+          "durante_work_clock": 6
+        }
+      },
+      "accumulator": {
+        "routes": {
+          "accepted": 6,
+          "fallback": 12,
+          "timed_out": 6
+        },
+        "meter_outcomes": {
+          "correct_ac": 6,
+          "correct_tle": 6
+        },
+        "hybrid_outcomes": {
+          "correct_ac": 18,
+          "correct_tle": 6
+        },
+        "cells": {
+          "correct_ac": 2,
+          "all_fallback": 4,
+          "correct_tle": 2
+        },
+        "clock_terminations": {
+          "stdout": 18,
+          "durante_work_clock": 6
+        }
+      },
+      "frontier": {
+        "routes": {
+          "accepted": 6,
+          "fallback": 12,
+          "timed_out": 6
+        },
+        "meter_outcomes": {
+          "correct_ac": 6,
+          "correct_tle": 6
+        },
+        "hybrid_outcomes": {
+          "correct_ac": 12,
+          "correct_tle": 12
+        },
+        "cells": {
+          "correct_ac": 2,
+          "all_fallback": 4,
+          "correct_tle": 2
+        },
+        "clock_terminations": {
+          "stdout": 18,
+          "durante_work_clock": 6
+        }
+      }
+    },
+    "steal_ticks": 0,
+    "ample_unanimous_counterexamples": [
+      {
+        "size": "2750059",
+        "solver": "accumulator",
+        "hypothetical_verdict": "false_tle",
+        "first_ms": 17,
+        "last_ms": 17,
+        "native_ns": [
+          16672000,
+          16650000,
+          16073000
+        ],
+        "work": [
+          253082417,
+          253082391,
+          253082391
+        ]
+      }
+    ],
+    "total_http": 282,
+    "ample_counter_comparison": {
+      "edit": {
+        "requests": {
+          "correct_ac": 24,
+          "deferred": 48,
+          "correct_tle": 24
+        },
+        "cells": {
+          "correct_ac": 8,
+          "deferred": 16,
+          "correct_tle": 8
+        },
+        "changed_from_actual_route": 6
+      },
+      "coin": {
+        "requests": {
+          "correct_ac": 30,
+          "deferred": 42,
+          "correct_tle": 24
+        },
+        "cells": {
+          "correct_ac": 10,
+          "deferred": 14,
+          "correct_tle": 8
+        },
+        "changed_from_actual_route": 0
+      }
+    }
+  }
+}
