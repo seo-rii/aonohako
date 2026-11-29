@@ -1,0 +1,742 @@
+{
+  "primary": {
+    "trials": 28,
+    "http_requests": 63,
+    "cutoffs": {
+      "16": {
+        "native": {
+          "Time Limit Exceeded": 6,
+          "Accepted": 1
+        },
+        "routes": {
+          "timed_out": 7
+        },
+        "in_flight_timeouts": 7,
+        "actual_false_tle": 1,
+        "actual_false_ac": 0,
+        "mixed_native": true,
+        "unanimous_false_tle": false,
+        "final_matches": 6,
+        "native_min_ns": 15848000,
+        "native_max_ns": 17208000,
+        "http_requests": 14,
+        "total_hybrid_over_native_cpu": "398143/58036",
+        "samples": [
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16178000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 113766000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 17208000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 113782000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16636000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 113338000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16798000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 115117000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16623000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 113217000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 15848000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 113074000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16781000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 113992000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          }
+        ]
+      },
+      "17": {
+        "native": {
+          "Time Limit Exceeded": 1,
+          "Accepted": 6
+        },
+        "routes": {
+          "timed_out": 7
+        },
+        "in_flight_timeouts": 7,
+        "actual_false_tle": 6,
+        "actual_false_ac": 0,
+        "mixed_native": true,
+        "unanimous_false_tle": false,
+        "final_matches": 1,
+        "native_min_ns": 16036000,
+        "native_max_ns": 17116000,
+        "http_requests": 14,
+        "total_hybrid_over_native_cpu": "832673/117389",
+        "samples": [
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 17116000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118638000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16776000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 119321000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16996000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118167000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16874000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 117691000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16730000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 119748000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16861000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 120656000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16036000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118452000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          }
+        ]
+      },
+      "18": {
+        "native": {
+          "Accepted": 7
+        },
+        "routes": {
+          "fallback": 7
+        },
+        "in_flight_timeouts": 0,
+        "actual_false_tle": 0,
+        "actual_false_ac": 0,
+        "mixed_native": false,
+        "unanimous_false_tle": false,
+        "final_matches": 7,
+        "native_min_ns": 16023000,
+        "native_max_ns": 17060000,
+        "http_requests": 21,
+        "total_hybrid_over_native_cpu": "494989/58144",
+        "samples": [
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16622000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124504000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16110000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17060000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 125261000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16942000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16834000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 123884000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 17202000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17032000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124848000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 15978000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16580000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124613000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16919000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16137000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124947000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16848000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16023000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 125160000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16762000
+          }
+        ]
+      },
+      "3000": {
+        "native": {
+          "Accepted": 7
+        },
+        "routes": {
+          "accepted": 7
+        },
+        "in_flight_timeouts": 0,
+        "actual_false_tle": 0,
+        "actual_false_ac": 0,
+        "mixed_native": false,
+        "unanimous_false_tle": false,
+        "final_matches": 7,
+        "native_min_ns": 15789000,
+        "native_max_ns": 17681000,
+        "http_requests": 14,
+        "total_hybrid_over_native_cpu": "218059/29513",
+        "samples": [
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17051000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 125471000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16790000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 125241000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 15789000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 123996000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16833000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124741000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17681000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 123707000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16783000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124924000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17125000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124156000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          }
+        ]
+      }
+    },
+    "unanimous_at_17ms": false,
+    "steal_ticks": 0
+  },
+  "repeat": {
+    "trials": 28,
+    "http_requests": 63,
+    "cutoffs": {
+      "16": {
+        "native": {
+          "Time Limit Exceeded": 6,
+          "Accepted": 1
+        },
+        "routes": {
+          "timed_out": 7
+        },
+        "in_flight_timeouts": 7,
+        "actual_false_tle": 1,
+        "actual_false_ac": 0,
+        "mixed_native": true,
+        "unanimous_false_tle": false,
+        "final_matches": 6,
+        "native_min_ns": 15877000,
+        "native_max_ns": 17045000,
+        "http_requests": 14,
+        "total_hybrid_over_native_cpu": "790903/115948",
+        "samples": [
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16844000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 112232000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16619000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 113059000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 15877000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 112326000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16667000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 112885000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16215000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 112892000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 16681000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 114517000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 17045000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 112992000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          }
+        ]
+      },
+      "17": {
+        "native": {
+          "Accepted": 6,
+          "Time Limit Exceeded": 1
+        },
+        "routes": {
+          "timed_out": 7
+        },
+        "in_flight_timeouts": 7,
+        "actual_false_tle": 6,
+        "actual_false_ac": 0,
+        "mixed_native": true,
+        "unanimous_false_tle": false,
+        "final_matches": 1,
+        "native_min_ns": 15876000,
+        "native_max_ns": 17711000,
+        "http_requests": 14,
+        "total_hybrid_over_native_cpu": "828373/117041",
+        "samples": [
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16831000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118649000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 15876000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 116335000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Time Limit Exceeded",
+            "native_cpu_ns": 17711000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118388000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16671000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118492000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16778000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118347000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16935000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 118414000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16239000,
+            "clock": "Time Limit Exceeded",
+            "clock_cpu_ns": 119748000,
+            "source": "durante_work_clock",
+            "route": "timed_out",
+            "final": "Time Limit Exceeded",
+            "fallback_cpu_ns": null
+          }
+        ]
+      },
+      "18": {
+        "native": {
+          "Accepted": 7
+        },
+        "routes": {
+          "fallback": 7
+        },
+        "in_flight_timeouts": 0,
+        "actual_false_tle": 0,
+        "actual_false_ac": 0,
+        "mixed_native": false,
+        "unanimous_false_tle": false,
+        "final_matches": 7,
+        "native_min_ns": 15963000,
+        "native_max_ns": 17446000,
+        "http_requests": 21,
+        "total_hybrid_over_native_cpu": "82187/9713",
+        "samples": [
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17446000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124092000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 15800000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16690000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124048000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 17016000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16770000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 123615000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16834000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16141000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124548000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16694000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16892000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124848000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 17196000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 15963000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 123649000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16981000
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16654000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124002000,
+            "source": "stdout",
+            "route": "fallback",
+            "final": "Accepted",
+            "fallback_cpu_ns": 16921000
+          }
+        ]
+      },
+      "3000": {
+        "native": {
+          "Accepted": 7
+        },
+        "routes": {
+          "accepted": 7
+        },
+        "in_flight_timeouts": 0,
+        "actual_false_tle": 0,
+        "actual_false_ac": 0,
+        "mixed_native": false,
+        "unanimous_false_tle": false,
+        "final_matches": 7,
+        "native_min_ns": 15657000,
+        "native_max_ns": 17313000,
+        "http_requests": 14,
+        "total_hybrid_over_native_cpu": "21130/2843",
+        "samples": [
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 15657000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124926000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16714000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124181000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17036000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 124856000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 16822000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 122964000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17313000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 123423000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 15939000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 123280000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          },
+          {
+            "native": "Accepted",
+            "native_cpu_ns": 17082000,
+            "clock": "Accepted",
+            "clock_cpu_ns": 122700000,
+            "source": "stdout",
+            "route": "accepted",
+            "final": "Accepted",
+            "fallback_cpu_ns": null
+          }
+        ]
+      }
+    },
+    "unanimous_at_17ms": false,
+    "steal_ticks": 0
+  }
+}
