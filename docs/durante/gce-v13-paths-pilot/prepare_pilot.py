@@ -101,6 +101,11 @@ def build(ordinary_overlay, held_overlay, controller, destination):
     if sha(blobs["controller"]) != proto["controller_sha256"]:
         raise ValueError("different controller executable")
     blobs["pilot_panel.py"] = (HERE / "pilot_panel.py").read_bytes()
+    write_guest(HERE, destination, plan, blobs, parent)
+
+
+def write_guest(folder, destination, plan, blobs, parent):
+    proto = plan["protocol"]
     blobs["plan.json"] = encode(plan)
     with destination.open("xb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0) as gz, tarfile.open(fileobj=gz, mode="w|") as out:
         for name, blob in sorted(blobs.items()):
@@ -118,8 +123,8 @@ def build(ordinary_overlay, held_overlay, controller, destination):
     reg = dict(archive_sha256=sha(destination.read_bytes()), payload={k: sha(v) for k, v in blobs.items()},
                base_files=parent["base_files"], base_archive_sha256=parent["base_archive_sha256"],
                expected_rows={".": rows}, request_sha256=identities)
-    (HERE / "plan.json").write_bytes(blobs["plan.json"])
-    (HERE / "registration.json").write_bytes(encode(reg))
+    (folder / "plan.json").write_bytes(blobs["plan.json"])
+    (folder / "registration.json").write_bytes(encode(reg))
 
 
 if __name__ == "__main__":
