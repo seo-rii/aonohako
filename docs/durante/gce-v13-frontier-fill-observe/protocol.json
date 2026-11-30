@@ -1,0 +1,198 @@
+{
+  "durante_preregistration": "71ae46bd8ca82fc6c89ab686c8d051d49de73b1f",
+  "durante_registration_sha256": "f79a86b57b904d695d24048e90b4e1771546bd6d0b1ac7a1cbc3780c140bef0f",
+  "durante_score_sha256": "80c1270954bffd9c457a854e62d8be0954be0a5ceedd7ad6a53498eab98da46a",
+  "elf_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+  "model": {
+    "fill_site": "919126",
+    "queue_site": "16013",
+    "ns_per_queue_visit": 1.917441945955885,
+    "knots": [
+      {
+        "case": "anchor-tiny-direct",
+        "input_sha256": "7de40649fd051e5613a287f6bf81046596941bb84ff7665b404011f2acf46178",
+        "queue_visits": 6.0,
+        "median_native_ns": 1179000,
+        "fill_visits": 18.0,
+        "allocation_bytes": 24,
+        "startup_ns": 1178988.4953483243
+      },
+      {
+        "case": "frontier-direct-x1",
+        "input_sha256": "6ba9fcb79c6544ef01c4165196006d053a1fbf1b58db284373785a3d62422f48",
+        "queue_visits": 6.0,
+        "median_native_ns": 1353000,
+        "fill_visits": 4112.0,
+        "allocation_bytes": 262140,
+        "startup_ns": 1352988.4953483243
+      },
+      {
+        "case": "frontier-direct-x8",
+        "input_sha256": "5db972c5ea3b1a0b7653fc6e135390085c57d4219b8b8446dc3a03dfb79c4d2b",
+        "queue_visits": 6.0,
+        "median_native_ns": 2315000,
+        "fill_visits": 32784.0,
+        "allocation_bytes": 2097113,
+        "startup_ns": 2314988.495348324
+      },
+      {
+        "case": "frontier-direct-x32",
+        "input_sha256": "b4b5843c8717a4a571f7745070521e18d22052578e66a8321ded6a7dfd863f16",
+        "queue_visits": 6.0,
+        "median_native_ns": 3023000,
+        "fill_visits": 131086.0,
+        "allocation_bytes": 8388449,
+        "startup_ns": 3022988.495348324
+      },
+      {
+        "case": "anchor-large-direct",
+        "input_sha256": "a9e4b7ed66be6714b4786a47262219f9c8e9ee1bebbd94f5c75c94ded8a62ec8",
+        "queue_visits": 36.0,
+        "median_native_ns": 3655000,
+        "fill_visits": 148497.0,
+        "allocation_bytes": 9502721,
+        "startup_ns": 3654930.972089946
+      }
+    ],
+    "comparators": {
+      "historical_hot": {
+        "ns_per_allocated_byte": 0.0,
+        "ns_per_visit": 1.51837187744285,
+        "offset_ns": 2400613.9162430107
+      },
+      "calibrated_hot_allocation": {
+        "ns_per_allocated_byte": 0.2653883264413244,
+        "ns_per_visit": 1.841671055702327,
+        "offset_ns": 1277546.1485427837
+      }
+    },
+    "prior_input_hashes": [
+      "30c9f31517d8b27f21abffe27cc306821fe6e77ccccaa0c791f9948c8181d87e",
+      "36f7fcdc2aa799ccbd31bddb8e5f3f8890ddd4272964cadaae2ff836eee223c6",
+      "3b54582733ebb464dccf3c48e9fbf2ec875b6ae28a5d9834d0f1d8ffd19bad6a",
+      "4945a5c9f65ac01511eea9e14e3f99ffb965804da99200f611a4b1e53964f996",
+      "5db972c5ea3b1a0b7653fc6e135390085c57d4219b8b8446dc3a03dfb79c4d2b",
+      "6ba9fcb79c6544ef01c4165196006d053a1fbf1b58db284373785a3d62422f48",
+      "7de40649fd051e5613a287f6bf81046596941bb84ff7665b404011f2acf46178",
+      "805c199d60230a16bf26eb71ea3f2616ca15d236e1a8d4ccc599a68235e9059d",
+      "97bd507ca55d49c996ce1990452c48ae920808c69da6c18dcaddb757dc0e69cf",
+      "a9e4b7ed66be6714b4786a47262219f9c8e9ee1bebbd94f5c75c94ded8a62ec8",
+      "b4b5843c8717a4a571f7745070521e18d22052578e66a8321ded6a7dfd863f16",
+      "bd4bbb597de1490209c740683d24d5d6751bf2444e1cdc718fbbc539ba8b988d",
+      "ccd5b3039784ff33842fde494d6325fb48e6df3c18cc153acb1225b49321c5f3",
+      "d2e0b9b0e272d734898fff2d41974dc73e8997862b492b0a89b935faabe340da",
+      "d41bb004b9c9a25dcd2a5920bda9497d4e411111bf66f4e8191c5f44b9472e2d",
+      "dffd07a1da08fa49bea6e5291dc2f0afb0c908abe24587011930100ac69e2805"
+    ]
+  },
+  "cases": {
+    "fill-two-coin-x3": {
+      "target": 589809,
+      "scale": 3,
+      "family": "two-coin",
+      "stdin": "589809 6\n87 381 24573 196563 294903 294906\n",
+      "expected_stdout": "2\n",
+      "input_sha256": "3699fc9383a21b017c8ff90a8a234451121283af47550cd8f9975d6f4f214926",
+      "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    "fill-two-coin-x15": {
+      "target": 2949045,
+      "scale": 15,
+      "family": "two-coin",
+      "stdin": "2949045 6\n435 1905 122865 982815 1474515 1474530\n",
+      "expected_stdout": "2\n",
+      "input_sha256": "81c83d7b4df4d838561ca9a1ce7fcf7fac6b2c8a150d3c32509aca93c75b3255",
+      "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    "fill-two-coin-x39": {
+      "target": 7667517,
+      "scale": 39,
+      "family": "two-coin",
+      "stdin": "7667517 6\n1131 4953 319449 2555319 3833739 3833778\n",
+      "expected_stdout": "2\n",
+      "input_sha256": "19fda55e37a5749caf34677ed1b148ca43c09bf38d6fe0acaddf2ce68490bf1e",
+      "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    "fill-lattice-x3": {
+      "target": 589809,
+      "scale": 3,
+      "family": "lattice",
+      "stdin": "589809 6\n3072 9216 15360 33792 36864 36849\n",
+      "expected_stdout": "16\n",
+      "input_sha256": "7c2a7203a9c6a9e9e91453f82ebbb49fcae5d0f4988891feb8927b3a9e6e8565",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    "fill-lattice-x15": {
+      "target": 2949045,
+      "scale": 15,
+      "family": "lattice",
+      "stdin": "2949045 6\n15360 46080 76800 168960 184320 184245\n",
+      "expected_stdout": "16\n",
+      "input_sha256": "5a6628052607cae624aaa4cfe6db8c15fc744816a21d8eb47a6a4223ce2f621e",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    "fill-lattice-x39": {
+      "target": 7667517,
+      "scale": 39,
+      "family": "lattice",
+      "stdin": "7667517 6\n39936 119808 199680 439296 479232 479037\n",
+      "expected_stdout": "16\n",
+      "input_sha256": "9b3d9385bf01053b42d76f554eadcaea1f26ee1ccf586d1baddd0a959d42f957",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    "fill-scattered-x3": {
+      "target": 589809,
+      "scale": 3,
+      "family": "scattered",
+      "stdin": "589809 6\n39 633 2733 6297 24627 36849\n",
+      "expected_stdout": "29\n",
+      "input_sha256": "86ca95b026d12b9fd357b2019e010c2ce8447d3761e15ee6a78fb02b62f5278e",
+      "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273"
+    },
+    "fill-scattered-x15": {
+      "target": 2949045,
+      "scale": 15,
+      "family": "scattered",
+      "stdin": "2949045 6\n195 3165 13665 31485 123135 184245\n",
+      "expected_stdout": "29\n",
+      "input_sha256": "9336f8eee140fe37b1a1e456a24b1f3e2e9e556d139b44e66f902c618154787a",
+      "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273"
+    },
+    "fill-scattered-x39": {
+      "target": 7667517,
+      "scale": 39,
+      "family": "scattered",
+      "stdin": "7667517 6\n507 8229 35529 81861 320151 479037\n",
+      "expected_stdout": "29\n",
+      "input_sha256": "a4102b4b31ce3966138497a90b1b2413a0e3f5ee7d49aedd0c8e7539e45ee8d5",
+      "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273"
+    },
+    "fill-compact-x3": {
+      "target": 589809,
+      "scale": 3,
+      "family": "compact",
+      "stdin": "589809 6\n3 27 111 237 447 849\n",
+      "expected_stdout": "697\n",
+      "input_sha256": "d1101ec95727c59754f7a5db2edbecf1950caead065ab9e0ba88ec8ac84e949b",
+      "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b"
+    },
+    "fill-compact-x15": {
+      "target": 2949045,
+      "scale": 15,
+      "family": "compact",
+      "stdin": "2949045 6\n15 135 555 1185 2235 4245\n",
+      "expected_stdout": "697\n",
+      "input_sha256": "f2af9c9761621092c2a3323d71c9fec2ddbea2ee8a2ec32b1c11d8d50539e8ba",
+      "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b"
+    },
+    "fill-compact-x39": {
+      "target": 7667517,
+      "scale": 39,
+      "family": "compact",
+      "stdin": "7667517 6\n39 351 1443 3081 5811 11037\n",
+      "expected_stdout": "697\n",
+      "input_sha256": "adef9819bd5fea8b438609b4886bbadb9893cccf9deaeb6d59da2d9ec66e95d3",
+      "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b"
+    }
+  }
+}

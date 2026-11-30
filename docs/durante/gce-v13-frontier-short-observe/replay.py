@@ -21,9 +21,12 @@ MODELS = (*PUBLIC_MODELS, *HOT_MODELS)
 
 
 def registration(payload=None):
-    p, parent = plan()
-    raw = (HERE / "registration.json").read_bytes()
-    require(sha(raw) == REGISTRATION, "different public registration")
+    return registered_payload(*plan(), HERE, REGISTRATION, payload)
+
+
+def registered_payload(p, parent, folder, digest, payload):
+    raw = (folder / "registration.json").read_bytes()
+    require(sha(raw) == digest, "different public registration")
     reg = json.loads(raw)
     files = {k:parent["payload"][k] for k in ("controller","bin/frontier","guest.py","observe_panel.py")}
     files["plan.json"] = sha(encode(p))
@@ -39,28 +42,36 @@ def registration(payload=None):
 
 
 def standalone_visits(spec):
-    path = HERE / "evidence/standalone-primary.tar.gz"
-    require(sha(path.read_bytes()) == DURANTE_RAW, "different standalone primary archive")
+    cases = spec["cases"]
+    visits = profiled_sites(HERE / "evidence/standalone-primary.tar.gz", DURANTE_RAW, cases, (spec["site"],))
+    require(all(v == (spec["visits_by_family"][cases[name]["family"]],) for name,v in visits.items()),
+            "different branch visit count")
+    return {name:v[0] for name,v in visits.items()}
+
+
+def profiled_sites(path, digest, cases, sites):
+    require(sha(path.read_bytes()) == digest, "different standalone primary archive")
     matched = defaultdict(dict)
     with tarfile.open(path) as src:
         for trial in map(json.loads, src.extractfile("output/trials.jsonl")):
             name = trial["graph"]
-            if trial["mode"] != "histogram" or name not in spec["cases"]:
+            if trial["mode"] != "histogram" or name not in cases:
                 continue
-            case = spec["cases"][name]
+            case = cases[name]
             raw = src.extractfile(f"output/t{trial['index']:03d}/histogram.json").read()
             report = json.loads(raw)
             require(trial["solver"] == "frontier" and trial["stdout_sha256"] == case["stdout_sha256"] and
                     sha(raw) == trial["histogram_sha256"] and report["complete"] is True and
                     report["pid"] == trial["pid"] and report["cpuid_profile"] == "x86-64-v2" and
                     report["threads"] == report["schema"] == 1, "mismatched standalone receipt")
-            visits, = [r["visits"] for r in report["sites"] if r["offset"] == spec["site"]]
+            counts = {s["offset"]: s["visits"] for s in report["sites"]}
+            require(len(counts) == len(report["sites"]) and all(type(k) is int and type(v) is int and
+                    k >= 0 and v > 0 for k,v in counts.items()), "invalid standalone branch counts")
             rep = trial["rep"]
-            require(rep not in matched[name] and type(visits) is int and
-                    visits == spec["visits_by_family"][case["family"]], "different branch visit count")
-            matched[name][rep] = visits
-    require(matched.keys() == spec["cases"].keys() and all(set(v) == {0,1} for v in matched.values()),
-            "missing repeated standalone observation")
+            require(rep not in matched[name], "duplicate standalone repetition")
+            matched[name][rep] = tuple(counts.get(site, 0) for site in sites)
+    require(matched.keys() == cases.keys() and all(set(v) == {0,1} and v[0] == v[1] for v in matched.values()),
+            "missing or inconsistent repeated standalone observation")
     return {name:v[0] for name,v in matched.items()}
 
 
@@ -94,6 +105,7 @@ def verify_durante(folder, spec, visits):
 def check_cli(response, sample, expected):
     cli = [sys.executable, "-B", BASE/"replay_observe.py", "--estimate-response", "-"]
     serialized = json.dumps(response).encode()
+    require(json.loads(subprocess.check_output(cli, input=serialized)) == expected, "default CLI price differs")
     run = subprocess.run([*cli, "--require-shared-interpolation"], input=serialized, capture_output=True)
     inside = shared_interpolation(sample["cycles_x16"], sample["bytes"])
     if inside:
@@ -101,7 +113,6 @@ def check_cli(response, sample, expected):
     else:
         require(run.returncode == 2 and not run.stdout and b"outside the shared calibration hull" in run.stderr,
                 "CLI accepted extrapolation or reported a different error")
-        require(json.loads(subprocess.check_output(cli, input=serialized)) == expected, "default CLI price differs")
     return inside
 
 
@@ -112,6 +123,30 @@ def support_summary(cells):
                 inside_cells=len(inside), accuracy=accuracy(inside, ("shared",))["shared"])
 
 
+def public_boots(p, reg, evidence, freeze, previous):
+    hosts = json.loads((evidence / "infrastructure.json").read_bytes())
+    older = [old for path in previous for old in json.loads((path / "infrastructure.json").read_bytes()).values()]
+    for host in hosts.values():
+        for k in ("boot_sha256","instance_id","boot_disk_id"):
+            require(all(old[k] != host[k] for old in older), "reused reference guest")
+        copies, cleaned = host["independent_downloads"], host["independent_cleanup"]
+        require(all(copies[k] == host["raw_sha256"] for k in ("first_sha256","second_sha256","remote_sha256")) and
+                cleaned["instances"] == cleaned["disks"] == 404 and cleaned["key_absent"] is True,
+                "different independently captured data or cleanup")
+    yield from registered_boots(p, reg, evidence, freeze)
+
+
+def price_samples(p, paired, rows, executable_prices):
+    for r in rows:
+        name, solver = r["cell"]
+        sample = paired[name, solver, r["rep"], r["arm"]]
+        if r["arm"] != "observe" or "forecast_ns" not in sample:
+            continue
+        expected = dict(authority="diagnostic_only", model_reference=p["durante_freeze"], forecast_ns=sample["forecast_ns"])
+        sample["shared_interpolation"] = check_cli(r["result"], sample, expected)
+        sample["forecast_ns"].update(executable_prices[name])
+
+
 def replay(payload=None, durante=None):
     p, reg = registration(payload)
     spec = protocol()
@@ -119,25 +154,10 @@ def replay(payload=None, durante=None):
     if durante is not None:
         verify_durante(durante, spec, visits)
     evidence = HERE / "evidence"
-    hosts = json.loads((evidence / "infrastructure.json").read_bytes())
-    previous = json.loads((BASE / "evidence/infrastructure.json").read_bytes())
-    for host in hosts.values():
-        for k in ("boot_sha256","instance_id","boot_disk_id"):
-            require(all(old[k] != host[k] for old in previous.values()), "reused reference guest")
-        copies, cleaned = host["independent_downloads"], host["independent_cleanup"]
-        require(all(copies[k] == host["raw_sha256"] for k in ("first_sha256","second_sha256","remote_sha256")) and
-                cleaned["instances"] == cleaned["disks"] == 404 and cleaned["key_absent"] is True,
-                "different independently captured data or cleanup")
+    executable_prices = {name:forecasts(spec, name, n) for name,n in visits.items()}
     boots = {}
-    for phase, paired, rows in registered_boots(p, reg, evidence, FREEZE):
-        for r in rows:
-            name, solver = r["cell"]
-            sample = paired[name, solver, r["rep"], r["arm"]]
-            if r["arm"] != "observe" or "forecast_ns" not in sample:
-                continue
-            expected = dict(authority="diagnostic_only", model_reference=p["durante_freeze"], forecast_ns=sample["forecast_ns"])
-            sample["shared_interpolation"] = check_cli(r["result"], sample, expected)
-            sample["forecast_ns"].update(forecasts(spec, name, visits[name]))
+    for phase, paired, rows in public_boots(p, reg, evidence, FREEZE, [BASE / "evidence"]):
+        price_samples(p, paired, rows, executable_prices)
         boot = summarize(p, paired, MODELS)
         boot["shared_interpolation"] = support_summary(boot["cells"])
         for cell in boot["cells"]:

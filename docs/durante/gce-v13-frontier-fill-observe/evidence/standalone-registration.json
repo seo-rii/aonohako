@@ -1,0 +1,1183 @@
+{
+  "archive_sha256": "303cb81e8f25c4698c977fc20bceaea32bce951dcc5bbfbdc9e39fa9a06f7fd6",
+  "cases": [
+    {
+      "case": "fill-two-coin-x3",
+      "family": "two-coin",
+      "input_sha256": "3699fc9383a21b017c8ff90a8a234451121283af47550cd8f9975d6f4f214926",
+      "problem": "3610093",
+      "scale": 3,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "target": 589809
+    },
+    {
+      "case": "fill-two-coin-x15",
+      "family": "two-coin",
+      "input_sha256": "81c83d7b4df4d838561ca9a1ce7fcf7fac6b2c8a150d3c32509aca93c75b3255",
+      "problem": "3610093",
+      "scale": 15,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "target": 2949045
+    },
+    {
+      "case": "fill-two-coin-x39",
+      "family": "two-coin",
+      "input_sha256": "19fda55e37a5749caf34677ed1b148ca43c09bf38d6fe0acaddf2ce68490bf1e",
+      "problem": "3610093",
+      "scale": 39,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "target": 7667517
+    },
+    {
+      "case": "fill-lattice-x3",
+      "family": "lattice",
+      "input_sha256": "7c2a7203a9c6a9e9e91453f82ebbb49fcae5d0f4988891feb8927b3a9e6e8565",
+      "problem": "3610093",
+      "scale": 3,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017",
+      "target": 589809
+    },
+    {
+      "case": "fill-lattice-x15",
+      "family": "lattice",
+      "input_sha256": "5a6628052607cae624aaa4cfe6db8c15fc744816a21d8eb47a6a4223ce2f621e",
+      "problem": "3610093",
+      "scale": 15,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017",
+      "target": 2949045
+    },
+    {
+      "case": "fill-lattice-x39",
+      "family": "lattice",
+      "input_sha256": "9b3d9385bf01053b42d76f554eadcaea1f26ee1ccf586d1baddd0a959d42f957",
+      "problem": "3610093",
+      "scale": 39,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017",
+      "target": 7667517
+    },
+    {
+      "case": "fill-scattered-x3",
+      "family": "scattered",
+      "input_sha256": "86ca95b026d12b9fd357b2019e010c2ce8447d3761e15ee6a78fb02b62f5278e",
+      "problem": "3610093",
+      "scale": 3,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273",
+      "target": 589809
+    },
+    {
+      "case": "fill-scattered-x15",
+      "family": "scattered",
+      "input_sha256": "9336f8eee140fe37b1a1e456a24b1f3e2e9e556d139b44e66f902c618154787a",
+      "problem": "3610093",
+      "scale": 15,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273",
+      "target": 2949045
+    },
+    {
+      "case": "fill-scattered-x39",
+      "family": "scattered",
+      "input_sha256": "a4102b4b31ce3966138497a90b1b2413a0e3f5ee7d49aedd0c8e7539e45ee8d5",
+      "problem": "3610093",
+      "scale": 39,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273",
+      "target": 7667517
+    },
+    {
+      "case": "fill-compact-x3",
+      "family": "compact",
+      "input_sha256": "d1101ec95727c59754f7a5db2edbecf1950caead065ab9e0ba88ec8ac84e949b",
+      "problem": "3610093",
+      "scale": 3,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b",
+      "target": 589809
+    },
+    {
+      "case": "fill-compact-x15",
+      "family": "compact",
+      "input_sha256": "f2af9c9761621092c2a3323d71c9fec2ddbea2ee8a2ec32b1c11d8d50539e8ba",
+      "problem": "3610093",
+      "scale": 15,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b",
+      "target": 2949045
+    },
+    {
+      "case": "fill-compact-x39",
+      "family": "compact",
+      "input_sha256": "adef9819bd5fea8b438609b4886bbadb9893cccf9deaeb6d59da2d9ec66e95d3",
+      "problem": "3610093",
+      "scale": 39,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b",
+      "target": 7667517
+    }
+  ],
+  "corpus_sha256": "985f8ed21965431c74cdebcc67e65f871ff26b49107c66bc140c6806dcb6600e",
+  "expected": {
+    "fill-compact-x15": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b",
+    "fill-compact-x3": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b",
+    "fill-compact-x39": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b",
+    "fill-lattice-x15": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017",
+    "fill-lattice-x3": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017",
+    "fill-lattice-x39": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017",
+    "fill-scattered-x15": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273",
+    "fill-scattered-x3": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273",
+    "fill-scattered-x39": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273",
+    "fill-two-coin-x15": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "fill-two-coin-x3": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "fill-two-coin-x39": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+  },
+  "files": [
+    {
+      "file": "bin/frontier",
+      "sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede"
+    },
+    {
+      "file": "guest.py",
+      "sha256": "b558d2d2ccf4a519ab06c0288d97a613b420c6328639c085f04e156d94e71be2"
+    },
+    {
+      "file": "inputs/fill-compact-x15",
+      "sha256": "f2af9c9761621092c2a3323d71c9fec2ddbea2ee8a2ec32b1c11d8d50539e8ba"
+    },
+    {
+      "file": "inputs/fill-compact-x3",
+      "sha256": "d1101ec95727c59754f7a5db2edbecf1950caead065ab9e0ba88ec8ac84e949b"
+    },
+    {
+      "file": "inputs/fill-compact-x39",
+      "sha256": "adef9819bd5fea8b438609b4886bbadb9893cccf9deaeb6d59da2d9ec66e95d3"
+    },
+    {
+      "file": "inputs/fill-lattice-x15",
+      "sha256": "5a6628052607cae624aaa4cfe6db8c15fc744816a21d8eb47a6a4223ce2f621e"
+    },
+    {
+      "file": "inputs/fill-lattice-x3",
+      "sha256": "7c2a7203a9c6a9e9e91453f82ebbb49fcae5d0f4988891feb8927b3a9e6e8565"
+    },
+    {
+      "file": "inputs/fill-lattice-x39",
+      "sha256": "9b3d9385bf01053b42d76f554eadcaea1f26ee1ccf586d1baddd0a959d42f957"
+    },
+    {
+      "file": "inputs/fill-scattered-x15",
+      "sha256": "9336f8eee140fe37b1a1e456a24b1f3e2e9e556d139b44e66f902c618154787a"
+    },
+    {
+      "file": "inputs/fill-scattered-x3",
+      "sha256": "86ca95b026d12b9fd357b2019e010c2ce8447d3761e15ee6a78fb02b62f5278e"
+    },
+    {
+      "file": "inputs/fill-scattered-x39",
+      "sha256": "a4102b4b31ce3966138497a90b1b2413a0e3f5ee7d49aedd0c8e7539e45ee8d5"
+    },
+    {
+      "file": "inputs/fill-two-coin-x15",
+      "sha256": "81c83d7b4df4d838561ca9a1ce7fcf7fac6b2c8a150d3c32509aca93c75b3255"
+    },
+    {
+      "file": "inputs/fill-two-coin-x3",
+      "sha256": "3699fc9383a21b017c8ff90a8a234451121283af47550cd8f9975d6f4f214926"
+    },
+    {
+      "file": "inputs/fill-two-coin-x39",
+      "sha256": "19fda55e37a5749caf34677ed1b148ca43c09bf38d6fe0acaddf2ce68490bf1e"
+    },
+    {
+      "file": "loop_guest.py",
+      "sha256": "8e514fdc0710132e203db327117082c8bd3bd3734d5b45f15e354c711b2d1efe"
+    },
+    {
+      "file": "model.py",
+      "sha256": "119a4390e870fd1112496dc4e183d16ec02f8b3367b3b65cdc49c3de50f364c5"
+    },
+    {
+      "file": "panel.json",
+      "sha256": "3d4ded8fa1600bd642f18bd461b2f500c0298e6793d2afa84edc7d901ecab324"
+    },
+    {
+      "file": "prior_guest.py",
+      "sha256": "d6dbc1a511c7ed277b96d4a3b4be9bf24e2956cf4f69e7e8ec096eb6f8e6fec2"
+    },
+    {
+      "file": "profile/libloop_profile.so",
+      "sha256": "eeda947593ad9bc219199b4b6f35449fe7372479d950313664976da766b853f3"
+    },
+    {
+      "file": "reader.py",
+      "sha256": "c6819e11e3c2e7fb73f0c90564d36fec96b9d23b2a0b5e147e6bb8815682fe0a"
+    },
+    {
+      "file": "runtime/dynamorio/bin64/drrun",
+      "sha256": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b"
+    },
+    {
+      "file": "runtime/dynamorio/ext/lib64/release/libdrmgr.so",
+      "sha256": "372cc1f1f95ffa29a1f11de4be14f99de5938bbcae11294a38d0a7932069429a"
+    },
+    {
+      "file": "runtime/dynamorio/lib64/release/libdrpreload.so",
+      "sha256": "fd220281583ecc7de1395d63a82338f265b46fda1af8acfbeeabdf33c88e6113"
+    },
+    {
+      "file": "runtime/dynamorio/lib64/release/libdynamorio.so",
+      "sha256": "621b4ac63d0b2641574e42dba1cbd0bf71f4ec102d22fe1a2cc5305405ff6b0f"
+    },
+    {
+      "file": "study.py",
+      "sha256": "8da4a3d40ba09c9d71b7a7f0012d1be289d2c52fd650e017d1af22e7691c7de9"
+    }
+  ],
+  "order": [
+    [
+      "fill-compact-x15",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-compact-x39",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x15",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-lattice-x3",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-lattice-x39",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x15",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x3",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-scattered-x39",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "fill-two-coin-x15",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x3",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-two-coin-x39",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x15",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "fill-compact-x3",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ]
+  ],
+  "parent_registration_sha256": "1321ef94261089a84d48466fae4024ce5e23829ef68d30fa22288bbfea47873b",
+  "reference_commit": "f49b1939c00951547c719c45b1fe3439214f8e57",
+  "schedule_sha256": "730e2cf26cc9df6747d108e85fda2253102617b664d76844fa8a114f0a54691a"
+}

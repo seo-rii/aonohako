@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "bfc396bb61dc2b2f0fe48c3ada7e2a91fe77e0624559b30a0b7ac5fcda37f943",
+  "payload": {
+    "controller": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437",
+    "bin/frontier": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "observe_panel.py": "b4a112380b43c7fdeda8d439ed6a525aeb09092cce3258fe2c5f395e920e85ea",
+    "guest.py": "40e5393f05bce93c0bdd5a6919511000937b094924fb7a29ea1a13d60903f994",
+    "plan.json": "747714b690b1577c8f3b890589e3bbbe1a4d2cff284a1288eaaebc9ae7393191"
+  },
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "expected_rows": {
+    ".": 72
+  },
+  "request_sha256": {
+    "[\"fill-two-coin-x3\",\"frontier\"]": "58dca31518ad763dec00c8c71715e073bd30a3e60485939c7f88ad63262e3d36",
+    "[\"fill-two-coin-x15\",\"frontier\"]": "c48aed07b5145bf42362e34885ad5dc97949355de4775dde41b0469881b63bd1",
+    "[\"fill-two-coin-x39\",\"frontier\"]": "c00ba488dc27338ce89a04bcaa14c5efd97d7604fb7351cef96616d6a3043610",
+    "[\"fill-lattice-x3\",\"frontier\"]": "200adc04a8398a686caff5ef850450f73859034658e9c19d0b3eabad1e6be19f",
+    "[\"fill-lattice-x15\",\"frontier\"]": "f293e43b47d4e4c3f5e9548c6e7b8e533061282aef490a933cb98a0f1561b423",
+    "[\"fill-lattice-x39\",\"frontier\"]": "f78d68fdce6bbacf8fb3ad0f7c3b9f0c0a06772fbd4d8ece4147a557f411f138",
+    "[\"fill-scattered-x3\",\"frontier\"]": "35abd960d52e0c6b42437bf3e5d5b648872be33891723c7f395f5ea4b0ac8c49",
+    "[\"fill-scattered-x15\",\"frontier\"]": "33f82ced797b8f5d34cf99ab3c9353c1f9383acd60ddf683c097ee0b58489be1",
+    "[\"fill-scattered-x39\",\"frontier\"]": "4f9880acd05831668977cfed61eac679432a2b8de4429dd5f2a1edf3061629bf",
+    "[\"fill-compact-x3\",\"frontier\"]": "78a4a4585ce49a0176db1529aa809f917ca809aa9ff34ab2903762810124d14d",
+    "[\"fill-compact-x15\",\"frontier\"]": "68428dff91314be10239c08878fe4902d35fe54ad45fa3ec01d257d16a450909",
+    "[\"fill-compact-x39\",\"frontier\"]": "fdf0bfb1bcdb7e0f5c4352a12dfc8da698d529c022312835cda93feed6e73f6f"
+  }
+}

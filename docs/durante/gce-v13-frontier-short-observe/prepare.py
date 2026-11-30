@@ -21,8 +21,11 @@ def protocol():
 
 
 def plan():
+    return public_plan(protocol())
+
+
+def public_plan(spec):
     prior, reg = base_registration(None)
-    spec = protocol()
     cells = spec["cases"]
     require(len(cells) == 12 and spec["elf_sha256"] == prior["binaries"]["frontier"], "different holdouts or solver")
     for case in cells.values():
@@ -37,7 +40,10 @@ def plan():
 
 
 def build(controller, solver, destination):
-    p, parent = plan()
+    return build_overlay(*plan(), controller, solver, destination)
+
+
+def build_overlay(p, parent, controller, solver, destination):
     blobs = {"controller":controller.read_bytes(), "bin/frontier":solver.read_bytes()}
     for filename in ("observe_panel.py", "guest.py"):
         blobs[filename] = (BASE / filename).read_bytes()

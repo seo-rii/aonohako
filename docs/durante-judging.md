@@ -268,6 +268,11 @@ A new panel kept the BFS traversal fixed while growing its visited array. The sh
 forecast reached ±20% on 6/12 and 5/12 public cases across two boots.
 [Short BFS forecasts, array sizes and interpolation coverage](durante/gce-v13-frontier-short-observe/README.md)
 
+On twelve further inputs for this BFS executable, an offline estimate from queue and fill-loop
+visits reached ±20% of public native CPU on 9/12 and 7/12 cases, compared with 4/12 and 3/12
+for the shared public counters. All three scattered inputs exceeded 20% error on both boots.
+[Two-site forecasts, native medians and standalone CLI verification](durante/gce-v13-frontier-fill-observe/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.
