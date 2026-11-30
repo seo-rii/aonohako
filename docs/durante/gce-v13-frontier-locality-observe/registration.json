@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "98de7551c489cab0a9c4a3bc920f37e799d3ef70491051482608133cb09428fe",
+  "payload": {
+    "controller": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437",
+    "bin/frontier": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "observe_panel.py": "b4a112380b43c7fdeda8d439ed6a525aeb09092cce3258fe2c5f395e920e85ea",
+    "guest.py": "40e5393f05bce93c0bdd5a6919511000937b094924fb7a29ea1a13d60903f994",
+    "plan.json": "be648c27ed2a33186ddcc3b74c7099f26b01523f867de861f699813f69a48ad0"
+  },
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "expected_rows": {
+    ".": 108
+  },
+  "request_sha256": {
+    "[\"locality-narrow-forward-x2\",\"frontier\"]": "f9d5bec4159041f2ee235c5f35ff41c2f929191848815ae7f884cbea8d798d1e",
+    "[\"locality-narrow-forward-x11\",\"frontier\"]": "52754b81bd4feaa911e606ab6eb7d437984d429346a8422e2db747994434d33d",
+    "[\"locality-narrow-forward-x41\",\"frontier\"]": "5b882cca6259b97012cace734f97bc4b509af70d591cd08fcaefcfd2fc00c8de",
+    "[\"locality-narrow-reverse-x2\",\"frontier\"]": "07d9b5972e0d28d3a6d60b5a5ccee2a61134de912d085076db6bfa468aae0206",
+    "[\"locality-narrow-reverse-x11\",\"frontier\"]": "388562c79ff162d8309bb533fa890e8c27c45026f1c154cdf360e1533170fade",
+    "[\"locality-narrow-reverse-x41\",\"frontier\"]": "82fa331a29895bea2aefa63469459563e048d8b711a61709ffca0729dd85194c",
+    "[\"locality-wide-forward-x2\",\"frontier\"]": "2b3a31d07118471716842585121c4bed93818576fdfe0ba999ad022433f5c11b",
+    "[\"locality-wide-forward-x11\",\"frontier\"]": "8fb4736643e0a10724f096e1d2a8a0e3fcc44759df6ef210b6e56bcbf644bef6",
+    "[\"locality-wide-forward-x41\",\"frontier\"]": "4fd6ac76b3bf61dedc2c2e265db0d1f3c8845637b2bb72427e831166085ad79a",
+    "[\"locality-wide-reverse-x2\",\"frontier\"]": "b881736b3ec139f20368537543e344d0b9fb4604e064695d61e577a7e42a3b28",
+    "[\"locality-wide-reverse-x11\",\"frontier\"]": "b4c0e724bd05cd9eec8d95b99a9f3f5500e7ee6a5dbf14e59869fa888a532ca2",
+    "[\"locality-wide-reverse-x41\",\"frontier\"]": "4edd4ba5ad346df378e1c20932043d7d7c6249ccd639a0a2ed74c0cf2b2eee33",
+    "[\"locality-narrow-reachable-x2\",\"frontier\"]": "e022780bf7b7d99d5de3188807a4b406288b538868ababdcf58a88201239fdea",
+    "[\"locality-narrow-reachable-x11\",\"frontier\"]": "ee0e31204823645592570d32728c5ec3458bb0b0f10ab7c3bd28308601aa01b1",
+    "[\"locality-narrow-reachable-x41\",\"frontier\"]": "b005d8317a9d50dbfb4e2121fc692361d17625f14178fcaca272e96b445c93f1",
+    "[\"locality-wide-reachable-x2\",\"frontier\"]": "926efdbe381b1f46bd466dfc40069f149cf22656ff61ca0bb721d2ec92adf8e4",
+    "[\"locality-wide-reachable-x11\",\"frontier\"]": "373d3d073fd80d4e431de86589a59e5a2f6470fe9b73019a6972020028c86cdc",
+    "[\"locality-wide-reachable-x41\",\"frontier\"]": "6da91f8a775c899f9fabc5b2003c50c34b5d5b06a86b01395360cc520cb62468"
+  }
+}
