@@ -1,0 +1,230 @@
+{
+  "fill-compact-x15": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 46095,
+    "forecast_ns": 4668300.995487692,
+    "queue_site": 16013,
+    "queue_visits": 1177320,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "f2af9c9761621092c2a3323d71c9fec2ddbea2ee8a2ec32b1c11d8d50539e8ba",
+    "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b"
+  },
+  "fill-compact-x3": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 9232,
+    "forecast_ns": 3782216.961446821,
+    "queue_site": 16013,
+    "queue_visits": 1177320,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "d1101ec95727c59754f7a5db2edbecf1950caead065ab9e0ba88ec8ac84e949b",
+    "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b"
+  },
+  "fill-compact-x39": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 119821,
+    "forecast_ns": 5199297.394340208,
+    "queue_site": 16013,
+    "queue_visits": 1177320,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "adef9819bd5fea8b438609b4886bbadb9893cccf9deaeb6d59da2d9ec66e95d3",
+    "stdout_sha256": "547c5695f7bdae0c49c994d1b9afc0234dfaaa6905b91f4b9e4ad55088a5052b"
+  },
+  "fill-lattice-x15": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 46095,
+    "forecast_ns": 2429415.2468278706,
+    "queue_site": 16013,
+    "queue_visits": 9678,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "5a6628052607cae624aaa4cfe6db8c15fc744816a21d8eb47a6a4223ce2f621e",
+    "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+  },
+  "fill-lattice-x3": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 9232,
+    "forecast_ns": 1543331.2127869998,
+    "queue_site": 16013,
+    "queue_visits": 9678,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "7c2a7203a9c6a9e9e91453f82ebbb49fcae5d0f4988891feb8927b3a9e6e8565",
+    "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+  },
+  "fill-lattice-x39": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 119821,
+    "forecast_ns": 2960411.645680386,
+    "queue_site": 16013,
+    "queue_visits": 9678,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "9b3d9385bf01053b42d76f554eadcaea1f26ee1ccf586d1baddd0a959d42f957",
+    "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+  },
+  "fill-scattered-x15": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 46095,
+    "forecast_ns": 4568820.272447608,
+    "queue_site": 16013,
+    "queue_visits": 1125438,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "9336f8eee140fe37b1a1e456a24b1f3e2e9e556d139b44e66f902c618154787a",
+    "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273"
+  },
+  "fill-scattered-x3": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 9232,
+    "forecast_ns": 3682736.238406738,
+    "queue_site": 16013,
+    "queue_visits": 1125438,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "86ca95b026d12b9fd357b2019e010c2ce8447d3761e15ee6a78fb02b62f5278e",
+    "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273"
+  },
+  "fill-scattered-x39": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 119821,
+    "forecast_ns": 5099816.671300124,
+    "queue_site": 16013,
+    "queue_visits": 1125438,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "a4102b4b31ce3966138497a90b1b2413a0e3f5ee7d49aedd0c8e7539e45ee8d5",
+    "stdout_sha256": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273"
+  },
+  "fill-two-coin-x15": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 46095,
+    "forecast_ns": 2411157.364618479,
+    "queue_site": 16013,
+    "queue_visits": 156,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "81c83d7b4df4d838561ca9a1ce7fcf7fac6b2c8a150d3c32509aca93c75b3255",
+    "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+  },
+  "fill-two-coin-x3": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 9232,
+    "forecast_ns": 1525073.3305776077,
+    "queue_site": 16013,
+    "queue_visits": 156,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "3699fc9383a21b017c8ff90a8a234451121283af47550cd8f9975d6f4f214926",
+    "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+  },
+  "fill-two-coin-x39": {
+    "authority": "diagnostic_only",
+    "calibration_results_sha256": "0a8a8a723898b4709e583db88deb160beb1043dd5fb3a7bd4067919124e6c091",
+    "executable_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "fill_site": 919126,
+    "fill_support": [
+      18,
+      148497
+    ],
+    "fill_visits": 119821,
+    "forecast_ns": 2942153.7634709943,
+    "queue_site": 16013,
+    "queue_visits": 156,
+    "reference": "AMD Milan, single hardware thread",
+    "runtime_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+    "state": "priced",
+    "stdin_sha256": "19fda55e37a5749caf34677ed1b148ca43c09bf38d6fe0acaddf2ce68490bf1e",
+    "stdout_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+  }
+}

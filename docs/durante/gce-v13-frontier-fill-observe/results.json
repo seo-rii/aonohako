@@ -1,0 +1,2465 @@
+{
+  "requests": 144,
+  "boots": {
+    "primary": {
+      "cells": [
+        {
+          "case": "fill-two-coin-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1691000,
+            1561000,
+            1512000
+          ],
+          "observation_primary_ns": [
+            1641000,
+            1450000,
+            1641000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1641000,
+              "elapsed_ns": 244369644,
+              "forecast_ns": {
+                "shared": 1366643.09544718,
+                "public_prices": 82288,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 1434362.1380458307,
+                "fill_interpolation": 1525073.3305776077
+              },
+              "instructions": 183290,
+              "cycles_x16": 733440,
+              "bytes": 840173,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1450000,
+              "elapsed_ns": 249110688,
+              "forecast_ns": {
+                "shared": 1366645.6977906753,
+                "public_prices": 82299,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 1434362.1380458307,
+                "fill_interpolation": 1525073.3305776077
+              },
+              "instructions": 183316,
+              "cycles_x16": 733544,
+              "bytes": 840205,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1641000,
+              "elapsed_ns": 250013047,
+              "forecast_ns": {
+                "shared": 1366645.6977906753,
+                "public_prices": 82299,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 1434362.1380458307,
+                "fill_interpolation": 1525073.3305776077
+              },
+              "instructions": 183316,
+              "cycles_x16": 733544,
+              "bytes": 840205,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 1561000,
+          "observation_primary_median_ns": 1641000,
+          "forecast_ns": {
+            "shared": 1366645.6977906753,
+            "public_prices": 82299,
+            "historical_hot": 2400850.7822558917,
+            "calibrated_hot_allocation": 1434362.1380458307,
+            "fill_interpolation": 1525073.3305776077
+          },
+          "signed_relative_error": {
+            "shared": -0.12450627944223236,
+            "public_prices": -0.9472780269058296,
+            "historical_hot": 0.538021000804543,
+            "calibrated_hot_allocation": -0.08112611271887848,
+            "fill_interpolation": -0.0230151629867984
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.16718726520982607,
+            "public_prices": -0.9498482632541133,
+            "historical_hot": 0.4630413054575817,
+            "calibrated_hot_allocation": -0.12592191465823843,
+            "fill_interpolation": -0.07064391799048886
+          },
+          "family": "two-coin",
+          "scale": 3,
+          "queue_visits": 156,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-two-coin-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2764000,
+            2952000,
+            2925000
+          ],
+          "observation_primary_ns": [
+            1742000,
+            2978000,
+            2891000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1742000,
+              "elapsed_ns": 257594676,
+              "forecast_ns": {
+                "shared": 1511449.9337872022,
+                "public_prices": 197492,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 2060475.831765955,
+                "fill_interpolation": 2411157.364618479
+              },
+              "instructions": 442677,
+              "cycles_x16": 1770988,
+              "bytes": 3204069,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2978000,
+              "elapsed_ns": 251711845,
+              "forecast_ns": {
+                "shared": 1511449.9337872022,
+                "public_prices": 197492,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 2060475.831765955,
+                "fill_interpolation": 2411157.364618479
+              },
+              "instructions": 442677,
+              "cycles_x16": 1770988,
+              "bytes": 3204069,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2891000,
+              "elapsed_ns": 256844141,
+              "forecast_ns": {
+                "shared": 1511449.9337872022,
+                "public_prices": 197492,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 2060475.831765955,
+                "fill_interpolation": 2411157.364618479
+              },
+              "instructions": 442677,
+              "cycles_x16": 1770988,
+              "bytes": 3204069,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2925000,
+          "observation_primary_median_ns": 2891000,
+          "forecast_ns": {
+            "shared": 1511449.9337872022,
+            "public_prices": 197492,
+            "historical_hot": 2400850.7822558917,
+            "calibrated_hot_allocation": 2060475.831765955,
+            "fill_interpolation": 2411157.364618479
+          },
+          "signed_relative_error": {
+            "shared": -0.48326497990181116,
+            "public_prices": -0.9324813675213676,
+            "historical_hot": -0.1791963137586695,
+            "calibrated_hot_allocation": -0.2955638181996735,
+            "fill_interpolation": -0.17567269585693035
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.477187847185333,
+            "public_prices": -0.9316873054306468,
+            "historical_hot": -0.169543140001421,
+            "calibrated_hot_allocation": -0.2872792003576773,
+            "fill_interpolation": -0.16597808211052267
+          },
+          "family": "two-coin",
+          "scale": 15,
+          "queue_visits": 156,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-two-coin-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2498000,
+            2671000,
+            2823000
+          ],
+          "observation_primary_ns": [
+            3501000,
+            3391000,
+            3755000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3501000,
+              "elapsed_ns": 269754860,
+              "forecast_ns": {
+                "shared": 1800546.8684467815,
+                "public_prices": 426899,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 3312703.2192062037,
+                "fill_interpolation": 2942153.7634709943
+              },
+              "instructions": 959199,
+              "cycles_x16": 3837076,
+              "bytes": 7924077,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 3391000,
+              "elapsed_ns": 264806947,
+              "forecast_ns": {
+                "shared": 1800546.8684467815,
+                "public_prices": 426899,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 3312703.2192062037,
+                "fill_interpolation": 2942153.7634709943
+              },
+              "instructions": 959199,
+              "cycles_x16": 3837076,
+              "bytes": 7924077,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 3755000,
+              "elapsed_ns": 273873256,
+              "forecast_ns": {
+                "shared": 1800544.266103286,
+                "public_prices": 426888,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 3312703.2192062037,
+                "fill_interpolation": 2942153.7634709943
+              },
+              "instructions": 959173,
+              "cycles_x16": 3836972,
+              "bytes": 7924045,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2671000,
+          "observation_primary_median_ns": 3501000,
+          "forecast_ns": {
+            "shared": 1800546.8684467815,
+            "public_prices": 426899,
+            "historical_hot": 2400850.7822558917,
+            "calibrated_hot_allocation": 3312703.2192062037,
+            "fill_interpolation": 2942153.7634709943
+          },
+          "signed_relative_error": {
+            "shared": -0.32589035250962883,
+            "public_prices": -0.8401725945338825,
+            "historical_hot": -0.10114160155151941,
+            "calibrated_hot_allocation": 0.24024830370879968,
+            "fill_interpolation": 0.10151769504717123
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.48570497902119925,
+            "public_prices": -0.8780636960868323,
+            "historical_hot": -0.31423856547960816,
+            "calibrated_hot_allocation": -0.053783713451527104,
+            "fill_interpolation": -0.15962474622365197
+          },
+          "family": "two-coin",
+          "scale": 39,
+          "queue_visits": 156,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        },
+        {
+          "case": "fill-lattice-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1357000,
+            1537000,
+            1729000
+          ],
+          "observation_primary_ns": [
+            1600000,
+            1561000,
+            1611000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1600000,
+              "elapsed_ns": 242914966,
+              "forecast_ns": {
+                "shared": 1385582.6064725188,
+                "public_prices": 153779,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 1451898.5298382281,
+                "fill_interpolation": 1543331.2127869998
+              },
+              "instructions": 344256,
+              "cycles_x16": 1377344,
+              "bytes": 1086941,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1561000,
+              "elapsed_ns": 256287573,
+              "forecast_ns": {
+                "shared": 1385582.6064725188,
+                "public_prices": 153779,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 1451898.5298382281,
+                "fill_interpolation": 1543331.2127869998
+              },
+              "instructions": 344256,
+              "cycles_x16": 1377344,
+              "bytes": 1086941,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1611000,
+              "elapsed_ns": 254240590,
+              "forecast_ns": {
+                "shared": 1385582.6064725188,
+                "public_prices": 153779,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 1451898.5298382281,
+                "fill_interpolation": 1543331.2127869998
+              },
+              "instructions": 344256,
+              "cycles_x16": 1377344,
+              "bytes": 1086941,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 1537000,
+          "observation_primary_median_ns": 1600000,
+          "forecast_ns": {
+            "shared": 1385582.6064725188,
+            "public_prices": 153779,
+            "historical_hot": 2415308.7192729027,
+            "calibrated_hot_allocation": 1451898.5298382281,
+            "fill_interpolation": 1543331.2127869998
+          },
+          "signed_relative_error": {
+            "shared": -0.09851489494305876,
+            "public_prices": -0.8999486011711125,
+            "historical_hot": 0.5714435388893315,
+            "calibrated_hot_allocation": -0.05536855573309818,
+            "fill_interpolation": 0.0041192015530251425
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.1340108709546758,
+            "public_prices": -0.903888125,
+            "historical_hot": 0.5095679495455643,
+            "calibrated_hot_allocation": -0.09256341885110742,
+            "fill_interpolation": -0.03541799200812512
+          },
+          "family": "lattice",
+          "scale": 3,
+          "queue_visits": 9678,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-lattice-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1941000,
+            2954000,
+            2964000
+          ],
+          "observation_primary_ns": [
+            2891000,
+            1715000,
+            1887000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2891000,
+              "elapsed_ns": 258202266,
+              "forecast_ns": {
+                "shared": 1530386.8424690454,
+                "public_prices": 268972,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 2078012.2235583526,
+                "fill_interpolation": 2429415.2468278706
+              },
+              "instructions": 603617,
+              "cycles_x16": 2414788,
+              "bytes": 3450805,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1715000,
+              "elapsed_ns": 251022778,
+              "forecast_ns": {
+                "shared": 1530386.8424690454,
+                "public_prices": 268972,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 2078012.2235583526,
+                "fill_interpolation": 2429415.2468278706
+              },
+              "instructions": 603617,
+              "cycles_x16": 2414788,
+              "bytes": 3450805,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1887000,
+              "elapsed_ns": 263651142,
+              "forecast_ns": {
+                "shared": 1530384.24012555,
+                "public_prices": 268960,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 2078012.2235583526,
+                "fill_interpolation": 2429415.2468278706
+              },
+              "instructions": 603591,
+              "cycles_x16": 2414684,
+              "bytes": 3450773,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2954000,
+          "observation_primary_median_ns": 1887000,
+          "forecast_ns": {
+            "shared": 1530386.8424690454,
+            "public_prices": 268972,
+            "historical_hot": 2415308.7192729027,
+            "calibrated_hot_allocation": 2078012.2235583526,
+            "fill_interpolation": 2429415.2468278706
+          },
+          "signed_relative_error": {
+            "shared": -0.48192727066044505,
+            "public_prices": -0.9089465132024374,
+            "historical_hot": -0.18235994608229433,
+            "calibrated_hot_allocation": -0.2965429168725956,
+            "fill_interpolation": -0.17758454745163488
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.18898418523103055,
+            "public_prices": -0.8574605193428723,
+            "historical_hot": 0.27997282420397607,
+            "calibrated_hot_allocation": 0.10122534369812008,
+            "fill_interpolation": 0.28744846148800773
+          },
+          "family": "lattice",
+          "scale": 15,
+          "queue_visits": 9678,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-lattice-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2770000,
+            2379000,
+            4126000
+          ],
+          "observation_primary_ns": [
+            2671000,
+            3378000,
+            2614000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2671000,
+              "elapsed_ns": 268545426,
+              "forecast_ns": {
+                "shared": 1819483.777128625,
+                "public_prices": 498379,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 3330239.610998601,
+                "fill_interpolation": 2960411.645680386
+              },
+              "instructions": 1120139,
+              "cycles_x16": 4480876,
+              "bytes": 8170813,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 3378000,
+              "elapsed_ns": 269819518,
+              "forecast_ns": {
+                "shared": 1819483.777128625,
+                "public_prices": 498379,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 3330239.610998601,
+                "fill_interpolation": 2960411.645680386
+              },
+              "instructions": 1120139,
+              "cycles_x16": 4480876,
+              "bytes": 8170813,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2614000,
+              "elapsed_ns": 271394109,
+              "forecast_ns": {
+                "shared": 1819483.777128625,
+                "public_prices": 498379,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 3330239.610998601,
+                "fill_interpolation": 2960411.645680386
+              },
+              "instructions": 1120139,
+              "cycles_x16": 4480876,
+              "bytes": 8170813,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2770000,
+          "observation_primary_median_ns": 2671000,
+          "forecast_ns": {
+            "shared": 1819483.777128625,
+            "public_prices": 498379,
+            "historical_hot": 2415308.7192729027,
+            "calibrated_hot_allocation": 3330239.610998601,
+            "fill_interpolation": 2960411.645680386
+          },
+          "signed_relative_error": {
+            "shared": -0.3431466508560921,
+            "public_prices": -0.8200797833935018,
+            "historical_hot": -0.12804739376429508,
+            "calibrated_hot_allocation": 0.2022525671475095,
+            "fill_interpolation": 0.06874066631060871
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3188005327111101,
+            "public_prices": -0.8134110819917634,
+            "historical_hot": -0.0957286711819908,
+            "calibrated_hot_allocation": 0.24681378172916557,
+            "fill_interpolation": 0.10835329302897279
+          },
+          "family": "lattice",
+          "scale": 39,
+          "queue_visits": 9678,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        },
+        {
+          "case": "fill-scattered-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4620000,
+            4373000,
+            4739000
+          ],
+          "observation_primary_ns": [
+            4373000,
+            4181000,
+            5022000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4373000,
+              "elapsed_ns": 436041902,
+              "forecast_ns": {
+                "shared": 3592764.7016876857,
+                "public_prices": 8539454,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 3506761.426948657,
+                "fill_interpolation": 3682736.238406738
+              },
+              "instructions": 19224999,
+              "cycles_x16": 76900316,
+              "bytes": 29785552,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4181000,
+              "elapsed_ns": 420004399,
+              "forecast_ns": {
+                "shared": 3592764.7016876857,
+                "public_prices": 8539454,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 3506761.426948657,
+                "fill_interpolation": 3682736.238406738
+              },
+              "instructions": 19224999,
+              "cycles_x16": 76900316,
+              "bytes": 29785552,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5022000,
+              "elapsed_ns": 433031772,
+              "forecast_ns": {
+                "shared": 3592764.7016876857,
+                "public_prices": 8539454,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 3506761.426948657,
+                "fill_interpolation": 3682736.238406738
+              },
+              "instructions": 19224999,
+              "cycles_x16": 76900316,
+              "bytes": 29785552,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4620000,
+          "observation_primary_median_ns": 4373000,
+          "forecast_ns": {
+            "shared": 3592764.7016876857,
+            "public_prices": 8539454,
+            "historical_hot": 4109447.3252485367,
+            "calibrated_hot_allocation": 3506761.426948657,
+            "fill_interpolation": 3682736.238406738
+          },
+          "signed_relative_error": {
+            "shared": -0.22234530266500308,
+            "public_prices": 0.8483666666666667,
+            "historical_hot": -0.11050923695919124,
+            "calibrated_hot_allocation": -0.24096073009769337,
+            "fill_interpolation": -0.2028709440678057
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.17842106067054986,
+            "public_prices": 0.9527678938943518,
+            "historical_hot": -0.06026816253177758,
+            "calibrated_hot_allocation": -0.19808794261407348,
+            "fill_interpolation": -0.15784673258478443
+          },
+          "family": "scattered",
+          "scale": 3,
+          "queue_visits": 1125438,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-scattered-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5207000,
+            6745000,
+            7513000
+          ],
+          "observation_primary_ns": [
+            6701000,
+            5322000,
+            5935000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 6701000,
+              "elapsed_ns": 443875446,
+              "forecast_ns": {
+                "shared": 3737621.192725282,
+                "public_prices": 8654746,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 4132875.120668781,
+                "fill_interpolation": 4568820.272447608
+              },
+              "instructions": 19484586,
+              "cycles_x16": 77938664,
+              "bytes": 32150204,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5322000,
+              "elapsed_ns": 446498756,
+              "forecast_ns": {
+                "shared": 3737621.192725282,
+                "public_prices": 8654746,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 4132875.120668781,
+                "fill_interpolation": 4568820.272447608
+              },
+              "instructions": 19484586,
+              "cycles_x16": 77938664,
+              "bytes": 32150204,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5935000,
+              "elapsed_ns": 474232888,
+              "forecast_ns": {
+                "shared": 3737621.192725282,
+                "public_prices": 8654746,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 4132875.120668781,
+                "fill_interpolation": 4568820.272447608
+              },
+              "instructions": 19484586,
+              "cycles_x16": 77938664,
+              "bytes": 32150204,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 6745000,
+          "observation_primary_median_ns": 5935000,
+          "forecast_ns": {
+            "shared": 3737621.192725282,
+            "public_prices": 8654746,
+            "historical_hot": 4109447.3252485367,
+            "calibrated_hot_allocation": 4132875.120668781,
+            "fill_interpolation": 4568820.272447608
+          },
+          "signed_relative_error": {
+            "shared": -0.4458678735766817,
+            "public_prices": 0.28313506300963676,
+            "historical_hot": -0.39074168639754836,
+            "calibrated_hot_allocation": -0.3872683290335388,
+            "fill_interpolation": -0.32263598629390533
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.37024074259051687,
+            "public_prices": 0.4582554338668914,
+            "historical_hot": -0.3075910151224033,
+            "calibrated_hot_allocation": -0.3036436190954034,
+            "fill_interpolation": -0.23019035005095057
+          },
+          "family": "scattered",
+          "scale": 15,
+          "queue_visits": 1125438,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-scattered-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            6846000,
+            7621000,
+            10249000
+          ],
+          "observation_primary_ns": [
+            6880000,
+            7273000,
+            5919000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 6880000,
+              "elapsed_ns": 466027509,
+              "forecast_ns": {
+                "shared": 4026615.8199181664,
+                "public_prices": 8883958,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 5385102.508109029,
+                "fill_interpolation": 5099816.671300124
+              },
+              "instructions": 20000668,
+              "cycles_x16": 80002992,
+              "bytes": 36868668,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 7273000,
+              "elapsed_ns": 459501364,
+              "forecast_ns": {
+                "shared": 4026615.8199181664,
+                "public_prices": 8883958,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 5385102.508109029,
+                "fill_interpolation": 5099816.671300124
+              },
+              "instructions": 20000668,
+              "cycles_x16": 80002992,
+              "bytes": 36868668,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5919000,
+              "elapsed_ns": 479897502,
+              "forecast_ns": {
+                "shared": 4026615.8199181664,
+                "public_prices": 8883958,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 5385102.508109029,
+                "fill_interpolation": 5099816.671300124
+              },
+              "instructions": 20000668,
+              "cycles_x16": 80002992,
+              "bytes": 36868668,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 7621000,
+          "observation_primary_median_ns": 6880000,
+          "forecast_ns": {
+            "shared": 4026615.8199181664,
+            "public_prices": 8883958,
+            "historical_hot": 4109447.3252485367,
+            "calibrated_hot_allocation": 5385102.508109029,
+            "fill_interpolation": 5099816.671300124
+          },
+          "signed_relative_error": {
+            "shared": -0.4716420653564931,
+            "public_prices": 0.1657207715522897,
+            "historical_hot": -0.460773215424677,
+            "calibrated_hot_allocation": -0.2933863655545166,
+            "fill_interpolation": -0.3308205391287069
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4147360726863131,
+            "public_prices": 0.2912729651162791,
+            "historical_hot": -0.40269660970224763,
+            "calibrated_hot_allocation": -0.217281612193455,
+            "fill_interpolation": -0.2587475768459122
+          },
+          "family": "scattered",
+          "scale": 39,
+          "queue_visits": 1125438,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        },
+        {
+          "case": "fill-compact-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4028000,
+            4266000,
+            3832000
+          ],
+          "observation_primary_ns": [
+            3933000,
+            3817000,
+            3782000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3933000,
+              "elapsed_ns": 428939534,
+              "forecast_ns": {
+                "shared": 3693919.862130005,
+                "public_prices": 8984886,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 3602311.004660605,
+                "fill_interpolation": 3782216.961446821
+              },
+              "instructions": 20227911,
+              "cycles_x16": 80912004,
+              "bytes": 31033209,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3817000,
+              "elapsed_ns": 434096577,
+              "forecast_ns": {
+                "shared": 3693922.4644735,
+                "public_prices": 8984897,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 3602311.004660605,
+                "fill_interpolation": 3782216.961446821
+              },
+              "instructions": 20227937,
+              "cycles_x16": 80912108,
+              "bytes": 31033241,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3782000,
+              "elapsed_ns": 438072500,
+              "forecast_ns": {
+                "shared": 3693922.4644735,
+                "public_prices": 8984897,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 3602311.004660605,
+                "fill_interpolation": 3782216.961446821
+              },
+              "instructions": 20227937,
+              "cycles_x16": 80912108,
+              "bytes": 31033241,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4028000,
+          "observation_primary_median_ns": 3817000,
+          "forecast_ns": {
+            "shared": 3693922.4644735,
+            "public_prices": 8984897,
+            "historical_hot": 4188223.4949940266,
+            "calibrated_hot_allocation": 3602311.004660605,
+            "fill_interpolation": 3782216.961446821
+          },
+          "signed_relative_error": {
+            "shared": -0.08293881219625121,
+            "public_prices": 1.2306099801390267,
+            "historical_hot": 0.039777431726421675,
+            "calibrated_hot_allocation": -0.10568247153411003,
+            "fill_interpolation": -0.06101862923365908
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.0322445731009956,
+            "public_prices": 1.3539159025412628,
+            "historical_hot": 0.0972553039020243,
+            "calibrated_hot_allocation": -0.056245479523027275,
+            "fill_interpolation": -0.009112664017075889
+          },
+          "family": "compact",
+          "scale": 3,
+          "queue_visits": 1177320,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-compact-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4179000,
+            5854000,
+            4309000
+          ],
+          "observation_primary_ns": [
+            5281000,
+            5564000,
+            4495000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5281000,
+              "elapsed_ns": 449861684,
+              "forecast_ns": {
+                "shared": 3838727.8017777493,
+                "public_prices": 9100092,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 4228424.698380729,
+                "fill_interpolation": 4668300.995487692
+              },
+              "instructions": 20487304,
+              "cycles_x16": 81949576,
+              "bytes": 33397121,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5564000,
+              "elapsed_ns": 448768875,
+              "forecast_ns": {
+                "shared": 3838727.8017777493,
+                "public_prices": 9100092,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 4228424.698380729,
+                "fill_interpolation": 4668300.995487692
+              },
+              "instructions": 20487304,
+              "cycles_x16": 81949576,
+              "bytes": 33397121,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4495000,
+              "elapsed_ns": 444023115,
+              "forecast_ns": {
+                "shared": 3838727.8017777493,
+                "public_prices": 9100092,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 4228424.698380729,
+                "fill_interpolation": 4668300.995487692
+              },
+              "instructions": 20487304,
+              "cycles_x16": 81949576,
+              "bytes": 33397121,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4309000,
+          "observation_primary_median_ns": 5281000,
+          "forecast_ns": {
+            "shared": 3838727.8017777493,
+            "public_prices": 9100092,
+            "historical_hot": 4188223.4949940266,
+            "calibrated_hot_allocation": 4228424.698380729,
+            "fill_interpolation": 4668300.995487692
+          },
+          "signed_relative_error": {
+            "shared": -0.10913720079420997,
+            "public_prices": 1.1118802506381993,
+            "historical_hot": -0.02802889417636889,
+            "calibrated_hot_allocation": -0.018699304158568353,
+            "fill_interpolation": 0.083383846713319
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2731058886995362,
+            "public_prices": 0.7231759136527174,
+            "historical_hot": -0.20692605661919583,
+            "calibrated_hot_allocation": -0.19931363408810276,
+            "fill_interpolation": -0.11601950473628253
+          },
+          "family": "compact",
+          "scale": 15,
+          "queue_visits": 1177320,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-compact-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            7560000,
+            5452000,
+            6422000
+          ],
+          "observation_primary_ns": [
+            7564000,
+            6770000,
+            5424000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 7564000,
+              "elapsed_ns": 462479243,
+              "forecast_ns": {
+                "shared": 4127824.7364373286,
+                "public_prices": 9329500,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 5480652.0858209785,
+                "fill_interpolation": 5199297.394340208
+              },
+              "instructions": 21003826,
+              "cycles_x16": 84015664,
+              "bytes": 38117129,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6770000,
+              "elapsed_ns": 469209912,
+              "forecast_ns": {
+                "shared": 4127824.7364373286,
+                "public_prices": 9329500,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 5480652.0858209785,
+                "fill_interpolation": 5199297.394340208
+              },
+              "instructions": 21003826,
+              "cycles_x16": 84015664,
+              "bytes": 38117129,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5424000,
+              "elapsed_ns": 467637029,
+              "forecast_ns": {
+                "shared": 4127824.7364373286,
+                "public_prices": 9329500,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 5480652.0858209785,
+                "fill_interpolation": 5199297.394340208
+              },
+              "instructions": 21003826,
+              "cycles_x16": 84015664,
+              "bytes": 38117129,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 6422000,
+          "observation_primary_median_ns": 6770000,
+          "forecast_ns": {
+            "shared": 4127824.7364373286,
+            "public_prices": 9329500,
+            "historical_hot": 4188223.4949940266,
+            "calibrated_hot_allocation": 5480652.0858209785,
+            "fill_interpolation": 5199297.394340208
+          },
+          "signed_relative_error": {
+            "shared": -0.35723688314585356,
+            "public_prices": 0.45274057925879796,
+            "historical_hot": -0.3478319067278065,
+            "calibrated_hot_allocation": -0.14658173686998155,
+            "fill_interpolation": -0.19039280686075866
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3902769960949293,
+            "public_prices": 0.3780649926144757,
+            "historical_hot": -0.38135546602747017,
+            "calibrated_hot_allocation": -0.1904502088890726,
+            "fill_interpolation": -0.23200924751252472
+          },
+          "family": "compact",
+          "scale": 39,
+          "queue_visits": 1177320,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        }
+      ],
+      "request_counts": {
+        "native": 36,
+        "observe": 36
+      },
+      "caller_elapsed_ns": {
+        "native": 3894293075,
+        "observe": 12756357479
+      },
+      "caller_ratio": 3.275654203041716,
+      "complete_cells": 12,
+      "observation_samples": 36,
+      "overall": {
+        "shared": {
+          "cases": 12,
+          "within_20_percent": 4,
+          "median_abs_relative_error": 0.33451850168286046,
+          "max_abs_relative_error": 0.48326497990181116,
+          "priced": 12
+        },
+        "public_prices": {
+          "cases": 12,
+          "within_20_percent": 1,
+          "median_abs_relative_error": 0.8741576339188897,
+          "max_abs_relative_error": 1.2306099801390267,
+          "priced": 12
+        },
+        "historical_hot": {
+          "cases": 12,
+          "within_20_percent": 7,
+          "median_abs_relative_error": 0.18077812992048192,
+          "max_abs_relative_error": 0.5714435388893315,
+          "priced": 12
+        },
+        "calibrated_hot_allocation": {
+          "cases": 12,
+          "within_20_percent": 5,
+          "median_abs_relative_error": 0.2212504354281546,
+          "max_abs_relative_error": 0.3872683290335388,
+          "priced": 12
+        },
+        "fill_interpolation": {
+          "cases": 12,
+          "within_20_percent": 9,
+          "median_abs_relative_error": 0.1385951954520508,
+          "max_abs_relative_error": 0.3308205391287069,
+          "priced": 12
+        }
+      },
+      "by_solver": {
+        "frontier": {
+          "shared": {
+            "cases": 12,
+            "within_20_percent": 4,
+            "median_abs_relative_error": 0.33451850168286046,
+            "max_abs_relative_error": 0.48326497990181116,
+            "priced": 12
+          },
+          "public_prices": {
+            "cases": 12,
+            "within_20_percent": 1,
+            "median_abs_relative_error": 0.8741576339188897,
+            "max_abs_relative_error": 1.2306099801390267,
+            "priced": 12
+          },
+          "historical_hot": {
+            "cases": 12,
+            "within_20_percent": 7,
+            "median_abs_relative_error": 0.18077812992048192,
+            "max_abs_relative_error": 0.5714435388893315,
+            "priced": 12
+          },
+          "calibrated_hot_allocation": {
+            "cases": 12,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.2212504354281546,
+            "max_abs_relative_error": 0.3872683290335388,
+            "priced": 12
+          },
+          "fill_interpolation": {
+            "cases": 12,
+            "within_20_percent": 9,
+            "median_abs_relative_error": 0.1385951954520508,
+            "max_abs_relative_error": 0.3308205391287069,
+            "priced": 12
+          }
+        }
+      },
+      "shared_interpolation": {
+        "complete_receipts": 36,
+        "inside_receipts": 18,
+        "inside_cells": 6,
+        "accuracy": {
+          "cases": 6,
+          "within_20_percent": 2,
+          "median_abs_relative_error": 0.2897910929054283,
+          "max_abs_relative_error": 0.4716420653564931
+        }
+      }
+    },
+    "repeat": {
+      "cells": [
+        {
+          "case": "fill-two-coin-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1814000,
+            1591000,
+            1589000
+          ],
+          "observation_primary_ns": [
+            1472000,
+            1762000,
+            1565000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1472000,
+              "elapsed_ns": 243943625,
+              "forecast_ns": {
+                "shared": 1366643.09544718,
+                "public_prices": 82288,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 1434362.1380458307,
+                "fill_interpolation": 1525073.3305776077
+              },
+              "instructions": 183290,
+              "cycles_x16": 733440,
+              "bytes": 840173,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1762000,
+              "elapsed_ns": 254401904,
+              "forecast_ns": {
+                "shared": 1366645.6977906753,
+                "public_prices": 82299,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 1434362.1380458307,
+                "fill_interpolation": 1525073.3305776077
+              },
+              "instructions": 183316,
+              "cycles_x16": 733544,
+              "bytes": 840205,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1565000,
+              "elapsed_ns": 250982044,
+              "forecast_ns": {
+                "shared": 1366643.09544718,
+                "public_prices": 82288,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 1434362.1380458307,
+                "fill_interpolation": 1525073.3305776077
+              },
+              "instructions": 183290,
+              "cycles_x16": 733440,
+              "bytes": 840173,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 1591000,
+          "observation_primary_median_ns": 1565000,
+          "forecast_ns": {
+            "shared": 1366643.09544718,
+            "public_prices": 82288,
+            "historical_hot": 2400850.7822558917,
+            "calibrated_hot_allocation": 1434362.1380458307,
+            "fill_interpolation": 1525073.3305776077
+          },
+          "signed_relative_error": {
+            "shared": -0.14101628193137639,
+            "public_prices": -0.9482790697674419,
+            "historical_hot": 0.5090199762764875,
+            "calibrated_hot_allocation": -0.09845245880211773,
+            "fill_interpolation": -0.04143725293676448
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.12674562591234495,
+            "public_prices": -0.9474198083067092,
+            "historical_hot": 0.53408995671303,
+            "calibrated_hot_allocation": -0.08347467217518811,
+            "fill_interpolation": -0.02551224883219949
+          },
+          "family": "two-coin",
+          "scale": 3,
+          "queue_visits": 156,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-two-coin-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2999000,
+            1797000,
+            2902000
+          ],
+          "observation_primary_ns": [
+            2931000,
+            3309000,
+            1917000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2931000,
+              "elapsed_ns": 248315114,
+              "forecast_ns": {
+                "shared": 1511449.9337872022,
+                "public_prices": 197492,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 2060475.831765955,
+                "fill_interpolation": 2411157.364618479
+              },
+              "instructions": 442677,
+              "cycles_x16": 1770988,
+              "bytes": 3204069,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 3309000,
+              "elapsed_ns": 260104757,
+              "forecast_ns": {
+                "shared": 1511449.9337872022,
+                "public_prices": 197492,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 2060475.831765955,
+                "fill_interpolation": 2411157.364618479
+              },
+              "instructions": 442677,
+              "cycles_x16": 1770988,
+              "bytes": 3204069,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1917000,
+              "elapsed_ns": 251774546,
+              "forecast_ns": {
+                "shared": 1511447.3314437068,
+                "public_prices": 197480,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 2060475.831765955,
+                "fill_interpolation": 2411157.364618479
+              },
+              "instructions": 442651,
+              "cycles_x16": 1770884,
+              "bytes": 3204037,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2902000,
+          "observation_primary_median_ns": 2931000,
+          "forecast_ns": {
+            "shared": 1511449.9337872022,
+            "public_prices": 197492,
+            "historical_hot": 2400850.7822558917,
+            "calibrated_hot_allocation": 2060475.831765955,
+            "fill_interpolation": 2411157.364618479
+          },
+          "signed_relative_error": {
+            "shared": -0.47916956106574704,
+            "public_prices": -0.9319462439696761,
+            "historical_hot": -0.1726909778580663,
+            "calibrated_hot_allocation": -0.2899807609352326,
+            "fill_interpolation": -0.16913943328102043
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.48432277932882895,
+            "public_prices": -0.9326195837598089,
+            "historical_hot": -0.18087656695465992,
+            "calibrated_hot_allocation": -0.29700585746640906,
+            "fill_interpolation": -0.17736016219089767
+          },
+          "family": "two-coin",
+          "scale": 15,
+          "queue_visits": 156,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-two-coin-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2726000,
+            2559000,
+            4235000
+          ],
+          "observation_primary_ns": [
+            2714000,
+            2911000,
+            3260000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2714000,
+              "elapsed_ns": 267088689,
+              "forecast_ns": {
+                "shared": 1800546.8684467815,
+                "public_prices": 426899,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 3312703.2192062037,
+                "fill_interpolation": 2942153.7634709943
+              },
+              "instructions": 959199,
+              "cycles_x16": 3837076,
+              "bytes": 7924077,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2911000,
+              "elapsed_ns": 277735538,
+              "forecast_ns": {
+                "shared": 1800544.266103286,
+                "public_prices": 426888,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 3312703.2192062037,
+                "fill_interpolation": 2942153.7634709943
+              },
+              "instructions": 959173,
+              "cycles_x16": 3836972,
+              "bytes": 7924045,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 3260000,
+              "elapsed_ns": 267152827,
+              "forecast_ns": {
+                "shared": 1800546.8684467815,
+                "public_prices": 426899,
+                "historical_hot": 2400850.7822558917,
+                "calibrated_hot_allocation": 3312703.2192062037,
+                "fill_interpolation": 2942153.7634709943
+              },
+              "instructions": 959199,
+              "cycles_x16": 3837076,
+              "bytes": 7924077,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2726000,
+          "observation_primary_median_ns": 2911000,
+          "forecast_ns": {
+            "shared": 1800546.8684467815,
+            "public_prices": 426899,
+            "historical_hot": 2400850.7822558917,
+            "calibrated_hot_allocation": 3312703.2192062037,
+            "fill_interpolation": 2942153.7634709943
+          },
+          "signed_relative_error": {
+            "shared": -0.3394912441501168,
+            "public_prices": -0.8433972853998533,
+            "historical_hot": -0.11927704245932069,
+            "calibrated_hot_allocation": 0.2152249520198839,
+            "fill_interpolation": 0.07929338351833981
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.38146792564521415,
+            "public_prices": -0.8533497080041224,
+            "historical_hot": -0.17524878658334186,
+            "calibrated_hot_allocation": 0.13799492243428513,
+            "fill_interpolation": 0.010702082951217662
+          },
+          "family": "two-coin",
+          "scale": 39,
+          "queue_visits": 156,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        },
+        {
+          "case": "fill-lattice-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1468000,
+            1808000,
+            1571000
+          ],
+          "observation_primary_ns": [
+            1680000,
+            1562000,
+            1667000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1680000,
+              "elapsed_ns": 252871916,
+              "forecast_ns": {
+                "shared": 1385580.0041290233,
+                "public_prices": 153768,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 1451898.5298382281,
+                "fill_interpolation": 1543331.2127869998
+              },
+              "instructions": 344230,
+              "cycles_x16": 1377240,
+              "bytes": 1086909,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1562000,
+              "elapsed_ns": 249598504,
+              "forecast_ns": {
+                "shared": 1385582.6064725188,
+                "public_prices": 153779,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 1451898.5298382281,
+                "fill_interpolation": 1543331.2127869998
+              },
+              "instructions": 344256,
+              "cycles_x16": 1377344,
+              "bytes": 1086941,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1667000,
+              "elapsed_ns": 251245644,
+              "forecast_ns": {
+                "shared": 1385582.6064725188,
+                "public_prices": 153779,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 1451898.5298382281,
+                "fill_interpolation": 1543331.2127869998
+              },
+              "instructions": 344256,
+              "cycles_x16": 1377344,
+              "bytes": 1086941,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 1571000,
+          "observation_primary_median_ns": 1667000,
+          "forecast_ns": {
+            "shared": 1385582.6064725188,
+            "public_prices": 153779,
+            "historical_hot": 2415308.7192729027,
+            "calibrated_hot_allocation": 1451898.5298382281,
+            "fill_interpolation": 1543331.2127869998
+          },
+          "signed_relative_error": {
+            "shared": -0.11802507544715546,
+            "public_prices": -0.9021139401654997,
+            "historical_hot": 0.5374339397026753,
+            "calibrated_hot_allocation": -0.07581252079043399,
+            "fill_interpolation": -0.017612213375557073
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.16881667278193235,
+            "public_prices": -0.907751049790042,
+            "historical_hot": 0.4488954524732469,
+            "calibrated_hot_allocation": -0.1290350750820467,
+            "fill_interpolation": -0.07418643504079203
+          },
+          "family": "lattice",
+          "scale": 3,
+          "queue_visits": 9678,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-lattice-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3080000,
+            3021000,
+            3447000
+          ],
+          "observation_primary_ns": [
+            1888000,
+            1835000,
+            1899000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1888000,
+              "elapsed_ns": 270128705,
+              "forecast_ns": {
+                "shared": 1530386.8424690454,
+                "public_prices": 268972,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 2078012.2235583526,
+                "fill_interpolation": 2429415.2468278706
+              },
+              "instructions": 603617,
+              "cycles_x16": 2414788,
+              "bytes": 3450805,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1835000,
+              "elapsed_ns": 266549136,
+              "forecast_ns": {
+                "shared": 1530386.8424690454,
+                "public_prices": 268972,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 2078012.2235583526,
+                "fill_interpolation": 2429415.2468278706
+              },
+              "instructions": 603617,
+              "cycles_x16": 2414788,
+              "bytes": 3450805,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1899000,
+              "elapsed_ns": 264285681,
+              "forecast_ns": {
+                "shared": 1530384.24012555,
+                "public_prices": 268960,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 2078012.2235583526,
+                "fill_interpolation": 2429415.2468278706
+              },
+              "instructions": 603591,
+              "cycles_x16": 2414684,
+              "bytes": 3450773,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 3080000,
+          "observation_primary_median_ns": 1888000,
+          "forecast_ns": {
+            "shared": 1530386.8424690454,
+            "public_prices": 268972,
+            "historical_hot": 2415308.7192729027,
+            "calibrated_hot_allocation": 2078012.2235583526,
+            "fill_interpolation": 2429415.2468278706
+          },
+          "signed_relative_error": {
+            "shared": -0.5031211550425176,
+            "public_prices": -0.9126714285714286,
+            "historical_hot": -0.21580885737892774,
+            "calibrated_hot_allocation": -0.3253207066368985,
+            "fill_interpolation": -0.2112288159649771
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.18941374869224292,
+            "public_prices": -0.8575360169491526,
+            "historical_hot": 0.27929487249624074,
+            "calibrated_hot_allocation": 0.10064206756268668,
+            "fill_interpolation": 0.28676655022662634
+          },
+          "family": "lattice",
+          "scale": 15,
+          "queue_visits": 9678,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-lattice-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2517000,
+            3823000,
+            2710000
+          ],
+          "observation_primary_ns": [
+            2584000,
+            2873000,
+            2774000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2584000,
+              "elapsed_ns": 277234658,
+              "forecast_ns": {
+                "shared": 1819483.777128625,
+                "public_prices": 498379,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 3330239.610998601,
+                "fill_interpolation": 2960411.645680386
+              },
+              "instructions": 1120139,
+              "cycles_x16": 4480876,
+              "bytes": 8170813,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2873000,
+              "elapsed_ns": 278523005,
+              "forecast_ns": {
+                "shared": 1819481.1747851295,
+                "public_prices": 498368,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 3330239.610998601,
+                "fill_interpolation": 2960411.645680386
+              },
+              "instructions": 1120113,
+              "cycles_x16": 4480772,
+              "bytes": 8170781,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2774000,
+              "elapsed_ns": 279995120,
+              "forecast_ns": {
+                "shared": 1819483.777128625,
+                "public_prices": 498379,
+                "historical_hot": 2415308.7192729027,
+                "calibrated_hot_allocation": 3330239.610998601,
+                "fill_interpolation": 2960411.645680386
+              },
+              "instructions": 1120139,
+              "cycles_x16": 4480876,
+              "bytes": 8170813,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2710000,
+          "observation_primary_median_ns": 2774000,
+          "forecast_ns": {
+            "shared": 1819483.777128625,
+            "public_prices": 498379,
+            "historical_hot": 2415308.7192729027,
+            "calibrated_hot_allocation": 3330239.610998601,
+            "fill_interpolation": 2960411.645680386
+          },
+          "signed_relative_error": {
+            "shared": -0.3286037722772601,
+            "public_prices": -0.8160963099630996,
+            "historical_hot": -0.10874217000999897,
+            "calibrated_hot_allocation": 0.22887070516553543,
+            "fill_interpolation": 0.09240282128427535
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3440938078123198,
+            "public_prices": -0.8203392213410238,
+            "historical_hot": -0.1293047154748007,
+            "calibrated_hot_allocation": 0.2005189657529205,
+            "fill_interpolation": 0.06719958387901448
+          },
+          "family": "lattice",
+          "scale": 39,
+          "queue_visits": 9678,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        },
+        {
+          "case": "fill-scattered-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4539000,
+            4877000,
+            5367000
+          ],
+          "observation_primary_ns": [
+            4562000,
+            5266000,
+            4657000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4562000,
+              "elapsed_ns": 439776713,
+              "forecast_ns": {
+                "shared": 3592764.7016876857,
+                "public_prices": 8539454,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 3506761.426948657,
+                "fill_interpolation": 3682736.238406738
+              },
+              "instructions": 19224999,
+              "cycles_x16": 76900316,
+              "bytes": 29785552,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5266000,
+              "elapsed_ns": 441168080,
+              "forecast_ns": {
+                "shared": 3592762.09934419,
+                "public_prices": 8539442,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 3506761.426948657,
+                "fill_interpolation": 3682736.238406738
+              },
+              "instructions": 19224973,
+              "cycles_x16": 76900212,
+              "bytes": 29785520,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4657000,
+              "elapsed_ns": 436101431,
+              "forecast_ns": {
+                "shared": 3592764.7016876857,
+                "public_prices": 8539454,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 3506761.426948657,
+                "fill_interpolation": 3682736.238406738
+              },
+              "instructions": 19224999,
+              "cycles_x16": 76900316,
+              "bytes": 29785552,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4877000,
+          "observation_primary_median_ns": 4657000,
+          "forecast_ns": {
+            "shared": 3592764.7016876857,
+            "public_prices": 8539454,
+            "historical_hot": 4109447.3252485367,
+            "calibrated_hot_allocation": 3506761.426948657,
+            "fill_interpolation": 3682736.238406738
+          },
+          "signed_relative_error": {
+            "shared": -0.26332485099698877,
+            "public_prices": 0.7509645273733854,
+            "historical_hot": -0.15738213548317892,
+            "calibrated_hot_allocation": -0.2809593137279769,
+            "fill_interpolation": -0.2448767196213374
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2285237917784656,
+            "public_prices": 0.8336813399184024,
+            "historical_hot": -0.11757626685665956,
+            "calibrated_hot_allocation": -0.2469913191005676,
+            "fill_interpolation": -0.20920415752485766
+          },
+          "family": "scattered",
+          "scale": 3,
+          "queue_visits": 1125438,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-scattered-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            7714000,
+            6338000,
+            6051000
+          ],
+          "observation_primary_ns": [
+            5177000,
+            5309000,
+            6245000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5177000,
+              "elapsed_ns": 447159739,
+              "forecast_ns": {
+                "shared": 3737618.5903817867,
+                "public_prices": 8654735,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 4132875.120668781,
+                "fill_interpolation": 4568820.272447608
+              },
+              "instructions": 19484560,
+              "cycles_x16": 77938560,
+              "bytes": 32150172,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5309000,
+              "elapsed_ns": 456262438,
+              "forecast_ns": {
+                "shared": 3737618.5903817867,
+                "public_prices": 8654735,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 4132875.120668781,
+                "fill_interpolation": 4568820.272447608
+              },
+              "instructions": 19484560,
+              "cycles_x16": 77938560,
+              "bytes": 32150172,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6245000,
+              "elapsed_ns": 458098283,
+              "forecast_ns": {
+                "shared": 3737621.192725282,
+                "public_prices": 8654746,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 4132875.120668781,
+                "fill_interpolation": 4568820.272447608
+              },
+              "instructions": 19484586,
+              "cycles_x16": 77938664,
+              "bytes": 32150204,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 6338000,
+          "observation_primary_median_ns": 5309000,
+          "forecast_ns": {
+            "shared": 3737618.5903817867,
+            "public_prices": 8654735,
+            "historical_hot": 4109447.3252485367,
+            "calibrated_hot_allocation": 4132875.120668781,
+            "fill_interpolation": 4568820.272447608
+          },
+          "signed_relative_error": {
+            "shared": -0.41028422366964556,
+            "public_prices": 0.36553092458188696,
+            "historical_hot": -0.35161765142812607,
+            "calibrated_hot_allocation": -0.34792124950003456,
+            "fill_interpolation": -0.2791384865182063
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2959844433260903,
+            "public_prices": 0.6302006027500471,
+            "historical_hot": -0.22594700974787407,
+            "calibrated_hot_allocation": -0.2215341645001354,
+            "fill_interpolation": -0.13941980176161073
+          },
+          "family": "scattered",
+          "scale": 15,
+          "queue_visits": 1125438,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-scattered-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            6566000,
+            6492000,
+            6621000
+          ],
+          "observation_primary_ns": [
+            9722000,
+            6791000,
+            9848000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 9722000,
+              "elapsed_ns": 490371081,
+              "forecast_ns": {
+                "shared": 4026613.217574671,
+                "public_prices": 8883947,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 5385102.508109029,
+                "fill_interpolation": 5099816.671300124
+              },
+              "instructions": 20000642,
+              "cycles_x16": 80002888,
+              "bytes": 36868636,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6791000,
+              "elapsed_ns": 494681303,
+              "forecast_ns": {
+                "shared": 4026615.8199181664,
+                "public_prices": 8883958,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 5385102.508109029,
+                "fill_interpolation": 5099816.671300124
+              },
+              "instructions": 20000668,
+              "cycles_x16": 80002992,
+              "bytes": 36868668,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 9848000,
+              "elapsed_ns": 488473758,
+              "forecast_ns": {
+                "shared": 4026619.0667373263,
+                "public_prices": 8883965,
+                "historical_hot": 4109447.3252485367,
+                "calibrated_hot_allocation": 5385102.508109029,
+                "fill_interpolation": 5099816.671300124
+              },
+              "instructions": 20000684,
+              "cycles_x16": 80003056,
+              "bytes": 36868716,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 6566000,
+          "observation_primary_median_ns": 9722000,
+          "forecast_ns": {
+            "shared": 4026615.8199181664,
+            "public_prices": 8883958,
+            "historical_hot": 4109447.3252485367,
+            "calibrated_hot_allocation": 5385102.508109029,
+            "fill_interpolation": 5099816.671300124
+          },
+          "signed_relative_error": {
+            "shared": -0.38674751448093725,
+            "public_prices": 0.3530243679561378,
+            "historical_hot": -0.3741322989265098,
+            "calibrated_hot_allocation": -0.1798503642843391,
+            "fill_interpolation": -0.22329931902221678
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.5858243345074916,
+            "public_prices": -0.086200576013166,
+            "historical_hot": -0.5773043277876428,
+            "calibrated_hot_allocation": -0.4460910812477855,
+            "fill_interpolation": -0.47543543804771404
+          },
+          "family": "scattered",
+          "scale": 39,
+          "queue_visits": 1125438,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        },
+        {
+          "case": "fill-compact-x3",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4118000,
+            4170000,
+            4020000
+          ],
+          "observation_primary_ns": [
+            4090000,
+            4105000,
+            4536000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4090000,
+              "elapsed_ns": 440302294,
+              "forecast_ns": {
+                "shared": 3693922.4644735,
+                "public_prices": 8984897,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 3602311.004660605,
+                "fill_interpolation": 3782216.961446821
+              },
+              "instructions": 20227937,
+              "cycles_x16": 80912108,
+              "bytes": 31033241,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4105000,
+              "elapsed_ns": 433799434,
+              "forecast_ns": {
+                "shared": 3693919.862130005,
+                "public_prices": 8984886,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 3602311.004660605,
+                "fill_interpolation": 3782216.961446821
+              },
+              "instructions": 20227911,
+              "cycles_x16": 80912004,
+              "bytes": 31033209,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4536000,
+              "elapsed_ns": 444956236,
+              "forecast_ns": {
+                "shared": 3693919.862130005,
+                "public_prices": 8984886,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 3602311.004660605,
+                "fill_interpolation": 3782216.961446821
+              },
+              "instructions": 20227911,
+              "cycles_x16": 80912004,
+              "bytes": 31033209,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4118000,
+          "observation_primary_median_ns": 4105000,
+          "forecast_ns": {
+            "shared": 3693919.862130005,
+            "public_prices": 8984886,
+            "historical_hot": 4188223.4949940266,
+            "calibrated_hot_allocation": 3602311.004660605,
+            "fill_interpolation": 3782216.961446821
+          },
+          "signed_relative_error": {
+            "shared": -0.10298206359154816,
+            "public_prices": 1.1818567265662945,
+            "historical_hot": 0.017052815685776324,
+            "calibrated_hot_allocation": -0.1252280221805233,
+            "fill_interpolation": -0.08154032019261259
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.10014132469427406,
+            "public_prices": 1.1887663824604142,
+            "historical_hot": 0.020273689401711703,
+            "calibrated_hot_allocation": -0.12245773333481003,
+            "fill_interpolation": -0.07863167808847227
+          },
+          "family": "compact",
+          "scale": 3,
+          "queue_visits": 1177320,
+          "fill_visits": 9232,
+          "allocated_bytes": 589810
+        },
+        {
+          "case": "fill-compact-x15",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5438000,
+            6344000,
+            6874000
+          ],
+          "observation_primary_ns": [
+            6369000,
+            5564000,
+            5962000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 6369000,
+              "elapsed_ns": 460169729,
+              "forecast_ns": {
+                "shared": 3838725.1994342534,
+                "public_prices": 9100081,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 4228424.698380729,
+                "fill_interpolation": 4668300.995487692
+              },
+              "instructions": 20487278,
+              "cycles_x16": 81949472,
+              "bytes": 33397089,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5564000,
+              "elapsed_ns": 436129436,
+              "forecast_ns": {
+                "shared": 3838727.8017777493,
+                "public_prices": 9100092,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 4228424.698380729,
+                "fill_interpolation": 4668300.995487692
+              },
+              "instructions": 20487304,
+              "cycles_x16": 81949576,
+              "bytes": 33397121,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5962000,
+              "elapsed_ns": 458481587,
+              "forecast_ns": {
+                "shared": 3838727.8017777493,
+                "public_prices": 9100092,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 4228424.698380729,
+                "fill_interpolation": 4668300.995487692
+              },
+              "instructions": 20487304,
+              "cycles_x16": 81949576,
+              "bytes": 33397121,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 6344000,
+          "observation_primary_median_ns": 5962000,
+          "forecast_ns": {
+            "shared": 3838727.8017777493,
+            "public_prices": 9100092,
+            "historical_hot": 4188223.4949940266,
+            "calibrated_hot_allocation": 4228424.698380729,
+            "fill_interpolation": 4668300.995487692
+          },
+          "signed_relative_error": {
+            "shared": -0.39490419265798404,
+            "public_prices": 0.4344407313997478,
+            "historical_hot": -0.33981344656462376,
+            "calibrated_hot_allocation": -0.33347656078487875,
+            "fill_interpolation": -0.26413918734431086
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.35613421640762344,
+            "public_prices": 0.5263488762160349,
+            "historical_hot": -0.297513670749073,
+            "calibrated_hot_allocation": -0.2907707651156106,
+            "fill_interpolation": -0.2169907756645938
+          },
+          "family": "compact",
+          "scale": 15,
+          "queue_visits": 1177320,
+          "fill_visits": 46095,
+          "allocated_bytes": 2949046
+        },
+        {
+          "case": "fill-compact-x39",
+          "solver": "frontier",
+          "independent_native_ns": [
+            6784000,
+            5288000,
+            5960000
+          ],
+          "observation_primary_ns": [
+            5747000,
+            8640000,
+            9369000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5747000,
+              "elapsed_ns": 487938622,
+              "forecast_ns": {
+                "shared": 4127824.7364373286,
+                "public_prices": 9329500,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 5480652.0858209785,
+                "fill_interpolation": 5199297.394340208
+              },
+              "instructions": 21003826,
+              "cycles_x16": 84015664,
+              "bytes": 38117129,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 8640000,
+              "elapsed_ns": 488830258,
+              "forecast_ns": {
+                "shared": 4127824.7364373286,
+                "public_prices": 9329500,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 5480652.0858209785,
+                "fill_interpolation": 5199297.394340208
+              },
+              "instructions": 21003826,
+              "cycles_x16": 84015664,
+              "bytes": 38117129,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 9369000,
+              "elapsed_ns": 487090824,
+              "forecast_ns": {
+                "shared": 4127822.134093833,
+                "public_prices": 9329488,
+                "historical_hot": 4188223.4949940266,
+                "calibrated_hot_allocation": 5480652.0858209785,
+                "fill_interpolation": 5199297.394340208
+              },
+              "instructions": 21003800,
+              "cycles_x16": 84015560,
+              "bytes": 38117097,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5960000,
+          "observation_primary_median_ns": 8640000,
+          "forecast_ns": {
+            "shared": 4127824.7364373286,
+            "public_prices": 9329500,
+            "historical_hot": 4188223.4949940266,
+            "calibrated_hot_allocation": 5480652.0858209785,
+            "fill_interpolation": 5199297.394340208
+          },
+          "signed_relative_error": {
+            "shared": -0.3074119569736026,
+            "public_prices": 0.5653523489932886,
+            "historical_hot": -0.29727793708153916,
+            "calibrated_hot_allocation": -0.0804275023790304,
+            "fill_interpolation": -0.1276346653791598
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.5222425073567907,
+            "public_prices": 0.07980324074074074,
+            "historical_hot": -0.5152519103016173,
+            "calibrated_hot_allocation": -0.36566526784479414,
+            "fill_interpolation": -0.39822946824766114
+          },
+          "family": "compact",
+          "scale": 39,
+          "queue_visits": 1177320,
+          "fill_visits": 119821,
+          "allocated_bytes": 7667518
+        }
+      ],
+      "request_counts": {
+        "native": 36,
+        "observe": 36
+      },
+      "caller_elapsed_ns": {
+        "native": 4073846038,
+        "observe": 13001722659
+      },
+      "caller_ratio": 3.191510562186837,
+      "complete_cells": 12,
+      "observation_samples": 36,
+      "overall": {
+        "shared": {
+          "cases": 12,
+          "within_20_percent": 3,
+          "median_abs_relative_error": 0.33404750821368845,
+          "max_abs_relative_error": 0.5031211550425176,
+          "priced": 12
+        },
+        "public_prices": {
+          "cases": 12,
+          "within_20_percent": 0,
+          "median_abs_relative_error": 0.8297467976814764,
+          "max_abs_relative_error": 1.1818567265662945,
+          "priced": 12
+        },
+        "historical_hot": {
+          "cases": 12,
+          "within_20_percent": 5,
+          "median_abs_relative_error": 0.25654339723023345,
+          "max_abs_relative_error": 0.5374339397026753,
+          "priced": 12
+        },
+        "calibrated_hot_allocation": {
+          "cases": 12,
+          "within_20_percent": 5,
+          "median_abs_relative_error": 0.22204782859270966,
+          "max_abs_relative_error": 0.34792124950003456,
+          "priced": 12
+        },
+        "fill_interpolation": {
+          "cases": 12,
+          "within_20_percent": 7,
+          "median_abs_relative_error": 0.14838704933009011,
+          "max_abs_relative_error": 0.2791384865182063,
+          "priced": 12
+        }
+      },
+      "by_solver": {
+        "frontier": {
+          "shared": {
+            "cases": 12,
+            "within_20_percent": 3,
+            "median_abs_relative_error": 0.33404750821368845,
+            "max_abs_relative_error": 0.5031211550425176,
+            "priced": 12
+          },
+          "public_prices": {
+            "cases": 12,
+            "within_20_percent": 0,
+            "median_abs_relative_error": 0.8297467976814764,
+            "max_abs_relative_error": 1.1818567265662945,
+            "priced": 12
+          },
+          "historical_hot": {
+            "cases": 12,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.25654339723023345,
+            "max_abs_relative_error": 0.5374339397026753,
+            "priced": 12
+          },
+          "calibrated_hot_allocation": {
+            "cases": 12,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.22204782859270966,
+            "max_abs_relative_error": 0.34792124950003456,
+            "priced": 12
+          },
+          "fill_interpolation": {
+            "cases": 12,
+            "within_20_percent": 7,
+            "median_abs_relative_error": 0.14838704933009011,
+            "max_abs_relative_error": 0.2791384865182063,
+            "priced": 12
+          }
+        }
+      },
+      "shared_interpolation": {
+        "complete_receipts": 36,
+        "inside_receipts": 18,
+        "inside_cells": 6,
+        "accuracy": {
+          "cases": 6,
+          "within_20_percent": 1,
+          "median_abs_relative_error": 0.3470797357272699,
+          "max_abs_relative_error": 0.41028422366964556
+        }
+      }
+    }
+  }
+}
