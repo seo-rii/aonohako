@@ -273,6 +273,11 @@ visits reached ±20% of public native CPU on 9/12 and 7/12 cases, compared with 
 for the shared public counters. All three scattered inputs exceeded 20% error on both boots.
 [Two-site forecasts, native medians and standalone CLI verification](durante/gce-v13-frontier-fill-observe/README.md)
 
+On 18 further inputs for the same executable, a separate locality profile put 17/18 predicted times within ±20%
+on each of two public boots. Charging rejected neighbor checks from the existing branch histogram reached 18/18
+on both. Each public request still used native CPU for its verdict.
+[Public timing, frozen prices and matched traversal-order comparisons](durante/gce-v13-frontier-locality-observe/README.md)
+
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
 withholds its proposed extension to the seven-case configuration.

@@ -31,7 +31,7 @@ def registered_payload(p, parent, folder, digest, payload):
     files = {k:parent["payload"][k] for k in ("controller","bin/frontier","guest.py","observe_panel.py")}
     files["plan.json"] = sha(encode(p))
     require(files == reg["payload"] and all(reg[k] == parent[k] for k in ("base_archive_sha256", "base_files"))
-            and reg["expected_rows"] == {".":72}, "unregistered serving runtime or plan")
+            and reg["expected_rows"] == {".":len(p["protocol"]["cells"]) * p["repetitions"] * len(p["arms"])}, "unregistered serving runtime or plan")
     if payload:
         blobs = read_archive(payload, reg)
         artifact = dict(name="Main", mode="exec", data_b64=base64.b64encode(blobs["bin/frontier"]).decode())

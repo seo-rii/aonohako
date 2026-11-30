@@ -1,0 +1,96 @@
+{
+  "primary": {
+    "raw_sha256": "7698c18d32dd6244bbc5830d46ca6d044b01c57534c403d0ce960111aabacc49",
+    "exit": 0,
+    "boot_sha256": "c3a7003fe4d1cf410a3fe1cc5a2cad4e651245101c69e18029e6ae23df64c209",
+    "archive_sha256": "98de7551c489cab0a9c4a3bc920f37e799d3ef70491051482608133cb09428fe",
+    "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+    "platform": {
+      "zone": "asia-northeast3-a",
+      "machine_type": "n2d-standard-4",
+      "threads_per_core": 1,
+      "cpu_platform": "AMD Milan",
+      "image": "debian-12-bookworm-v20261117",
+      "disk_auto_delete": true,
+      "external_ip": false,
+      "service_account": false,
+      "created_at": "2026-11-30T07:29:07.249-08:00"
+    },
+    "cleanup": {
+      "instance_http": 404,
+      "boot_disk_http": 404,
+      "key_removed": true,
+      "verified_at": "2026-11-30T15:32:16.942792+00:00"
+    },
+    "started_at": "2026-11-30T15:28:45.786898+00:00",
+    "registration_commit": "e1eb309ed156e2c5e3f8a984d466dd3ee3ff9d09",
+    "instance_id": "7863168790750570668",
+    "boot_disk_id": "3842363585265150124",
+    "independent_downloads": {
+      "first_sha256": "7698c18d32dd6244bbc5830d46ca6d044b01c57534c403d0ce960111aabacc49",
+      "second_sha256": "7698c18d32dd6244bbc5830d46ca6d044b01c57534c403d0ce960111aabacc49",
+      "remote_sha256": "7698c18d32dd6244bbc5830d46ca6d044b01c57534c403d0ce960111aabacc49"
+    },
+    "independent_cleanup": {
+      "instances": 404,
+      "disks": 404,
+      "key_absent": true
+    },
+    "standalone_preregistration": {
+      "commit": "c0db21b178829e7a5a81f4a9b706555b37117718",
+      "files": {
+        "registration.json": "13a5e071ba5207683cd4baab0d5e2a103127732c20c45adbc27cfdb40d9c1b69",
+        "score.py": "730d9f1f6b69b96259441245f6108f31bd789d354b70739f26d2baab75c2dcf2",
+        "historical.json": "e3cbac362f96be06e2ec71b4ad53f2de50ad75d118768a0c0e6d880701598284",
+        "predictions.json": "8e6a48934e9a9448529a5b227e18d88a948edc98bf8772e7f6899550da2982d6"
+      }
+    }
+  },
+  "repeat": {
+    "raw_sha256": "960dea26e68807f0d39293df4611c7af3b271c4181472098a9e6b354dea9d68e",
+    "exit": 0,
+    "boot_sha256": "66a1da38e4dd40c2594004f1ae957dfad7d8aefa89d4f7a52c23a7a04d45b1c5",
+    "archive_sha256": "98de7551c489cab0a9c4a3bc920f37e799d3ef70491051482608133cb09428fe",
+    "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+    "platform": {
+      "zone": "asia-northeast3-a",
+      "machine_type": "n2d-standard-4",
+      "threads_per_core": 1,
+      "cpu_platform": "AMD Milan",
+      "image": "debian-12-bookworm-v20261117",
+      "disk_auto_delete": true,
+      "external_ip": false,
+      "service_account": false,
+      "created_at": "2026-11-30T07:29:06.068-08:00"
+    },
+    "cleanup": {
+      "instance_http": 404,
+      "boot_disk_http": 404,
+      "key_removed": true,
+      "verified_at": "2026-11-30T15:32:19.551837+00:00"
+    },
+    "started_at": "2026-11-30T15:28:46.041662+00:00",
+    "registration_commit": "e1eb309ed156e2c5e3f8a984d466dd3ee3ff9d09",
+    "instance_id": "4530362026905577646",
+    "boot_disk_id": "8013060014054844590",
+    "independent_downloads": {
+      "first_sha256": "960dea26e68807f0d39293df4611c7af3b271c4181472098a9e6b354dea9d68e",
+      "second_sha256": "960dea26e68807f0d39293df4611c7af3b271c4181472098a9e6b354dea9d68e",
+      "remote_sha256": "960dea26e68807f0d39293df4611c7af3b271c4181472098a9e6b354dea9d68e"
+    },
+    "independent_cleanup": {
+      "instances": 404,
+      "disks": 404,
+      "key_absent": true
+    },
+    "standalone_preregistration": {
+      "commit": "c0db21b178829e7a5a81f4a9b706555b37117718",
+      "files": {
+        "registration.json": "13a5e071ba5207683cd4baab0d5e2a103127732c20c45adbc27cfdb40d9c1b69",
+        "score.py": "730d9f1f6b69b96259441245f6108f31bd789d354b70739f26d2baab75c2dcf2",
+        "historical.json": "e3cbac362f96be06e2ec71b4ad53f2de50ad75d118768a0c0e6d880701598284",
+        "predictions.json": "8e6a48934e9a9448529a5b227e18d88a948edc98bf8772e7f6899550da2982d6"
+      }
+    }
+  }
+}
