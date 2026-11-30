@@ -1,5 +1,4 @@
 """Package the registered fill holdouts for the unchanged public observation worker."""
-import argparse
 import json
 from pathlib import Path
 import sys
@@ -7,7 +6,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 PREVIOUS = HERE.parent / "gce-v13-frontier-short-observe"
 sys.path.insert(0, str(PREVIOUS))
-from prepare import build_overlay, public_plan, require, sha
+from prepare import build_cli, public_plan, require, sha
 
 
 def protocol():
@@ -17,13 +16,4 @@ def protocol():
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    for name in ("controller", "solver", "destination"):
-        cli.add_argument(name, type=Path)
-    args = cli.parse_args()
-    reg = build_overlay(*public_plan(protocol()), args.controller, args.solver, args.destination)
-    path = HERE / "registration.json"
-    if path.exists():
-        require(path.read_bytes() == reg, "different public payload")
-    else:
-        path.write_bytes(reg)
+    build_cli(HERE, lambda: public_plan(protocol()), __doc__)

@@ -101,17 +101,23 @@ def replay(payload=None, durante=None, registered_files=None):
     require(durante is not None or registered_files is None, "--registered-files needs --durante")
     if durante is not None:
         verify_source(durante, spec, visits, prices, receipts, registered_files)
-    models = (*PUBLIC_MODELS, *spec["model"]["comparators"], FILL)
+    attributes = {}
+    for name, (h,f) in visits.items():
+        c = spec["cases"][name]
+        attributes[name] = dict(family=c["family"], scale=c["scale"], queue_visits=h, fill_visits=f,
+                                allocated_bytes=c["target"]+1)
+    return score_public(p, reg, EVIDENCE, FREEZE, [BASE/"evidence", PREVIOUS/"evidence"], prices, attributes)
+
+
+def score_public(p, reg, evidence, freeze, earlier, prices, attributes):
+    models = (*PUBLIC_MODELS, *next(iter(prices.values())))
     boots = {}
-    for phase, paired, rows in public_boots(p, reg, EVIDENCE, FREEZE, [BASE/"evidence", PREVIOUS/"evidence"]):
+    for phase, paired, rows in public_boots(p, reg, evidence, freeze, earlier):
         price_samples(p, paired, rows, prices)
         boot = summarize(p, paired, models)
         boot["shared_interpolation"] = support_summary(boot["cells"])
         for cell in boot["cells"]:
-            name = cell["case"]
-            c = spec["cases"][name]
-            h, f = visits[name]
-            cell.update(family=c["family"], scale=c["scale"], queue_visits=h, fill_visits=f, allocated_bytes=c["target"]+1)
+            cell.update(attributes[cell["case"]])
         for model in models:
             coverage = dict(cases=len(boot["cells"]), priced=sum(c["complete"] and c["forecast_ns"][model] is not None
                                                                for c in boot["cells"]))

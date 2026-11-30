@@ -24,10 +24,10 @@ def plan():
     return public_plan(protocol())
 
 
-def public_plan(spec):
+def public_plan(spec, *, expected_count=12):
     prior, reg = base_registration(None)
     cells = spec["cases"]
-    require(len(cells) == 12 and spec["elf_sha256"] == prior["binaries"]["frontier"], "different holdouts or solver")
+    require(len(cells) == expected_count and spec["elf_sha256"] == prior["binaries"]["frontier"], "different holdouts or solver")
     for case in cells.values():
         require(sha(case["stdin"].encode()) == case["input_sha256"] and
                 sha(case["expected_stdout"].encode()) == case["stdout_sha256"] and
@@ -54,14 +54,18 @@ def build_overlay(p, parent, controller, solver, destination):
         return (root / "registration.json").read_bytes()
 
 
-if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    for name in ("controller","solver","destination"):
-        cli.add_argument(name,type=Path)
+def build_cli(folder, load_plan, description):
+    cli = argparse.ArgumentParser(description=description)
+    for name in ("controller", "solver", "destination"):
+        cli.add_argument(name, type=Path)
     args = cli.parse_args()
-    reg = build(args.controller, args.solver, args.destination)
-    path = HERE / "registration.json"
+    reg = build_overlay(*load_plan(), args.controller, args.solver, args.destination)
+    path = folder / "registration.json"
     if path.exists():
         require(path.read_bytes() == reg, "payload differs from registration")
     else:
         path.write_bytes(reg)
+
+
+if __name__ == "__main__":
+    build_cli(HERE, plan, __doc__)
