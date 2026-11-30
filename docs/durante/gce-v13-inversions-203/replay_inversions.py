@@ -1,6 +1,7 @@
 """Replay the public inversion boundary, including both candidate and native confirmation launches."""
 import argparse
 from functools import cache
+from pathlib import Path
 import json
 import sys
 import tarfile
@@ -10,7 +11,7 @@ from replay_boundary import (AC, TLE, WA, PHASES, check_registration, coin_recei
                              counts, receipt as retained_receipt, require, route, target_cell)
 
 REGISTRATION = "19a4cb21cd7f22f29620d60a5314c883d26639d6361091be1147ae5a705a5d60"
-FREEZE = "FROZEN_COMMIT"
+FREEZE = "7516b801abec51b7ebea9ec8ae1ff526080f7316"
 
 
 @cache
@@ -121,7 +122,7 @@ def export(result, roles, role):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--payload", type=lambda p: HERE.joinpath(p).resolve())
+    cli.add_argument("--payload", type=Path)
     group = cli.add_mutually_exclusive_group()
     for mode in ("verify", "controller-env", "worker-env"):
         group.add_argument("--" + mode, action="store_true")

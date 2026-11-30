@@ -249,6 +249,15 @@ native confirmation. The controller issued 18 direct verdicts across the
 four submissions. Ordinary deployments continue to judge natively by default.
 [Twenty-two-binding role exports and measured overhead](durante/gce-v13-coin-loop-boundary/README.md)
 
+The twenty-three-binding configuration adds the original 203 ms inversion-counting
+case. Across two CPU-pinned Milan boots, all 60 enrolled judgments matched both
+native controls. The controller corrected all 24 former false timeouts through
+native confirmation and issued direct AC and WA for two new radix submissions.
+Thirty enrolled requests per boot took 2.009× and 2.004× the native caller time.
+The exporter verifies the recorded ordinary requests before emitting matching
+controller and worker environments for explicit opt-in.
+[Twenty-three-binding role exports and per-submission CPU times](durante/gce-v13-inversions-203/README.md)
+
 With both optional counters enabled on a separate observation service, the same
 controller and sealed worker retained all 144 native AC verdicts for twelve
 coin solver/input pairs. A frozen cycles-and-bytes estimate was within ±20% of

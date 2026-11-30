@@ -1,0 +1,1506 @@
+{
+  "passes": true,
+  "requests": 450,
+  "boots": {
+    "primary": {
+      "passes": true,
+      "failures": [],
+      "nominal": {
+        "hybrid512": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            204118262,
+            203770657,
+            203459452
+          ],
+          "candidate_first_cpu_ns": [
+            212828000,
+            207050000,
+            207688000
+          ],
+          "final_cpu_ns": {
+            "native": [
+              82543000,
+              82899000,
+              82453000
+            ],
+            "baseline": [
+              83110000,
+              83157000,
+              82121000
+            ],
+            "candidate": [
+              83795000,
+              83134000,
+              83117000
+            ]
+          }
+        },
+        "hybrid1024": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203403863,
+            203134406,
+            203837025
+          ],
+          "candidate_first_cpu_ns": [
+            208817000,
+            202642000,
+            204034000
+          ],
+          "final_cpu_ns": {
+            "baseline": [
+              141897000,
+              142420000,
+              143024000
+            ],
+            "candidate": [
+              141555000,
+              142626000,
+              142461000
+            ],
+            "native": [
+              143659000,
+              142574000,
+              142089000
+            ]
+          }
+        },
+        "sqrt512": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203638575,
+            203654947,
+            203989731
+          ],
+          "candidate_first_cpu_ns": [
+            230298000,
+            228282000,
+            228623000
+          ],
+          "final_cpu_ns": {
+            "candidate": [
+              87290000,
+              87446000,
+              87046000
+            ],
+            "native": [
+              86532000,
+              86977000,
+              86539000
+            ],
+            "baseline": [
+              86837000,
+              86197000,
+              86997000
+            ]
+          }
+        },
+        "sqrt1024": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203495483,
+            203428158,
+            203076996
+          ],
+          "candidate_first_cpu_ns": [
+            225457000,
+            223181000,
+            222457000
+          ],
+          "final_cpu_ns": {
+            "native": [
+              156983000,
+              156275000,
+              155837000
+            ],
+            "baseline": [
+              156715000,
+              155962000,
+              156659000
+            ],
+            "candidate": [
+              156448000,
+              156905000,
+              156035000
+            ]
+          }
+        },
+        "sqrt2048": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203758834,
+            203222062,
+            203387634
+          ],
+          "candidate_first_cpu_ns": [
+            223209000,
+            226064000,
+            223248000
+          ],
+          "final_cpu_ns": {
+            "baseline": [
+              204117000,
+              203961000,
+              203700000
+            ],
+            "candidate": [
+              204027000,
+              204206000,
+              203382000
+            ],
+            "native": [
+              203687000,
+              204111000,
+              203618000
+            ]
+          }
+        },
+        "slow": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            204454646,
+            204327191,
+            204223403
+          ],
+          "candidate_first_cpu_ns": [
+            144248000,
+            144822000,
+            145435000
+          ],
+          "final_cpu_ns": {
+            "candidate": [
+              204023000,
+              203696000,
+              203732000
+            ],
+            "native": [
+              203734000,
+              204080000,
+              204099000
+            ],
+            "baseline": [
+              203473000,
+              203905000,
+              203885000
+            ]
+          }
+        },
+        "fast": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            41862820,
+            41862810,
+            41862810
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "native": [
+              17957000,
+              17713000,
+              17874000
+            ],
+            "baseline": [
+              17895000,
+              17766000,
+              18363000
+            ],
+            "candidate": [
+              66910000,
+              65942000,
+              67017000
+            ]
+          }
+        },
+        "wrong": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            41508457,
+            41508457,
+            41508467
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "baseline": [
+              14413000,
+              14238000,
+              14680000
+            ],
+            "candidate": [
+              66102000,
+              65714000,
+              66852000
+            ],
+            "native": [
+              14281000,
+              14507000,
+              14460000
+            ]
+          }
+        },
+        "radix": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            88640805,
+            88640795,
+            88640795
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "candidate": [
+              179784000,
+              179517000,
+              178770000
+            ],
+            "native": [
+              79211000,
+              78387000,
+              78488000
+            ],
+            "baseline": [
+              78592000,
+              78390000,
+              78669000
+            ]
+          }
+        },
+        "radix-ties": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            87763216,
+            87763206,
+            87763206
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "native": [
+              81492000,
+              81332000,
+              81273000
+            ],
+            "baseline": [
+              81370000,
+              81262000,
+              81295000
+            ],
+            "candidate": [
+              180681000,
+              179265000,
+              179450000
+            ]
+          }
+        }
+      },
+      "ample_native_cpu_ns": {
+        "hybrid512": {
+          "baseline": [
+            83135000,
+            81926000,
+            82626000
+          ],
+          "candidate": [
+            82878000,
+            82402000,
+            83279000
+          ],
+          "native": [
+            82757000,
+            82652000,
+            83366000
+          ]
+        },
+        "hybrid1024": {
+          "candidate": [
+            142568000,
+            142321000,
+            141392000
+          ],
+          "native": [
+            143492000,
+            141928000,
+            141872000
+          ],
+          "baseline": [
+            142986000,
+            141998000,
+            141738000
+          ]
+        },
+        "sqrt512": {
+          "native": [
+            86507000,
+            86605000,
+            86910000
+          ],
+          "baseline": [
+            86660000,
+            86450000,
+            87184000
+          ],
+          "candidate": [
+            88530000,
+            86503000,
+            88189000
+          ]
+        },
+        "sqrt1024": {
+          "baseline": [
+            158108000,
+            156519000,
+            156561000
+          ],
+          "candidate": [
+            157552000,
+            155659000,
+            157267000
+          ],
+          "native": [
+            157565000,
+            156070000,
+            157719000
+          ]
+        },
+        "sqrt2048": {
+          "candidate": [
+            297391000,
+            295718000,
+            296128000
+          ],
+          "native": [
+            295047000,
+            297786000,
+            294760000
+          ],
+          "baseline": [
+            295729000,
+            295460000,
+            294510000
+          ]
+        },
+        "slow": {
+          "native": [
+            844252000,
+            842740000,
+            842017000
+          ],
+          "baseline": [
+            844420000,
+            842405000,
+            842708000
+          ],
+          "candidate": [
+            846652000,
+            841548000,
+            842832000
+          ]
+        },
+        "fast": {
+          "baseline": [
+            17884000,
+            17628000,
+            17980000
+          ],
+          "candidate": [
+            17735000,
+            17581000,
+            18105000
+          ],
+          "native": [
+            18017000,
+            17736000,
+            17727000
+          ]
+        },
+        "wrong": {
+          "candidate": [
+            14278000,
+            14461000,
+            14177000
+          ],
+          "native": [
+            14760000,
+            14399000,
+            14549000
+          ],
+          "baseline": [
+            14330000,
+            14341000,
+            14255000
+          ]
+        },
+        "radix": {
+          "native": [
+            78928000,
+            78545000,
+            78552000
+          ],
+          "baseline": [
+            78921000,
+            78450000,
+            78862000
+          ],
+          "candidate": [
+            79138000,
+            78625000,
+            78814000
+          ]
+        },
+        "radix-ties": {
+          "baseline": [
+            81272000,
+            81461000,
+            81308000
+          ],
+          "candidate": [
+            81174000,
+            81666000,
+            81291000
+          ],
+          "native": [
+            81165000,
+            81243000,
+            81032000
+          ]
+        }
+      },
+      "nominal_caller_elapsed_ns": {
+        "native": 6679623295,
+        "baseline": 6697600655,
+        "candidate": 13416270006
+      },
+      "controls": {
+        "inversions-203/hybrid512/30000": {
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/hybrid1024/30000": {
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/sqrt512/30000": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/sqrt1024/30000": {
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/sqrt2048/30000": {
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/slow/30000": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/fast/30000": {
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/wrong/30000": {
+          "candidate": {
+            "native/Wrong Answer": 3
+          },
+          "native": {
+            "native/Wrong Answer": 3
+          },
+          "baseline": {
+            "native/Wrong Answer": 3
+          }
+        },
+        "inversions-203/radix/30000": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/radix-ties/30000": {
+          "baseline": {
+            "native/Wrong Answer": 3
+          },
+          "candidate": {
+            "native/Wrong Answer": 3
+          },
+          "native": {
+            "native/Wrong Answer": 3
+          }
+        },
+        "inversions-203/hybrid1024/202": {
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/hybrid1024/204": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203-newline/hybrid1024/203": {
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "loop-large-modular/residue/48": {
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "direct/Accepted": 3
+          }
+        },
+        "loop-large-modular/bundles/27": {
+          "native": {
+            "native/Time Limit Exceeded": 3
+          },
+          "baseline": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          }
+        }
+      }
+    },
+    "repeat": {
+      "passes": true,
+      "failures": [],
+      "nominal": {
+        "hybrid512": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203816161,
+            203992691,
+            203959932
+          ],
+          "candidate_first_cpu_ns": [
+            206789000,
+            208550000,
+            207055000
+          ],
+          "final_cpu_ns": {
+            "candidate": [
+              81958000,
+              82815000,
+              83496000
+            ],
+            "baseline": [
+              84069000,
+              82037000,
+              82676000
+            ],
+            "native": [
+              82350000,
+              82806000,
+              82668000
+            ]
+          }
+        },
+        "hybrid1024": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203263669,
+            203141682,
+            203600438
+          ],
+          "candidate_first_cpu_ns": [
+            203470000,
+            202721000,
+            203012000
+          ],
+          "final_cpu_ns": {
+            "native": [
+              141725000,
+              141615000,
+              142108000
+            ],
+            "candidate": [
+              141021000,
+              141775000,
+              141127000
+            ],
+            "baseline": [
+              143979000,
+              141815000,
+              141792000
+            ]
+          }
+        },
+        "sqrt512": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203160014,
+            203603992,
+            203611282
+          ],
+          "candidate_first_cpu_ns": [
+            228193000,
+            227955000,
+            230023000
+          ],
+          "final_cpu_ns": {
+            "baseline": [
+              86340000,
+              86241000,
+              86585000
+            ],
+            "native": [
+              86185000,
+              86073000,
+              86431000
+            ],
+            "candidate": [
+              86108000,
+              86239000,
+              86288000
+            ]
+          }
+        },
+        "sqrt1024": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "v1/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            203275318,
+            203983123,
+            203389957
+          ],
+          "candidate_first_cpu_ns": [
+            223919000,
+            225560000,
+            223184000
+          ],
+          "final_cpu_ns": {
+            "candidate": [
+              158239000,
+              156855000,
+              155784000
+            ],
+            "baseline": [
+              155587000,
+              155891000,
+              156469000
+            ],
+            "native": [
+              155640000,
+              156911000,
+              155804000
+            ]
+          }
+        },
+        "sqrt2048": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            204046323,
+            203935327,
+            203960810
+          ],
+          "candidate_first_cpu_ns": [
+            222999000,
+            224681000,
+            222902000
+          ],
+          "final_cpu_ns": {
+            "native": [
+              204218000,
+              203994000,
+              203803000
+            ],
+            "candidate": [
+              203505000,
+              203634000,
+              203577000
+            ],
+            "baseline": [
+              203831000,
+              203582000,
+              203277000
+            ]
+          }
+        },
+        "slow": {
+          "native": {
+            "Time Limit Exceeded": 6
+          },
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [],
+          "crossed_prefix_ns": [
+            204358145,
+            204086839,
+            204702263
+          ],
+          "candidate_first_cpu_ns": [
+            145613000,
+            143528000,
+            143763000
+          ],
+          "final_cpu_ns": {
+            "baseline": [
+              203254000,
+              204276000,
+              203403000
+            ],
+            "native": [
+              204242000,
+              203718000,
+              204036000
+            ],
+            "candidate": [
+              203879000,
+              203966000,
+              203950000
+            ]
+          }
+        },
+        "fast": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            41862810,
+            41862810,
+            41862810
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "candidate": [
+              66754000,
+              65771000,
+              65752000
+            ],
+            "baseline": [
+              17638000,
+              17570000,
+              17655000
+            ],
+            "native": [
+              17648000,
+              17646000,
+              17677000
+            ]
+          }
+        },
+        "wrong": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            41508457,
+            41508457,
+            41508464
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "native": [
+              14264000,
+              14265000,
+              14366000
+            ],
+            "candidate": [
+              66146000,
+              65685000,
+              66052000
+            ],
+            "baseline": [
+              14195000,
+              14195000,
+              14188000
+            ]
+          }
+        },
+        "radix": {
+          "native": {
+            "Accepted": 6
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            88640795,
+            88640795,
+            88640805
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "baseline": [
+              78487000,
+              78719000,
+              78749000
+            ],
+            "native": [
+              78545000,
+              78599000,
+              78798000
+            ],
+            "candidate": [
+              178828000,
+              178289000,
+              179402000
+            ]
+          }
+        },
+        "radix-ties": {
+          "native": {
+            "Wrong Answer": 6
+          },
+          "candidate": {
+            "direct/Wrong Answer": 3
+          },
+          "paired_disagreements": {
+            "native": 0,
+            "baseline": 0
+          },
+          "complete_virtual_ns": [
+            87763216,
+            87763218,
+            87763218
+          ],
+          "crossed_prefix_ns": [],
+          "candidate_first_cpu_ns": [
+            null,
+            null,
+            null
+          ],
+          "final_cpu_ns": {
+            "candidate": [
+              180083000,
+              179339000,
+              179754000
+            ],
+            "baseline": [
+              81038000,
+              81729000,
+              80979000
+            ],
+            "native": [
+              81402000,
+              81011000,
+              81140000
+            ]
+          }
+        }
+      },
+      "ample_native_cpu_ns": {
+        "hybrid512": {
+          "native": [
+            82527000,
+            83378000,
+            82024000
+          ],
+          "candidate": [
+            82272000,
+            83230000,
+            82781000
+          ],
+          "baseline": [
+            82793000,
+            82826000,
+            82745000
+          ]
+        },
+        "hybrid1024": {
+          "baseline": [
+            141843000,
+            142361000,
+            141958000
+          ],
+          "native": [
+            141872000,
+            141771000,
+            141710000
+          ],
+          "candidate": [
+            143130000,
+            141825000,
+            141916000
+          ]
+        },
+        "sqrt512": {
+          "candidate": [
+            86178000,
+            86292000,
+            86266000
+          ],
+          "baseline": [
+            85959000,
+            86067000,
+            86177000
+          ],
+          "native": [
+            86204000,
+            86068000,
+            86010000
+          ]
+        },
+        "sqrt1024": {
+          "native": [
+            156028000,
+            156987000,
+            156975000
+          ],
+          "candidate": [
+            155714000,
+            155864000,
+            155947000
+          ],
+          "baseline": [
+            155827000,
+            156115000,
+            155811000
+          ]
+        },
+        "sqrt2048": {
+          "baseline": [
+            293427000,
+            294036000,
+            291519000
+          ],
+          "native": [
+            293311000,
+            295126000,
+            293625000
+          ],
+          "candidate": [
+            294179000,
+            295039000,
+            294099000
+          ]
+        },
+        "slow": {
+          "candidate": [
+            842416000,
+            841742000,
+            843844000
+          ],
+          "baseline": [
+            842284000,
+            842070000,
+            842022000
+          ],
+          "native": [
+            841970000,
+            842395000,
+            847540000
+          ]
+        },
+        "fast": {
+          "native": [
+            17600000,
+            17497000,
+            17595000
+          ],
+          "candidate": [
+            17658000,
+            17602000,
+            17540000
+          ],
+          "baseline": [
+            17888000,
+            18833000,
+            17588000
+          ]
+        },
+        "wrong": {
+          "baseline": [
+            14168000,
+            14185000,
+            14227000
+          ],
+          "native": [
+            14152000,
+            14254000,
+            14121000
+          ],
+          "candidate": [
+            14284000,
+            14286000,
+            14093000
+          ]
+        },
+        "radix": {
+          "candidate": [
+            78625000,
+            78332000,
+            78888000
+          ],
+          "baseline": [
+            78818000,
+            79743000,
+            78636000
+          ],
+          "native": [
+            78776000,
+            78766000,
+            78920000
+          ]
+        },
+        "radix-ties": {
+          "native": [
+            81113000,
+            81083000,
+            81970000
+          ],
+          "candidate": [
+            81755000,
+            80937000,
+            81748000
+          ],
+          "baseline": [
+            81579000,
+            81085000,
+            81726000
+          ]
+        }
+      },
+      "nominal_caller_elapsed_ns": {
+        "native": 6621396919,
+        "baseline": 6591286032,
+        "candidate": 13269053597
+      },
+      "controls": {
+        "inversions-203/hybrid512/30000": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/hybrid1024/30000": {
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/sqrt512/30000": {
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/sqrt1024/30000": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/sqrt2048/30000": {
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/slow/30000": {
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/fast/30000": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/wrong/30000": {
+          "baseline": {
+            "native/Wrong Answer": 3
+          },
+          "native": {
+            "native/Wrong Answer": 3
+          },
+          "candidate": {
+            "native/Wrong Answer": 3
+          }
+        },
+        "inversions-203/radix/30000": {
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/radix-ties/30000": {
+          "native": {
+            "native/Wrong Answer": 3
+          },
+          "candidate": {
+            "native/Wrong Answer": 3
+          },
+          "baseline": {
+            "native/Wrong Answer": 3
+          }
+        },
+        "inversions-203/hybrid1024/202": {
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203/hybrid1024/204": {
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          }
+        },
+        "inversions-203-newline/hybrid1024/203": {
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "native/Accepted": 3
+          },
+          "baseline": {
+            "native/Accepted": 3
+          }
+        },
+        "loop-large-modular/residue/48": {
+          "baseline": {
+            "direct/Accepted": 3
+          },
+          "native": {
+            "native/Accepted": 3
+          },
+          "candidate": {
+            "direct/Accepted": 3
+          }
+        },
+        "loop-large-modular/bundles/27": {
+          "candidate": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "baseline": {
+            "v1/Time Limit Exceeded": 3
+          },
+          "native": {
+            "native/Time Limit Exceeded": 3
+          }
+        }
+      }
+    }
+  }
+}
