@@ -182,7 +182,8 @@ def accuracy(cells, models=PUBLIC_MODELS):
     complete = [c for c in cells if c["complete"]]
     result = {}
     for model in models:
-        errors = [abs(row["signed_relative_error"][model]) for row in complete]
+        errors = [abs(row["signed_relative_error"][model]) for row in complete
+                  if row["signed_relative_error"][model] is not None]
         result[model] = dict(cases=len(complete), within_20_percent=sum(e<=0.2 for e in errors),
                              median_abs_relative_error=median(errors) if errors else None,
                              max_abs_relative_error=max(errors) if errors else None)
@@ -204,9 +205,11 @@ def summarize(p, paired, models=PUBLIC_MODELS):
                  complete=not missing, unavailable_reasons=missing, observation_samples=obs,
                  independent_median_ns=median(controls), observation_primary_median_ns=median(inside))
         if not missing:
-            c["forecast_ns"] = {m:median(r["forecast_ns"][m] for r in obs) for m in models}
-            c["signed_relative_error"] = {m:ns/median(controls)-1 for m,ns in c["forecast_ns"].items()}
-            c["relative_to_observation_primary"] = {m:ns/median(inside)-1 for m,ns in c["forecast_ns"].items()}
+            estimates = {m:[r["forecast_ns"][m] for r in obs] for m in models}
+            c["forecast_ns"] = {m:median(values) if None not in values else None for m,values in estimates.items()}
+            for key, reference in (("signed_relative_error", c["independent_median_ns"]),
+                                   ("relative_to_observation_primary", c["observation_primary_median_ns"])):
+                c[key] = {m:ns/reference-1 if ns is not None else None for m,ns in c["forecast_ns"].items()}
         cells.append(c)
     return dict(cells=cells, request_counts=dict(total), caller_elapsed_ns=dict(elapsed),
                 caller_ratio=elapsed["observe"]/elapsed["native"], complete_cells=sum(c["complete"] for c in cells),
