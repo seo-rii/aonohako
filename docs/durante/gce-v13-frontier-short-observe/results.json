@@ -1,0 +1,2253 @@
+{
+  "requests": 144,
+  "boots": {
+    "primary": {
+      "cells": [
+        {
+          "case": "frontier-direct-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1428000,
+            1352000,
+            1426000
+          ],
+          "observation_primary_ns": [
+            1261000,
+            1332000,
+            1264000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1261000,
+              "elapsed_ns": 243967668,
+              "forecast_ns": {
+                "shared": 1346045.2959428853,
+                "public_prices": 64755,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 1550979.7050533418
+              },
+              "instructions": 143814,
+              "cycles_x16": 575536,
+              "bytes": 505192,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1332000,
+              "elapsed_ns": 243724823,
+              "forecast_ns": {
+                "shared": 1346047.8982863808,
+                "public_prices": 64767,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 1550979.7050533418
+              },
+              "instructions": 143840,
+              "cycles_x16": 575640,
+              "bytes": 505224,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1264000,
+              "elapsed_ns": 245846857,
+              "forecast_ns": {
+                "shared": 1346045.2959428853,
+                "public_prices": 64755,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 1550979.7050533418
+              },
+              "instructions": 143814,
+              "cycles_x16": 575536,
+              "bytes": 505192,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 1426000,
+          "observation_primary_median_ns": 1264000,
+          "forecast_ns": {
+            "shared": 1346045.2959428853,
+            "public_prices": 64755,
+            "historical_hot": 2400623.026474275,
+            "shared_offset_hot_allocation": 1550979.7050533418
+          },
+          "signed_relative_error": {
+            "shared": -0.05606921743135673,
+            "public_prices": -0.9545897615708275,
+            "historical_hot": 0.68346635797635,
+            "shared_offset_hot_allocation": 0.08764355193081474
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.06490925311937135,
+            "public_prices": -0.9487697784810126,
+            "historical_hot": 0.8992270779068632,
+            "shared_offset_hot_allocation": 0.22704090589663117
+          },
+          "family": "direct",
+          "scale": 1,
+          "visits": 6,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-direct-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2322000,
+            2296000,
+            2451000
+          ],
+          "observation_primary_ns": [
+            2268000,
+            2239000,
+            2326000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2268000,
+              "elapsed_ns": 245423907,
+              "forecast_ns": {
+                "shared": 1458795.8226534668,
+                "public_prices": 154591,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 3219749.5992153957
+              },
+              "instructions": 346084,
+              "cycles_x16": 1384616,
+              "bytes": 2345636,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2239000,
+              "elapsed_ns": 255562890,
+              "forecast_ns": {
+                "shared": 1458795.8226534668,
+                "public_prices": 154591,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 3219749.5992153957
+              },
+              "instructions": 346084,
+              "cycles_x16": 1384616,
+              "bytes": 2345636,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2326000,
+              "elapsed_ns": 255553439,
+              "forecast_ns": {
+                "shared": 1458795.8226534668,
+                "public_prices": 154591,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 3219749.5992153957
+              },
+              "instructions": 346084,
+              "cycles_x16": 1384616,
+              "bytes": 2345636,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2322000,
+          "observation_primary_median_ns": 2268000,
+          "forecast_ns": {
+            "shared": 1458795.8226534668,
+            "public_prices": 154591,
+            "historical_hot": 2400623.026474275,
+            "shared_offset_hot_allocation": 3219749.5992153957
+          },
+          "signed_relative_error": {
+            "shared": -0.3717502917082399,
+            "public_prices": -0.9334233419465978,
+            "historical_hot": 0.03386004585455438,
+            "shared_offset_hot_allocation": 0.38662773437355535
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.35679196532034085,
+            "public_prices": -0.9318381834215168,
+            "historical_hot": 0.05847576123204368,
+            "shared_offset_hot_allocation": 0.4196426804300686
+          },
+          "family": "direct",
+          "scale": 8,
+          "visits": 6,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-direct-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3078000,
+            2961000,
+            3069000
+          ],
+          "observation_primary_ns": [
+            3013000,
+            2934000,
+            2876000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3013000,
+              "elapsed_ns": 271334315,
+              "forecast_ns": {
+                "shared": 1844278.0666752402,
+                "public_prices": 460502,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 8941246.37919958
+              },
+              "instructions": 1034858,
+              "cycles_x16": 4139712,
+              "bytes": 8639280,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2934000,
+              "elapsed_ns": 267741861,
+              "forecast_ns": {
+                "shared": 1844275.4643317447,
+                "public_prices": 460491,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 8941246.37919958
+              },
+              "instructions": 1034832,
+              "cycles_x16": 4139608,
+              "bytes": 8639248,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2876000,
+              "elapsed_ns": 264766931,
+              "forecast_ns": {
+                "shared": 1844278.0666752402,
+                "public_prices": 460502,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 8941246.37919958
+              },
+              "instructions": 1034858,
+              "cycles_x16": 4139712,
+              "bytes": 8639280,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 3069000,
+          "observation_primary_median_ns": 2934000,
+          "forecast_ns": {
+            "shared": 1844278.0666752402,
+            "public_prices": 460502,
+            "historical_hot": 2400623.026474275,
+            "shared_offset_hot_allocation": 8941246.37919958
+          },
+          "signed_relative_error": {
+            "shared": -0.39906221353038773,
+            "public_prices": -0.8499504724666015,
+            "historical_hot": -0.21778330841502924,
+            "shared_offset_hot_allocation": 1.9134070965133851
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.37141170188301287,
+            "public_prices": -0.8430463531015678,
+            "historical_hot": -0.18179174285130362,
+            "shared_offset_hot_allocation": 2.047459570279339
+          },
+          "family": "direct",
+          "scale": 32,
+          "visits": 6,
+          "allocated_bytes": 8388449
+        },
+        {
+          "case": "frontier-sparse-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1371000,
+            1284000,
+            1329000
+          ],
+          "observation_primary_ns": [
+            1418000,
+            1300000,
+            1322000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1418000,
+              "elapsed_ns": 244248045,
+              "forecast_ns": {
+                "shared": 1370222.8323859174,
+                "public_prices": 153572,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 1570320.8524759642
+              },
+              "instructions": 343789,
+              "cycles_x16": 1375476,
+              "bytes": 822915,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 1300000,
+              "elapsed_ns": 256147279,
+              "forecast_ns": {
+                "shared": 1370222.8323859174,
+                "public_prices": 153572,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 1570320.8524759642
+              },
+              "instructions": 343789,
+              "cycles_x16": 1375476,
+              "bytes": 822915,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 1322000,
+              "elapsed_ns": 249801114,
+              "forecast_ns": {
+                "shared": 1370222.8323859174,
+                "public_prices": 153572,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 1570320.8524759642
+              },
+              "instructions": 343789,
+              "cycles_x16": 1375476,
+              "bytes": 822915,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 1329000,
+          "observation_primary_median_ns": 1322000,
+          "forecast_ns": {
+            "shared": 1370222.8323859174,
+            "public_prices": 153572,
+            "historical_hot": 2418023.5681897704,
+            "shared_offset_hot_allocation": 1570320.8524759642
+          },
+          "signed_relative_error": {
+            "shared": 0.031017932570291507,
+            "public_prices": -0.8844454477050414,
+            "historical_hot": 0.8194308263278935,
+            "shared_offset_hot_allocation": 0.18158077688183916
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.03647718032217662,
+            "public_prices": -0.8838335854765507,
+            "historical_hot": 0.829064726316014,
+            "shared_offset_hot_allocation": 0.18783725603325574
+          },
+          "family": "sparse",
+          "scale": 1,
+          "visits": 11466,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-sparse-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2405000,
+            2532000,
+            2308000
+          ],
+          "observation_primary_ns": [
+            2416000,
+            2281000,
+            2340000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2416000,
+              "elapsed_ns": 259466115,
+              "forecast_ns": {
+                "shared": 1482919.603019656,
+                "public_prices": 243299,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 3239090.746638018
+              },
+              "instructions": 545813,
+              "cycles_x16": 2183572,
+              "bytes": 2662555,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2281000,
+              "elapsed_ns": 254426023,
+              "forecast_ns": {
+                "shared": 1482919.603019656,
+                "public_prices": 243299,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 3239090.746638018
+              },
+              "instructions": 545813,
+              "cycles_x16": 2183572,
+              "bytes": 2662555,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2340000,
+              "elapsed_ns": 260783827,
+              "forecast_ns": {
+                "shared": 1482917.0006761604,
+                "public_prices": 243287,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 3239090.746638018
+              },
+              "instructions": 545787,
+              "cycles_x16": 2183468,
+              "bytes": 2662523,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2405000,
+          "observation_primary_median_ns": 2340000,
+          "forecast_ns": {
+            "shared": 1482919.603019656,
+            "public_prices": 243299,
+            "historical_hot": 2418023.5681897704,
+            "shared_offset_hot_allocation": 3239090.746638018
+          },
+          "signed_relative_error": {
+            "shared": -0.3834014124658396,
+            "public_prices": -0.8988361746361746,
+            "historical_hot": 0.005415205068511675,
+            "shared_offset_hot_allocation": 0.3468152792673673
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.36627367392322396,
+            "public_prices": -0.8960260683760684,
+            "historical_hot": 0.03334340520930357,
+            "shared_offset_hot_allocation": 0.3842268148025718
+          },
+          "family": "sparse",
+          "scale": 8,
+          "visits": 11466,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-sparse-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2977000,
+            3161000,
+            3592000
+          ],
+          "observation_primary_ns": [
+            3123000,
+            3043000,
+            2942000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3123000,
+              "elapsed_ns": 268421383,
+              "forecast_ns": {
+                "shared": 1868401.847041429,
+                "public_prices": 549210,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 8960587.526622202
+              },
+              "instructions": 1234587,
+              "cycles_x16": 4938668,
+              "bytes": 8956199,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 3043000,
+              "elapsed_ns": 277599849,
+              "forecast_ns": {
+                "shared": 1868399.2446979336,
+                "public_prices": 549198,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 8960587.526622202
+              },
+              "instructions": 1234561,
+              "cycles_x16": 4938564,
+              "bytes": 8956167,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2942000,
+              "elapsed_ns": 272328873,
+              "forecast_ns": {
+                "shared": 1868401.847041429,
+                "public_prices": 549210,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 8960587.526622202
+              },
+              "instructions": 1234587,
+              "cycles_x16": 4938668,
+              "bytes": 8956199,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 3161000,
+          "observation_primary_median_ns": 3043000,
+          "forecast_ns": {
+            "shared": 1868401.847041429,
+            "public_prices": 549210,
+            "historical_hot": 2418023.5681897704,
+            "shared_offset_hot_allocation": 8960587.526622202
+          },
+          "signed_relative_error": {
+            "shared": -0.4089206431377953,
+            "public_prices": -0.8262543498892756,
+            "historical_hot": -0.23504474274287557,
+            "shared_offset_hot_allocation": 1.8347318970649167
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.38600005026571504,
+            "public_prices": -0.819516924088071,
+            "historical_hot": -0.20538167328630608,
+            "shared_offset_hot_allocation": 1.9446557760835366
+          },
+          "family": "sparse",
+          "scale": 32,
+          "visits": 11466,
+          "allocated_bytes": 8388449
+        },
+        {
+          "case": "frontier-mixed-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3249000,
+            3280000,
+            3271000
+          ],
+          "observation_primary_ns": [
+            3480000,
+            3174000,
+            3331000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3480000,
+              "elapsed_ns": 360798643,
+              "forecast_ns": {
+                "shared": 2790282.325691296,
+                "public_prices": 5362597,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 2711671.3280249815
+              },
+              "instructions": 12072156,
+              "cycles_x16": 48288944,
+              "bytes": 19492956,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3174000,
+              "elapsed_ns": 371080151,
+              "forecast_ns": {
+                "shared": 2790282.325691296,
+                "public_prices": 5362597,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 2711671.3280249815
+              },
+              "instructions": 12072156,
+              "cycles_x16": 48288944,
+              "bytes": 19492956,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3331000,
+              "elapsed_ns": 365823056,
+              "forecast_ns": {
+                "shared": 2790282.325691296,
+                "public_prices": 5362597,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 2711671.3280249815
+              },
+              "instructions": 12072156,
+              "cycles_x16": 48288944,
+              "bytes": 19492956,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3271000,
+          "observation_primary_median_ns": 3331000,
+          "forecast_ns": {
+            "shared": 2790282.325691296,
+            "public_prices": 5362597,
+            "historical_hot": 3444855.9544918016,
+            "shared_offset_hot_allocation": 2711671.3280249815
+          },
+          "signed_relative_error": {
+            "shared": -0.1469635201188334,
+            "public_prices": 0.639436563741975,
+            "historical_hot": 0.0531507045221038,
+            "shared_offset_hot_allocation": -0.1709962311143438
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.16232893254539305,
+            "public_prices": 0.6099060342239568,
+            "historical_hot": 0.03418071284653301,
+            "shared_offset_hot_allocation": -0.1859287517187086
+          },
+          "family": "mixed",
+          "scale": 1,
+          "visits": 687738,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-mixed-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4583000,
+            4608000,
+            4682000
+          ],
+          "observation_primary_ns": [
+            4421000,
+            4576000,
+            4285000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4421000,
+              "elapsed_ns": 369083359,
+              "forecast_ns": {
+                "shared": 2902980.1976327565,
+                "public_prices": 5452326,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 4380441.222187036
+              },
+              "instructions": 12274186,
+              "cycles_x16": 49097064,
+              "bytes": 21332612,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4576000,
+              "elapsed_ns": 382275173,
+              "forecast_ns": {
+                "shared": 2902980.1976327565,
+                "public_prices": 5452326,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 4380441.222187036
+              },
+              "instructions": 12274186,
+              "cycles_x16": 49097064,
+              "bytes": 21332612,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4285000,
+              "elapsed_ns": 370672836,
+              "forecast_ns": {
+                "shared": 2902977.595289261,
+                "public_prices": 5452315,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 4380441.222187036
+              },
+              "instructions": 12274160,
+              "cycles_x16": 49096960,
+              "bytes": 21332580,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4608000,
+          "observation_primary_median_ns": 4421000,
+          "forecast_ns": {
+            "shared": 2902980.1976327565,
+            "public_prices": 5452326,
+            "historical_hot": 3444855.9544918016,
+            "shared_offset_hot_allocation": 4380441.222187036
+          },
+          "signed_relative_error": {
+            "shared": -0.37001297794428023,
+            "public_prices": 0.18323046874999993,
+            "historical_hot": -0.2524184126536889,
+            "shared_offset_hot_allocation": -0.04938341532399404
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.34336570965103896,
+            "public_prices": 0.23327889617733555,
+            "historical_hot": -0.2207971150210809,
+            "shared_offset_hot_allocation": -0.009174118482914384
+          },
+          "family": "mixed",
+          "scale": 8,
+          "visits": 687738,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-mixed-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5912000,
+            5639000,
+            5771000
+          ],
+          "observation_primary_ns": [
+            5022000,
+            5257000,
+            5646000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5022000,
+              "elapsed_ns": 387392577,
+              "forecast_ns": {
+                "shared": 3288411.287921183,
+                "public_prices": 5758140,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 10101938.00217122
+              },
+              "instructions": 12962740,
+              "cycles_x16": 51851280,
+              "bytes": 27625484,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5257000,
+              "elapsed_ns": 406806270,
+              "forecast_ns": {
+                "shared": 3288411.287921183,
+                "public_prices": 5758140,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 10101938.00217122
+              },
+              "instructions": 12962740,
+              "cycles_x16": 51851280,
+              "bytes": 27625484,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5646000,
+              "elapsed_ns": 397399703,
+              "forecast_ns": {
+                "shared": 3288411.287921183,
+                "public_prices": 5758140,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 10101938.00217122
+              },
+              "instructions": 12962740,
+              "cycles_x16": 51851280,
+              "bytes": 27625484,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5771000,
+          "observation_primary_median_ns": 5257000,
+          "forecast_ns": {
+            "shared": 3288411.287921183,
+            "public_prices": 5758140,
+            "historical_hot": 3444855.9544918016,
+            "shared_offset_hot_allocation": 10101938.00217122
+          },
+          "signed_relative_error": {
+            "shared": -0.43018345383448575,
+            "public_prices": -0.002228383295789338,
+            "historical_hot": -0.4030746916493153,
+            "shared_offset_hot_allocation": 0.7504657775378998
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3744699851776331,
+            "public_prices": 0.09532813391668249,
+            "historical_hot": -0.3447106801423242,
+            "shared_offset_hot_allocation": 0.9216165117312574
+          },
+          "family": "mixed",
+          "scale": 32,
+          "visits": 687738,
+          "allocated_bytes": 8388449
+        },
+        {
+          "case": "frontier-dense-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4036000,
+            4279000,
+            4071000
+          ],
+          "observation_primary_ns": [
+            4001000,
+            4087000,
+            5800000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4001000,
+              "elapsed_ns": 493626278,
+              "forecast_ns": {
+                "shared": 4411465.024337191,
+                "public_prices": 11922287,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 4204524.3739059735
+              },
+              "instructions": 26841610,
+              "cycles_x16": 107366840,
+              "bytes": 40129346,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4087000,
+              "elapsed_ns": 497706038,
+              "forecast_ns": {
+                "shared": 4411467.626680686,
+                "public_prices": 11922299,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 4204524.3739059735
+              },
+              "instructions": 26841636,
+              "cycles_x16": 107366944,
+              "bytes": 40129378,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5800000,
+              "elapsed_ns": 528735099,
+              "forecast_ns": {
+                "shared": 4411465.024337191,
+                "public_prices": 11922287,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 4204524.3739059735
+              },
+              "instructions": 26841610,
+              "cycles_x16": 107366840,
+              "bytes": 40129346,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4071000,
+          "observation_primary_median_ns": 4087000,
+          "forecast_ns": {
+            "shared": 4411465.024337191,
+            "public_prices": 11922287,
+            "historical_hot": 4787922.68845261,
+            "shared_offset_hot_allocation": 4204524.3739059735
+          },
+          "signed_relative_error": {
+            "shared": 0.0836317917801992,
+            "public_prices": 1.9285892901007125,
+            "historical_hot": 0.17610481170538184,
+            "shared_offset_hot_allocation": 0.03279891277474167
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.0793895337257624,
+            "public_prices": 1.9171242965500368,
+            "historical_hot": 0.1715005354667507,
+            "shared_offset_hot_allocation": 0.0287556579168029
+          },
+          "family": "dense",
+          "scale": 1,
+          "visits": 1572282,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-dense-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5128000,
+            5062000,
+            5246000
+          ],
+          "observation_primary_ns": [
+            5016000,
+            5243000,
+            5151000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5016000,
+              "elapsed_ns": 493552019,
+              "forecast_ns": {
+                "shared": 4524165.498622147,
+                "public_prices": 12012028,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 5873294.268068028
+              },
+              "instructions": 27043666,
+              "cycles_x16": 108175064,
+              "bytes": 41969034,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5243000,
+              "elapsed_ns": 494048588,
+              "forecast_ns": {
+                "shared": 4524165.498622147,
+                "public_prices": 12012028,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 5873294.268068028
+              },
+              "instructions": 27043666,
+              "cycles_x16": 108175064,
+              "bytes": 41969034,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5151000,
+              "elapsed_ns": 506146095,
+              "forecast_ns": {
+                "shared": 4524165.498622147,
+                "public_prices": 12012028,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 5873294.268068028
+              },
+              "instructions": 27043666,
+              "cycles_x16": 108175064,
+              "bytes": 41969034,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5128000,
+          "observation_primary_median_ns": 5151000,
+          "forecast_ns": {
+            "shared": 4524165.498622147,
+            "public_prices": 12012028,
+            "historical_hot": 4787922.68845261,
+            "shared_offset_hot_allocation": 5873294.268068028
+          },
+          "signed_relative_error": {
+            "shared": -0.11775243786619594,
+            "public_prices": 1.3424391575663028,
+            "historical_hot": -0.06631772846087947,
+            "shared_offset_hot_allocation": 0.14533819580109753
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.12169180768352794,
+            "public_prices": 1.3319798097456803,
+            "historical_hot": -0.07048676209423221,
+            "shared_offset_hot_allocation": 0.14022408621006166
+          },
+          "family": "dense",
+          "scale": 8,
+          "visits": 1572282,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-dense-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5800000,
+            6237000,
+            5747000
+          ],
+          "observation_primary_ns": [
+            6165000,
+            6409000,
+            6190000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 6165000,
+              "elapsed_ns": 528053433,
+              "forecast_ns": {
+                "shared": 4909647.74264392,
+                "public_prices": 12317940,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 11594791.048052212
+              },
+              "instructions": 27732440,
+              "cycles_x16": 110930160,
+              "bytes": 48262678,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6409000,
+              "elapsed_ns": 531839505,
+              "forecast_ns": {
+                "shared": 4909647.74264392,
+                "public_prices": 12317940,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 11594791.048052212
+              },
+              "instructions": 27732440,
+              "cycles_x16": 110930160,
+              "bytes": 48262678,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6190000,
+              "elapsed_ns": 523897700,
+              "forecast_ns": {
+                "shared": 4909647.74264392,
+                "public_prices": 12317940,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 11594791.048052212
+              },
+              "instructions": 27732440,
+              "cycles_x16": 110930160,
+              "bytes": 48262678,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5800000,
+          "observation_primary_median_ns": 6190000,
+          "forecast_ns": {
+            "shared": 4909647.74264392,
+            "public_prices": 12317940,
+            "historical_hot": 4787922.68845261,
+            "shared_offset_hot_allocation": 11594791.048052212
+          },
+          "signed_relative_error": {
+            "shared": -0.1535090098889793,
+            "public_prices": 1.1237827586206897,
+            "historical_hot": -0.17449608819782592,
+            "shared_offset_hot_allocation": 0.9991019048365883
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2068420448071212,
+            "public_prices": 0.9899741518578353,
+            "historical_hot": -0.22650683546807593,
+            "shared_offset_hot_allocation": 0.8731487961312137
+          },
+          "family": "dense",
+          "scale": 32,
+          "visits": 1572282,
+          "allocated_bytes": 8388449
+        }
+      ],
+      "request_counts": {
+        "native": 36,
+        "observe": 36
+      },
+      "caller_elapsed_ns": {
+        "native": 4041738400,
+        "observe": 12646081722
+      },
+      "caller_ratio": 3.1288719037333044,
+      "complete_cells": 12,
+      "observation_samples": 36,
+      "overall": {
+        "shared": {
+          "cases": 12,
+          "within_20_percent": 6,
+          "median_abs_relative_error": 0.26176099391662977,
+          "max_abs_relative_error": 0.43018345383448575
+        },
+        "public_prices": {
+          "cases": 12,
+          "within_20_percent": 2,
+          "median_abs_relative_error": 0.891640811170608,
+          "max_abs_relative_error": 1.9285892901007125
+        },
+        "historical_hot": {
+          "cases": 12,
+          "within_20_percent": 6,
+          "median_abs_relative_error": 0.19694406006020554,
+          "max_abs_relative_error": 0.8194308263278935
+        },
+        "shared_offset_hot_allocation": {
+          "cases": 12,
+          "within_20_percent": 6,
+          "median_abs_relative_error": 0.26419802807460324,
+          "max_abs_relative_error": 1.9134070965133851
+        }
+      },
+      "by_solver": {
+        "frontier": {
+          "shared": {
+            "cases": 12,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.26176099391662977,
+            "max_abs_relative_error": 0.43018345383448575
+          },
+          "public_prices": {
+            "cases": 12,
+            "within_20_percent": 2,
+            "median_abs_relative_error": 0.891640811170608,
+            "max_abs_relative_error": 1.9285892901007125
+          },
+          "historical_hot": {
+            "cases": 12,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.19694406006020554,
+            "max_abs_relative_error": 0.8194308263278935
+          },
+          "shared_offset_hot_allocation": {
+            "cases": 12,
+            "within_20_percent": 6,
+            "median_abs_relative_error": 0.26419802807460324,
+            "max_abs_relative_error": 1.9134070965133851
+          }
+        }
+      },
+      "shared_interpolation": {
+        "complete_receipts": 36,
+        "inside_receipts": 21,
+        "inside_cells": 7,
+        "accuracy": {
+          "cases": 7,
+          "within_20_percent": 5,
+          "median_abs_relative_error": 0.1469635201188334,
+          "max_abs_relative_error": 0.43018345383448575
+        }
+      }
+    },
+    "repeat": {
+      "cells": [
+        {
+          "case": "frontier-direct-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1263000,
+            1225000,
+            1257000
+          ],
+          "observation_primary_ns": [
+            1279000,
+            1306000,
+            1283000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1279000,
+              "elapsed_ns": 243769489,
+              "forecast_ns": {
+                "shared": 1346047.8982863808,
+                "public_prices": 64767,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 1550979.7050533418
+              },
+              "instructions": 143840,
+              "cycles_x16": 575640,
+              "bytes": 505224,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1306000,
+              "elapsed_ns": 239235966,
+              "forecast_ns": {
+                "shared": 1346047.8982863808,
+                "public_prices": 64767,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 1550979.7050533418
+              },
+              "instructions": 143840,
+              "cycles_x16": 575640,
+              "bytes": 505224,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 1283000,
+              "elapsed_ns": 251893908,
+              "forecast_ns": {
+                "shared": 1346045.2959428853,
+                "public_prices": 64755,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 1550979.7050533418
+              },
+              "instructions": 143814,
+              "cycles_x16": 575536,
+              "bytes": 505192,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 1257000,
+          "observation_primary_median_ns": 1283000,
+          "forecast_ns": {
+            "shared": 1346047.8982863808,
+            "public_prices": 64767,
+            "historical_hot": 2400623.026474275,
+            "shared_offset_hot_allocation": 1550979.7050533418
+          },
+          "signed_relative_error": {
+            "shared": 0.0708416056375345,
+            "public_prices": -0.9484749403341288,
+            "historical_hot": 0.9098035214592484,
+            "shared_offset_hot_allocation": 0.23387406925484622
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.04914099632609581,
+            "public_prices": -0.9495190958690569,
+            "historical_hot": 0.8711013456541505,
+            "shared_offset_hot_allocation": 0.20886960643284636
+          },
+          "family": "direct",
+          "scale": 1,
+          "visits": 6,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-direct-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2199000,
+            2209000,
+            2611000
+          ],
+          "observation_primary_ns": [
+            2691000,
+            2535000,
+            2378000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2691000,
+              "elapsed_ns": 251666505,
+              "forecast_ns": {
+                "shared": 1458795.8226534668,
+                "public_prices": 154591,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 3219749.5992153957
+              },
+              "instructions": 346084,
+              "cycles_x16": 1384616,
+              "bytes": 2345636,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2535000,
+              "elapsed_ns": 254380501,
+              "forecast_ns": {
+                "shared": 1458795.8226534668,
+                "public_prices": 154591,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 3219749.5992153957
+              },
+              "instructions": 346084,
+              "cycles_x16": 1384616,
+              "bytes": 2345636,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2378000,
+              "elapsed_ns": 248464184,
+              "forecast_ns": {
+                "shared": 1458793.2203099714,
+                "public_prices": 154580,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 3219749.5992153957
+              },
+              "instructions": 346058,
+              "cycles_x16": 1384512,
+              "bytes": 2345604,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2209000,
+          "observation_primary_median_ns": 2535000,
+          "forecast_ns": {
+            "shared": 1458795.8226534668,
+            "public_prices": 154591,
+            "historical_hot": 2400623.026474275,
+            "shared_offset_hot_allocation": 3219749.5992153957
+          },
+          "signed_relative_error": {
+            "shared": -0.3396125746249584,
+            "public_prices": -0.9300176550475329,
+            "historical_hot": 0.08674650360990266,
+            "shared_offset_hot_allocation": 0.45755980045966305
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4245381370203286,
+            "public_prices": -0.9390173570019724,
+            "historical_hot": -0.053008668057485164,
+            "shared_offset_hot_allocation": 0.27011818509483065
+          },
+          "family": "direct",
+          "scale": 8,
+          "visits": 6,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-direct-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2983000,
+            2861000,
+            2963000
+          ],
+          "observation_primary_ns": [
+            2950000,
+            3011000,
+            2908000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2950000,
+              "elapsed_ns": 267834950,
+              "forecast_ns": {
+                "shared": 1844278.0666752402,
+                "public_prices": 460502,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 8941246.37919958
+              },
+              "instructions": 1034858,
+              "cycles_x16": 4139712,
+              "bytes": 8639280,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 3011000,
+              "elapsed_ns": 265678852,
+              "forecast_ns": {
+                "shared": 1844275.4643317447,
+                "public_prices": 460491,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 8941246.37919958
+              },
+              "instructions": 1034832,
+              "cycles_x16": 4139608,
+              "bytes": 8639248,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2908000,
+              "elapsed_ns": 265256254,
+              "forecast_ns": {
+                "shared": 1844281.3134943997,
+                "public_prices": 460510,
+                "historical_hot": 2400623.026474275,
+                "shared_offset_hot_allocation": 8941246.37919958
+              },
+              "instructions": 1034874,
+              "cycles_x16": 4139776,
+              "bytes": 8639328,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2963000,
+          "observation_primary_median_ns": 2950000,
+          "forecast_ns": {
+            "shared": 1844278.0666752402,
+            "public_prices": 460502,
+            "historical_hot": 2400623.026474275,
+            "shared_offset_hot_allocation": 8941246.37919958
+          },
+          "signed_relative_error": {
+            "shared": -0.37756393294794455,
+            "public_prices": -0.8445825177185285,
+            "historical_hot": -0.18979985606673133,
+            "shared_offset_hot_allocation": 2.0176329325682008
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.37482099434737626,
+            "public_prices": -0.843897627118644,
+            "historical_hot": -0.18622948255109317,
+            "shared_offset_hot_allocation": 2.0309309759998575
+          },
+          "family": "direct",
+          "scale": 32,
+          "visits": 6,
+          "allocated_bytes": 8388449
+        },
+        {
+          "case": "frontier-sparse-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            1325000,
+            1478000,
+            1336000
+          ],
+          "observation_primary_ns": [
+            1383000,
+            1292000,
+            1365000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 1383000,
+              "elapsed_ns": 245946907,
+              "forecast_ns": {
+                "shared": 1370222.8323859174,
+                "public_prices": 153572,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 1570320.8524759642
+              },
+              "instructions": 343789,
+              "cycles_x16": 1375476,
+              "bytes": 822915,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 1292000,
+              "elapsed_ns": 243066776,
+              "forecast_ns": {
+                "shared": 1370220.230042422,
+                "public_prices": 153560,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 1570320.8524759642
+              },
+              "instructions": 343763,
+              "cycles_x16": 1375372,
+              "bytes": 822883,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 1365000,
+              "elapsed_ns": 248089085,
+              "forecast_ns": {
+                "shared": 1370222.8323859174,
+                "public_prices": 153572,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 1570320.8524759642
+              },
+              "instructions": 343789,
+              "cycles_x16": 1375476,
+              "bytes": 822915,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 1336000,
+          "observation_primary_median_ns": 1365000,
+          "forecast_ns": {
+            "shared": 1370222.8323859174,
+            "public_prices": 153572,
+            "historical_hot": 2418023.5681897704,
+            "shared_offset_hot_allocation": 1570320.8524759642
+          },
+          "signed_relative_error": {
+            "shared": 0.025615892504429194,
+            "public_prices": -0.8850508982035928,
+            "historical_hot": 0.8098978803815646,
+            "shared_offset_hot_allocation": 0.1753898596376977
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.0038262508321740274,
+            "public_prices": -0.8874930402930403,
+            "historical_hot": 0.7714458375016633,
+            "shared_offset_hot_allocation": 0.1504182069420983
+          },
+          "family": "sparse",
+          "scale": 1,
+          "visits": 11466,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-sparse-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2320000,
+            2329000,
+            2759000
+          ],
+          "observation_primary_ns": [
+            2292000,
+            2336000,
+            2550000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2292000,
+              "elapsed_ns": 255642754,
+              "forecast_ns": {
+                "shared": 1482919.603019656,
+                "public_prices": 243299,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 3239090.746638018
+              },
+              "instructions": 545813,
+              "cycles_x16": 2183572,
+              "bytes": 2662555,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2336000,
+              "elapsed_ns": 251541358,
+              "forecast_ns": {
+                "shared": 1482919.603019656,
+                "public_prices": 243299,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 3239090.746638018
+              },
+              "instructions": 545813,
+              "cycles_x16": 2183572,
+              "bytes": 2662555,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2550000,
+              "elapsed_ns": 254878445,
+              "forecast_ns": {
+                "shared": 1482919.603019656,
+                "public_prices": 243299,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 3239090.746638018
+              },
+              "instructions": 545813,
+              "cycles_x16": 2183572,
+              "bytes": 2662555,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2329000,
+          "observation_primary_median_ns": 2336000,
+          "forecast_ns": {
+            "shared": 1482919.603019656,
+            "public_prices": 243299,
+            "historical_hot": 2418023.5681897704,
+            "shared_offset_hot_allocation": 3239090.746638018
+          },
+          "signed_relative_error": {
+            "shared": -0.36328054829555345,
+            "public_prices": -0.8955349935594676,
+            "historical_hot": 0.03822394512227145,
+            "shared_offset_hot_allocation": 0.3907645970966158
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3651885261045994,
+            "public_prices": -0.8958480308219178,
+            "historical_hot": 0.035112828848360644,
+            "shared_offset_hot_allocation": 0.3865970661977818
+          },
+          "family": "sparse",
+          "scale": 8,
+          "visits": 11466,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-sparse-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2903000,
+            2872000,
+            3042000
+          ],
+          "observation_primary_ns": [
+            2810000,
+            2962000,
+            2980000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2810000,
+              "elapsed_ns": 268311020,
+              "forecast_ns": {
+                "shared": 1868399.2446979336,
+                "public_prices": 549198,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 8960587.526622202
+              },
+              "instructions": 1234561,
+              "cycles_x16": 4938564,
+              "bytes": 8956167,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2962000,
+              "elapsed_ns": 268392769,
+              "forecast_ns": {
+                "shared": 1868401.847041429,
+                "public_prices": 549210,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 8960587.526622202
+              },
+              "instructions": 1234587,
+              "cycles_x16": 4938668,
+              "bytes": 8956199,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            },
+            {
+              "native_primary_ns": 2980000,
+              "elapsed_ns": 278164396,
+              "forecast_ns": {
+                "shared": 1868399.2446979336,
+                "public_prices": 549198,
+                "historical_hot": 2418023.5681897704,
+                "shared_offset_hot_allocation": 8960587.526622202
+              },
+              "instructions": 1234561,
+              "cycles_x16": 4938564,
+              "bytes": 8956167,
+              "rep_bytes": 1984,
+              "shared_interpolation": false
+            }
+          ],
+          "independent_median_ns": 2903000,
+          "observation_primary_median_ns": 2962000,
+          "forecast_ns": {
+            "shared": 1868399.2446979336,
+            "public_prices": 549198,
+            "historical_hot": 2418023.5681897704,
+            "shared_offset_hot_allocation": 8960587.526622202
+          },
+          "signed_relative_error": {
+            "shared": -0.3563902016197267,
+            "public_prices": -0.8108170857733379,
+            "historical_hot": -0.16706043121261782,
+            "shared_offset_hot_allocation": 2.0866646664217026
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.36921024824512705,
+            "public_prices": -0.8145854152599594,
+            "historical_hot": -0.1836517325490309,
+            "shared_offset_hot_allocation": 2.0251814742141128
+          },
+          "family": "sparse",
+          "scale": 32,
+          "visits": 11466,
+          "allocated_bytes": 8388449
+        },
+        {
+          "case": "frontier-mixed-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3564000,
+            3737000,
+            3562000
+          ],
+          "observation_primary_ns": [
+            3694000,
+            3344000,
+            3336000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3694000,
+              "elapsed_ns": 360879684,
+              "forecast_ns": {
+                "shared": 2790282.325691296,
+                "public_prices": 5362597,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 2711671.3280249815
+              },
+              "instructions": 12072156,
+              "cycles_x16": 48288944,
+              "bytes": 19492956,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3344000,
+              "elapsed_ns": 363406489,
+              "forecast_ns": {
+                "shared": 2790282.325691296,
+                "public_prices": 5362597,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 2711671.3280249815
+              },
+              "instructions": 12072156,
+              "cycles_x16": 48288944,
+              "bytes": 19492956,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3336000,
+              "elapsed_ns": 368395473,
+              "forecast_ns": {
+                "shared": 2790279.7233478003,
+                "public_prices": 5362585,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 2711671.3280249815
+              },
+              "instructions": 12072130,
+              "cycles_x16": 48288840,
+              "bytes": 19492924,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3564000,
+          "observation_primary_median_ns": 3344000,
+          "forecast_ns": {
+            "shared": 2790282.325691296,
+            "public_prices": 5362597,
+            "historical_hot": 3444855.9544918016,
+            "shared_offset_hot_allocation": 2711671.3280249815
+          },
+          "signed_relative_error": {
+            "shared": -0.21709250120895185,
+            "public_prices": 0.5046568462401795,
+            "historical_hot": -0.033429866865375524,
+            "shared_offset_hot_allocation": -0.23914945902778295
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.165585428920067,
+            "public_prices": 0.6036474282296651,
+            "historical_hot": 0.030160273472428667,
+            "shared_offset_hot_allocation": -0.189093502384874
+          },
+          "family": "mixed",
+          "scale": 1,
+          "visits": 687738,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-mixed-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4662000,
+            4751000,
+            4694000
+          ],
+          "observation_primary_ns": [
+            4844000,
+            4986000,
+            5047000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4844000,
+              "elapsed_ns": 380395147,
+              "forecast_ns": {
+                "shared": 2902977.595289261,
+                "public_prices": 5452315,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 4380441.222187036
+              },
+              "instructions": 12274160,
+              "cycles_x16": 49096960,
+              "bytes": 21332580,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4986000,
+              "elapsed_ns": 370187391,
+              "forecast_ns": {
+                "shared": 2902977.595289261,
+                "public_prices": 5452315,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 4380441.222187036
+              },
+              "instructions": 12274160,
+              "cycles_x16": 49096960,
+              "bytes": 21332580,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5047000,
+              "elapsed_ns": 373311339,
+              "forecast_ns": {
+                "shared": 2902980.1976327565,
+                "public_prices": 5452326,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 4380441.222187036
+              },
+              "instructions": 12274186,
+              "cycles_x16": 49097064,
+              "bytes": 21332612,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4694000,
+          "observation_primary_median_ns": 4986000,
+          "forecast_ns": {
+            "shared": 2902977.595289261,
+            "public_prices": 5452315,
+            "historical_hot": 3444855.9544918016,
+            "shared_offset_hot_allocation": 4380441.222187036
+          },
+          "signed_relative_error": {
+            "shared": -0.3815556891160501,
+            "public_prices": 0.16154985087345541,
+            "historical_hot": -0.26611505017217696,
+            "shared_offset_hot_allocation": -0.06679991005815178
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4177742488388967,
+            "public_prices": 0.09352486963497797,
+            "historical_hot": -0.30909427306622517,
+            "shared_offset_hot_allocation": -0.12145182066044213
+          },
+          "family": "mixed",
+          "scale": 8,
+          "visits": 687738,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-mixed-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            6154000,
+            5074000,
+            6549000
+          ],
+          "observation_primary_ns": [
+            7149000,
+            5051000,
+            5608000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 7149000,
+              "elapsed_ns": 400369824,
+              "forecast_ns": {
+                "shared": 3288411.287921183,
+                "public_prices": 5758140,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 10101938.00217122
+              },
+              "instructions": 12962740,
+              "cycles_x16": 51851280,
+              "bytes": 27625484,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5051000,
+              "elapsed_ns": 396151427,
+              "forecast_ns": {
+                "shared": 3288411.287921183,
+                "public_prices": 5758140,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 10101938.00217122
+              },
+              "instructions": 12962740,
+              "cycles_x16": 51851280,
+              "bytes": 27625484,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5608000,
+              "elapsed_ns": 398012657,
+              "forecast_ns": {
+                "shared": 3288411.287921183,
+                "public_prices": 5758140,
+                "historical_hot": 3444855.9544918016,
+                "shared_offset_hot_allocation": 10101938.00217122
+              },
+              "instructions": 12962740,
+              "cycles_x16": 51851280,
+              "bytes": 27625484,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 6154000,
+          "observation_primary_median_ns": 5608000,
+          "forecast_ns": {
+            "shared": 3288411.287921183,
+            "public_prices": 5758140,
+            "historical_hot": 3444855.9544918016,
+            "shared_offset_hot_allocation": 10101938.00217122
+          },
+          "signed_relative_error": {
+            "shared": -0.465646524549694,
+            "public_prices": -0.06432564185895351,
+            "historical_hot": -0.4402249017725379,
+            "shared_offset_hot_allocation": 0.6415238872556419
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.41362138232503876,
+            "public_prices": 0.0267724679029957,
+            "historical_hot": -0.38572468714482855,
+            "shared_offset_hot_allocation": 0.8013441515997184
+          },
+          "family": "mixed",
+          "scale": 32,
+          "visits": 687738,
+          "allocated_bytes": 8388449
+        },
+        {
+          "case": "frontier-dense-x1",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4068000,
+            4124000,
+            4113000
+          ],
+          "observation_primary_ns": [
+            3993000,
+            4090000,
+            4155000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3993000,
+              "elapsed_ns": 487213930,
+              "forecast_ns": {
+                "shared": 4411467.626680686,
+                "public_prices": 11922299,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 4204524.3739059735
+              },
+              "instructions": 26841636,
+              "cycles_x16": 107366944,
+              "bytes": 40129378,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4090000,
+              "elapsed_ns": 490709693,
+              "forecast_ns": {
+                "shared": 4411467.626680686,
+                "public_prices": 11922299,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 4204524.3739059735
+              },
+              "instructions": 26841636,
+              "cycles_x16": 107366944,
+              "bytes": 40129378,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4155000,
+              "elapsed_ns": 498407992,
+              "forecast_ns": {
+                "shared": 4411467.626680686,
+                "public_prices": 11922299,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 4204524.3739059735
+              },
+              "instructions": 26841636,
+              "cycles_x16": 107366944,
+              "bytes": 40129378,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4113000,
+          "observation_primary_median_ns": 4090000,
+          "forecast_ns": {
+            "shared": 4411467.626680686,
+            "public_prices": 11922299,
+            "historical_hot": 4787922.68845261,
+            "shared_offset_hot_allocation": 4204524.3739059735
+          },
+          "signed_relative_error": {
+            "shared": 0.07256689197196353,
+            "public_prices": 1.898686846584002,
+            "historical_hot": 0.16409498868286154,
+            "shared_offset_hot_allocation": 0.02225246144079107
+          },
+          "relative_to_observation_primary": {
+            "shared": 0.0785984417312191,
+            "public_prices": 1.9149875305623474,
+            "historical_hot": 0.17064124412044257,
+            "shared_offset_hot_allocation": 0.028001069414663515
+          },
+          "family": "dense",
+          "scale": 1,
+          "visits": 1572282,
+          "allocated_bytes": 262140
+        },
+        {
+          "case": "frontier-dense-x8",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5108000,
+            4989000,
+            5403000
+          ],
+          "observation_primary_ns": [
+            5243000,
+            5121000,
+            5110000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5243000,
+              "elapsed_ns": 504506407,
+              "forecast_ns": {
+                "shared": 4524165.498622147,
+                "public_prices": 12012028,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 5873294.268068028
+              },
+              "instructions": 27043666,
+              "cycles_x16": 108175064,
+              "bytes": 41969034,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5121000,
+              "elapsed_ns": 491943228,
+              "forecast_ns": {
+                "shared": 4524165.498622147,
+                "public_prices": 12012028,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 5873294.268068028
+              },
+              "instructions": 27043666,
+              "cycles_x16": 108175064,
+              "bytes": 41969034,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5110000,
+              "elapsed_ns": 497007715,
+              "forecast_ns": {
+                "shared": 4524165.498622147,
+                "public_prices": 12012028,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 5873294.268068028
+              },
+              "instructions": 27043666,
+              "cycles_x16": 108175064,
+              "bytes": 41969034,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5108000,
+          "observation_primary_median_ns": 5121000,
+          "forecast_ns": {
+            "shared": 4524165.498622147,
+            "public_prices": 12012028,
+            "historical_hot": 4787922.68845261,
+            "shared_offset_hot_allocation": 5873294.268068028
+          },
+          "signed_relative_error": {
+            "shared": -0.11429806213348725,
+            "public_prices": 1.3516108065779169,
+            "historical_hot": -0.06266196388946554,
+            "shared_offset_hot_allocation": 0.14982268364683393
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.11654647556685271,
+            "public_prices": 1.3456410857254442,
+            "historical_hot": -0.06504145900163838,
+            "shared_offset_hot_allocation": 0.14690378208709776
+          },
+          "family": "dense",
+          "scale": 8,
+          "visits": 1572282,
+          "allocated_bytes": 2097113
+        },
+        {
+          "case": "frontier-dense-x32",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5847000,
+            5785000,
+            6806000
+          ],
+          "observation_primary_ns": [
+            11173000,
+            5905000,
+            6403000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 11173000,
+              "elapsed_ns": 550496279,
+              "forecast_ns": {
+                "shared": 4909647.74264392,
+                "public_prices": 12317940,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 11594791.048052212
+              },
+              "instructions": 27732440,
+              "cycles_x16": 110930160,
+              "bytes": 48262678,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5905000,
+              "elapsed_ns": 520308259,
+              "forecast_ns": {
+                "shared": 4909647.74264392,
+                "public_prices": 12317940,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 11594791.048052212
+              },
+              "instructions": 27732440,
+              "cycles_x16": 110930160,
+              "bytes": 48262678,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6403000,
+              "elapsed_ns": 520553845,
+              "forecast_ns": {
+                "shared": 4909647.74264392,
+                "public_prices": 12317940,
+                "historical_hot": 4787922.68845261,
+                "shared_offset_hot_allocation": 11594791.048052212
+              },
+              "instructions": 27732440,
+              "cycles_x16": 110930160,
+              "bytes": 48262678,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5847000,
+          "observation_primary_median_ns": 6403000,
+          "forecast_ns": {
+            "shared": 4909647.74264392,
+            "public_prices": 12317940,
+            "historical_hot": 4787922.68845261,
+            "shared_offset_hot_allocation": 11594791.048052212
+          },
+          "signed_relative_error": {
+            "shared": -0.16031336708672483,
+            "public_prices": 1.1067111339148283,
+            "historical_hot": -0.18113174474899785,
+            "shared_offset_hot_allocation": 0.9830325035150012
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.23322696507201002,
+            "public_prices": 0.9237763548336717,
+            "historical_hot": -0.2522375935572997,
+            "shared_offset_hot_allocation": 0.8108372712872423
+          },
+          "family": "dense",
+          "scale": 32,
+          "visits": 1572282,
+          "allocated_bytes": 8388449
+        }
+      ],
+      "request_counts": {
+        "native": 36,
+        "observe": 36
+      },
+      "caller_elapsed_ns": {
+        "native": 3973938249,
+        "observe": 12574470898
+      },
+      "caller_ratio": 3.1642340947709076,
+      "complete_cells": 12,
+      "observation_samples": 36,
+      "overall": {
+        "shared": {
+          "cases": 12,
+          "within_20_percent": 5,
+          "median_abs_relative_error": 0.27835253791695513,
+          "max_abs_relative_error": 0.465646524549694
+        },
+        "public_prices": {
+          "cases": 12,
+          "within_20_percent": 2,
+          "median_abs_relative_error": 0.8902929458815303,
+          "max_abs_relative_error": 1.898686846584002
+        },
+        "historical_hot": {
+          "cases": 12,
+          "within_20_percent": 8,
+          "median_abs_relative_error": 0.17409608798080783,
+          "max_abs_relative_error": 0.9098035214592484
+        },
+        "shared_offset_hot_allocation": {
+          "cases": 12,
+          "within_20_percent": 4,
+          "median_abs_relative_error": 0.3149570280621994,
+          "max_abs_relative_error": 2.0866646664217026
+        }
+      },
+      "by_solver": {
+        "frontier": {
+          "shared": {
+            "cases": 12,
+            "within_20_percent": 5,
+            "median_abs_relative_error": 0.27835253791695513,
+            "max_abs_relative_error": 0.465646524549694
+          },
+          "public_prices": {
+            "cases": 12,
+            "within_20_percent": 2,
+            "median_abs_relative_error": 0.8902929458815303,
+            "max_abs_relative_error": 1.898686846584002
+          },
+          "historical_hot": {
+            "cases": 12,
+            "within_20_percent": 8,
+            "median_abs_relative_error": 0.17409608798080783,
+            "max_abs_relative_error": 0.9098035214592484
+          },
+          "shared_offset_hot_allocation": {
+            "cases": 12,
+            "within_20_percent": 4,
+            "median_abs_relative_error": 0.3149570280621994,
+            "max_abs_relative_error": 2.0866646664217026
+          }
+        }
+      },
+      "shared_interpolation": {
+        "complete_receipts": 36,
+        "inside_receipts": 21,
+        "inside_cells": 7,
+        "accuracy": {
+          "cases": 7,
+          "within_20_percent": 4,
+          "median_abs_relative_error": 0.16031336708672483,
+          "max_abs_relative_error": 0.465646524549694
+        }
+      }
+    }
+  }
+}

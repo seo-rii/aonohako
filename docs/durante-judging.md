@@ -264,6 +264,9 @@ On six additional inventories, the same shared estimate was within ±20% on
 count and historical prices for each of the three known executables reached
 17/18. The frontier solver on the small modular inventory exceeded 40% error
 on both boots. [Public transfer and per-solver errors](durante/gce-v13-coin-loop-observe/README.md)
+A new panel kept the BFS traversal fixed while growing its visited array. The shared
+forecast reached ±20% on 6/12 and 5/12 public cases across two boots.
+[Short BFS forecasts, array sizes and interpolation coverage](durante/gce-v13-frontier-short-observe/README.md)
 
 The same clock returned a direct AC six times on a permuted functional-graph
 pointer walk at 96 ms. All six native controls timed out. The successor pilot
