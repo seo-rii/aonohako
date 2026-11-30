@@ -1,0 +1,2001 @@
+{
+  "archive_sha256": "e69e17eece177fdc36e7d3847d57f940a6077bae0625715ef805f7223af3e810",
+  "cases": [
+    {
+      "case": "locality-narrow-forward-x2",
+      "family": "narrow-forward",
+      "input_sha256": "a5105f85b4b58064309978e1d9c0755c1e785c7fa780ceba00cb5ae22f59c690",
+      "problem": "3610093",
+      "scale": 2,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 360122
+    },
+    {
+      "case": "locality-narrow-forward-x11",
+      "family": "narrow-forward",
+      "input_sha256": "3958f0859df0e66b27e9679fc2517b53870c0d4f8fc9f98ccead017ca63ed639",
+      "problem": "3610093",
+      "scale": 11,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 1980671
+    },
+    {
+      "case": "locality-narrow-forward-x41",
+      "family": "narrow-forward",
+      "input_sha256": "4de305d9c2a78d93bf8227acf4751d41b3f987b3948b52e580294feae60f540c",
+      "problem": "3610093",
+      "scale": 41,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 7382501
+    },
+    {
+      "case": "locality-narrow-reverse-x2",
+      "family": "narrow-reverse",
+      "input_sha256": "3a461e428ab9583c2ec0677c48818ed9a46c8e9e25a5428970550889981e67e7",
+      "problem": "3610093",
+      "scale": 2,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 360122
+    },
+    {
+      "case": "locality-narrow-reverse-x11",
+      "family": "narrow-reverse",
+      "input_sha256": "8ebd798c34270355a1d8bbece7aded15ff0629e5dba4e219c20143521cd3b099",
+      "problem": "3610093",
+      "scale": 11,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 1980671
+    },
+    {
+      "case": "locality-narrow-reverse-x41",
+      "family": "narrow-reverse",
+      "input_sha256": "9d20847a80850572e76e19ba256082eba23983115684643a585426ca774b4b69",
+      "problem": "3610093",
+      "scale": 41,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 7382501
+    },
+    {
+      "case": "locality-wide-forward-x2",
+      "family": "wide-forward",
+      "input_sha256": "bf32a10860247959c945532445d0937f4807f33dd331768de736c7022dff5b23",
+      "problem": "3610093",
+      "scale": 2,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 360122
+    },
+    {
+      "case": "locality-wide-forward-x11",
+      "family": "wide-forward",
+      "input_sha256": "04aa3b33f0a6b09d4bcd9da4685278976a0dd88a6cf0bdc09f8fb29ec516bec5",
+      "problem": "3610093",
+      "scale": 11,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 1980671
+    },
+    {
+      "case": "locality-wide-forward-x41",
+      "family": "wide-forward",
+      "input_sha256": "836bd52382106b7f82e4ceae889783a6f0546d7b825291602f78d56b8a559d72",
+      "problem": "3610093",
+      "scale": 41,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 7382501
+    },
+    {
+      "case": "locality-wide-reverse-x2",
+      "family": "wide-reverse",
+      "input_sha256": "e70f4455f2a92e692e39b4602e598bf41d6250d2fa942b3dc1d703322beb3c80",
+      "problem": "3610093",
+      "scale": 2,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 360122
+    },
+    {
+      "case": "locality-wide-reverse-x11",
+      "family": "wide-reverse",
+      "input_sha256": "f8088b2a36667ed36bdfbf6f24fd3bcd23d2c9d6e1ea8abf4bc72140ed71709a",
+      "problem": "3610093",
+      "scale": 11,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 1980671
+    },
+    {
+      "case": "locality-wide-reverse-x41",
+      "family": "wide-reverse",
+      "input_sha256": "4e4e0b57567a9603d4e25ede93d8183776d2eb038bd765629e9ab4c4920b1653",
+      "problem": "3610093",
+      "scale": 41,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "target": 7382501
+    },
+    {
+      "case": "locality-narrow-reachable-x2",
+      "family": "narrow-reachable",
+      "input_sha256": "66d899afe17c458df8359e8a2bfb3abfa6a073b393b73a81c9fc2f7318cad172",
+      "problem": "3610093",
+      "scale": 2,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "e5f97c1c5501a9d57e773af04b6064ada69af321b5ee52e9eccde11d4b44e0fc",
+      "target": 360122
+    },
+    {
+      "case": "locality-narrow-reachable-x11",
+      "family": "narrow-reachable",
+      "input_sha256": "0fc5dc2d4c547d92858f5a9fd1803e34cfbf31206e873a49a6c557cb3e384b3e",
+      "problem": "3610093",
+      "scale": 11,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "e5f97c1c5501a9d57e773af04b6064ada69af321b5ee52e9eccde11d4b44e0fc",
+      "target": 1980671
+    },
+    {
+      "case": "locality-narrow-reachable-x41",
+      "family": "narrow-reachable",
+      "input_sha256": "74ed6d28e3ee9255adad52e2ba90dd934aa50518d621d9d1d8ca5d94d02e41e4",
+      "problem": "3610093",
+      "scale": 41,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "e5f97c1c5501a9d57e773af04b6064ada69af321b5ee52e9eccde11d4b44e0fc",
+      "target": 7382501
+    },
+    {
+      "case": "locality-wide-reachable-x2",
+      "family": "wide-reachable",
+      "input_sha256": "0cbcd32eba8d06570b043a774428c73b4f22ada59093bb661a4a1419f1348b27",
+      "problem": "3610093",
+      "scale": 2,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "target": 360122
+    },
+    {
+      "case": "locality-wide-reachable-x11",
+      "family": "wide-reachable",
+      "input_sha256": "ffc0d024efbde9631337e3bd47cf22fe15819e9907c72299629a5d0be97ee437",
+      "problem": "3610093",
+      "scale": 11,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "target": 1980671
+    },
+    {
+      "case": "locality-wide-reachable-x41",
+      "family": "wide-reachable",
+      "input_sha256": "4acccb04dca823cffdcdfa6b2a6c6467159892691c06032fb37425847107ff19",
+      "problem": "3610093",
+      "scale": 41,
+      "solver": "frontier",
+      "split": "holdout",
+      "stdout_sha256": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "target": 7382501
+    }
+  ],
+  "corpus_sha256": "cc0b320b9dd012992bd1ae0084a27dc3a2badcde201bfdc9c8e2aae429cef893",
+  "expected": {
+    "locality-narrow-forward-x11": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-narrow-forward-x2": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-narrow-forward-x41": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-narrow-reachable-x11": "e5f97c1c5501a9d57e773af04b6064ada69af321b5ee52e9eccde11d4b44e0fc",
+    "locality-narrow-reachable-x2": "e5f97c1c5501a9d57e773af04b6064ada69af321b5ee52e9eccde11d4b44e0fc",
+    "locality-narrow-reachable-x41": "e5f97c1c5501a9d57e773af04b6064ada69af321b5ee52e9eccde11d4b44e0fc",
+    "locality-narrow-reverse-x11": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-narrow-reverse-x2": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-narrow-reverse-x41": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-wide-forward-x11": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-wide-forward-x2": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-wide-forward-x41": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-wide-reachable-x11": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+    "locality-wide-reachable-x2": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+    "locality-wide-reachable-x41": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+    "locality-wide-reverse-x11": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-wide-reverse-x2": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+    "locality-wide-reverse-x41": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+  },
+  "files": [
+    {
+      "file": "bin/frontier",
+      "sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede"
+    },
+    {
+      "file": "guest.py",
+      "sha256": "8722a8a8480cd94c27fd75d294c42e70f73e917d13959ba18632b769931fa05d"
+    },
+    {
+      "file": "inputs/locality-narrow-forward-x11",
+      "sha256": "3958f0859df0e66b27e9679fc2517b53870c0d4f8fc9f98ccead017ca63ed639"
+    },
+    {
+      "file": "inputs/locality-narrow-forward-x2",
+      "sha256": "a5105f85b4b58064309978e1d9c0755c1e785c7fa780ceba00cb5ae22f59c690"
+    },
+    {
+      "file": "inputs/locality-narrow-forward-x41",
+      "sha256": "4de305d9c2a78d93bf8227acf4751d41b3f987b3948b52e580294feae60f540c"
+    },
+    {
+      "file": "inputs/locality-narrow-reachable-x11",
+      "sha256": "0fc5dc2d4c547d92858f5a9fd1803e34cfbf31206e873a49a6c557cb3e384b3e"
+    },
+    {
+      "file": "inputs/locality-narrow-reachable-x2",
+      "sha256": "66d899afe17c458df8359e8a2bfb3abfa6a073b393b73a81c9fc2f7318cad172"
+    },
+    {
+      "file": "inputs/locality-narrow-reachable-x41",
+      "sha256": "74ed6d28e3ee9255adad52e2ba90dd934aa50518d621d9d1d8ca5d94d02e41e4"
+    },
+    {
+      "file": "inputs/locality-narrow-reverse-x11",
+      "sha256": "8ebd798c34270355a1d8bbece7aded15ff0629e5dba4e219c20143521cd3b099"
+    },
+    {
+      "file": "inputs/locality-narrow-reverse-x2",
+      "sha256": "3a461e428ab9583c2ec0677c48818ed9a46c8e9e25a5428970550889981e67e7"
+    },
+    {
+      "file": "inputs/locality-narrow-reverse-x41",
+      "sha256": "9d20847a80850572e76e19ba256082eba23983115684643a585426ca774b4b69"
+    },
+    {
+      "file": "inputs/locality-wide-forward-x11",
+      "sha256": "04aa3b33f0a6b09d4bcd9da4685278976a0dd88a6cf0bdc09f8fb29ec516bec5"
+    },
+    {
+      "file": "inputs/locality-wide-forward-x2",
+      "sha256": "bf32a10860247959c945532445d0937f4807f33dd331768de736c7022dff5b23"
+    },
+    {
+      "file": "inputs/locality-wide-forward-x41",
+      "sha256": "836bd52382106b7f82e4ceae889783a6f0546d7b825291602f78d56b8a559d72"
+    },
+    {
+      "file": "inputs/locality-wide-reachable-x11",
+      "sha256": "ffc0d024efbde9631337e3bd47cf22fe15819e9907c72299629a5d0be97ee437"
+    },
+    {
+      "file": "inputs/locality-wide-reachable-x2",
+      "sha256": "0cbcd32eba8d06570b043a774428c73b4f22ada59093bb661a4a1419f1348b27"
+    },
+    {
+      "file": "inputs/locality-wide-reachable-x41",
+      "sha256": "4acccb04dca823cffdcdfa6b2a6c6467159892691c06032fb37425847107ff19"
+    },
+    {
+      "file": "inputs/locality-wide-reverse-x11",
+      "sha256": "f8088b2a36667ed36bdfbf6f24fd3bcd23d2c9d6e1ea8abf4bc72140ed71709a"
+    },
+    {
+      "file": "inputs/locality-wide-reverse-x2",
+      "sha256": "e70f4455f2a92e692e39b4602e598bf41d6250d2fa942b3dc1d703322beb3c80"
+    },
+    {
+      "file": "inputs/locality-wide-reverse-x41",
+      "sha256": "4e4e0b57567a9603d4e25ede93d8183776d2eb038bd765629e9ab4c4920b1653"
+    },
+    {
+      "file": "loop_guest.py",
+      "sha256": "8e514fdc0710132e203db327117082c8bd3bd3734d5b45f15e354c711b2d1efe"
+    },
+    {
+      "file": "model.py",
+      "sha256": "119a4390e870fd1112496dc4e183d16ec02f8b3367b3b65cdc49c3de50f364c5"
+    },
+    {
+      "file": "observation.py",
+      "sha256": "75b39f4b4c58522ef4173f0800751b1ef17cd54fd7c59e260c1b37f56206e21f"
+    },
+    {
+      "file": "panel.json",
+      "sha256": "454b49e8b44891638c60f580aaf55c37ddf9f7c8fe69bdf3b379aadf6f616907"
+    },
+    {
+      "file": "prior_guest.py",
+      "sha256": "d6dbc1a511c7ed277b96d4a3b4be9bf24e2956cf4f69e7e8ec096eb6f8e6fec2"
+    },
+    {
+      "file": "profile/libfrontier_locality.so",
+      "sha256": "20fd09120e824684fa1d9486b92597538f03c9238f95938061c0ddb99aa811ec"
+    },
+    {
+      "file": "profile/libloop_profile.so",
+      "sha256": "eeda947593ad9bc219199b4b6f35449fe7372479d950313664976da766b853f3"
+    },
+    {
+      "file": "reader.py",
+      "sha256": "c6819e11e3c2e7fb73f0c90564d36fec96b9d23b2a0b5e147e6bb8815682fe0a"
+    },
+    {
+      "file": "runtime/dynamorio/bin64/drrun",
+      "sha256": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b"
+    },
+    {
+      "file": "runtime/dynamorio/ext/lib64/release/libdrmgr.so",
+      "sha256": "372cc1f1f95ffa29a1f11de4be14f99de5938bbcae11294a38d0a7932069429a"
+    },
+    {
+      "file": "runtime/dynamorio/lib64/release/libdrpreload.so",
+      "sha256": "fd220281583ecc7de1395d63a82338f265b46fda1af8acfbeeabdf33c88e6113"
+    },
+    {
+      "file": "runtime/dynamorio/lib64/release/libdynamorio.so",
+      "sha256": "621b4ac63d0b2641574e42dba1cbd0bf71f4ec102d22fe1a2cc5305405ff6b0f"
+    },
+    {
+      "file": "study.py",
+      "sha256": "8da4a3d40ba09c9d71b7a7f0012d1be289d2c52fd650e017d1af22e7691c7de9"
+    }
+  ],
+  "order": [
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      0,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      1,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      2,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      3,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      0,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      0,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      4,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      5,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      6,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      7,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x11",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-narrow-reverse-x2",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reverse-x41",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x11",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-forward-x2",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-forward-x41",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x11",
+      "frontier",
+      1,
+      "locality",
+      "locality"
+    ],
+    [
+      "locality-wide-reachable-x2",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reachable-x41",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x11",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-wide-reverse-x2",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-wide-reverse-x41",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x11",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x2",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-forward-x41",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x11",
+      "frontier",
+      1,
+      "histogram",
+      "profile"
+    ],
+    [
+      "locality-narrow-reachable-x2",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ],
+    [
+      "locality-narrow-reachable-x41",
+      "frontier",
+      8,
+      "native",
+      "native"
+    ]
+  ],
+  "parent_registration_sha256": "1321ef94261089a84d48466fae4024ce5e23829ef68d30fa22288bbfea47873b",
+  "reference_commit": "f49b1939c00951547c719c45b1fe3439214f8e57",
+  "schedule_sha256": "9afdec68ff61e235ee9c05c50dbbc6be4d0c34c74995b62a8f443ba67836aaf5"
+}

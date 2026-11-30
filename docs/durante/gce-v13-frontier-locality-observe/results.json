@@ -1,0 +1,4201 @@
+{
+  "requests": 216,
+  "boots": {
+    "primary": {
+      "cells": [
+        {
+          "case": "locality-narrow-forward-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2386000,
+            2715000,
+            2422000
+          ],
+          "observation_primary_ns": [
+            2894000,
+            2676000,
+            2632000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2894000,
+              "elapsed_ns": 341245600,
+              "forecast_ns": {
+                "shared": 2424938.5943095097,
+                "public_prices": 4156919,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9357515,
+              "cycles_x16": 37430340,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2676000,
+              "elapsed_ns": 338303760,
+              "forecast_ns": {
+                "shared": 2424938.5943095097,
+                "public_prices": 4156919,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9357515,
+              "cycles_x16": 37430340,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2632000,
+              "elapsed_ns": 336673725,
+              "forecast_ns": {
+                "shared": 2424938.5943095097,
+                "public_prices": 4156919,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9357515,
+              "cycles_x16": 37430340,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 2422000,
+          "observation_primary_median_ns": 2676000,
+          "forecast_ns": {
+            "shared": 2424938.5943095097,
+            "public_prices": 4156919,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 2502347.147722236,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 2368041.431467909
+          },
+          "signed_relative_error": {
+            "shared": 0.001213292448187353,
+            "public_prices": 0.7163166804293972,
+            "fill_interpolation": 0.00748626968024646,
+            "bounds_rejections": 0.03317388427837975,
+            "refit_queue": 0.05289037920716866,
+            "visited_misses": -0.02227851714784934
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.09381965832977968,
+            "public_prices": 0.5534076980568012,
+            "fill_interpolation": -0.08814209821914909,
+            "bounds_rejections": -0.06489269517106278,
+            "refit_queue": -0.04704764632295866,
+            "visited_misses": -0.11508167732888308
+          },
+          "family": "narrow-forward",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 5627,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-forward-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3288000,
+            3587000,
+            3518000
+          ],
+          "observation_primary_ns": [
+            3595000,
+            3475000,
+            3468000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3595000,
+              "elapsed_ns": 330054568,
+              "forecast_ns": {
+                "shared": 2524398.7520658406,
+                "public_prices": 4236035,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3383573.8992947247
+              },
+              "instructions": 9535648,
+              "cycles_x16": 38142872,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3475000,
+              "elapsed_ns": 351979751,
+              "forecast_ns": {
+                "shared": 2524398.7520658406,
+                "public_prices": 4236035,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3383573.8992947247
+              },
+              "instructions": 9535648,
+              "cycles_x16": 38142872,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3468000,
+              "elapsed_ns": 337187308,
+              "forecast_ns": {
+                "shared": 2524398.7520658406,
+                "public_prices": 4236035,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3383573.8992947247
+              },
+              "instructions": 9535648,
+              "cycles_x16": 38142872,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3518000,
+          "observation_primary_median_ns": 3475000,
+          "forecast_ns": {
+            "shared": 2524398.7520658406,
+            "public_prices": 4236035,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 3351914.7397981286,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3383573.8992947247
+          },
+          "signed_relative_error": {
+            "shared": -0.28243355541050574,
+            "public_prices": 0.2041031836270608,
+            "fill_interpolation": -0.06489501499674533,
+            "bounds_rejections": -0.04721013649854222,
+            "refit_queue": -0.033636131178039985,
+            "visited_misses": -0.038210943918497775
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2735543159522761,
+            "public_prices": 0.21900287769784166,
+            "fill_interpolation": -0.05332393172907923,
+            "bounds_rejections": -0.03542021876312851,
+            "refit_queue": -0.021678247333624334,
+            "visited_misses": -0.02630966926770517
+          },
+          "family": "narrow-forward",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 78333,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-forward-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4244000,
+            3489000,
+            3343000
+          ],
+          "observation_primary_ns": [
+            3622000,
+            4810000,
+            3926000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3622000,
+              "elapsed_ns": 358481959,
+              "forecast_ns": {
+                "shared": 2855400.362537669,
+                "public_prices": 4498726,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4421186.591138771
+              },
+              "instructions": 10127110,
+              "cycles_x16": 40508720,
+              "bytes": 21568721,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4810000,
+              "elapsed_ns": 358311758,
+              "forecast_ns": {
+                "shared": 2855403.6093568285,
+                "public_prices": 4498733,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4421186.591138771
+              },
+              "instructions": 10127126,
+              "cycles_x16": 40508784,
+              "bytes": 21568769,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3926000,
+              "elapsed_ns": 361824419,
+              "forecast_ns": {
+                "shared": 2855402.964881164,
+                "public_prices": 4498738,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4421186.591138771
+              },
+              "instructions": 10127136,
+              "cycles_x16": 40508824,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3489000,
+          "observation_primary_median_ns": 3926000,
+          "forecast_ns": {
+            "shared": 2855402.964881164,
+            "public_prices": 4498733,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4007773.520607204,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4421186.591138771
+          },
+          "signed_relative_error": {
+            "shared": -0.18159846234417765,
+            "public_prices": 0.28940470048724554,
+            "fill_interpolation": 0.13085643968200777,
+            "bounds_rejections": 0.14868831201123656,
+            "refit_queue": 0.1623751422541504,
+            "visited_misses": 0.26717873062160247
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2726940996227295,
+            "public_prices": 0.14588206826286299,
+            "fill_interpolation": 0.004981690792288607,
+            "bounds_rejections": 0.02082871131105568,
+            "refit_queue": 0.032992071147409874,
+            "visited_misses": 0.1261300537796155
+          },
+          "family": "narrow-forward",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 245572,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-reverse-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2631000,
+            2625000,
+            2735000
+          ],
+          "observation_primary_ns": [
+            2602000,
+            2727000,
+            2594000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2602000,
+              "elapsed_ns": 325184291,
+              "forecast_ns": {
+                "shared": 2423906.663683033,
+                "public_prices": 4140896,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9321438,
+              "cycles_x16": 37286032,
+              "bytes": 14540901,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2727000,
+              "elapsed_ns": 326821659,
+              "forecast_ns": {
+                "shared": 2423909.2660265286,
+                "public_prices": 4140907,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9321464,
+              "cycles_x16": 37286136,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2594000,
+              "elapsed_ns": 331379018,
+              "forecast_ns": {
+                "shared": 2423909.2660265286,
+                "public_prices": 4140907,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9321464,
+              "cycles_x16": 37286136,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 2631000,
+          "observation_primary_median_ns": 2602000,
+          "forecast_ns": {
+            "shared": 2423909.2660265286,
+            "public_prices": 4140907,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 2502347.147722236,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 2368041.431467909
+          },
+          "signed_relative_error": {
+            "shared": -0.07871179550493024,
+            "public_prices": 0.5738909160015204,
+            "fill_interpolation": -0.07254589693441382,
+            "bounds_rejections": -0.04889884161070468,
+            "refit_queue": -0.03074857527945163,
+            "visited_misses": -0.09994624421592213
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.06844378707666077,
+            "public_prices": 0.5914323597232898,
+            "fill_interpolation": -0.06220916788410569,
+            "bounds_rejections": -0.03829855967631213,
+            "refit_queue": -0.019946003674188084,
+            "visited_misses": -0.08991489951271758
+          },
+          "family": "narrow-reverse",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 5627,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-reverse-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3577000,
+            3804000,
+            3587000
+          ],
+          "observation_primary_ns": [
+            3680000,
+            3528000,
+            3425000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3680000,
+              "elapsed_ns": 337727503,
+              "forecast_ns": {
+                "shared": 2523366.821439364,
+                "public_prices": 4220012,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3420003.264850648
+              },
+              "instructions": 9499571,
+              "cycles_x16": 37998564,
+              "bytes": 16164549,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3528000,
+              "elapsed_ns": 335619284,
+              "forecast_ns": {
+                "shared": 2523366.821439364,
+                "public_prices": 4220012,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3420003.264850648
+              },
+              "instructions": 9499571,
+              "cycles_x16": 37998564,
+              "bytes": 16164549,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3425000,
+              "elapsed_ns": 339064320,
+              "forecast_ns": {
+                "shared": 2523369.423782859,
+                "public_prices": 4220023,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3420003.264850648
+              },
+              "instructions": 9499597,
+              "cycles_x16": 37998668,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3587000,
+          "observation_primary_median_ns": 3528000,
+          "forecast_ns": {
+            "shared": 2523366.821439364,
+            "public_prices": 4220012,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 3351914.7397981286,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3420003.264850648
+          },
+          "signed_relative_error": {
+            "shared": -0.2965244434236509,
+            "public_prices": 0.1764739336492891,
+            "fill_interpolation": -0.08288281649248674,
+            "bounds_rejections": -0.06553812662444147,
+            "refit_queue": -0.05222523264130041,
+            "visited_misses": -0.04655610124041032
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.28475997124734576,
+            "public_prices": 0.19614852607709743,
+            "fill_interpolation": -0.06754553933065477,
+            "bounds_rejections": -0.049910788039079224,
+            "refit_queue": -0.036375257790347115,
+            "visited_misses": -0.030611319486777755
+          },
+          "family": "narrow-reverse",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 94292,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-reverse-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4782000,
+            4965000,
+            4204000
+          ],
+          "observation_primary_ns": [
+            4733000,
+            4016000,
+            4846000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4733000,
+              "elapsed_ns": 352176964,
+              "forecast_ns": {
+                "shared": 2854373.636598183,
+                "public_prices": 4482726,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4331641.434673593
+              },
+              "instructions": 10091085,
+              "cycles_x16": 40364620,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4016000,
+              "elapsed_ns": 356740249,
+              "forecast_ns": {
+                "shared": 2854373.636598183,
+                "public_prices": 4482726,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4331641.434673593
+              },
+              "instructions": 10091085,
+              "cycles_x16": 40364620,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4846000,
+              "elapsed_ns": 362625213,
+              "forecast_ns": {
+                "shared": 2854373.636598183,
+                "public_prices": 4482726,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4331641.434673593
+              },
+              "instructions": 10091085,
+              "cycles_x16": 40364620,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4782000,
+          "observation_primary_median_ns": 4733000,
+          "forecast_ns": {
+            "shared": 2854373.636598183,
+            "public_prices": 4482726,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4007773.520607204,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4331641.434673593
+          },
+          "signed_relative_error": {
+            "shared": -0.4031004524052315,
+            "public_prices": -0.0625834378920953,
+            "fill_interpolation": -0.1749146553637546,
+            "bounds_rejections": -0.1619043244234203,
+            "refit_queue": -0.15191826195635072,
+            "visited_misses": -0.09417786811509965
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.39692084584868315,
+            "public_prices": -0.05287851257130782,
+            "fill_interpolation": -0.16637267736097072,
+            "bounds_rejections": -0.15322765252330361,
+            "refit_queue": -0.1431382059318126,
+            "visited_misses": -0.08480003493057398
+          },
+          "family": "narrow-reverse",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 206344,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-wide-forward-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2991000,
+            3053000,
+            3000000
+          ],
+          "observation_primary_ns": [
+            3151000,
+            2878000,
+            2948000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3151000,
+              "elapsed_ns": 333673329,
+              "forecast_ns": {
+                "shared": 2420926.7569882614,
+                "public_prices": 4112213,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 3021800.054555255
+              },
+              "instructions": 9256857,
+              "cycles_x16": 37027708,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2878000,
+              "elapsed_ns": 342298472,
+              "forecast_ns": {
+                "shared": 2420926.7569882614,
+                "public_prices": 4112213,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 3021800.054555255
+              },
+              "instructions": 9256857,
+              "cycles_x16": 37027708,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2948000,
+              "elapsed_ns": 333490847,
+              "forecast_ns": {
+                "shared": 2420924.154644766,
+                "public_prices": 4112201,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 3021800.054555255
+              },
+              "instructions": 9256831,
+              "cycles_x16": 37027604,
+              "bytes": 14521325,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3000000,
+          "observation_primary_median_ns": 2948000,
+          "forecast_ns": {
+            "shared": 2420926.7569882614,
+            "public_prices": 4112213,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 3379639.3337795166,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 3021800.054555255
+          },
+          "signed_relative_error": {
+            "shared": -0.19302441433724626,
+            "public_prices": 0.37073766666666663,
+            "fill_interpolation": -0.186622751611481,
+            "bounds_rejections": 0.1265464445931721,
+            "refit_queue": -0.1499665005200791,
+            "visited_misses": 0.007266684851751748
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.17879010956978925,
+            "public_prices": 0.39491621438263236,
+            "fill_interpolation": -0.172275527420096,
+            "bounds_rejections": 0.14641768445709524,
+            "refit_queue": -0.13497269388067745,
+            "visited_misses": 0.02503393980843116
+          },
+          "family": "wide-forward",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 292026,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-forward-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4127000,
+            3915000,
+            3931000
+          ],
+          "observation_primary_ns": [
+            3913000,
+            4377000,
+            4467000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3913000,
+              "elapsed_ns": 338581723,
+              "forecast_ns": {
+                "shared": 2520438.06847794,
+                "public_prices": 4191426,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3849910.4101986843
+              },
+              "instructions": 9435210,
+              "cycles_x16": 37741120,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4377000,
+              "elapsed_ns": 340712623,
+              "forecast_ns": {
+                "shared": 2520435.466134444,
+                "public_prices": 4191415,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3849910.4101986843
+              },
+              "instructions": 9435184,
+              "cycles_x16": 37741016,
+              "bytes": 16145745,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4467000,
+              "elapsed_ns": 353506918,
+              "forecast_ns": {
+                "shared": 2520438.06847794,
+                "public_prices": 4191426,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3849910.4101986843
+              },
+              "instructions": 9435210,
+              "cycles_x16": 37741120,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3931000,
+          "observation_primary_median_ns": 4377000,
+          "forecast_ns": {
+            "shared": 2520438.06847794,
+            "public_prices": 4191426,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 4229206.925855409,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3849910.4101986843
+          },
+          "signed_relative_error": {
+            "shared": -0.35883030565302976,
+            "public_prices": 0.06624930043246002,
+            "fill_interpolation": -0.16313931894137623,
+            "bounds_rejections": 0.07586032201867443,
+            "refit_queue": -0.1351645661369485,
+            "visited_misses": -0.020628234495374098
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4241631097834271,
+            "public_prices": -0.04239753255654555,
+            "fill_interpolation": -0.2484123058621316,
+            "bounds_rejections": -0.033765838278407734,
+            "refit_queue": -0.22328807619016322,
+            "visited_misses": -0.12042257020820557
+          },
+          "family": "wide-forward",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 282626,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-forward-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4761000,
+            5344000,
+            4524000
+          ],
+          "observation_primary_ns": [
+            4295000,
+            5195000,
+            6084000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4295000,
+              "elapsed_ns": 363440910,
+              "forecast_ns": {
+                "shared": 2851388.52521642,
+                "public_prices": 4454020,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4529620.963718697
+              },
+              "instructions": 10026452,
+              "cycles_x16": 40106088,
+              "bytes": 21549145,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5195000,
+              "elapsed_ns": 354276586,
+              "forecast_ns": {
+                "shared": 2851391.127559916,
+                "public_prices": 4454032,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4529620.963718697
+              },
+              "instructions": 10026478,
+              "cycles_x16": 40106192,
+              "bytes": 21549177,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6084000,
+              "elapsed_ns": 366613019,
+              "forecast_ns": {
+                "shared": 2851391.127559916,
+                "public_prices": 4454032,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4529620.963718697
+              },
+              "instructions": 10026478,
+              "cycles_x16": 40106192,
+              "bytes": 21549177,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4761000,
+          "observation_primary_median_ns": 5195000,
+          "forecast_ns": {
+            "shared": 2851391.127559916,
+            "public_prices": 4454032,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4885065.706664485,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4529620.963718697
+          },
+          "signed_relative_error": {
+            "shared": -0.401094071085924,
+            "public_prices": -0.0644755303507667,
+            "fill_interpolation": -0.1712753375235191,
+            "bounds_rejections": 0.02605874956195864,
+            "refit_queue": -0.14817751074884877,
+            "visited_misses": -0.04859883139703902
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4511277906525667,
+            "public_prices": -0.14263099133782486,
+            "fill_interpolation": -0.24050854320490367,
+            "bounds_rejections": -0.059660114212803705,
+            "refit_queue": -0.21934035200678903,
+            "visited_misses": -0.12808066145934605
+          },
+          "family": "wide-forward",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 293075,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-reverse-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2896000,
+            2991000,
+            2905000
+          ],
+          "observation_primary_ns": [
+            2835000,
+            3162000,
+            2667000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2835000,
+              "elapsed_ns": 328014164,
+              "forecast_ns": {
+                "shared": 2421198.086678788,
+                "public_prices": 4116434,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2845138.5181742767
+              },
+              "instructions": 9266360,
+              "cycles_x16": 37065720,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3162000,
+              "elapsed_ns": 332891909,
+              "forecast_ns": {
+                "shared": 2421198.086678788,
+                "public_prices": 4116434,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2845138.5181742767
+              },
+              "instructions": 9266360,
+              "cycles_x16": 37065720,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2667000,
+              "elapsed_ns": 324408017,
+              "forecast_ns": {
+                "shared": 2421198.086678788,
+                "public_prices": 4116434,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2845138.5181742767
+              },
+              "instructions": 9266360,
+              "cycles_x16": 37065720,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 2905000,
+          "observation_primary_median_ns": 2835000,
+          "forecast_ns": {
+            "shared": 2421198.086678788,
+            "public_prices": 4116434,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 3379639.3337795166,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 2845138.5181742767
+          },
+          "signed_relative_error": {
+            "shared": -0.16654110613466844,
+            "public_prices": 0.41701686746987954,
+            "fill_interpolation": -0.16002349564008356,
+            "bounds_rejections": 0.16338703400327592,
+            "refit_queue": -0.12216850311884242,
+            "visited_misses": -0.020606362074259366
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.14596187418737638,
+            "public_prices": 0.45200493827160493,
+            "fill_interpolation": -0.13928333503860424,
+            "bounds_rejections": 0.19211263978113458,
+            "refit_queue": -0.10049365134399901,
+            "visited_misses": 0.0035761968868701643
+          },
+          "family": "wide-reverse",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 214634,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-reverse-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3865000,
+            4932000,
+            4617000
+          ],
+          "observation_primary_ns": [
+            4250000,
+            4041000,
+            4604000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4250000,
+              "elapsed_ns": 343340655,
+              "forecast_ns": {
+                "shared": 2520706.795824971,
+                "public_prices": 4195636,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3843696.9423721777
+              },
+              "instructions": 9444687,
+              "cycles_x16": 37779028,
+              "bytes": 16145745,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4041000,
+              "elapsed_ns": 337392252,
+              "forecast_ns": {
+                "shared": 2520709.398168466,
+                "public_prices": 4195647,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3843696.9423721777
+              },
+              "instructions": 9444713,
+              "cycles_x16": 37779132,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4604000,
+              "elapsed_ns": 347496906,
+              "forecast_ns": {
+                "shared": 2520709.398168466,
+                "public_prices": 4195647,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3843696.9423721777
+              },
+              "instructions": 9444713,
+              "cycles_x16": 37779132,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4617000,
+          "observation_primary_median_ns": 4250000,
+          "forecast_ns": {
+            "shared": 2520709.398168466,
+            "public_prices": 4195647,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 4229206.925855409,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3843696.9423721777
+          },
+          "signed_relative_error": {
+            "shared": -0.4540373839791063,
+            "public_prices": -0.09126120857699804,
+            "fill_interpolation": -0.287481191847206,
+            "bounds_rejections": -0.0839924353789453,
+            "refit_queue": -0.26366296501718534,
+            "visited_misses": -0.16749037418839552
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4068919063133021,
+            "public_prices": -0.012788941176470559,
+            "fill_interpolation": -0.22595309711965883,
+            "bounds_rejections": -0.004892488034021314,
+            "refit_queue": -0.20007809634925755,
+            "visited_misses": -0.09560071944184056
+          },
+          "family": "wide-reverse",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 279904,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-reverse-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5375000,
+            4847000,
+            5115000
+          ],
+          "observation_primary_ns": [
+            4881000,
+            5451000,
+            5496000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4881000,
+              "elapsed_ns": 358079921,
+              "forecast_ns": {
+                "shared": 2851659.8549069474,
+                "public_prices": 4458241,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4438740.436688308
+              },
+              "instructions": 10035955,
+              "cycles_x16": 40144100,
+              "bytes": 21549145,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5451000,
+              "elapsed_ns": 358968144,
+              "forecast_ns": {
+                "shared": 2851659.8549069474,
+                "public_prices": 4458241,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4438740.436688308
+              },
+              "instructions": 10035955,
+              "cycles_x16": 40144100,
+              "bytes": 21549145,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5496000,
+              "elapsed_ns": 365881507,
+              "forecast_ns": {
+                "shared": 2851662.4572504424,
+                "public_prices": 4458252,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4438740.436688308
+              },
+              "instructions": 10035981,
+              "cycles_x16": 40144204,
+              "bytes": 21549177,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5115000,
+          "observation_primary_median_ns": 5451000,
+          "forecast_ns": {
+            "shared": 2851659.8549069474,
+            "public_prices": 4458241,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4885065.706664485,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4438740.436688308
+          },
+          "signed_relative_error": {
+            "shared": -0.442490741953676,
+            "public_prices": -0.1283986314760508,
+            "fill_interpolation": -0.2286298889441788,
+            "bounds_rejections": -0.044952941023561066,
+            "refit_queue": -0.20713062144189032,
+            "visited_misses": -0.13221105832095648
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4768556494391951,
+            "public_prices": -0.18212419739497343,
+            "fill_interpolation": -0.27617719353320025,
+            "bounds_rejections": -0.10382210481297283,
+            "refit_queue": -0.2560031422996274,
+            "visited_misses": -0.18570162599737527
+          },
+          "family": "wide-reverse",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 253262,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-narrow-reachable-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3461000,
+            3685000,
+            3521000
+          ],
+          "observation_primary_ns": [
+            3568000,
+            3569000,
+            3645000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3568000,
+              "elapsed_ns": 415435181,
+              "forecast_ns": {
+                "shared": 3465710.9681183747,
+                "public_prices": 8116694,
+                "fill_interpolation": 3441979.8223919393,
+                "bounds_rejections": 3474841.7478665486,
+                "refit_queue": 3658315.2601706423,
+                "visited_misses": 3287732.0405973587
+              },
+              "instructions": 18273136,
+              "cycles_x16": 73092904,
+              "bytes": 28067240,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3569000,
+              "elapsed_ns": 408316946,
+              "forecast_ns": {
+                "shared": 3465710.9681183747,
+                "public_prices": 8116694,
+                "fill_interpolation": 3441979.8223919393,
+                "bounds_rejections": 3474841.7478665486,
+                "refit_queue": 3658315.2601706423,
+                "visited_misses": 3287732.0405973587
+              },
+              "instructions": 18273136,
+              "cycles_x16": 73092904,
+              "bytes": 28067240,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3645000,
+              "elapsed_ns": 414990800,
+              "forecast_ns": {
+                "shared": 3465708.365774879,
+                "public_prices": 8116682,
+                "fill_interpolation": 3441979.8223919393,
+                "bounds_rejections": 3474841.7478665486,
+                "refit_queue": 3658315.2601706423,
+                "visited_misses": 3287732.0405973587
+              },
+              "instructions": 18273110,
+              "cycles_x16": 73092800,
+              "bytes": 28067208,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3521000,
+          "observation_primary_median_ns": 3569000,
+          "forecast_ns": {
+            "shared": 3465710.9681183747,
+            "public_prices": 8116694,
+            "fill_interpolation": 3441979.8223919393,
+            "bounds_rejections": 3474841.7478665486,
+            "refit_queue": 3658315.2601706423,
+            "visited_misses": 3287732.0405973587
+          },
+          "signed_relative_error": {
+            "shared": -0.015702650349794123,
+            "public_prices": 1.3052240840670266,
+            "fill_interpolation": -0.022442538372070664,
+            "bounds_rejections": -0.013109415544859782,
+            "refit_queue": 0.038998937850225124,
+            "visited_misses": -0.06625048548782764
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.028940608540662716,
+            "public_prices": 1.2742207901372935,
+            "fill_interpolation": -0.0355898508288206,
+            "bounds_rejections": -0.02638225052772525,
+            "refit_queue": 0.02502529004501053,
+            "visited_misses": -0.078808618493315
+          },
+          "family": "narrow-reachable",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 1062678,
+          "shadow_misses": 5625,
+          "visited_reads": 1062615
+        },
+        {
+          "case": "locality-narrow-reachable-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4392000,
+            4535000,
+            4433000
+          ],
+          "observation_primary_ns": [
+            4627000,
+            4568000,
+            4693000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4627000,
+              "elapsed_ns": 426743647,
+              "forecast_ns": {
+                "shared": 3565168.5235312097,
+                "public_prices": 8195798,
+                "fill_interpolation": 4291547.414467832,
+                "bounds_rejections": 4324409.339942441,
+                "refit_queue": 4507882.852246535,
+                "visited_misses": 4503848.580742623
+              },
+              "instructions": 18451243,
+              "cycles_x16": 73805332,
+              "bytes": 29690856,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4568000,
+              "elapsed_ns": 421970573,
+              "forecast_ns": {
+                "shared": 3565168.5235312097,
+                "public_prices": 8195798,
+                "fill_interpolation": 4291547.414467832,
+                "bounds_rejections": 4324409.339942441,
+                "refit_queue": 4507882.852246535,
+                "visited_misses": 4503848.580742623
+              },
+              "instructions": 18451243,
+              "cycles_x16": 73805332,
+              "bytes": 29690856,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4693000,
+              "elapsed_ns": 429238296,
+              "forecast_ns": {
+                "shared": 3565171.125874705,
+                "public_prices": 8195810,
+                "fill_interpolation": 4291547.414467832,
+                "bounds_rejections": 4324409.339942441,
+                "refit_queue": 4507882.852246535,
+                "visited_misses": 4503848.580742623
+              },
+              "instructions": 18451269,
+              "cycles_x16": 73805436,
+              "bytes": 29690888,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4433000,
+          "observation_primary_median_ns": 4627000,
+          "forecast_ns": {
+            "shared": 3565168.5235312097,
+            "public_prices": 8195798,
+            "fill_interpolation": 4291547.414467832,
+            "bounds_rejections": 4324409.339942441,
+            "refit_queue": 4507882.852246535,
+            "visited_misses": 4503848.580742623
+          },
+          "signed_relative_error": {
+            "shared": -0.19576618011928493,
+            "public_prices": 0.8488152492668621,
+            "fill_interpolation": -0.0319089974130764,
+            "bounds_rejections": -0.02449597565025008,
+            "refit_queue": 0.016892139013430008,
+            "visited_misses": 0.015982084534767127
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2294859469351178,
+            "public_prices": 0.7712984655284201,
+            "fill_interpolation": -0.0724989378716594,
+            "bounds_rejections": -0.06539672791388773,
+            "refit_queue": -0.025743926464980582,
+            "visited_misses": -0.02661582434782306
+          },
+          "family": "narrow-reachable",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 1062678,
+          "shadow_misses": 166203,
+          "visited_reads": 1062615
+        },
+        {
+          "case": "locality-narrow-reachable-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4712000,
+            5532000,
+            5953000
+          ],
+          "observation_primary_ns": [
+            4515000,
+            4692000,
+            4586000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4515000,
+              "elapsed_ns": 439999643,
+              "forecast_ns": {
+                "shared": 3896172.7363465335,
+                "public_prices": 8458501,
+                "fill_interpolation": 4947406.195276908,
+                "bounds_rejections": 4980268.120751517,
+                "refit_queue": 5163741.633055611,
+                "visited_misses": 6027533.875639042
+              },
+              "instructions": 19042731,
+              "cycles_x16": 76171284,
+              "bytes": 35095028,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4692000,
+              "elapsed_ns": 437167821,
+              "forecast_ns": {
+                "shared": 3896172.7363465335,
+                "public_prices": 8458501,
+                "fill_interpolation": 4947406.195276908,
+                "bounds_rejections": 4980268.120751517,
+                "refit_queue": 5163741.633055611,
+                "visited_misses": 6027533.875639042
+              },
+              "instructions": 19042731,
+              "cycles_x16": 76171284,
+              "bytes": 35095028,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4586000,
+              "elapsed_ns": 443863580,
+              "forecast_ns": {
+                "shared": 3896175.338690029,
+                "public_prices": 8458513,
+                "fill_interpolation": 4947406.195276908,
+                "bounds_rejections": 4980268.120751517,
+                "refit_queue": 5163741.633055611,
+                "visited_misses": 6027533.875639042
+              },
+              "instructions": 19042757,
+              "cycles_x16": 76171388,
+              "bytes": 35095060,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5532000,
+          "observation_primary_median_ns": 4586000,
+          "forecast_ns": {
+            "shared": 3896172.7363465335,
+            "public_prices": 8458501,
+            "fill_interpolation": 4947406.195276908,
+            "bounds_rejections": 4980268.120751517,
+            "refit_queue": 5163741.633055611,
+            "visited_misses": 6027533.875639042
+          },
+          "signed_relative_error": {
+            "shared": -0.29570268684986745,
+            "public_prices": 0.5290131959508315,
+            "fill_interpolation": -0.10567494662384169,
+            "bounds_rejections": -0.09973461302394848,
+            "refit_queue": -0.06656875758213832,
+            "visited_misses": 0.08957589942860489
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.15042024937929932,
+            "public_prices": 0.8444180113388573,
+            "fill_interpolation": 0.0788064097856318,
+            "bounds_rejections": 0.08597211529688553,
+            "refit_queue": 0.12597942282067387,
+            "visited_misses": 0.3143335969557439
+          },
+          "family": "narrow-reachable",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 1062678,
+          "shadow_misses": 546381,
+          "visited_reads": 1062615
+        },
+        {
+          "case": "locality-wide-reachable-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4016000,
+            3768000,
+            3776000
+          ],
+          "observation_primary_ns": [
+            3416000,
+            4082000,
+            3667000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3416000,
+              "elapsed_ns": 370242991,
+              "forecast_ns": {
+                "shared": 3019944.1069221785,
+                "public_prices": 6253246,
+                "fill_interpolation": 2966941.2500491524,
+                "bounds_rejections": 4026980.7593635162,
+                "refit_queue": 3132841.6177803697,
+                "visited_misses": 3855905.2910768203
+              },
+              "instructions": 14077495,
+              "cycles_x16": 56310300,
+              "bytes": 22459083,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4082000,
+              "elapsed_ns": 386628764,
+              "forecast_ns": {
+                "shared": 3019944.1069221785,
+                "public_prices": 6253246,
+                "fill_interpolation": 2966941.2500491524,
+                "bounds_rejections": 4026980.7593635162,
+                "refit_queue": 3132841.6177803697,
+                "visited_misses": 3855905.2910768203
+              },
+              "instructions": 14077495,
+              "cycles_x16": 56310300,
+              "bytes": 22459083,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3667000,
+              "elapsed_ns": 380935137,
+              "forecast_ns": {
+                "shared": 3019944.1069221785,
+                "public_prices": 6253246,
+                "fill_interpolation": 2966941.2500491524,
+                "bounds_rejections": 4026980.7593635162,
+                "refit_queue": 3132841.6177803697,
+                "visited_misses": 3855905.2910768203
+              },
+              "instructions": 14077495,
+              "cycles_x16": 56310300,
+              "bytes": 22459083,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3776000,
+          "observation_primary_median_ns": 3667000,
+          "forecast_ns": {
+            "shared": 3019944.1069221785,
+            "public_prices": 6253246,
+            "fill_interpolation": 2966941.2500491524,
+            "bounds_rejections": 4026980.7593635162,
+            "refit_queue": 3132841.6177803697,
+            "visited_misses": 3855905.2910768203
+          },
+          "signed_relative_error": {
+            "shared": -0.20022666659899935,
+            "public_prices": 0.6560503177966102,
+            "fill_interpolation": -0.21426344013528797,
+            "bounds_rejections": 0.06646736211957527,
+            "refit_queue": -0.1703279613929105,
+            "visited_misses": 0.021161358865683377
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.17645374777142664,
+            "public_prices": 0.70527570220889,
+            "fill_interpolation": -0.1909077583721973,
+            "bounds_rejections": 0.0981676464040131,
+            "refit_queue": -0.14566631639477234,
+            "visited_misses": 0.05151494166261794
+          },
+          "family": "wide-reachable",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 814932,
+          "shadow_misses": 445571,
+          "visited_reads": 796921
+        },
+        {
+          "case": "locality-wide-reachable-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5039000,
+            4783000,
+            5303000
+          ],
+          "observation_primary_ns": [
+            4834000,
+            4772000,
+            5689000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4834000,
+              "elapsed_ns": 392715732,
+              "forecast_ns": {
+                "shared": 3119452.8160683615,
+                "public_prices": 6332448,
+                "fill_interpolation": 3816508.842125045,
+                "bounds_rejections": 4876548.351439409,
+                "refit_queue": 3982409.2098562624,
+                "visited_misses": 4701820.587589741
+              },
+              "instructions": 14255822,
+              "cycles_x16": 57023608,
+              "bytes": 24083471,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4772000,
+              "elapsed_ns": 391855241,
+              "forecast_ns": {
+                "shared": 3119455.4184118565,
+                "public_prices": 6332460,
+                "fill_interpolation": 3816508.842125045,
+                "bounds_rejections": 4876548.351439409,
+                "refit_queue": 3982409.2098562624,
+                "visited_misses": 4701820.587589741
+              },
+              "instructions": 14255848,
+              "cycles_x16": 57023712,
+              "bytes": 24083503,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5689000,
+              "elapsed_ns": 392870499,
+              "forecast_ns": {
+                "shared": 3119452.8160683615,
+                "public_prices": 6332448,
+                "fill_interpolation": 3816508.842125045,
+                "bounds_rejections": 4876548.351439409,
+                "refit_queue": 3982409.2098562624,
+                "visited_misses": 4701820.587589741
+              },
+              "instructions": 14255822,
+              "cycles_x16": 57023608,
+              "bytes": 24083471,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5039000,
+          "observation_primary_median_ns": 4834000,
+          "forecast_ns": {
+            "shared": 3119452.8160683615,
+            "public_prices": 6332448,
+            "fill_interpolation": 3816508.842125045,
+            "bounds_rejections": 4876548.351439409,
+            "refit_queue": 3982409.2098562624,
+            "visited_misses": 4701820.587589741
+          },
+          "signed_relative_error": {
+            "shared": -0.380938119454582,
+            "public_prices": 0.25668743798372695,
+            "fill_interpolation": -0.24260590551199734,
+            "bounds_rejections": -0.032238866553004786,
+            "refit_queue": -0.20968263348754468,
+            "visited_misses": -0.06691395364363151
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.35468497805784827,
+            "public_prices": 0.3099809681423251,
+            "fill_interpolation": -0.21048637937007753,
+            "bounds_rejections": 0.008801893140134354,
+            "refit_queue": -0.17616689907814187,
+            "visited_misses": -0.027343693092730548
+          },
+          "family": "wide-reachable",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 814932,
+          "shadow_misses": 443971,
+          "visited_reads": 796921
+        },
+        {
+          "case": "locality-wide-reachable-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            6466000,
+            4982000,
+            5948000
+          ],
+          "observation_primary_ns": [
+            5587000,
+            4766000,
+            6938000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5587000,
+              "elapsed_ns": 427641692,
+              "forecast_ns": {
+                "shared": 3450408.477493833,
+                "public_prices": 6595065,
+                "fill_interpolation": 4472367.622934121,
+                "bounds_rejections": 5532407.1322484845,
+                "refit_queue": 4638267.990665338,
+                "visited_misses": 5380999.275568396
+              },
+              "instructions": 14847116,
+              "cycles_x16": 59388784,
+              "bytes": 29486903,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4766000,
+              "elapsed_ns": 424044913,
+              "forecast_ns": {
+                "shared": 3450405.875150338,
+                "public_prices": 6595053,
+                "fill_interpolation": 4472367.622934121,
+                "bounds_rejections": 5532407.1322484845,
+                "refit_queue": 4638267.990665338,
+                "visited_misses": 5380999.275568396
+              },
+              "instructions": 14847090,
+              "cycles_x16": 59388680,
+              "bytes": 29486871,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6938000,
+              "elapsed_ns": 405893383,
+              "forecast_ns": {
+                "shared": 3450408.477493833,
+                "public_prices": 6595065,
+                "fill_interpolation": 4472367.622934121,
+                "bounds_rejections": 5532407.1322484845,
+                "refit_queue": 4638267.990665338,
+                "visited_misses": 5380999.275568396
+              },
+              "instructions": 14847116,
+              "cycles_x16": 59388784,
+              "bytes": 29486903,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5948000,
+          "observation_primary_median_ns": 5587000,
+          "forecast_ns": {
+            "shared": 3450408.477493833,
+            "public_prices": 6595065,
+            "fill_interpolation": 4472367.622934121,
+            "bounds_rejections": 5532407.1322484845,
+            "refit_queue": 4638267.990665338,
+            "visited_misses": 5380999.275568396
+          },
+          "signed_relative_error": {
+            "shared": -0.41990442543815854,
+            "public_prices": 0.10878698722259572,
+            "fill_interpolation": -0.24808883272795546,
+            "bounds_rejections": -0.06987102685802216,
+            "refit_queue": -0.22019704259157058,
+            "visited_misses": -0.09532628184794956
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.382421965725106,
+            "public_prices": 0.18043046357615888,
+            "fill_interpolation": -0.19950463165668142,
+            "bounds_rejections": -0.009771410014590254,
+            "refit_queue": -0.1698106334946594,
+            "visited_misses": -0.03687143805827886
+          },
+          "family": "wide-reachable",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 814932,
+          "shadow_misses": 454187,
+          "visited_reads": 796921
+        }
+      ],
+      "request_counts": {
+        "native": 54,
+        "observe": 54
+      },
+      "caller_elapsed_ns": {
+        "native": 5777086226,
+        "observe": 19815024090
+      },
+      "caller_ratio": 3.4299339346575297,
+      "complete_cells": 18,
+      "observation_samples": 54,
+      "overall": {
+        "shared": {
+          "cases": 18,
+          "within_20_percent": 7,
+          "median_abs_relative_error": 0.2890681211301866,
+          "max_abs_relative_error": 0.4540373839791063,
+          "priced": 18
+        },
+        "public_prices": {
+          "cases": 18,
+          "within_20_percent": 7,
+          "median_abs_relative_error": 0.27304606923548624,
+          "max_abs_relative_error": 1.3052240840670266,
+          "priced": 18
+        },
+        "fill_interpolation": {
+          "cases": 18,
+          "within_20_percent": 13,
+          "median_abs_relative_error": 0.1615814072907299,
+          "max_abs_relative_error": 0.287481191847206,
+          "priced": 18
+        },
+        "bounds_rejections": {
+          "cases": 18,
+          "within_20_percent": 18,
+          "median_abs_relative_error": 0.06600274437200837,
+          "max_abs_relative_error": 0.16338703400327592,
+          "priced": 18
+        },
+        "refit_queue": {
+          "cases": 18,
+          "within_20_percent": 14,
+          "median_abs_relative_error": 0.14167103844289863,
+          "max_abs_relative_error": 0.26366296501718534,
+          "priced": 18
+        },
+        "visited_misses": {
+          "cases": 18,
+          "within_20_percent": 17,
+          "median_abs_relative_error": 0.05742465844243333,
+          "max_abs_relative_error": 0.26717873062160247,
+          "priced": 18
+        }
+      },
+      "by_solver": {
+        "frontier": {
+          "shared": {
+            "cases": 18,
+            "within_20_percent": 7,
+            "median_abs_relative_error": 0.2890681211301866,
+            "max_abs_relative_error": 0.4540373839791063,
+            "priced": 18
+          },
+          "public_prices": {
+            "cases": 18,
+            "within_20_percent": 7,
+            "median_abs_relative_error": 0.27304606923548624,
+            "max_abs_relative_error": 1.3052240840670266,
+            "priced": 18
+          },
+          "fill_interpolation": {
+            "cases": 18,
+            "within_20_percent": 13,
+            "median_abs_relative_error": 0.1615814072907299,
+            "max_abs_relative_error": 0.287481191847206,
+            "priced": 18
+          },
+          "bounds_rejections": {
+            "cases": 18,
+            "within_20_percent": 18,
+            "median_abs_relative_error": 0.06600274437200837,
+            "max_abs_relative_error": 0.16338703400327592,
+            "priced": 18
+          },
+          "refit_queue": {
+            "cases": 18,
+            "within_20_percent": 14,
+            "median_abs_relative_error": 0.14167103844289863,
+            "max_abs_relative_error": 0.26366296501718534,
+            "priced": 18
+          },
+          "visited_misses": {
+            "cases": 18,
+            "within_20_percent": 17,
+            "median_abs_relative_error": 0.05742465844243333,
+            "max_abs_relative_error": 0.26717873062160247,
+            "priced": 18
+          }
+        }
+      },
+      "shared_interpolation": {
+        "complete_receipts": 54,
+        "inside_receipts": 54,
+        "inside_cells": 18,
+        "accuracy": {
+          "cases": 18,
+          "within_20_percent": 7,
+          "median_abs_relative_error": 0.2890681211301866,
+          "max_abs_relative_error": 0.4540373839791063
+        }
+      },
+      "permutation_pairs": [
+        {
+          "width": "narrow",
+          "scale": 2,
+          "misses_forward": 5627,
+          "misses_reverse": 5627,
+          "reverse_minus_forward_native_ns": 209000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": -1029.3282829811797,
+            "public_prices": -16012,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": 0.0
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": false
+          }
+        },
+        {
+          "width": "narrow",
+          "scale": 11,
+          "misses_forward": 78333,
+          "misses_reverse": 94292,
+          "reverse_minus_forward_native_ns": 69000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": -1031.9306264766492,
+            "public_prices": -16023,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": 36429.36555592343
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": true
+          }
+        },
+        {
+          "width": "narrow",
+          "scale": 41,
+          "misses_forward": 245572,
+          "misses_reverse": 206344,
+          "reverse_minus_forward_native_ns": 1293000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": -1029.3282829811797,
+            "public_prices": -16007,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -89545.15646517742
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": false
+          }
+        },
+        {
+          "width": "wide",
+          "scale": 2,
+          "misses_forward": 292026,
+          "misses_reverse": 214634,
+          "reverse_minus_forward_native_ns": -95000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": 271.32969052670524,
+            "public_prices": 4221,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -176661.5363809783
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": true
+          }
+        },
+        {
+          "width": "wide",
+          "scale": 11,
+          "misses_forward": 282626,
+          "misses_reverse": 279904,
+          "reverse_minus_forward_native_ns": 686000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": 271.3296905262396,
+            "public_prices": 4221,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -6213.467826506589
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": true,
+            "public_prices": true,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": false
+          }
+        },
+        {
+          "width": "wide",
+          "scale": 41,
+          "misses_forward": 293075,
+          "misses_reverse": 253262,
+          "reverse_minus_forward_native_ns": 354000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": 268.7273470312357,
+            "public_prices": 4209,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -90880.52703038976
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": true,
+            "public_prices": true,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": false
+          }
+        }
+      ]
+    },
+    "repeat": {
+      "cells": [
+        {
+          "case": "locality-narrow-forward-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2480000,
+            2517000,
+            2529000
+          ],
+          "observation_primary_ns": [
+            2558000,
+            2588000,
+            2528000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2558000,
+              "elapsed_ns": 335805838,
+              "forecast_ns": {
+                "shared": 2424938.5943095097,
+                "public_prices": 4156919,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9357515,
+              "cycles_x16": 37430340,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2588000,
+              "elapsed_ns": 331585644,
+              "forecast_ns": {
+                "shared": 2424938.5943095097,
+                "public_prices": 4156919,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9357515,
+              "cycles_x16": 37430340,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2528000,
+              "elapsed_ns": 338316763,
+              "forecast_ns": {
+                "shared": 2424938.5943095097,
+                "public_prices": 4156919,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9357515,
+              "cycles_x16": 37430340,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 2517000,
+          "observation_primary_median_ns": 2558000,
+          "forecast_ns": {
+            "shared": 2424938.5943095097,
+            "public_prices": 4156919,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 2502347.147722236,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 2368041.431467909
+          },
+          "signed_relative_error": {
+            "shared": -0.03657584651986101,
+            "public_prices": 0.6515371473976956,
+            "fill_interpolation": -0.030539632433231212,
+            "bounds_rejections": -0.005821554341582935,
+            "refit_queue": 0.013150774111943875,
+            "visited_misses": -0.059180996635713634
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.052017750465398804,
+            "public_prices": 0.6250660672400312,
+            "fill_interpolation": -0.046078285705411615,
+            "bounds_rejections": -0.02175639260272244,
+            "refit_queue": -0.00308815541838825,
+            "visited_misses": -0.0742605819124672
+          },
+          "family": "narrow-forward",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 5627,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-forward-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3890000,
+            3521000,
+            3686000
+          ],
+          "observation_primary_ns": [
+            3463000,
+            3571000,
+            3962000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3463000,
+              "elapsed_ns": 346975805,
+              "forecast_ns": {
+                "shared": 2524398.7520658406,
+                "public_prices": 4236035,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3383573.8992947247
+              },
+              "instructions": 9535648,
+              "cycles_x16": 38142872,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3571000,
+              "elapsed_ns": 339465514,
+              "forecast_ns": {
+                "shared": 2524398.7520658406,
+                "public_prices": 4236035,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3383573.8992947247
+              },
+              "instructions": 9535648,
+              "cycles_x16": 38142872,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3962000,
+              "elapsed_ns": 348617476,
+              "forecast_ns": {
+                "shared": 2524398.7520658406,
+                "public_prices": 4236035,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3383573.8992947247
+              },
+              "instructions": 9535648,
+              "cycles_x16": 38142872,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3686000,
+          "observation_primary_median_ns": 3571000,
+          "forecast_ns": {
+            "shared": 2524398.7520658406,
+            "public_prices": 4236035,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 3351914.7397981286,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3383573.8992947247
+          },
+          "signed_relative_error": {
+            "shared": -0.31513869992787824,
+            "public_prices": 0.14922273467173097,
+            "fill_interpolation": -0.1075151011282014,
+            "bounds_rejections": -0.09063626158488103,
+            "refit_queue": -0.07768093040812385,
+            "visited_misses": -0.08204723296399219
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2930835194438979,
+            "public_prices": 0.1862321478577429,
+            "fill_interpolation": -0.07877363840900309,
+            "bounds_rejections": -0.0613512350047245,
+            "refit_queue": -0.04797869209866834,
+            "visited_misses": -0.052485606470253465
+          },
+          "family": "narrow-forward",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 78333,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-forward-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3457000,
+            3574000,
+            5226000
+          ],
+          "observation_primary_ns": [
+            3610000,
+            3586000,
+            5174000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3610000,
+              "elapsed_ns": 368712849,
+              "forecast_ns": {
+                "shared": 2855402.964881164,
+                "public_prices": 4498738,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4421186.591138771
+              },
+              "instructions": 10127136,
+              "cycles_x16": 40508824,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3586000,
+              "elapsed_ns": 369827647,
+              "forecast_ns": {
+                "shared": 2855402.964881164,
+                "public_prices": 4498738,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4421186.591138771
+              },
+              "instructions": 10127136,
+              "cycles_x16": 40508824,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5174000,
+              "elapsed_ns": 364750616,
+              "forecast_ns": {
+                "shared": 2855402.964881164,
+                "public_prices": 4498738,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4421186.591138771
+              },
+              "instructions": 10127136,
+              "cycles_x16": 40508824,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3574000,
+          "observation_primary_median_ns": 3610000,
+          "forecast_ns": {
+            "shared": 2855402.964881164,
+            "public_prices": 4498738,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4007773.520607204,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4421186.591138771
+          },
+          "signed_relative_error": {
+            "shared": -0.20106240490174476,
+            "public_prices": 0.2587403469501959,
+            "fill_interpolation": 0.10396142083114879,
+            "bounds_rejections": 0.121369199946056,
+            "refit_queue": 0.1347305179979661,
+            "visited_misses": 0.23704157558443506
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2090296496174061,
+            "public_prices": 0.246187811634349,
+            "fill_interpolation": 0.09295238727161359,
+            "bounds_rejections": 0.1101865708053198,
+            "refit_queue": 0.12341464579632433,
+            "visited_misses": 0.22470542690824669
+          },
+          "family": "narrow-forward",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 245572,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-reverse-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            2819000,
+            2704000,
+            2781000
+          ],
+          "observation_primary_ns": [
+            2715000,
+            2702000,
+            2797000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 2715000,
+              "elapsed_ns": 343425018,
+              "forecast_ns": {
+                "shared": 2423906.663683033,
+                "public_prices": 4140896,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9321438,
+              "cycles_x16": 37286032,
+              "bytes": 14540901,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2702000,
+              "elapsed_ns": 334928439,
+              "forecast_ns": {
+                "shared": 2423906.663683033,
+                "public_prices": 4140896,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9321438,
+              "cycles_x16": 37286032,
+              "bytes": 14540901,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2797000,
+              "elapsed_ns": 339249143,
+              "forecast_ns": {
+                "shared": 2423909.2660265286,
+                "public_prices": 4140907,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 2502347.147722236,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2368041.431467909
+              },
+              "instructions": 9321464,
+              "cycles_x16": 37286136,
+              "bytes": 14540933,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 2781000,
+          "observation_primary_median_ns": 2715000,
+          "forecast_ns": {
+            "shared": 2423906.663683033,
+            "public_prices": 4140896,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 2502347.147722236,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 2368041.431467909
+          },
+          "signed_relative_error": {
+            "shared": -0.1284046516781614,
+            "public_prices": 0.4889953254225099,
+            "fill_interpolation": -0.1225703900878975,
+            "bounds_rejections": -0.10019879621638406,
+            "refit_queue": -0.08302750865164954,
+            "visited_misses": -0.1484928329852898
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.10721669845928805,
+            "public_prices": 0.5251918968692448,
+            "fill_interpolation": -0.10124060951544855,
+            "bounds_rejections": -0.07832517579291498,
+            "refit_queue": -0.06073646466307081,
+            "visited_misses": -0.12779321124570575
+          },
+          "family": "narrow-reverse",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 5627,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-reverse-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3628000,
+            3695000,
+            3753000
+          ],
+          "observation_primary_ns": [
+            3706000,
+            3694000,
+            3907000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3706000,
+              "elapsed_ns": 341684862,
+              "forecast_ns": {
+                "shared": 2523369.423782859,
+                "public_prices": 4220023,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3420003.264850648
+              },
+              "instructions": 9499597,
+              "cycles_x16": 37998668,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3694000,
+              "elapsed_ns": 348083676,
+              "forecast_ns": {
+                "shared": 2523369.423782859,
+                "public_prices": 4220023,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3420003.264850648
+              },
+              "instructions": 9499597,
+              "cycles_x16": 37998668,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3907000,
+              "elapsed_ns": 337185721,
+              "forecast_ns": {
+                "shared": 2523369.423782859,
+                "public_prices": 4220023,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 3351914.7397981286,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3420003.264850648
+              },
+              "instructions": 9499597,
+              "cycles_x16": 37998668,
+              "bytes": 16164581,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3695000,
+          "observation_primary_median_ns": 3706000,
+          "forecast_ns": {
+            "shared": 2523369.423782859,
+            "public_prices": 4220023,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 3351914.7397981286,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3420003.264850648
+          },
+          "signed_relative_error": {
+            "shared": -0.3170854062833941,
+            "public_prices": 0.14209012178619762,
+            "fill_interpolation": -0.10968894797254403,
+            "bounds_rejections": -0.09285122062296924,
+            "refit_queue": -0.07992744505665617,
+            "visited_misses": -0.07442401492539974
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3191124058869781,
+            "public_prices": 0.138700215866163,
+            "fill_interpolation": -0.11233153339410418,
+            "bounds_rejections": -0.09554378310897771,
+            "refit_queue": -0.0826583673730018,
+            "visited_misses": -0.07717127230149812
+          },
+          "family": "narrow-reverse",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 94292,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-narrow-reverse-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4518000,
+            5069000,
+            3980000
+          ],
+          "observation_primary_ns": [
+            6202000,
+            3954000,
+            6462000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 6202000,
+              "elapsed_ns": 379214912,
+              "forecast_ns": {
+                "shared": 2854373.636598183,
+                "public_prices": 4482726,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4331641.434673593
+              },
+              "instructions": 10091085,
+              "cycles_x16": 40364620,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3954000,
+              "elapsed_ns": 364257473,
+              "forecast_ns": {
+                "shared": 2854373.636598183,
+                "public_prices": 4482726,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4331641.434673593
+              },
+              "instructions": 10091085,
+              "cycles_x16": 40364620,
+              "bytes": 21568753,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6462000,
+              "elapsed_ns": 371437577,
+              "forecast_ns": {
+                "shared": 2854371.0342546874,
+                "public_prices": 4482715,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4007773.520607204,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4331641.434673593
+              },
+              "instructions": 10091059,
+              "cycles_x16": 40364516,
+              "bytes": 21568721,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4518000,
+          "observation_primary_median_ns": 6202000,
+          "forecast_ns": {
+            "shared": 2854373.636598183,
+            "public_prices": 4482726,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4007773.520607204,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4331641.434673593
+          },
+          "signed_relative_error": {
+            "shared": -0.3682218599826953,
+            "public_prices": -0.007807436918990662,
+            "fill_interpolation": -0.12670249711143744,
+            "bounds_rejections": -0.11293193434988835,
+            "refit_queue": -0.10236235694450402,
+            "visited_misses": -0.041248022427270215
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.5397656180912314,
+            "public_prices": -0.27721283456949375,
+            "fill_interpolation": -0.36382487616083115,
+            "bounds_rejections": -0.3537933697827791,
+            "refit_queue": -0.34609370020562225,
+            "visited_misses": -0.30157345458342577
+          },
+          "family": "narrow-reverse",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 206344,
+          "visited_reads": 539364
+        },
+        {
+          "case": "locality-wide-forward-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3280000,
+            3468000,
+            3067000
+          ],
+          "observation_primary_ns": [
+            3091000,
+            2905000,
+            2989000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3091000,
+              "elapsed_ns": 332620197,
+              "forecast_ns": {
+                "shared": 2420926.7569882614,
+                "public_prices": 4112213,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 3021800.054555255
+              },
+              "instructions": 9256857,
+              "cycles_x16": 37027708,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2905000,
+              "elapsed_ns": 335570772,
+              "forecast_ns": {
+                "shared": 2420926.7569882614,
+                "public_prices": 4112213,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 3021800.054555255
+              },
+              "instructions": 9256857,
+              "cycles_x16": 37027708,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2989000,
+              "elapsed_ns": 342323243,
+              "forecast_ns": {
+                "shared": 2420924.154644766,
+                "public_prices": 4112201,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 3021800.054555255
+              },
+              "instructions": 9256831,
+              "cycles_x16": 37027604,
+              "bytes": 14521325,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3280000,
+          "observation_primary_median_ns": 2989000,
+          "forecast_ns": {
+            "shared": 2420926.7569882614,
+            "public_prices": 4112213,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 3379639.3337795166,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 3021800.054555255
+          },
+          "signed_relative_error": {
+            "shared": -0.26191257408894475,
+            "public_prices": 0.25372347560975617,
+            "fill_interpolation": -0.2560573947665984,
+            "bounds_rejections": 0.030377845664486758,
+            "refit_queue": -0.2225303358415357,
+            "visited_misses": -0.0787194955624223
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.19005461459074557,
+            "public_prices": 0.37578220140515217,
+            "fill_interpolation": -0.18362939271811407,
+            "bounds_rejections": 0.13069231642004575,
+            "refit_queue": -0.1468382407361115,
+            "visited_misses": 0.010973588007780144
+          },
+          "family": "wide-forward",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 292026,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-forward-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4408000,
+            4148000,
+            4204000
+          ],
+          "observation_primary_ns": [
+            4578000,
+            3924000,
+            4218000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4578000,
+              "elapsed_ns": 354959401,
+              "forecast_ns": {
+                "shared": 2520438.06847794,
+                "public_prices": 4191426,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3849910.4101986843
+              },
+              "instructions": 9435210,
+              "cycles_x16": 37741120,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3924000,
+              "elapsed_ns": 348593179,
+              "forecast_ns": {
+                "shared": 2520438.06847794,
+                "public_prices": 4191426,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3849910.4101986843
+              },
+              "instructions": 9435210,
+              "cycles_x16": 37741120,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4218000,
+              "elapsed_ns": 347378873,
+              "forecast_ns": {
+                "shared": 2520435.466134444,
+                "public_prices": 4191415,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3849910.4101986843
+              },
+              "instructions": 9435184,
+              "cycles_x16": 37741016,
+              "bytes": 16145745,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4204000,
+          "observation_primary_median_ns": 4218000,
+          "forecast_ns": {
+            "shared": 2520438.06847794,
+            "public_prices": 4191426,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 4229206.925855409,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3849910.4101986843
+          },
+          "signed_relative_error": {
+            "shared": -0.4004666820937346,
+            "public_prices": -0.002990960989533775,
+            "fill_interpolation": -0.2174835068407588,
+            "bounds_rejections": 0.005995938595482642,
+            "refit_queue": -0.19132538284594303,
+            "visited_misses": -0.08422682916301516
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.40245659827455194,
+            "public_prices": -0.006300142247510632,
+            "fill_interpolation": -0.2200807640489687,
+            "bounds_rejections": 0.0026569288419653336,
+            "refit_queue": -0.19400946170800015,
+            "visited_misses": -0.08726637975374962
+          },
+          "family": "wide-forward",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 282626,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-forward-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4295000,
+            4486000,
+            5736000
+          ],
+          "observation_primary_ns": [
+            5476000,
+            5058000,
+            6183000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5476000,
+              "elapsed_ns": 368973170,
+              "forecast_ns": {
+                "shared": 2851391.127559916,
+                "public_prices": 4454032,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4529620.963718697
+              },
+              "instructions": 10026478,
+              "cycles_x16": 40106192,
+              "bytes": 21549177,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5058000,
+              "elapsed_ns": 362605900,
+              "forecast_ns": {
+                "shared": 2851391.127559916,
+                "public_prices": 4454032,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4529620.963718697
+              },
+              "instructions": 10026478,
+              "cycles_x16": 40106192,
+              "bytes": 21549177,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6183000,
+              "elapsed_ns": 365266828,
+              "forecast_ns": {
+                "shared": 2851391.127559916,
+                "public_prices": 4454032,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4529620.963718697
+              },
+              "instructions": 10026478,
+              "cycles_x16": 40106192,
+              "bytes": 21549177,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4486000,
+          "observation_primary_median_ns": 5476000,
+          "forecast_ns": {
+            "shared": 2851391.127559916,
+            "public_prices": 4454032,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4885065.706664485,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4529620.963718697
+          },
+          "signed_relative_error": {
+            "shared": -0.36438004289792325,
+            "public_prices": -0.007126170307623747,
+            "fill_interpolation": -0.12047300088040003,
+            "bounds_rejections": 0.0889580264521812,
+            "refit_queue": -0.09595923510371573,
+            "visited_misses": 0.009723799313129167
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.47929307385684516,
+            "public_prices": -0.18662673484295111,
+            "fill_interpolation": -0.2794817169374497,
+            "bounds_rejections": -0.10791349403497352,
+            "refit_queue": -0.2593997678369738,
+            "visited_misses": -0.1728230526445037
+          },
+          "family": "wide-forward",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 293075,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-reverse-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3154000,
+            2909000,
+            3156000
+          ],
+          "observation_primary_ns": [
+            3050000,
+            3168000,
+            2899000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3050000,
+              "elapsed_ns": 342016020,
+              "forecast_ns": {
+                "shared": 2421198.086678788,
+                "public_prices": 4116434,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2845138.5181742767
+              },
+              "instructions": 9266360,
+              "cycles_x16": 37065720,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3168000,
+              "elapsed_ns": 340081058,
+              "forecast_ns": {
+                "shared": 2421198.086678788,
+                "public_prices": 4116434,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2845138.5181742767
+              },
+              "instructions": 9266360,
+              "cycles_x16": 37065720,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 2899000,
+              "elapsed_ns": 334502389,
+              "forecast_ns": {
+                "shared": 2421198.086678788,
+                "public_prices": 4116434,
+                "fill_interpolation": 2440131.745165557,
+                "bounds_rejections": 3379639.3337795166,
+                "refit_queue": 2550100.4984397627,
+                "visited_misses": 2845138.5181742767
+              },
+              "instructions": 9266360,
+              "cycles_x16": 37065720,
+              "bytes": 14521357,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3154000,
+          "observation_primary_median_ns": 3050000,
+          "forecast_ns": {
+            "shared": 2421198.086678788,
+            "public_prices": 4116434,
+            "fill_interpolation": 2440131.745165557,
+            "bounds_rejections": 3379639.3337795166,
+            "refit_queue": 2550100.4984397627,
+            "visited_misses": 2845138.5181742767
+          },
+          "signed_relative_error": {
+            "shared": -0.2323404924924578,
+            "public_prices": 0.305147114774889,
+            "fill_interpolation": -0.2263374301948139,
+            "bounds_rejections": 0.07154068921354373,
+            "refit_queue": -0.19147098971472332,
+            "visited_misses": -0.09792691243681784
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2061645617446597,
+            "public_prices": 0.3496504918032788,
+            "fill_interpolation": -0.19995680486375178,
+            "bounds_rejections": 0.10807847009164484,
+            "refit_queue": -0.16390147592138926,
+            "visited_misses": -0.06716769895925356
+          },
+          "family": "wide-reverse",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 540186,
+          "shadow_misses": 214634,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-reverse-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3970000,
+            4032000,
+            4037000
+          ],
+          "observation_primary_ns": [
+            4028000,
+            4045000,
+            4490000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4028000,
+              "elapsed_ns": 340973931,
+              "forecast_ns": {
+                "shared": 2520709.398168466,
+                "public_prices": 4195647,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3843696.9423721777
+              },
+              "instructions": 9444713,
+              "cycles_x16": 37779132,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4045000,
+              "elapsed_ns": 340004856,
+              "forecast_ns": {
+                "shared": 2520712.644987626,
+                "public_prices": 4195654,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3843696.9423721777
+              },
+              "instructions": 9444729,
+              "cycles_x16": 37779196,
+              "bytes": 16145825,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4490000,
+              "elapsed_ns": 343053062,
+              "forecast_ns": {
+                "shared": 2520709.398168466,
+                "public_prices": 4195647,
+                "fill_interpolation": 3289699.33724145,
+                "bounds_rejections": 4229206.925855409,
+                "refit_queue": 3399668.0905156555,
+                "visited_misses": 3843696.9423721777
+              },
+              "instructions": 9444713,
+              "cycles_x16": 37779132,
+              "bytes": 16145777,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4032000,
+          "observation_primary_median_ns": 4045000,
+          "forecast_ns": {
+            "shared": 2520709.398168466,
+            "public_prices": 4195647,
+            "fill_interpolation": 3289699.33724145,
+            "bounds_rejections": 4229206.925855409,
+            "refit_queue": 3399668.0905156555,
+            "visited_misses": 3843696.9423721777
+          },
+          "signed_relative_error": {
+            "shared": -0.37482405799393204,
+            "public_prices": 0.040587053571428555,
+            "fill_interpolation": -0.18410234691432292,
+            "bounds_rejections": 0.048910447880805785,
+            "refit_queue": -0.15682835056655375,
+            "visited_misses": -0.04670214722912258
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.3768332761017389,
+            "public_prices": 0.03724276885043265,
+            "fill_interpolation": -0.18672451489704578,
+            "bounds_rejections": 0.045539413066850276,
+            "refit_queue": -0.1595381729256723,
+            "visited_misses": -0.04976589805384979
+          },
+          "family": "wide-reverse",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 540186,
+          "shadow_misses": 279904,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-wide-reverse-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4320000,
+            5653000,
+            5040000
+          ],
+          "observation_primary_ns": [
+            4928000,
+            4064000,
+            4933000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4928000,
+              "elapsed_ns": 357242414,
+              "forecast_ns": {
+                "shared": 2851662.4572504424,
+                "public_prices": 4458252,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4438740.436688308
+              },
+              "instructions": 10035981,
+              "cycles_x16": 40144204,
+              "bytes": 21549177,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4064000,
+              "elapsed_ns": 366747931,
+              "forecast_ns": {
+                "shared": 2851659.8549069474,
+                "public_prices": 4458241,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4438740.436688308
+              },
+              "instructions": 10035955,
+              "cycles_x16": 40144100,
+              "bytes": 21549145,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4933000,
+              "elapsed_ns": 368686780,
+              "forecast_ns": {
+                "shared": 2851659.8549069474,
+                "public_prices": 4458241,
+                "fill_interpolation": 3945558.1180505254,
+                "bounds_rejections": 4885065.706664485,
+                "refit_queue": 4055526.871324731,
+                "visited_misses": 4438740.436688308
+              },
+              "instructions": 10035955,
+              "cycles_x16": 40144100,
+              "bytes": 21549145,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5040000,
+          "observation_primary_median_ns": 4928000,
+          "forecast_ns": {
+            "shared": 2851659.8549069474,
+            "public_prices": 4458241,
+            "fill_interpolation": 3945558.1180505254,
+            "bounds_rejections": 4885065.706664485,
+            "refit_queue": 4055526.871324731,
+            "visited_misses": 4438740.436688308
+          },
+          "signed_relative_error": {
+            "shared": -0.4341944732327485,
+            "public_prices": -0.11542837301587305,
+            "fill_interpolation": -0.21715116705346715,
+            "bounds_rejections": -0.030740931217364098,
+            "refit_queue": -0.19533196997525182,
+            "visited_misses": -0.11929753240311358
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.421335256715311,
+            "public_prices": -0.09532447240259745,
+            "fill_interpolation": -0.19935914812286415,
+            "bounds_rejections": -0.008712316017758792,
+            "refit_queue": -0.17704406020196206,
+            "visited_misses": -0.099281567230457
+          },
+          "family": "wide-reverse",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 540186,
+          "shadow_misses": 253262,
+          "visited_reads": 524136
+        },
+        {
+          "case": "locality-narrow-reachable-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3515000,
+            3862000,
+            3729000
+          ],
+          "observation_primary_ns": [
+            3431000,
+            3661000,
+            3788000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3431000,
+              "elapsed_ns": 417914255,
+              "forecast_ns": {
+                "shared": 3465708.365774879,
+                "public_prices": 8116682,
+                "fill_interpolation": 3441979.8223919393,
+                "bounds_rejections": 3474841.7478665486,
+                "refit_queue": 3658315.2601706423,
+                "visited_misses": 3287732.0405973587
+              },
+              "instructions": 18273110,
+              "cycles_x16": 73092800,
+              "bytes": 28067208,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3661000,
+              "elapsed_ns": 415407122,
+              "forecast_ns": {
+                "shared": 3465710.9681183747,
+                "public_prices": 8116694,
+                "fill_interpolation": 3441979.8223919393,
+                "bounds_rejections": 3474841.7478665486,
+                "refit_queue": 3658315.2601706423,
+                "visited_misses": 3287732.0405973587
+              },
+              "instructions": 18273136,
+              "cycles_x16": 73092904,
+              "bytes": 28067240,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3788000,
+              "elapsed_ns": 422820127,
+              "forecast_ns": {
+                "shared": 3465710.9681183747,
+                "public_prices": 8116694,
+                "fill_interpolation": 3441979.8223919393,
+                "bounds_rejections": 3474841.7478665486,
+                "refit_queue": 3658315.2601706423,
+                "visited_misses": 3287732.0405973587
+              },
+              "instructions": 18273136,
+              "cycles_x16": 73092904,
+              "bytes": 28067240,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3729000,
+          "observation_primary_median_ns": 3661000,
+          "forecast_ns": {
+            "shared": 3465710.9681183747,
+            "public_prices": 8116694,
+            "fill_interpolation": 3441979.8223919393,
+            "bounds_rejections": 3474841.7478665486,
+            "refit_queue": 3658315.2601706423,
+            "visited_misses": 3287732.0405973587
+          },
+          "signed_relative_error": {
+            "shared": -0.07060580098729563,
+            "public_prices": 1.1766409224993297,
+            "fill_interpolation": -0.0769697445985682,
+            "bounds_rejections": -0.06815721430234689,
+            "refit_queue": -0.01895541427443226,
+            "visited_misses": -0.11833412695163348
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.05334308437083457,
+            "public_prices": 1.2170701993990711,
+            "fill_interpolation": -0.05982523288939101,
+            "bounds_rejections": -0.050849017244865125,
+            "refit_queue": -0.0007333351077185579,
+            "visited_misses": -0.1019579239012951
+          },
+          "family": "narrow-reachable",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 1062678,
+          "shadow_misses": 5625,
+          "visited_reads": 1062615
+        },
+        {
+          "case": "locality-narrow-reachable-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            4456000,
+            4501000,
+            4847000
+          ],
+          "observation_primary_ns": [
+            4468000,
+            4689000,
+            4700000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4468000,
+              "elapsed_ns": 423615058,
+              "forecast_ns": {
+                "shared": 3565171.125874705,
+                "public_prices": 8195810,
+                "fill_interpolation": 4291547.414467832,
+                "bounds_rejections": 4324409.339942441,
+                "refit_queue": 4507882.852246535,
+                "visited_misses": 4503848.580742623
+              },
+              "instructions": 18451269,
+              "cycles_x16": 73805436,
+              "bytes": 29690888,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4689000,
+              "elapsed_ns": 423801012,
+              "forecast_ns": {
+                "shared": 3565171.125874705,
+                "public_prices": 8195810,
+                "fill_interpolation": 4291547.414467832,
+                "bounds_rejections": 4324409.339942441,
+                "refit_queue": 4507882.852246535,
+                "visited_misses": 4503848.580742623
+              },
+              "instructions": 18451269,
+              "cycles_x16": 73805436,
+              "bytes": 29690888,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4700000,
+              "elapsed_ns": 421476046,
+              "forecast_ns": {
+                "shared": 3565168.5235312097,
+                "public_prices": 8195798,
+                "fill_interpolation": 4291547.414467832,
+                "bounds_rejections": 4324409.339942441,
+                "refit_queue": 4507882.852246535,
+                "visited_misses": 4503848.580742623
+              },
+              "instructions": 18451243,
+              "cycles_x16": 73805332,
+              "bytes": 29690856,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4501000,
+          "observation_primary_median_ns": 4689000,
+          "forecast_ns": {
+            "shared": 3565171.125874705,
+            "public_prices": 8195810,
+            "fill_interpolation": 4291547.414467832,
+            "bounds_rejections": 4324409.339942441,
+            "refit_queue": 4507882.852246535,
+            "visited_misses": 4503848.580742623
+          },
+          "signed_relative_error": {
+            "shared": -0.20791576852372695,
+            "public_prices": 0.820886469673406,
+            "fill_interpolation": -0.046534677967600024,
+            "bounds_rejections": -0.0392336503127213,
+            "refit_queue": 0.0015291829030292803,
+            "visited_misses": 0.0006328773034043333
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.23967346430481873,
+            "public_prices": 0.7478801450202601,
+            "fill_interpolation": -0.08476276083006351,
+            "bounds_rejections": -0.07775445938527592,
+            "refit_queue": -0.038625964545418,
+            "visited_misses": -0.03948633381475308
+          },
+          "family": "narrow-reachable",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 1062678,
+          "shadow_misses": 166203,
+          "visited_reads": 1062615
+        },
+        {
+          "case": "locality-narrow-reachable-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            6505000,
+            4907000,
+            5867000
+          ],
+          "observation_primary_ns": [
+            4673000,
+            5164000,
+            4610000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 4673000,
+              "elapsed_ns": 444747134,
+              "forecast_ns": {
+                "shared": 3896175.338690029,
+                "public_prices": 8458513,
+                "fill_interpolation": 4947406.195276908,
+                "bounds_rejections": 4980268.120751517,
+                "refit_queue": 5163741.633055611,
+                "visited_misses": 6027533.875639042
+              },
+              "instructions": 19042757,
+              "cycles_x16": 76171388,
+              "bytes": 35095060,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5164000,
+              "elapsed_ns": 447689074,
+              "forecast_ns": {
+                "shared": 3896175.338690029,
+                "public_prices": 8458513,
+                "fill_interpolation": 4947406.195276908,
+                "bounds_rejections": 4980268.120751517,
+                "refit_queue": 5163741.633055611,
+                "visited_misses": 6027533.875639042
+              },
+              "instructions": 19042757,
+              "cycles_x16": 76171388,
+              "bytes": 35095060,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 4610000,
+              "elapsed_ns": 457721506,
+              "forecast_ns": {
+                "shared": 3896175.338690029,
+                "public_prices": 8458513,
+                "fill_interpolation": 4947406.195276908,
+                "bounds_rejections": 4980268.120751517,
+                "refit_queue": 5163741.633055611,
+                "visited_misses": 6027533.875639042
+              },
+              "instructions": 19042757,
+              "cycles_x16": 76171388,
+              "bytes": 35095060,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5867000,
+          "observation_primary_median_ns": 4673000,
+          "forecast_ns": {
+            "shared": 3896175.338690029,
+            "public_prices": 8458513,
+            "fill_interpolation": 4947406.195276908,
+            "bounds_rejections": 4980268.120751517,
+            "refit_queue": 5163741.633055611,
+            "visited_misses": 6027533.875639042
+          },
+          "signed_relative_error": {
+            "shared": -0.3359169356246755,
+            "public_prices": 0.4417100732912902,
+            "fill_interpolation": -0.1567400383028963,
+            "bounds_rejections": -0.15113889198031072,
+            "refit_queue": -0.11986677466241513,
+            "visited_misses": 0.027362174133124473
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.16623682031028697,
+            "public_prices": 0.8100819601968756,
+            "fill_interpolation": 0.05872163391331209,
+            "bounds_rejections": 0.06575393125433693,
+            "refit_queue": 0.1050163991131201,
+            "visited_misses": 0.2898638723815625
+          },
+          "family": "narrow-reachable",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 1062678,
+          "shadow_misses": 546381,
+          "visited_reads": 1062615
+        },
+        {
+          "case": "locality-wide-reachable-x2",
+          "solver": "frontier",
+          "independent_native_ns": [
+            3753000,
+            3720000,
+            4078000
+          ],
+          "observation_primary_ns": [
+            3612000,
+            3780000,
+            3870000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 3612000,
+              "elapsed_ns": 376930511,
+              "forecast_ns": {
+                "shared": 3019944.1069221785,
+                "public_prices": 6253246,
+                "fill_interpolation": 2966941.2500491524,
+                "bounds_rejections": 4026980.7593635162,
+                "refit_queue": 3132841.6177803697,
+                "visited_misses": 3855905.2910768203
+              },
+              "instructions": 14077495,
+              "cycles_x16": 56310300,
+              "bytes": 22459083,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3780000,
+              "elapsed_ns": 388095257,
+              "forecast_ns": {
+                "shared": 3019944.1069221785,
+                "public_prices": 6253246,
+                "fill_interpolation": 2966941.2500491524,
+                "bounds_rejections": 4026980.7593635162,
+                "refit_queue": 3132841.6177803697,
+                "visited_misses": 3855905.2910768203
+              },
+              "instructions": 14077495,
+              "cycles_x16": 56310300,
+              "bytes": 22459083,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 3870000,
+              "elapsed_ns": 388382406,
+              "forecast_ns": {
+                "shared": 3019941.5045786835,
+                "public_prices": 6253235,
+                "fill_interpolation": 2966941.2500491524,
+                "bounds_rejections": 4026980.7593635162,
+                "refit_queue": 3132841.6177803697,
+                "visited_misses": 3855905.2910768203
+              },
+              "instructions": 14077469,
+              "cycles_x16": 56310196,
+              "bytes": 22459051,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 3753000,
+          "observation_primary_median_ns": 3780000,
+          "forecast_ns": {
+            "shared": 3019944.1069221785,
+            "public_prices": 6253246,
+            "fill_interpolation": 2966941.2500491524,
+            "bounds_rejections": 4026980.7593635162,
+            "refit_queue": 3132841.6177803697,
+            "visited_misses": 3855905.2910768203
+          },
+          "signed_relative_error": {
+            "shared": -0.19532531123842833,
+            "public_prices": 0.66619930722089,
+            "fill_interpolation": -0.20944810816702575,
+            "bounds_rejections": 0.07300313332361208,
+            "refit_queue": -0.1652433738927872,
+            "visited_misses": 0.027419475373519964
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.2010729875867252,
+            "public_prices": 0.6542978835978837,
+            "fill_interpolation": -0.21509490739440418,
+            "bounds_rejections": 0.06533882522844348,
+            "refit_queue": -0.1712059212221244,
+            "visited_misses": 0.020080764835137765
+          },
+          "family": "wide-reachable",
+          "scale": 2,
+          "allocated_bytes": 360123,
+          "fill_visits": 5643,
+          "queue_visits": 814932,
+          "shadow_misses": 445571,
+          "visited_reads": 796921
+        },
+        {
+          "case": "locality-wide-reachable-x11",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5425000,
+            4833000,
+            4837000
+          ],
+          "observation_primary_ns": [
+            5455000,
+            5609000,
+            5278000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5455000,
+              "elapsed_ns": 385947148,
+              "forecast_ns": {
+                "shared": 3119455.4184118565,
+                "public_prices": 6332460,
+                "fill_interpolation": 3816508.842125045,
+                "bounds_rejections": 4876548.351439409,
+                "refit_queue": 3982409.2098562624,
+                "visited_misses": 4701820.587589741
+              },
+              "instructions": 14255848,
+              "cycles_x16": 57023712,
+              "bytes": 24083503,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5609000,
+              "elapsed_ns": 400856831,
+              "forecast_ns": {
+                "shared": 3119452.8160683615,
+                "public_prices": 6332448,
+                "fill_interpolation": 3816508.842125045,
+                "bounds_rejections": 4876548.351439409,
+                "refit_queue": 3982409.2098562624,
+                "visited_misses": 4701820.587589741
+              },
+              "instructions": 14255822,
+              "cycles_x16": 57023608,
+              "bytes": 24083471,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 5278000,
+              "elapsed_ns": 403818511,
+              "forecast_ns": {
+                "shared": 3119455.4184118565,
+                "public_prices": 6332460,
+                "fill_interpolation": 3816508.842125045,
+                "bounds_rejections": 4876548.351439409,
+                "refit_queue": 3982409.2098562624,
+                "visited_misses": 4701820.587589741
+              },
+              "instructions": 14255848,
+              "cycles_x16": 57023712,
+              "bytes": 24083503,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 4837000,
+          "observation_primary_median_ns": 5455000,
+          "forecast_ns": {
+            "shared": 3119455.4184118565,
+            "public_prices": 6332460,
+            "fill_interpolation": 3816508.842125045,
+            "bounds_rejections": 4876548.351439409,
+            "refit_queue": 3982409.2098562624,
+            "visited_misses": 4701820.587589741
+          },
+          "signed_relative_error": {
+            "shared": -0.3550846767806788,
+            "public_prices": 0.3091709737440562,
+            "fill_interpolation": -0.210976050832118,
+            "bounds_rejections": 0.008176214893406808,
+            "refit_queue": -0.17667785613887488,
+            "visited_misses": -0.027946953154901588
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4281474943332986,
+            "public_prices": 0.16085426214482124,
+            "fill_interpolation": -0.3003650151924757,
+            "bounds_rejections": -0.10604063218342641,
+            "refit_queue": -0.2699524821528392,
+            "visited_misses": -0.13807138632635363
+          },
+          "family": "wide-reachable",
+          "scale": 11,
+          "allocated_bytes": 1980672,
+          "fill_visits": 30964,
+          "queue_visits": 814932,
+          "shadow_misses": 443971,
+          "visited_reads": 796921
+        },
+        {
+          "case": "locality-wide-reachable-x41",
+          "solver": "frontier",
+          "independent_native_ns": [
+            5869000,
+            6014000,
+            5824000
+          ],
+          "observation_primary_ns": [
+            5616000,
+            6282000,
+            6838000
+          ],
+          "complete": true,
+          "unavailable_reasons": [],
+          "observation_samples": [
+            {
+              "native_primary_ns": 5616000,
+              "elapsed_ns": 416525993,
+              "forecast_ns": {
+                "shared": 3450408.477493833,
+                "public_prices": 6595065,
+                "fill_interpolation": 4472367.622934121,
+                "bounds_rejections": 5532407.1322484845,
+                "refit_queue": 4638267.990665338,
+                "visited_misses": 5380999.275568396
+              },
+              "instructions": 14847116,
+              "cycles_x16": 59388784,
+              "bytes": 29486903,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6282000,
+              "elapsed_ns": 421150650,
+              "forecast_ns": {
+                "shared": 3450408.477493833,
+                "public_prices": 6595065,
+                "fill_interpolation": 4472367.622934121,
+                "bounds_rejections": 5532407.1322484845,
+                "refit_queue": 4638267.990665338,
+                "visited_misses": 5380999.275568396
+              },
+              "instructions": 14847116,
+              "cycles_x16": 59388784,
+              "bytes": 29486903,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            },
+            {
+              "native_primary_ns": 6838000,
+              "elapsed_ns": 412372338,
+              "forecast_ns": {
+                "shared": 3450408.477493833,
+                "public_prices": 6595065,
+                "fill_interpolation": 4472367.622934121,
+                "bounds_rejections": 5532407.1322484845,
+                "refit_queue": 4638267.990665338,
+                "visited_misses": 5380999.275568396
+              },
+              "instructions": 14847116,
+              "cycles_x16": 59388784,
+              "bytes": 29486903,
+              "rep_bytes": 1984,
+              "shared_interpolation": true
+            }
+          ],
+          "independent_median_ns": 5869000,
+          "observation_primary_median_ns": 6282000,
+          "forecast_ns": {
+            "shared": 3450408.477493833,
+            "public_prices": 6595065,
+            "fill_interpolation": 4472367.622934121,
+            "bounds_rejections": 5532407.1322484845,
+            "refit_queue": 4638267.990665338,
+            "visited_misses": 5380999.275568396
+          },
+          "signed_relative_error": {
+            "shared": -0.4120960167841484,
+            "public_prices": 0.1237118759584257,
+            "fill_interpolation": -0.23796769075922286,
+            "bounds_rejections": -0.057350974229258056,
+            "refit_queue": -0.2097004616348035,
+            "visited_misses": -0.08314887109074875
+          },
+          "relative_to_observation_primary": {
+            "shared": -0.4507468198831849,
+            "public_prices": 0.0498352435530085,
+            "fill_interpolation": -0.2880662809719642,
+            "bounds_rejections": -0.11932392036795858,
+            "refit_queue": -0.2616574354241742,
+            "visited_misses": -0.14342577593626304
+          },
+          "family": "wide-reachable",
+          "scale": 41,
+          "allocated_bytes": 7382502,
+          "fill_visits": 115368,
+          "queue_visits": 814932,
+          "shadow_misses": 454187,
+          "visited_reads": 796921
+        }
+      ],
+      "request_counts": {
+        "native": 54,
+        "observe": 54
+      },
+      "caller_elapsed_ns": {
+        "native": 6143215325,
+        "observe": 20064395956
+      },
+      "caller_ratio": 3.266106573596295,
+      "complete_cells": 18,
+      "observation_samples": 54,
+      "overall": {
+        "shared": {
+          "cases": 18,
+          "within_20_percent": 4,
+          "median_abs_relative_error": 0.31611205310563617,
+          "max_abs_relative_error": 0.4341944732327485,
+          "priced": 18
+        },
+        "public_prices": {
+          "cases": 18,
+          "within_20_percent": 8,
+          "median_abs_relative_error": 0.256231911279976,
+          "max_abs_relative_error": 1.1766409224993297,
+          "priced": 18
+        },
+        "fill_interpolation": {
+          "cases": 18,
+          "within_20_percent": 11,
+          "median_abs_relative_error": 0.14172126770716686,
+          "max_abs_relative_error": 0.2560573947665984,
+          "priced": 18
+        },
+        "bounds_rejections": {
+          "cases": 18,
+          "within_20_percent": 18,
+          "median_abs_relative_error": 0.06984895175794531,
+          "max_abs_relative_error": 0.15113889198031072,
+          "priced": 18
+        },
+        "refit_queue": {
+          "cases": 18,
+          "within_20_percent": 16,
+          "median_abs_relative_error": 0.1272986463301906,
+          "max_abs_relative_error": 0.2225303358415357,
+          "priced": 18
+        },
+        "visited_misses": {
+          "cases": 18,
+          "within_20_percent": 17,
+          "median_abs_relative_error": 0.07657175524391102,
+          "max_abs_relative_error": 0.23704157558443506,
+          "priced": 18
+        }
+      },
+      "by_solver": {
+        "frontier": {
+          "shared": {
+            "cases": 18,
+            "within_20_percent": 4,
+            "median_abs_relative_error": 0.31611205310563617,
+            "max_abs_relative_error": 0.4341944732327485,
+            "priced": 18
+          },
+          "public_prices": {
+            "cases": 18,
+            "within_20_percent": 8,
+            "median_abs_relative_error": 0.256231911279976,
+            "max_abs_relative_error": 1.1766409224993297,
+            "priced": 18
+          },
+          "fill_interpolation": {
+            "cases": 18,
+            "within_20_percent": 11,
+            "median_abs_relative_error": 0.14172126770716686,
+            "max_abs_relative_error": 0.2560573947665984,
+            "priced": 18
+          },
+          "bounds_rejections": {
+            "cases": 18,
+            "within_20_percent": 18,
+            "median_abs_relative_error": 0.06984895175794531,
+            "max_abs_relative_error": 0.15113889198031072,
+            "priced": 18
+          },
+          "refit_queue": {
+            "cases": 18,
+            "within_20_percent": 16,
+            "median_abs_relative_error": 0.1272986463301906,
+            "max_abs_relative_error": 0.2225303358415357,
+            "priced": 18
+          },
+          "visited_misses": {
+            "cases": 18,
+            "within_20_percent": 17,
+            "median_abs_relative_error": 0.07657175524391102,
+            "max_abs_relative_error": 0.23704157558443506,
+            "priced": 18
+          }
+        }
+      },
+      "shared_interpolation": {
+        "complete_receipts": 54,
+        "inside_receipts": 54,
+        "inside_cells": 18,
+        "accuracy": {
+          "cases": 18,
+          "within_20_percent": 4,
+          "median_abs_relative_error": 0.31611205310563617,
+          "max_abs_relative_error": 0.4341944732327485
+        }
+      },
+      "permutation_pairs": [
+        {
+          "width": "narrow",
+          "scale": 2,
+          "misses_forward": 5627,
+          "misses_reverse": 5627,
+          "reverse_minus_forward_native_ns": 264000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": -1031.9306264766492,
+            "public_prices": -16023,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": 0.0
+          },
+          "native_ranges_separate": true,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": false
+          }
+        },
+        {
+          "width": "narrow",
+          "scale": 11,
+          "misses_forward": 78333,
+          "misses_reverse": 94292,
+          "reverse_minus_forward_native_ns": 9000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": -1029.3282829816453,
+            "public_prices": -16012,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": 36429.36555592343
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": true
+          }
+        },
+        {
+          "width": "narrow",
+          "scale": 41,
+          "misses_forward": 245572,
+          "misses_reverse": 206344,
+          "reverse_minus_forward_native_ns": 944000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": -1029.3282829811797,
+            "public_prices": -16012,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -89545.15646517742
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": false
+          }
+        },
+        {
+          "width": "wide",
+          "scale": 2,
+          "misses_forward": 292026,
+          "misses_reverse": 214634,
+          "reverse_minus_forward_native_ns": -126000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": 271.32969052670524,
+            "public_prices": 4221,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -176661.5363809783
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": true
+          }
+        },
+        {
+          "width": "wide",
+          "scale": 11,
+          "misses_forward": 282626,
+          "misses_reverse": 279904,
+          "reverse_minus_forward_native_ns": -172000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": 271.3296905262396,
+            "public_prices": 4221,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -6213.467826506589
+          },
+          "native_ranges_separate": true,
+          "direction_agrees": {
+            "shared": false,
+            "public_prices": false,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": true
+          }
+        },
+        {
+          "width": "wide",
+          "scale": 41,
+          "misses_forward": 293075,
+          "misses_reverse": 253262,
+          "reverse_minus_forward_native_ns": 554000,
+          "reverse_minus_forward_forecast_ns": {
+            "shared": 268.7273470312357,
+            "public_prices": 4209,
+            "fill_interpolation": 0.0,
+            "bounds_rejections": 0.0,
+            "refit_queue": 0.0,
+            "visited_misses": -90880.52703038976
+          },
+          "native_ranges_separate": false,
+          "direction_agrees": {
+            "shared": true,
+            "public_prices": true,
+            "fill_interpolation": false,
+            "bounds_rejections": false,
+            "refit_queue": false,
+            "visited_misses": false
+          }
+        }
+      ]
+    }
+  }
+}
