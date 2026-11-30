@@ -1,0 +1,50 @@
+{
+  "parent_registration_sha256": "64158b33241bfa17bbc0d52e633c44f4d1645eb00118507a588a07c35dc12161",
+  "original_input_sha256": "c5cf74a7d28c9e1610bacf9a6d6ca35fabbc9507bb9bf9161b3a6a672fc1d1e2",
+  "case": "inversions-203",
+  "neighbor": "inversions-203-newline",
+  "problem_id": "inversions",
+  "limit_ms": 203,
+  "ample_ms": 30000,
+  "former_false_timeouts": [
+    "hybrid512",
+    "hybrid1024",
+    "sqrt512",
+    "sqrt1024"
+  ],
+  "slow": [
+    "sqrt2048",
+    "slow"
+  ],
+  "direct": [
+    "fast",
+    "wrong"
+  ],
+  "retained": [
+    [
+      "loop-large-modular",
+      "residue",
+      48,
+      "correct"
+    ],
+    [
+      "loop-large-modular",
+      "bundles",
+      27,
+      "correct"
+    ]
+  ],
+  "novel": {
+    "radix": {
+      "flag": null,
+      "binary_sha256": "125067b56a1887b552e2bb043b90c2ff0fac4f58c78741766aa69aa1dfbf7217",
+      "stdout": "603431314\n"
+    },
+    "radix-ties": {
+      "flag": "-DCOUNT_TIES",
+      "binary_sha256": "d944084057b48968881cde3caad43459f2acc819b78c68b65e3cf1a1a1abe657",
+      "stdout": "603726024\n"
+    }
+  },
+  "novel_source_sha256": "4690c157943f97430b062eaf65f6dc0a5a32a4b2212e4b62f9aee95f35e1c127"
+}
