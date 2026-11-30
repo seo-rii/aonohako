@@ -14,7 +14,10 @@ from replay_observe import registration as base_registration, require
 
 
 def protocol():
-    return json.loads((HERE / "protocol.json").read_bytes())
+    raw = (HERE / "protocol.json").read_bytes()
+    require(sha(raw) == "504ea0e1cdba462af9b5bf9ae360d485df7b835d1c225eb6667cf9d952d2f651",
+            "public forecasts differ from the preregistration")
+    return json.loads(raw)
 
 
 def plan():

@@ -1,0 +1,78 @@
+{
+  "primary": {
+    "raw_sha256": "6d971e117480e4b6e4b759dfaad66d8dfd1060e8258c1f5ed9310387feee3c1d",
+    "exit": 0,
+    "boot_sha256": "ecead72879b4b95caf7d705e8902fb7b0d307bcf49d72b417fd36470f23ec543",
+    "archive_sha256": "ff6bbc12fcedacec93de8fb0af12e27553212c6a2c43115524f6ba2e005f1285",
+    "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+    "platform": {
+      "zone": "asia-northeast3-a",
+      "machine_type": "n2d-standard-4",
+      "threads_per_core": 1,
+      "cpu_platform": "AMD Milan",
+      "image": "debian-12-bookworm-v20261117",
+      "disk_auto_delete": true,
+      "external_ip": false,
+      "service_account": false,
+      "created_at": "2026-11-30T05:52:44.693-08:00"
+    },
+    "cleanup": {
+      "instance_http": 404,
+      "boot_disk_http": 404,
+      "key_removed": true,
+      "verified_at": "2026-11-30T13:55:33.122409+00:00"
+    },
+    "started_at": "2026-11-30T13:52:33.374410+00:00",
+    "registration_commit": "ea73f836cc11ffba8fab954934c4b4b3902dbc9e",
+    "instance_id": "278804201589489987",
+    "boot_disk_id": "8137552119325573443",
+    "independent_downloads": {
+      "first_sha256": "6d971e117480e4b6e4b759dfaad66d8dfd1060e8258c1f5ed9310387feee3c1d",
+      "second_sha256": "6d971e117480e4b6e4b759dfaad66d8dfd1060e8258c1f5ed9310387feee3c1d",
+      "remote_sha256": "6d971e117480e4b6e4b759dfaad66d8dfd1060e8258c1f5ed9310387feee3c1d"
+    },
+    "independent_cleanup": {
+      "instances": 404,
+      "disks": 404,
+      "key_absent": true
+    }
+  },
+  "repeat": {
+    "raw_sha256": "125f44e1217feaf6f8dae6ed627bdfd3bdf189510ad79004fe428f51a8e73cad",
+    "exit": 0,
+    "boot_sha256": "6e7d82223f04fe7530c87a9efb1b8839b66fd929c7597cc32c629cae7601b1d8",
+    "archive_sha256": "ff6bbc12fcedacec93de8fb0af12e27553212c6a2c43115524f6ba2e005f1285",
+    "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+    "platform": {
+      "zone": "asia-northeast3-a",
+      "machine_type": "n2d-standard-4",
+      "threads_per_core": 1,
+      "cpu_platform": "AMD Milan",
+      "image": "debian-12-bookworm-v20261117",
+      "disk_auto_delete": true,
+      "external_ip": false,
+      "service_account": false,
+      "created_at": "2026-11-30T05:52:43.820-08:00"
+    },
+    "cleanup": {
+      "instance_http": 404,
+      "boot_disk_http": 404,
+      "key_removed": true,
+      "verified_at": "2026-11-30T13:55:32.233600+00:00"
+    },
+    "started_at": "2026-11-30T13:52:33.361387+00:00",
+    "registration_commit": "ea73f836cc11ffba8fab954934c4b4b3902dbc9e",
+    "instance_id": "7984193332700037444",
+    "boot_disk_id": "2075854574486339908",
+    "independent_downloads": {
+      "first_sha256": "125f44e1217feaf6f8dae6ed627bdfd3bdf189510ad79004fe428f51a8e73cad",
+      "second_sha256": "125f44e1217feaf6f8dae6ed627bdfd3bdf189510ad79004fe428f51a8e73cad",
+      "remote_sha256": "125f44e1217feaf6f8dae6ed627bdfd3bdf189510ad79004fe428f51a8e73cad"
+    },
+    "independent_cleanup": {
+      "instances": 404,
+      "disks": 404,
+      "key_absent": true
+    }
+  }
+}
