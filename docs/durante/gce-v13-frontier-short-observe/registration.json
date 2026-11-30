@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "ff6bbc12fcedacec93de8fb0af12e27553212c6a2c43115524f6ba2e005f1285",
+  "payload": {
+    "controller": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437",
+    "bin/frontier": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+    "observe_panel.py": "b4a112380b43c7fdeda8d439ed6a525aeb09092cce3258fe2c5f395e920e85ea",
+    "guest.py": "40e5393f05bce93c0bdd5a6919511000937b094924fb7a29ea1a13d60903f994",
+    "plan.json": "4586cbeeb63b4375c81855cca37a67bbaba13d04870977655f84da9d09a785bf"
+  },
+  "base_files": {
+    "bootstrap.sh": "3aa64575960cd8196541f8834642ce84f16a63759208d7d6f681a43223e960e0",
+    "controller": "8d7743569feac47ffd3d6c20e64d54d9af16a3a99eb333edd078d0aa56d6e0f5",
+    "guest.py": "6a06d5877605589c2ec0a57c11f7b5074f80876f092e8285fde7dd27c029e7d9",
+    "guest.sh": "48324b189027ee3a2727759bf14cb2b7685abd9d30463368053b8c851ee8ecbb",
+    "operator.json": "cb564a4ad3bf25ef7fd824f8583732f17451c125099a47dde0535bfe7868d9cc",
+    "runtime.squashfs": "5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
+    "verify_durante_observation.py": "a70482a22947ce2db01892d185c560ef8c29d717f06ae8180ee0b2d57f4f6ccb"
+  },
+  "base_archive_sha256": "2f4dbfcde408a61dbcb6f1c00016148b0cb2a6061d4e906e4ae243a0ec3eb4a3",
+  "expected_rows": {
+    ".": 72
+  },
+  "request_sha256": {
+    "[\"frontier-direct-x1\",\"frontier\"]": "b5afe833cf064cc547c019c297e8b233941c0c1819c13ac5452cfd204ee4807d",
+    "[\"frontier-direct-x8\",\"frontier\"]": "99a908f51c2b214c91becda7290171c5bdd09d28ed3cd3db178eebf5e0af20f2",
+    "[\"frontier-direct-x32\",\"frontier\"]": "7b944f7cd2458629a704acb6c5ba9a629610469261cbd83f67ecc6bc60854264",
+    "[\"frontier-sparse-x1\",\"frontier\"]": "6fcbdd879b32c983c7939238f6d693b9697df58f0ef61bd616150dc15db90ede",
+    "[\"frontier-sparse-x8\",\"frontier\"]": "b0540fba034acede5c9d2c6830ec01730ac2348c1a5d7925652f19b4c868d0da",
+    "[\"frontier-sparse-x32\",\"frontier\"]": "1604f3d6cfcacfc83a2c63daf5c74083490ef63a7b81cba4ff43462c0dc5014e",
+    "[\"frontier-mixed-x1\",\"frontier\"]": "98313106b5b6ed14f1208528171716c48b8bfceaf4cd7b423ffd80b81e0684f2",
+    "[\"frontier-mixed-x8\",\"frontier\"]": "b995f27ff6c1172c84d1de418ec7547c35b6f61e73de3679d128af7fe5c1df8a",
+    "[\"frontier-mixed-x32\",\"frontier\"]": "c79956d18d3cad3cfdc7dd521a62c2d22ef4136cfce36f6dcf5440b690da459d",
+    "[\"frontier-dense-x1\",\"frontier\"]": "ede60344e43aaba9a5ba06d923f7b96cdb05b383c99f2974f24e4cd9b42baede",
+    "[\"frontier-dense-x8\",\"frontier\"]": "70b615ae4f9df8e79a543513e7ce59f0e1ef0caa050217d83bab55f03b7d1402",
+    "[\"frontier-dense-x32\",\"frontier\"]": "6d7d5283d469b37d52ec5caec86f6e20b037f5aee63cfc68bb61dbc1baa3da1c"
+  }
+}

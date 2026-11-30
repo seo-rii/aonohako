@@ -1,0 +1,134 @@
+{
+  "durante_preregistration": "ffe7117907041037b69126ded2d9f5e2d4c2a7b8",
+  "durante_registration_sha256": "36a206d7610d3d89abffead1476ff3066a469f33da3539d322369146632c379f",
+  "elf_sha256": "24db172a314ab5eca56f2a5251cd44314ec805fd4f51b170fe7d9f0a48753ede",
+  "site": 16013,
+  "prices": {
+    "historical_hot": {
+      "offset_ns": 2400613.9162430107,
+      "ns_per_visit": 1.51837187744285,
+      "ns_per_allocated_byte": 0.0
+    },
+    "shared_offset_hot_allocation": {
+      "offset_ns": 1312572.9702073713,
+      "ns_per_visit": 1.6877091991817161,
+      "ns_per_allocated_byte": 0.9094247676462018
+    }
+  },
+  "visits_by_family": {
+    "direct": 6,
+    "sparse": 11466,
+    "mixed": 687738,
+    "dense": 1572282
+  },
+  "cases": {
+    "frontier-direct-x1": {
+      "target": 262139,
+      "scale": 1,
+      "family": "direct",
+      "stdin": "262139 6\n262139 4093 8129 16381 65521 131071\n",
+      "expected_stdout": "1\n",
+      "input_sha256": "6ba9fcb79c6544ef01c4165196006d053a1fbf1b58db284373785a3d62422f48",
+      "stdout_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "frontier-direct-x8": {
+      "target": 2097112,
+      "scale": 8,
+      "family": "direct",
+      "stdin": "2097112 6\n2097112 32744 65032 131048 524168 1048568\n",
+      "expected_stdout": "1\n",
+      "input_sha256": "5db972c5ea3b1a0b7653fc6e135390085c57d4219b8b8446dc3a03dfb79c4d2b",
+      "stdout_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "frontier-direct-x32": {
+      "target": 8388448,
+      "scale": 32,
+      "family": "direct",
+      "stdin": "8388448 6\n8388448 130976 260128 524192 2096672 4194272\n",
+      "expected_stdout": "1\n",
+      "input_sha256": "b4b5843c8717a4a571f7745070521e18d22052578e66a8321ded6a7dfd863f16",
+      "stdout_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "frontier-sparse-x1": {
+      "target": 262139,
+      "scale": 1,
+      "family": "sparse",
+      "stdin": "262139 6\n1024 2048 4096 8192 16384 16379\n",
+      "expected_stdout": "16\n",
+      "input_sha256": "805c199d60230a16bf26eb71ea3f2616ca15d236e1a8d4ccc599a68235e9059d",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    "frontier-sparse-x8": {
+      "target": 2097112,
+      "scale": 8,
+      "family": "sparse",
+      "stdin": "2097112 6\n8192 16384 32768 65536 131072 131032\n",
+      "expected_stdout": "16\n",
+      "input_sha256": "d2e0b9b0e272d734898fff2d41974dc73e8997862b492b0a89b935faabe340da",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    "frontier-sparse-x32": {
+      "target": 8388448,
+      "scale": 32,
+      "family": "sparse",
+      "stdin": "8388448 6\n32768 65536 131072 262144 524288 524128\n",
+      "expected_stdout": "16\n",
+      "input_sha256": "ccd5b3039784ff33842fde494d6325fb48e6df3c18cc153acb1225b49321c5f3",
+      "stdout_sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    "frontier-mixed-x1": {
+      "target": 262139,
+      "scale": 1,
+      "family": "mixed",
+      "stdin": "262139 6\n15 136 1024 2051 8192 16379\n",
+      "expected_stdout": "21\n",
+      "input_sha256": "bd4bbb597de1490209c740683d24d5d6751bf2444e1cdc718fbbc539ba8b988d",
+      "stdout_sha256": "6e2ae11dad0616f66bbb2b6e6556f580bb987fd911d7132aa6bee2bfc7cc7b52"
+    },
+    "frontier-mixed-x8": {
+      "target": 2097112,
+      "scale": 8,
+      "family": "mixed",
+      "stdin": "2097112 6\n120 1088 8192 16408 65536 131032\n",
+      "expected_stdout": "21\n",
+      "input_sha256": "3b54582733ebb464dccf3c48e9fbf2ec875b6ae28a5d9834d0f1d8ffd19bad6a",
+      "stdout_sha256": "6e2ae11dad0616f66bbb2b6e6556f580bb987fd911d7132aa6bee2bfc7cc7b52"
+    },
+    "frontier-mixed-x32": {
+      "target": 8388448,
+      "scale": 32,
+      "family": "mixed",
+      "stdin": "8388448 6\n480 4352 32768 65632 262144 524128\n",
+      "expected_stdout": "21\n",
+      "input_sha256": "4945a5c9f65ac01511eea9e14e3f99ffb965804da99200f611a4b1e53964f996",
+      "stdout_sha256": "6e2ae11dad0616f66bbb2b6e6556f580bb987fd911d7132aa6bee2bfc7cc7b52"
+    },
+    "frontier-dense-x1": {
+      "target": 262139,
+      "scale": 1,
+      "family": "dense",
+      "stdin": "262139 6\n1 7 31 67 127 251\n",
+      "expected_stdout": "1049\n",
+      "input_sha256": "36f7fcdc2aa799ccbd31bddb8e5f3f8890ddd4272964cadaae2ff836eee223c6",
+      "stdout_sha256": "968efc170ad0f31e830f53a423dcaee88f48d5222d6a4969d3227ffe21e33b7d"
+    },
+    "frontier-dense-x8": {
+      "target": 2097112,
+      "scale": 8,
+      "family": "dense",
+      "stdin": "2097112 6\n8 56 248 536 1016 2008\n",
+      "expected_stdout": "1049\n",
+      "input_sha256": "97bd507ca55d49c996ce1990452c48ae920808c69da6c18dcaddb757dc0e69cf",
+      "stdout_sha256": "968efc170ad0f31e830f53a423dcaee88f48d5222d6a4969d3227ffe21e33b7d"
+    },
+    "frontier-dense-x32": {
+      "target": 8388448,
+      "scale": 32,
+      "family": "dense",
+      "stdin": "8388448 6\n32 224 992 2144 4064 8032\n",
+      "expected_stdout": "1049\n",
+      "input_sha256": "dffd07a1da08fa49bea6e5291dc2f0afb0c908abe24587011930100ac69e2805",
+      "stdout_sha256": "968efc170ad0f31e830f53a423dcaee88f48d5222d6a4969d3227ffe21e33b7d"
+    }
+  }
+}

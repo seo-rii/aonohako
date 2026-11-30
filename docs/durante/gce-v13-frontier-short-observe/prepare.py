@@ -1,0 +1,58 @@
+"""Create ordinary HTTP requests for the registered static BFS executable and twelve held-out inputs."""
+import argparse
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parent / "gce-v13-coin-observe-transfer"
+sys.path.insert(0, str(BASE))
+from prepare_observe import encode, read_archive, sha, write_guest
+from observe_panel import request
+from replay_observe import registration as base_registration, require
+
+
+def protocol():
+    return json.loads((HERE / "protocol.json").read_bytes())
+
+
+def plan():
+    prior, reg = base_registration(None)
+    spec = protocol()
+    cells = spec["cases"]
+    require(len(cells) == 12 and spec["elf_sha256"] == prior["binaries"]["frontier"], "different holdouts or solver")
+    for case in cells.values():
+        require(sha(case["stdin"].encode()) == case["input_sha256"] and
+                sha(case["expected_stdout"].encode()) == case["stdout_sha256"] and
+                int(case["stdin"].split()[0]) == case["target"], "input, target or oracle mismatch")
+    p = {k:prior[k] for k in ("durante_freeze", "runtime", "controller_sha256", "nominal_limits", "resource_limits",
+                              "fitted", "public", "arms", "repetitions")}
+    p.update(binaries={"frontier":spec["elf_sha256"]}, solvers=["frontier"], cases=cells,
+             protocol=dict(arms=p["arms"], repetitions=p["repetitions"], cells=[[c,"frontier"] for c in cells]))
+    return p, reg
+
+
+def build(controller, solver, destination):
+    p, parent = plan()
+    blobs = {"controller":controller.read_bytes(), "bin/frontier":solver.read_bytes()}
+    for filename in ("observe_panel.py", "guest.py"):
+        blobs[filename] = (BASE / filename).read_bytes()
+    require(all(sha(v) == parent["payload"][k] for k,v in blobs.items()), "unregistered public program or harness")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_guest(root, destination, p, blobs, parent, request_builder=request)
+        return (root / "registration.json").read_bytes()
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for name in ("controller","solver","destination"):
+        cli.add_argument(name,type=Path)
+    args = cli.parse_args()
+    reg = build(args.controller, args.solver, args.destination)
+    path = HERE / "registration.json"
+    if path.exists():
+        require(path.read_bytes() == reg, "payload differs from registration")
+    else:
+        path.write_bytes(reg)
