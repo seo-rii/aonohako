@@ -26,6 +26,24 @@ The command prints `authority: "diagnostic_only"`, the frozen model’s Durante 
 
 The response must carry matching output evidence, the registered C/C++ v13 installation and x86-64-v2 profile, an uninterrupted single-process report and both optional counters. The command also accepts native wrong answers and CPU timeouts with verified replay output. A CPU-timeout forecast covers the completed secondary execution. A missing observation or incompatible report produces an error and no estimate. No registered input, executable or historical timing sample is required. The ±20% results above apply to the twelve measured coin input/solver pairs on AMD Milan. Accuracy for a different program or host requires independent native measurements. The counters are application-mutable.
 
+### Restrict a forecast to the shared calibration range
+
+Use the optional switch to price a receipt only when its counter pair is inside or on the boundary of the shared model's training range. The command accepts a file or stdin.
+
+```sh
+python3 -B replay_observe.py --estimate-response response.json --require-shared-interpolation
+```
+
+The range is the convex hull of the 34 training medians in two dimensions, latency-bound cycles × 16 and nominal operand bytes. The check uses exact integer arithmetic. When a pair lies outside, the command exits with status 2, prints both counters to stderr, and produces no JSON. The default command still prices all compatible complete receipts. This filter concerns the shared fit. The public instruction-and-REP prices use a different calibration.
+
+Across the two public panels, the filter identifies the modular bundle forecasts that underestimated native CPU by 32–38%. It also identifies some accurate BFS estimates. An inside result describes the counter values represented in training. Accuracy on a particular submission still needs an independent native reference. On the first panel, the shared estimate was within ±20% on 9/10 and 8/10 inside cells across the two boots. On the second panel the counts were 13/14 and 13/14. [Second public panel](../gce-v13-coin-loop-observe/README.md)
+
+Verify the polygon from the original [Durante training datasets](https://github.com/seo-rii/durante/tree/be413393052d9f3f3210ce106e7647c68789ce01/experiments) with a local checkout. Both result files must match the training SHA-256 digests in `protocol.json`.
+
+```sh
+python3 -B calibration_support.py /path/to/durante
+```
+
 ## Cost and scope
 
 | 36 requests per arm per boot | Native-only caller time | Native plus observed replay | Ratio |

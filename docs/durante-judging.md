@@ -256,6 +256,7 @@ independent native CPU on 10/12 pairs on one guest and 9/12 on the next. All
 72 secondary measurements completed. The paired requests took about 12.5× the
 caller time of native-only controls. Operators can apply the frozen estimates
 to a saved ordinary `/execute` response with `replay_observe.py --estimate-response FILE`.
+Add `--require-shared-interpolation` to reject receipt counter pairs outside the shared model’s historical calibration range.
 [Single-response diagnostic estimates and accuracy](durante/gce-v13-coin-observe-transfer/README.md#estimate-from-a-single-response)
 
 On six additional inventories, the same shared estimate was within ±20% on

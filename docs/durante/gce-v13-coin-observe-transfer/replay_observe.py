@@ -8,6 +8,7 @@ from statistics import median
 import sys
 import tarfile
 
+from calibration_support import shared_interpolation
 from observe_panel import request, schedule
 from prepare_observe import HERE, encode, plan_for, read, read_archive, sha, source
 from confirm_panel import attempts
@@ -105,7 +106,7 @@ def response_object(pairs):
     return fields
 
 
-def estimate_response(p, response):
+def estimate_response(p, response, *, require_shared_interpolation=False):
     """Price an ordinary response using only a completed standalone observation."""
     require(isinstance(response, dict), "expected a single /execute response object")
     require(not any(k.startswith("work_measurement") and k != "work_measurement_observation" for k in response),
@@ -133,7 +134,13 @@ def estimate_response(p, response):
         check_full_report(p, obs["report"])
     except (KeyError, TypeError, AttributeError) as exc:
         raise ValueError(f"invalid or missing observation report field: {exc}") from exc
-    return dict(authority="diagnostic_only", model_reference=p["durante_freeze"], forecast_ns=prices(p, obs["report"]))
+    report = obs["report"]
+    if require_shared_interpolation:
+        cycles_x16 = report["latency_bound"]["cycles_x16"]
+        operand_bytes = report["memory_operand_bytes"]["bytes"]
+        require(shared_interpolation(cycles_x16, operand_bytes),
+                f"outside the shared calibration hull (cycles_x16={cycles_x16}, operand_bytes={operand_bytes})")
+    return dict(authority="diagnostic_only", model_reference=p["durante_freeze"], forecast_ns=prices(p, report))
 
 
 def one(p, row, trace):
@@ -276,11 +283,16 @@ if __name__ == "__main__":
     output.add_argument("--standalone-results",type=lambda p: HERE.joinpath(p).resolve())
     output.add_argument("--estimate-response", type=argparse.FileType("rb"), metavar="FILE",
                         help="estimate from one ordinary /execute response (use - for stdin)")
+    parser.add_argument("--require-shared-interpolation", action="store_true",
+                        help="require an estimate-response counter pair inside the frozen 34-cell calibration hull")
     args=parser.parse_args()
+    if args.require_shared_interpolation and args.estimate_response is None:
+        parser.error("--require-shared-interpolation requires --estimate-response")
     if args.estimate_response is not None:
         plan, _ = registration(args.payload)
         try:
-            estimate = estimate_response(plan, json.load(args.estimate_response, object_pairs_hook=response_object))
+            response = json.load(args.estimate_response, object_pairs_hook=response_object)
+            estimate = estimate_response(plan, response, require_shared_interpolation=args.require_shared_interpolation)
         except ValueError as exc:
             parser.exit(2, f"cannot estimate response: {exc}\n")
         sys.stdout.buffer.write(encode(estimate))

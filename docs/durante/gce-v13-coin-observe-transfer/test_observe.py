@@ -8,6 +8,7 @@ import tarfile
 import tempfile
 import unittest
 
+from calibration_support import SHARED_HULL, shared_interpolation
 from observe_panel import environment, schedule
 from prepare_observe import HERE, read
 from replay_observe import estimate_response, prices, registration, summarize
@@ -48,6 +49,47 @@ class CoinObservations(unittest.TestCase):
                                                 forecast_ns=expected))
                 count += 1
         self.assertEqual(count, 72)
+
+    def test_calibration_polygon_includes_its_boundary(self):
+        for point in SHARED_HULL:
+            self.assertTrue(shared_interpolation(*point))
+        # Integer midpoint on an oblique edge. One more byte crosses that edge.
+        self.assertTrue(shared_interpolation(542178, 389138))
+        self.assertFalse(shared_interpolation(542178, 389139))
+        self.assertFalse(shared_interpolation(2**64 - 1, 2**64 - 1))
+
+    def test_strict_mode_on_both_public_panels(self):
+        other = HERE.parent / "gce-v13-coin-loop-observe" / "evidence"
+        old_outside = {("coins-mixed", "frontier"), ("coins-modular", "bundles")}
+        new_outside = {("loop-small-modular", "bundles"), ("loop-large-modular", "bundles"),
+                       ("loop-large-dense", "frontier"), ("loop-large-cluster", "frontier")}
+        for boot, original in self.observed.items():
+            with tarfile.open(other / (boot + ".tar.gz")) as raw:
+                new = [row for row in map(json.loads, raw.extractfile("output/trials.jsonl")) if row["arm"] == "observe"]
+            for rows, outside in ((original, old_outside), (new, new_outside)):
+                for r in rows:
+                    with self.subTest(boot=boot, cell=r["cell"], rep=r["rep"]):
+                        if tuple(r["cell"]) in outside:
+                            with self.assertRaisesRegex(ValueError, "outside the shared calibration hull"):
+                                estimate_response(self.plan, r["result"], require_shared_interpolation=True)
+                        else:
+                            self.assertEqual(estimate_response(self.plan, r["result"], require_shared_interpolation=True),
+                                             estimate_response(self.plan, r["result"]))
+
+    def test_strict_cli_exits_without_prices_on_extrapolation(self):
+        command = [sys.executable, "-B", str(HERE / "replay_observe.py"), "--require-shared-interpolation"]
+        alone = subprocess.run(command, capture_output=True)
+        self.assertEqual(alone.returncode, 2)
+        self.assertIn(b"requires --estimate-response", alone.stderr)
+        inputs = {tuple(r["cell"]): r["result"] for r in self.observed["primary"]}
+        args = [*command, "--estimate-response", "-"]
+        inside = inputs["coins-stepped", "bundles"]
+        self.assertEqual(json.loads(subprocess.check_output(args, input=json.dumps(inside).encode())),
+                         estimate_response(self.plan, inside))
+        outside = inputs["coins-modular", "bundles"]
+        run = subprocess.run(args, input=json.dumps(outside).encode(), capture_output=True)
+        self.assertEqual((run.returncode, run.stdout), (2, b""))
+        self.assertIn(b"outside the shared calibration hull", run.stderr)
 
     def test_native_output_sources_and_exact_public_rounding(self):
         response = deepcopy(self.response)
