@@ -258,6 +258,10 @@ The exporter verifies the recorded ordinary requests before emitting matching
 controller and worker environments for explicit opt-in.
 [Twenty-three-binding role exports and per-submission CPU times](durante/gce-v13-inversions-203/README.md)
 
+Across three public studies, all 180 guarded judgments matched two native controls.
+The first Durante decisions included 36 false timeouts and the guarded policy cost
+1.927× native caller time. [Verdict and rerun cost comparison](durante/judging-policy-comparison/README.md)
+
 With both optional counters enabled on a separate observation service, the same
 controller and sealed worker retained all 144 native AC verdicts for twelve
 coin solver/input pairs. A frozen cycles-and-bytes estimate was within ±20% of

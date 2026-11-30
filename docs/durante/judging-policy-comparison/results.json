@@ -1,0 +1,265 @@
+{
+  "overall": {
+    "caller_ns": {
+      "baseline": 27650351179,
+      "candidate": 53205338064,
+      "native": 27610362613,
+      "native_with_selected_repeat": 32312883230
+    },
+    "caller_ratio_to_native": {
+      "baseline": 1.0014483173060962,
+      "candidate": 1.9270061320726342,
+      "native": 1.0,
+      "native_with_selected_repeat": 1.1703172349785032
+    },
+    "counts": {
+      "cells_with_mixed_native_verdicts": 0,
+      "distinct_cells": 30,
+      "first_disagrees_native": 36,
+      "guarded_disagrees_native": 0,
+      "native_confirmation_requested": 18,
+      "native_confirmation_split": 0,
+      "native_controls_disagree": 0,
+      "paired_trials": 180
+    },
+    "first_disagreements": {
+      "Time Limit Exceeded -> Accepted": 36
+    },
+    "measured_routes": {
+      "completed_then_confirmed": 24,
+      "direct": 102,
+      "stopped_at_work_limit": 54
+    },
+    "native_verdicts": {
+      "Accepted": 120,
+      "Time Limit Exceeded": 18,
+      "Wrong Answer": 42
+    }
+  },
+  "panels": {
+    "gce-v13-coin-loop-boundary": {
+      "primary": {
+        "caller_ns": {
+          "baseline": 2775598370,
+          "candidate": 5387966166,
+          "native": 2734001082,
+          "native_with_selected_repeat": 3154018307
+        },
+        "caller_ratio_to_native": {
+          "baseline": 1.0152148030495916,
+          "candidate": 1.9707256889812745,
+          "native": 1.0,
+          "native_with_selected_repeat": 1.1536273075256962
+        },
+        "counts": {
+          "cells_with_mixed_native_verdicts": 0,
+          "distinct_cells": 8,
+          "first_disagrees_native": 3,
+          "guarded_disagrees_native": 0,
+          "native_confirmation_requested": 3,
+          "native_confirmation_split": 0,
+          "native_controls_disagree": 0,
+          "paired_trials": 24
+        },
+        "first_disagreements": {
+          "Time Limit Exceeded -> Accepted": 3
+        },
+        "measured_routes": {
+          "completed_then_confirmed": 9,
+          "direct": 9,
+          "stopped_at_work_limit": 6
+        },
+        "native_verdicts": {
+          "Accepted": 15,
+          "Time Limit Exceeded": 3,
+          "Wrong Answer": 6
+        }
+      },
+      "repeat": {
+        "caller_ns": {
+          "baseline": 2915992625,
+          "candidate": 5457095222,
+          "native": 2810129616,
+          "native_with_selected_repeat": 3230632356
+        },
+        "caller_ratio_to_native": {
+          "baseline": 1.0376719310017763,
+          "candidate": 1.9419371942592984,
+          "native": 1.0,
+          "native_with_selected_repeat": 1.1496382008878838
+        },
+        "counts": {
+          "cells_with_mixed_native_verdicts": 0,
+          "distinct_cells": 8,
+          "first_disagrees_native": 3,
+          "guarded_disagrees_native": 0,
+          "native_confirmation_requested": 3,
+          "native_confirmation_split": 0,
+          "native_controls_disagree": 0,
+          "paired_trials": 24
+        },
+        "first_disagreements": {
+          "Time Limit Exceeded -> Accepted": 3
+        },
+        "measured_routes": {
+          "completed_then_confirmed": 9,
+          "direct": 9,
+          "stopped_at_work_limit": 6
+        },
+        "native_verdicts": {
+          "Accepted": 15,
+          "Time Limit Exceeded": 3,
+          "Wrong Answer": 6
+        }
+      }
+    },
+    "gce-v13-coins-size120": {
+      "primary": {
+        "caller_ns": {
+          "baseline": 4328917260,
+          "candidate": 7893985765,
+          "native": 4365505254,
+          "native_with_selected_repeat": 4365505254
+        },
+        "caller_ratio_to_native": {
+          "baseline": 0.991618840919622,
+          "candidate": 1.8082639478596307,
+          "native": 1.0,
+          "native_with_selected_repeat": 1.0
+        },
+        "counts": {
+          "cells_with_mixed_native_verdicts": 0,
+          "distinct_cells": 12,
+          "first_disagrees_native": 3,
+          "guarded_disagrees_native": 0,
+          "native_confirmation_requested": 0,
+          "native_confirmation_split": 0,
+          "native_controls_disagree": 0,
+          "paired_trials": 36
+        },
+        "first_disagreements": {
+          "Time Limit Exceeded -> Accepted": 3
+        },
+        "measured_routes": {
+          "completed_then_confirmed": 3,
+          "direct": 30,
+          "stopped_at_work_limit": 3
+        },
+        "native_verdicts": {
+          "Accepted": 27,
+          "Wrong Answer": 9
+        }
+      },
+      "repeat": {
+        "caller_ns": {
+          "baseline": 4340956237,
+          "candidate": 7780967308,
+          "native": 4399706447,
+          "native_with_selected_repeat": 4399706447
+        },
+        "caller_ratio_to_native": {
+          "baseline": 0.9866467886647166,
+          "candidate": 1.7685196505111287,
+          "native": 1.0,
+          "native_with_selected_repeat": 1.0
+        },
+        "counts": {
+          "cells_with_mixed_native_verdicts": 0,
+          "distinct_cells": 12,
+          "first_disagrees_native": 3,
+          "guarded_disagrees_native": 0,
+          "native_confirmation_requested": 0,
+          "native_confirmation_split": 0,
+          "native_controls_disagree": 0,
+          "paired_trials": 36
+        },
+        "first_disagreements": {
+          "Time Limit Exceeded -> Accepted": 3
+        },
+        "measured_routes": {
+          "completed_then_confirmed": 3,
+          "direct": 30,
+          "stopped_at_work_limit": 3
+        },
+        "native_verdicts": {
+          "Accepted": 27,
+          "Wrong Answer": 9
+        }
+      }
+    },
+    "gce-v13-inversions-203": {
+      "primary": {
+        "caller_ns": {
+          "baseline": 6697600655,
+          "candidate": 13416270006,
+          "native": 6679623295,
+          "native_with_selected_repeat": 8629085836
+        },
+        "caller_ratio_to_native": {
+          "baseline": 1.0026913733314058,
+          "candidate": 2.008536920943234,
+          "native": 1.0,
+          "native_with_selected_repeat": 1.291852168139371
+        },
+        "counts": {
+          "cells_with_mixed_native_verdicts": 0,
+          "distinct_cells": 10,
+          "first_disagrees_native": 12,
+          "guarded_disagrees_native": 0,
+          "native_confirmation_requested": 6,
+          "native_confirmation_split": 0,
+          "native_controls_disagree": 0,
+          "paired_trials": 30
+        },
+        "first_disagreements": {
+          "Time Limit Exceeded -> Accepted": 12
+        },
+        "measured_routes": {
+          "direct": 12,
+          "stopped_at_work_limit": 18
+        },
+        "native_verdicts": {
+          "Accepted": 18,
+          "Time Limit Exceeded": 6,
+          "Wrong Answer": 6
+        }
+      },
+      "repeat": {
+        "caller_ns": {
+          "baseline": 6591286032,
+          "candidate": 13269053597,
+          "native": 6621396919,
+          "native_with_selected_repeat": 8533935030
+        },
+        "caller_ratio_to_native": {
+          "baseline": 0.9954524872367042,
+          "candidate": 2.003965894103803,
+          "native": 1.0,
+          "native_with_selected_repeat": 1.288842087915316
+        },
+        "counts": {
+          "cells_with_mixed_native_verdicts": 0,
+          "distinct_cells": 10,
+          "first_disagrees_native": 12,
+          "guarded_disagrees_native": 0,
+          "native_confirmation_requested": 6,
+          "native_confirmation_split": 0,
+          "native_controls_disagree": 0,
+          "paired_trials": 30
+        },
+        "first_disagreements": {
+          "Time Limit Exceeded -> Accepted": 12
+        },
+        "measured_routes": {
+          "direct": 12,
+          "stopped_at_work_limit": 18
+        },
+        "native_verdicts": {
+          "Accepted": 18,
+          "Time Limit Exceeded": 6,
+          "Wrong Answer": 6
+        }
+      }
+    }
+  }
+}
