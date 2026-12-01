@@ -1,0 +1,7 @@
+# Does changing the page policy change these timings on one CPU?
+
+The longer Cloud Run trial measured substantially different kernel CPU times for Erlang and Node on the extended subset sum. A controlled local experiment can test whether allocating transparent huge pages affects these programs' native time and fault counts. It cannot establish which page policy either cloud platform used in the original trial.
+
+Run the sealed Erlang and Node binaries from the original runtime bundle with the extended subset-sum and Euler inputs and registered outputs. On one pinned logical CPU compare the inherited system policy with disabling transparent huge pages for the launched process using Linux prctl. The launcher sets and reads the bit before each run. The setting propagates across fork and exec. Keep all host-wide kernel settings fixed. [Linux kernel documentation](https://kernel.org/doc/html/latest/admin-guide/mm/transhuge.html)
+
+For each of seven repetitions, order the four cases by the SHA-256 of the repetition and case name. Alternate which policy runs first within a pair, using repetition and position parity. Every launch is a fresh runtime. Record child user and system CPU, minor and major faults, peak RSS, wall time, runtime and output hashes, and the requested page policy. Report every run and each policy median. A timing change here is a property of this host and workload. The pinned GCE reference and the acceptance criterion for the common clock stay those of the [long-input study](../cloud-run-long-clock/).
