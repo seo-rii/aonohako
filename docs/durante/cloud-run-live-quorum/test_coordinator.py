@@ -1,8 +1,13 @@
+import gzip
 import json
+from pathlib import Path
+import shutil
+import tempfile
 from statistics import median
 import unittest
 
 from coordinator import AC, HERE, NATIVE, PROBES, TLE, WA, body_digest, digest, export_reference, originals, run_fleet
+from replay import replay
 
 
 class CoordinatorTest(unittest.TestCase):
@@ -87,6 +92,28 @@ class CoordinatorTest(unittest.TestCase):
         rows = run_fleet(self.reg, self.groups, ambiguous, identities=self.ids)
         self.assertTrue(all(r["result"]["status"] == "Unavailable" for r in rows if r["limit_ms"] == 80))
         self.assertTrue(all(r["result"]["within_limit"] is None for r in rows if r["limit_ms"] == 80))
+
+    def test_replay_rejects_reordered_dispatch_even_with_updated_journal_checksum(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "evidence"
+            shutil.copytree(HERE / "evidence", root)
+            host = root / "h0"
+            tape = host / "decisions.jsonl.gz"
+            raw = gzip.decompress(tape.read_bytes())
+            events = [json.loads(line) for line in raw.splitlines()]
+            events[0]["rep"] += 1
+            changed = b"".join((json.dumps(item) + "\n").encode() for item in events)
+            tape.write_bytes(gzip.compress(changed, mtime=0))
+            receipt = host / "cloud.json"
+            cloud = json.loads(receipt.read_bytes())
+            cloud["decision_journal_sha256"] = digest(changed)
+            receipt.write_text(json.dumps(cloud))
+            with self.assertRaisesRegex(AssertionError, "adaptive schedule"):
+                replay(root)
+            cloud["deleted_http"] = 200
+            receipt.write_text(json.dumps(cloud))
+            with self.assertRaisesRegex(ValueError, "deletion"):
+                replay(root)
 
 
 if __name__ == "__main__":

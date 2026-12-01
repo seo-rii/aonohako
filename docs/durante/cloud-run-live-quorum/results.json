@@ -1,0 +1,799 @@
+{
+  "ample_launches": 105,
+  "by_limit": {
+    "1": {
+      "agreements": 7,
+      "decisions": 7,
+      "launches": 42,
+      "live_statuses": {
+        "Time Limit Exceeded": 7
+      }
+    },
+    "2000": {
+      "agreements": 7,
+      "decisions": 7,
+      "launches": 42,
+      "live_statuses": {
+        "Accepted": 6,
+        "Wrong Answer": 1
+      }
+    },
+    "80": {
+      "agreements": 6,
+      "decisions": 7,
+      "launches": 47,
+      "live_statuses": {
+        "Accepted": 6,
+        "Time Limit Exceeded": 1
+      }
+    }
+  },
+  "completed_stdout_gold_differences": [],
+  "decisions": [
+    {
+      "ample_estimate_ns": [
+        27140968529625,
+        542473
+      ],
+      "ample_observed_range_ns": [
+        [
+          47201786539111000,
+          969965089
+        ],
+        [
+          961682886399625,
+          18444082
+        ]
+      ],
+      "case": "long-bundles-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 422761838,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 1,
+      "native_statuses": {
+        "Time Limit Exceeded": 6
+      },
+      "native_wall_ms": 20,
+      "reason": null,
+      "reported_cpu_ns": 18679000,
+      "round_trip_ns": 1265507906,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        27140968529625,
+        542473
+      ],
+      "ample_observed_range_ns": [
+        [
+          47201786539111000,
+          969965089
+        ],
+        [
+          961682886399625,
+          18444082
+        ]
+      ],
+      "case": "long-bundles-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 812119733,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 80,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 401,
+      "reason": null,
+      "reported_cpu_ns": 369955000,
+      "round_trip_ns": 1626657419,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        27140968529625,
+        542473
+      ],
+      "ample_observed_range_ns": [
+        [
+          47201786539111000,
+          969965089
+        ],
+        [
+          961682886399625,
+          18444082
+        ]
+      ],
+      "case": "long-bundles-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 805638658,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 2000,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 428,
+      "reason": null,
+      "reported_cpu_ns": 382292000,
+      "round_trip_ns": 1608170210,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        377405988840625,
+        9222041
+      ],
+      "ample_observed_range_ns": [
+        [
+          36912458547380000,
+          969965089
+        ],
+        [
+          803219420809125,
+          18444082
+        ]
+      ],
+      "case": "dense-paths-heap-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 434653887,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 1,
+      "native_statuses": {
+        "Time Limit Exceeded": 6
+      },
+      "native_wall_ms": 20,
+      "reason": null,
+      "reported_cpu_ns": 18255000,
+      "round_trip_ns": 1274943786,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        377405988840625,
+        9222041
+      ],
+      "ample_observed_range_ns": [
+        [
+          36912458547380000,
+          969965089
+        ],
+        [
+          803219420809125,
+          18444082
+        ]
+      ],
+      "case": "dense-paths-heap-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 745638904,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 80,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 349,
+      "reason": null,
+      "reported_cpu_ns": 311327000,
+      "round_trip_ns": 1644890170,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        377405988840625,
+        9222041
+      ],
+      "ample_observed_range_ns": [
+        [
+          36912458547380000,
+          969965089
+        ],
+        [
+          803219420809125,
+          18444082
+        ]
+      ],
+      "case": "dense-paths-heap-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 758677480,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 2000,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 346,
+      "reason": null,
+      "reported_cpu_ns": 308578000,
+      "round_trip_ns": 1578093524,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        634422078394000,
+        55349343
+      ],
+      "ample_observed_range_ns": [
+        [
+          1874128590451000,
+          166048029
+        ],
+        [
+          93547175189000,
+          7907049
+        ]
+      ],
+      "case": "broad-rmq-table-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 425180228,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 1,
+      "native_statuses": {
+        "Time Limit Exceeded": 6
+      },
+      "native_wall_ms": 21,
+      "reason": null,
+      "reported_cpu_ns": 20254000,
+      "round_trip_ns": 1204901371,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        634422078394000,
+        55349343
+      ],
+      "ample_observed_range_ns": [
+        [
+          1874128590451000,
+          166048029
+        ],
+        [
+          93547175189000,
+          7907049
+        ]
+      ],
+      "case": "broad-rmq-table-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 526955657,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 80,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 101,
+      "reason": null,
+      "reported_cpu_ns": 90800000,
+      "round_trip_ns": 1360403683,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        634422078394000,
+        55349343
+      ],
+      "ample_observed_range_ns": [
+        [
+          1874128590451000,
+          166048029
+        ],
+        [
+          93547175189000,
+          7907049
+        ]
+      ],
+      "case": "broad-rmq-table-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 516915875,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 2000,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 102,
+      "reason": null,
+      "reported_cpu_ns": 90423000,
+      "round_trip_ns": 1306610215,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        49785775634375000,
+        844032899
+      ],
+      "ample_observed_range_ns": [
+        [
+          56714636298829000,
+          969965089
+        ],
+        [
+          52902151959937500,
+          844032899
+        ]
+      ],
+      "case": "historic-python3-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 79756483,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 1,
+      "native_statuses": {
+        "Time Limit Exceeded": 6
+      },
+      "native_wall_ms": 24,
+      "reason": null,
+      "reported_cpu_ns": 22883000,
+      "round_trip_ns": 759338953,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        49785775634375000,
+        844032899
+      ],
+      "ample_observed_range_ns": [
+        [
+          56714636298829000,
+          969965089
+        ],
+        [
+          52902151959937500,
+          844032899
+        ]
+      ],
+      "case": "historic-python3-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 553706781,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 80,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 493,
+      "reason": null,
+      "reported_cpu_ns": 423310000,
+      "round_trip_ns": 1211624612,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        49785775634375000,
+        844032899
+      ],
+      "ample_observed_range_ns": [
+        [
+          56714636298829000,
+          969965089
+        ],
+        [
+          52902151959937500,
+          844032899
+        ]
+      ],
+      "case": "historic-python3-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 568245858,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 2000,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 509,
+      "reason": null,
+      "reported_cpu_ns": 451581000,
+      "round_trip_ns": 1358055003,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        1513858430393125,
+        18444082
+      ],
+      "ample_observed_range_ns": [
+        [
+          70776902952139000,
+          969965089
+        ],
+        [
+          14731261785721000,
+          166048029
+        ]
+      ],
+      "case": "historic-pypy3-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 82422210,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 1,
+      "native_statuses": {
+        "Time Limit Exceeded": 6
+      },
+      "native_wall_ms": 26,
+      "reason": null,
+      "reported_cpu_ns": 24782000,
+      "round_trip_ns": 889127988,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        1513858430393125,
+        18444082
+      ],
+      "ample_observed_range_ns": [
+        [
+          70776902952139000,
+          969965089
+        ],
+        [
+          14731261785721000,
+          166048029
+        ]
+      ],
+      "case": "historic-pypy3-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 985671235,
+      "launches": 8,
+      "limit_in_observed_range": true,
+      "limit_ms": 80,
+      "native_statuses": {
+        "Accepted": 6,
+        "Time Limit Exceeded": 2
+      },
+      "native_wall_ms": 910,
+      "reason": null,
+      "reported_cpu_ns": 797833000,
+      "round_trip_ns": 1820827112,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        1513858430393125,
+        18444082
+      ],
+      "ample_observed_range_ns": [
+        [
+          70776902952139000,
+          969965089
+        ],
+        [
+          14731261785721000,
+          166048029
+        ]
+      ],
+      "case": "historic-pypy3-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 716305678,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 2000,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 656,
+      "reason": null,
+      "reported_cpu_ns": 573616000,
+      "round_trip_ns": 1268230357,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        722132584667125,
+        9222041
+      ],
+      "ample_observed_range_ns": [
+        [
+          468089774464000,
+          6149927
+        ],
+        [
+          632888518145000,
+          7907049
+        ]
+      ],
+      "case": "radix-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 426474888,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 1,
+      "native_statuses": {
+        "Time Limit Exceeded": 6
+      },
+      "native_wall_ms": 16,
+      "reason": null,
+      "reported_cpu_ns": 16631000,
+      "round_trip_ns": 1193847590,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        722132584667125,
+        9222041
+      ],
+      "ample_observed_range_ns": [
+        [
+          468089774464000,
+          6149927
+        ],
+        [
+          632888518145000,
+          7907049
+        ]
+      ],
+      "case": "radix-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 1391666818,
+      "launches": 8,
+      "limit_in_observed_range": true,
+      "limit_ms": 80,
+      "native_statuses": {
+        "Accepted": 6,
+        "Time Limit Exceeded": 2
+      },
+      "native_wall_ms": 863,
+      "reason": null,
+      "reported_cpu_ns": 786948000,
+      "round_trip_ns": 2473001069,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        722132584667125,
+        9222041
+      ],
+      "ample_observed_range_ns": [
+        [
+          468089774464000,
+          6149927
+        ],
+        [
+          632888518145000,
+          7907049
+        ]
+      ],
+      "case": "radix-2000",
+      "expected_status": "Accepted",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 1145597223,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 2000,
+      "native_statuses": {
+        "Accepted": 6
+      },
+      "native_wall_ms": 733,
+      "reason": null,
+      "reported_cpu_ns": 643228000,
+      "round_trip_ns": 1957104335,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "ample_estimate_ns": [
+        45795330455830000,
+        553326429
+      ],
+      "ample_observed_range_ns": [
+        [
+          14546229590380000,
+          184442143
+        ],
+        [
+          15361486485062500,
+          184442143
+        ]
+      ],
+      "case": "radix-ties-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 436321084,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 1,
+      "native_statuses": {
+        "Time Limit Exceeded": 6
+      },
+      "native_wall_ms": 18,
+      "reason": null,
+      "reported_cpu_ns": 19123000,
+      "round_trip_ns": 1213955271,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        45795330455830000,
+        553326429
+      ],
+      "ample_observed_range_ns": [
+        [
+          14546229590380000,
+          184442143
+        ],
+        [
+          15361486485062500,
+          184442143
+        ]
+      ],
+      "case": "radix-ties-2000",
+      "expected_status": "Time Limit Exceeded",
+      "expected_within_limit": false,
+      "handler_elapsed_ns": 1337680505,
+      "launches": 7,
+      "limit_in_observed_range": true,
+      "limit_ms": 80,
+      "native_statuses": {
+        "Time Limit Exceeded": 6,
+        "Wrong Answer": 1
+      },
+      "native_wall_ms": 842,
+      "reason": null,
+      "reported_cpu_ns": 742856000,
+      "round_trip_ns": 2218116021,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "ample_estimate_ns": [
+        45795330455830000,
+        553326429
+      ],
+      "ample_observed_range_ns": [
+        [
+          14546229590380000,
+          184442143
+        ],
+        [
+          15361486485062500,
+          184442143
+        ]
+      ],
+      "case": "radix-ties-2000",
+      "expected_status": "Wrong Answer",
+      "expected_within_limit": true,
+      "handler_elapsed_ns": 1171052628,
+      "launches": 6,
+      "limit_in_observed_range": false,
+      "limit_ms": 2000,
+      "native_statuses": {
+        "Wrong Answer": 6
+      },
+      "native_wall_ms": 732,
+      "reason": null,
+      "reported_cpu_ns": 655844000,
+      "round_trip_ns": 1966987863,
+      "status": "Wrong Answer",
+      "within_limit": true
+    }
+  ],
+  "disagreements": [
+    {
+      "case": "historic-pypy3-2000",
+      "expected": "Time Limit Exceeded",
+      "limit_ms": 80,
+      "status": "Accepted"
+    }
+  ],
+  "extreme_verdicts_passed": true,
+  "frozen_commit": "f7272385ad4d529e76b8c244f31c623442265cfc",
+  "full_launches": 315,
+  "live": {
+    "handler_elapsed_ns": 14343443651,
+    "launches": 131,
+    "native_wall_ms": 7610,
+    "reported_cpu_ns": 6769198000,
+    "round_trip_ns": 31200394458
+  },
+  "passed": false,
+  "probe_launches": 360,
+  "reference_sha256": "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038",
+  "scales": [
+    [
+      107542223,
+      147552656
+    ],
+    [
+      965372285,
+      1106652858
+    ],
+    [
+      117966173,
+      166048029
+    ],
+    [
+      793134047,
+      969965089
+    ],
+    [
+      1292297875,
+      1688065798
+    ]
+  ],
+  "slots": [
+    {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "decision_rows": 44,
+      "deleted_http": 404,
+      "identity_sha256": "50f37c15c51aba6541631a86715368904edbe461b86089ac2cb42cbcf60d861e",
+      "revision": "aono-liveq-h0-bb1199bde8-00001-txl",
+      "service": "aono-liveq-h0-bb1199bde8",
+      "slot": 0
+    },
+    {
+      "cpu_model": "AMD EPYC 9B14",
+      "decision_rows": 42,
+      "deleted_http": 404,
+      "identity_sha256": "0aa37ec31e3dfa34276dab907734b2dff9bfd0a2e7ea20e164be79cb11af9936",
+      "revision": "aono-liveq-h1-d4475072c1-00001-wp6",
+      "service": "aono-liveq-h1-d4475072c1",
+      "slot": 1
+    },
+    {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "decision_rows": 43,
+      "deleted_http": 404,
+      "identity_sha256": "a4e4b11a78aca6b38c293683ae852af6b05279a818b84854834660b58674e0f3",
+      "revision": "aono-liveq-h2-8b82cffd68-00001-6xn",
+      "service": "aono-liveq-h2-8b82cffd68",
+      "slot": 2
+    },
+    {
+      "cpu_model": "AMD EPYC 7B13",
+      "decision_rows": 2,
+      "deleted_http": 404,
+      "identity_sha256": "7d382cd3c4ab74068e5226e7ae24dc90091c5a52091f4cb316d5f089d7289148",
+      "revision": "aono-liveq-h3-3be03997e2-00001-hvp",
+      "service": "aono-liveq-h3-3be03997e2",
+      "slot": 3
+    },
+    {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "decision_rows": 0,
+      "deleted_http": 404,
+      "identity_sha256": "0df5549cf58229c9c83cdc6d6d7a08a641d70a5549a78e87e478b291faa00809",
+      "revision": "aono-liveq-h4-c9980643f1-00001-prc",
+      "service": "aono-liveq-h4-c9980643f1",
+      "slot": 4
+    }
+  ]
+}
