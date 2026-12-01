@@ -7,8 +7,8 @@ from replay import checked, read_evidence
 from score import checked_samples
 from balanced import compare
 
-FREEZE="pending"
-DIGEST="pending"
+FREEZE="9d34208652b751e175368f909938b18727a87413"
+DIGEST="e3f2b15c7508cfcf12b8e823e11343a012e21d899cf4a13fc8ffaec1fe259af8"
 
 
 def availability(models):

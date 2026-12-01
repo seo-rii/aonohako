@@ -1,0 +1,117 @@
+{
+  "available": true,
+  "comparison": {
+    "cohorts": [
+      "AMD EPYC 9B14",
+      "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz"
+    ],
+    "disjoint_ordered_pairs": 72,
+    "eligible_instances": 8,
+    "runs_per_host": {
+      "1": {
+        "deadline_disagreements": {
+          "105": 2140,
+          "130": 176,
+          "70": 0,
+          "95": 1692
+        },
+        "median_error": 0.03713114602073558,
+        "passed": false,
+        "total": 10080,
+        "within_30": 9904,
+        "worst": {
+          "case": "32768-sort-pypy3",
+          "controls": [
+            "h0",
+            "h7",
+            "h5"
+          ],
+          "ns": 79898000,
+          "reference_ns": 42148000,
+          "rep": 0,
+          "servers": [
+            "h11",
+            "h6",
+            "h10"
+          ]
+        },
+        "worst_error": 0.8956534117870362
+      },
+      "3": {
+        "deadline_disagreements": {
+          "105": 450,
+          "130": 0,
+          "70": 0,
+          "95": 376
+        },
+        "median_error": 0.03199974678736469,
+        "passed": true,
+        "total": 2880,
+        "within_30": 2880,
+        "worst": {
+          "case": "44717-lis-pypy3",
+          "controls": [
+            "h3",
+            "h6",
+            "h10"
+          ],
+          "ns": 78328000,
+          "reference_ns": 60765000,
+          "rep": 0,
+          "servers": [
+            "h0",
+            "h7",
+            "h9"
+          ]
+        },
+        "worst_error": 0.28903151485229983
+      },
+      "7": {
+        "deadline_disagreements": {
+          "105": 132,
+          "130": 0,
+          "70": 0,
+          "95": 100
+        },
+        "median_error": 0.02470559669782688,
+        "passed": true,
+        "total": 1440,
+        "within_30": 1440,
+        "worst": {
+          "case": "44717-lis-pypy3",
+          "controls": [
+            "h3",
+            "h7",
+            "h10"
+          ],
+          "ns": 66490000,
+          "reference_ns": 60765000,
+          "rep": 0,
+          "servers": [
+            "h0",
+            "h6",
+            "h9"
+          ]
+        },
+        "worst_error": 0.09421542006089031
+      }
+    }
+  },
+  "hosts": {
+    "h0": "AMD EPYC 9B14",
+    "h1": "Intel(R) Xeon(R) CPU @ 3.10GHz",
+    "h10": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "h11": "AMD EPYC 9B14",
+    "h2": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+    "h3": "AMD EPYC 9B14",
+    "h4": "AMD EPYC 7B13",
+    "h5": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "h6": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "h7": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "h8": "AMD EPYC 7B13",
+    "h9": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz"
+  },
+  "passed": true,
+  "rows": 1680
+}
