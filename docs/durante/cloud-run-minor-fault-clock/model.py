@@ -42,7 +42,9 @@ class Prices:
     loss: Fraction
 
     def predict(self, features):
-        return sum(w * x / scale for w, x, scale in zip(self.weights, features[:len(self.weights)], self.scales, strict=True) if scale)
+        terms = (w * x / scale for w, x, scale in
+                 zip(self.weights, features[:len(self.weights)], self.scales, strict=True) if scale)
+        return sum(terms, Fraction(0))
 
 
 def fit(controls, reference, *, price_faults):

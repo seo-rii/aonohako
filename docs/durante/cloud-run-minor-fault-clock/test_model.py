@@ -1,6 +1,7 @@
 from fractions import Fraction as F
 import unittest
 
+from compare import compare
 from model import fit, fleet, medians
 
 
@@ -35,6 +36,24 @@ class PricesTest(unittest.TestCase):
     def test_component_medians_are_computed_separately(self):
         rows = [dict(user_ns=u, system_ns=s, minor_faults=f) for u, s, f in [(3,9,8), (21,1,4), (5,2,7)]]
         self.assertEqual(medians(rows), (5,2,7))
+
+
+    def test_target_truth_never_changes_either_worker_price(self):
+        controls = [f"p{i}" for i in range(24)]
+        targets = [f"t{i}" for i in range(8)]
+        cases = controls + targets
+        controls_truth = {k: [100 + n] * 7 for n, k in enumerate(controls)}
+        targets_truth = {k: [130 + n] * 7 for n, k in enumerate(targets)}
+        rows = {k: [dict(user_ns=120 + n, system_ns=n % 7 + 1, minor_faults=n % 13 + 1)] * 3
+                for n, k in enumerate(cases)}
+        original = compare(controls, targets, controls_truth, targets_truth, [rows] * 5)
+        targets_truth[targets[0]] = [500] * 7
+        altered = compare(controls, targets, controls_truth, targets_truth, [rows] * 5)
+        for name, result in original.items():
+            self.assertEqual(result["total"], 8)
+            self.assertEqual(altered[name]["prices"], result["prices"])
+            self.assertEqual(altered[name]["rows"][targets[0]]["estimate_ns"], result["rows"][targets[0]]["estimate_ns"])
+            self.assertNotEqual(altered[name]["rows"][targets[0]]["signed_error"], result["rows"][targets[0]]["signed_error"])
 
 
 if __name__ == "__main__":
