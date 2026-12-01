@@ -1,8 +1,13 @@
 """Verify the normal request and event contract without requiring a privileged local helper."""
 import base64
 import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 import unittest
-from guest import body_for, result_events
+from guest import allow_helper_exec, body_for, result_events
 
 
 class NativeRequestTest(unittest.TestCase):
@@ -18,6 +23,22 @@ class NativeRequestTest(unittest.TestCase):
                 program,=body["binaries"]
                 self.assertEqual((program["name"],program["mode"]),("Main","exec") if lang=="CPP20" else ("Main.py","text"))
                 self.assertEqual(base64.b64decode(program["data_b64"],validate=True),b"compiled-or-source")
+
+    def test_verified_worker_path_allows_unprivileged_traversal(self):
+        with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+            root = Path(tmp)
+            bindir = root / "bin"
+            bindir.mkdir(mode=0o700)
+            server = bindir / "server"
+            shutil.copy2("/bin/true", server)
+            receipt = root / "request.json"
+            receipt.write_bytes(b"private")
+            receipt.chmod(0o600)
+            self.assertEqual(root.stat().st_mode & 0o007, 0)
+            allow_helper_exec(root)
+            self.assertEqual((root.stat().st_mode & 7, bindir.stat().st_mode & 7, receipt.stat().st_mode & 7), (1, 1, 0))
+            if os.geteuid() == 0:
+                subprocess.run([server], user=65534, group=65534, extra_groups=[], check=True)
 
     def test_wrong_and_incomplete_programs_keep_real_worker_receipt(self):
         for label,output in (("Wrong Answer","wrong\n"),("Time Limit Exceeded","")):

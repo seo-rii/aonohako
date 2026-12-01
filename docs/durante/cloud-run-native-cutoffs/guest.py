@@ -40,6 +40,17 @@ def result_events(raw):
     return events[-1][1], stdout
 
 
+def allow_helper_exec(root):
+    # The worker re-executes os.Executable() after applying the contestant
+    # credential. The bootstrap puts this verified ELF in a mode-0700 temp
+    # directory; allow traversal without allowing listing or writes.
+    root.chmod(0o711)
+    (root / "bin").chmod(0o711)
+    server = root / "bin/server"
+    if not server.stat().st_mode & 0o001 or any(not parent.stat().st_mode & 0o001 for parent in server.parents):
+        raise ValueError("native sandbox credential cannot traverse the registered worker path")
+
+
 class LiveJudge:
     def __init__(self, root, worker_port):
         raw=(root/"panel.json").read_bytes()
@@ -53,6 +64,9 @@ class LiveJudge:
             if digest(data)!=h:
                 raise ValueError("altered panel file")
             self.files[name]=data
+        if digest(self.files["bin/server"]) != panel["worker_sha256"]:
+            raise ValueError("registered worker digest differs")
+        allow_helper_exec(root)
         self.cases={r["case"]:r for r in panel["cases"]}
         self.url=f"http://127.0.0.1:{worker_port}"
         self.work=tempfile.TemporaryDirectory(prefix="native-judge-work-")
