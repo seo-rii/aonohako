@@ -1,0 +1,7474 @@
+{
+  "balanced": {
+    "by_language": {
+      "beam": {
+        "total": 0,
+        "within_30": 0
+      },
+      "js": {
+        "total": 0,
+        "within_30": 0
+      },
+      "jvm": {
+        "total": 0,
+        "within_30": 0
+      },
+      "pypy": {
+        "total": 0,
+        "within_30": 0
+      }
+    },
+    "comparisons": [],
+    "overall": {
+      "total": 0,
+      "within_30": 0
+    }
+  },
+  "placements": {
+    "h0": "AMD EPYC 7B13",
+    "h1": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "h10": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "h11": "Intel(R) Xeon(R) 6985P-C",
+    "h2": "Intel(R) Xeon(R) 6985P-C",
+    "h3": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "h4": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "h5": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "h6": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "h7": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "h8": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "h9": "AMD EPYC 7B13"
+  },
+  "primary_passed": false,
+  "reference_affinity": [
+    1
+  ],
+  "reference_cpu": "AMD EPYC 7B13",
+  "reference_median_ns": {
+    "beam-bfs-long": 244849000,
+    "beam-bfs-medium": 180527000,
+    "beam-bfs-short": 173462000,
+    "beam-intervals-long": 235018000,
+    "beam-intervals-medium": 178577000,
+    "beam-intervals-short": 175034000,
+    "beam-pairs-long": 240835000,
+    "beam-pairs-medium": 178926000,
+    "beam-pairs-short": 172117000,
+    "beam-rank-long": 197470000,
+    "beam-rank-medium": 175403000,
+    "beam-rank-short": 172239000,
+    "beam-walk-long": 195825000,
+    "beam-walk-medium": 177207000,
+    "beam-walk-short": 173928000,
+    "js-bfs-long": 74155000,
+    "js-bfs-medium": 31873000,
+    "js-bfs-short": 23956000,
+    "js-intervals-long": 80318000,
+    "js-intervals-medium": 35460000,
+    "js-intervals-short": 24050000,
+    "js-pairs-long": 55194000,
+    "js-pairs-medium": 29626000,
+    "js-pairs-short": 24448000,
+    "js-rank-long": 65867000,
+    "js-rank-medium": 27625000,
+    "js-rank-short": 23530000,
+    "js-walk-long": 42510000,
+    "js-walk-medium": 29450000,
+    "js-walk-short": 24037000,
+    "jvm-bfs-long": 98471000,
+    "jvm-bfs-medium": 68190000,
+    "jvm-bfs-short": 34098000,
+    "jvm-intervals-long": 89138000,
+    "jvm-intervals-medium": 65418000,
+    "jvm-intervals-short": 34565000,
+    "jvm-pairs-long": 110180000,
+    "jvm-pairs-medium": 65481000,
+    "jvm-pairs-short": 33995000,
+    "jvm-rank-long": 91431000,
+    "jvm-rank-medium": 52653000,
+    "jvm-rank-short": 34136000,
+    "jvm-walk-long": 75368000,
+    "jvm-walk-medium": 54605000,
+    "jvm-walk-short": 33507000,
+    "pypy-bfs-long": 69276000,
+    "pypy-bfs-medium": 45967000,
+    "pypy-bfs-short": 31122000,
+    "pypy-intervals-long": 69652000,
+    "pypy-intervals-medium": 44644000,
+    "pypy-intervals-short": 31074000,
+    "pypy-pairs-long": 58179000,
+    "pypy-pairs-medium": 38203000,
+    "pypy-pairs-short": 30919000,
+    "pypy-rank-long": 53534000,
+    "pypy-rank-medium": 36491000,
+    "pypy-rank-short": 30944000,
+    "pypy-walk-long": 66116000,
+    "pypy-walk-medium": 43929000,
+    "pypy-walk-short": 30956000
+  },
+  "single": {
+    "by_language": {
+      "beam": {
+        "common_scale_floor": {
+          "lower_ratio": {
+            "case": "beam-walk-short",
+            "fleet": [
+              "h2"
+            ],
+            "ratio": 0.7129501862839795
+          },
+          "minimum_worst_error": 0.4459627787422026,
+          "upper_ratio": {
+            "case": "beam-intervals-long",
+            "fleet": [
+              "h5"
+            ],
+            "ratio": 1.8607042864801846
+          }
+        },
+        "median_abs_error": 0.2388473563822449,
+        "total": 180,
+        "within_30": 116,
+        "worst": {
+          "case": "beam-intervals-long",
+          "cpu_ns": 437299000,
+          "fleet": [
+            "h5"
+          ],
+          "language": "beam",
+          "reference_ns": 235018000,
+          "relative_error": 0.8607042864801845
+        }
+      },
+      "js": {
+        "common_scale_floor": {
+          "lower_ratio": {
+            "case": "js-intervals-short",
+            "fleet": [
+              "h11"
+            ],
+            "ratio": 0.8925987525987527
+          },
+          "minimum_worst_error": 0.49667385591464824,
+          "upper_ratio": {
+            "case": "js-intervals-medium",
+            "fleet": [
+              "h4"
+            ],
+            "ratio": 2.6542019176536944
+          }
+        },
+        "median_abs_error": 0.35468035683600996,
+        "total": 180,
+        "within_30": 77,
+        "worst": {
+          "case": "js-intervals-medium",
+          "cpu_ns": 94118000,
+          "fleet": [
+            "h4"
+          ],
+          "language": "js",
+          "reference_ns": 35460000,
+          "relative_error": 1.6542019176536944
+        }
+      },
+      "jvm": {
+        "common_scale_floor": {
+          "lower_ratio": {
+            "case": "jvm-intervals-medium",
+            "fleet": [
+              "h11"
+            ],
+            "ratio": 0.8292518878596105
+          },
+          "minimum_worst_error": 0.4110361655883685,
+          "upper_ratio": {
+            "case": "jvm-bfs-long",
+            "fleet": [
+              "h10"
+            ],
+            "ratio": 1.986716901422754
+          }
+        },
+        "median_abs_error": 0.35871916920446095,
+        "total": 180,
+        "within_30": 77,
+        "worst": {
+          "case": "jvm-bfs-long",
+          "cpu_ns": 195634000,
+          "fleet": [
+            "h10"
+          ],
+          "language": "jvm",
+          "reference_ns": 98471000,
+          "relative_error": 0.9867169014227539
+        }
+      },
+      "pypy": {
+        "common_scale_floor": {
+          "lower_ratio": {
+            "case": "pypy-rank-short",
+            "fleet": [
+              "h11"
+            ],
+            "ratio": 0.8523784901758015
+          },
+          "minimum_worst_error": 0.5273736984449806,
+          "upper_ratio": {
+            "case": "pypy-intervals-long",
+            "fleet": [
+              "h4"
+            ],
+            "ratio": 2.7546086257393902
+          }
+        },
+        "median_abs_error": 0.3883007352755059,
+        "total": 180,
+        "within_30": 73,
+        "worst": {
+          "case": "pypy-intervals-long",
+          "cpu_ns": 191864000,
+          "fleet": [
+            "h4"
+          ],
+          "language": "pypy",
+          "reference_ns": 69652000,
+          "relative_error": 1.75460862573939
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 47763000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.4007566426183354
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 85989000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.5579410805522339
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 48799000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.43547580526548024
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 45180000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.34837496642492616
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 222244000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.26704788401566676
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 52945000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.4930908065425832
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 64708000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.47301327141523825
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 67406000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.5856504351917196
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 95141000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.44444107064235505
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 169397000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.5374568887275367
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 107475000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.5514030833188983
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 97306000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.47174662714017784
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 65895000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.43352840080927624
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 29181000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.21334719334719335
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 59649000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.6346222356197418
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 36866000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.3345158371040724
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 251735000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.3944451522486941
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 61081000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.1600668527909141
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 221199000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": 0.28516648558829166
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 84779000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.4572096460922326
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 34744000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.4765830854228644
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 139270000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.5624088492001167
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 162687000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.6521310842786201
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 229197000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": 0.3306916552000418
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 40020000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.3589134125636672
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 325517000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.35161832790084496
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 41996000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.3176042418347818
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 119787000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.3101355120254618
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 41185000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.325384565875008
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 323120000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.3196704907922842
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 40494000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.30811474350691304
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 42363000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.24100656198734474
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 52418000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.5165051352524229
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 236197000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": 0.35801596062738605
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 42075000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.35971432264736297
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 42253000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.36657071703483296
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 265522000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": 0.3559147197753096
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 309736000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.3179245844999106
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 236882000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": 0.3239104434235382
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 29321000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.21982776552814412
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 217499000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": 0.2538711648660802
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 251929000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.275783663341267
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 61080000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.36815697518143536
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 80592000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": 0.18187417509898812
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 28789000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.20174486558690932
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 43265000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.3901741533320481
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 57226000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.49794518755071593
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 38900000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.3130358468912442
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 230492000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": 0.29071492969419355
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 214905000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": 0.21273425993329834
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 73553000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.12327239962737283
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 116699000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.5737172139437664
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 93766000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.24410890563634433
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 31714000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.29720222513089006
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 217076000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": 0.24019333386656308
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 73470000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": 0.12308538934238283
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 75238000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.4054245899801995
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 54959000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.006482922809266551
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 91647000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.31578418423017285
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 134332000,
+        "fleet": [
+          "h0"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 0.6725018053238377
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 26308000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.07607984293193717
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 27931000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": -0.09663960671431805
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 64516000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.2051406582732469
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 81804000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.17446735197840693
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 65583000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.0015577037613964356
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 42510000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.2453128661823295
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 147253000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.33647667453258306
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 164463000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": -0.08083229938633849
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 157371000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": -0.08567427970508433
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 43603000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.26147837407782437
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 131383000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 0.6357852536168729
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 128241000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.40259868097253665
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 49545000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.4786462530217567
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 29122000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": -0.017012083980287585
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 63357000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.16027836278729055
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 65591000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": -0.038114092975509606
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 156776000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": -0.1315648074803215
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 59677000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": -0.08775872084135865
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 36690000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": -0.039604219563908596
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 58158000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": -0.00036095498375702574
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 78228000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.18766605432158745
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 109531000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.47705481761175916
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 252281000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.030353401484180045
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 38130000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.044915184566057385
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 69566000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.05218101518543167
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 42302000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.24435946462715105
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 152070000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": -0.12567269214847523
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 32398000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.046582245768187105
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 149869000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": -0.13601249841463836
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 25505000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.06466021038570713
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 53667000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.019258161928095267
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 155028000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": -0.12515871269193654
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 30858000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": -0.006951148870438309
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 77528000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.11911773197066805
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 249366000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.035422592231195635
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 190866000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": -0.03344305464121132
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 25174000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.046735966735966736
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 52345000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.13875171318554616
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 154463000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": -0.1350341869333677
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 145974000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": -0.16602488659346185
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 130414000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.4630572819672867
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 150952000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": -0.12358989543599301
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 30552000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": -0.012668045501551189
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 30212000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.025874363327674024
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 25135000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.06821079473013175
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 28795000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.042352941176470586
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 49874000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.13533201302101117
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 45505000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.3345357498973547
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 47130000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.1086803105151729
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 149054000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": -0.15021977959327948
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 68687000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.24446497807732726
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 141960000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.44164271714514935
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 241225000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.02641074300691862
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 91845000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.21862063475214946
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 47876000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.07239494668936475
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 37873000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.06804850535815003
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 195610000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": -0.0010979190603855483
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 25546000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.06277821691558846
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 32592000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.04723346828609987
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 33265000,
+        "fleet": [
+          "h1"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.04367332852257397
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 57241000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.048273967585385956
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 36414000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.17631476935004523
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 56418000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": -0.13757681372099423
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 124002000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": -0.2870498137160204
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 27255000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": -0.013393665158371041
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 24524000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.023710135247954584
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 133460000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": -0.22459722165736098
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 129309000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": -0.24924668629056138
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 46472000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.04094615177851447
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 138425000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": -0.22484418486143232
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 33321000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.0454303015091143
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 62944000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": -0.03874406316336036
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 41734000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": -0.018254528346271465
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 42585000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.23202661651960074
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 24265000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": -0.007485274869109947
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 72422000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": -0.03908820719668825
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 52811000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.003000778683075988
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 66704000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.008893459979430092
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 171755000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": -0.13022231224996203
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 44072000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.003255252794281682
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 64142000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": -0.05936354304150169
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 124736000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.13211109094209475
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 225776000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": -0.06252828700147404
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 27634000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": -0.06166383701188455
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 41850000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.23106339167524637
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 86257000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.16319870541433484
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 23590000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": -0.019126819126819128
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 137278000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": -0.23276661860210365
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 28287000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": -0.08586478800413651
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 227761000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": -0.06978995217460557
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 36796000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": -0.03682956835850588
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 32649000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.10203874974684399
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 117208000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.1902793715916361
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 43238000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.26663932505273025
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 42422000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.26606380756259884
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 27892000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": -0.10240072085988286
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 28229000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": -0.08700152010090882
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 56129000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": -0.035236081747709654
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 132303000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": -0.25339856777666797
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 68342000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.23821429865565097
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 44205000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.2964103466478972
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 34286000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": -0.06042585843084596
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 78040000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.12650845891795137
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 144270000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": -0.17576013803032553
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 38790000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.09390862944162437
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 23296000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": -0.009944751381215469
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 96341000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.053701698548632305
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 169193000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": -0.13599897867994382
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 21730000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": -0.09597703540375255
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 239409000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.018683675292956285
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 45860000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": -0.0023277568690582375
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 141960000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": -0.1906637856821149
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 123021000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.38011846799344834
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 71889000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.09142666282053229
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 73715000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.05833285476368231
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 32776000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.053145684724632096
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 138547000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": -0.2325413927002609
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 58218000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.0874957970635484
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 126808000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": -0.26895804268370016
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 107067000,
+        "fleet": [
+          "h2"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 0.33303867128165543
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 49533000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.433039201504412
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 40672000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.3728481739013029
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 87783000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": 0.2873295204575451
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 162387000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.8217483003881622
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 225852000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": 0.2622648469199557
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 232017000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": 0.3480190800443884
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 175591000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.5936739880196042
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 49680000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.6054808686659773
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 49835000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.36567920857197667
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 43070000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.46247877758913414
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 106885000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.5345575145006605
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 49621000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.29887705154045496
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 104285000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.5832662790168066
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 51488000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.5366341361506551
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 62878000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.43135514125065444
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 59260000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.39402493530933896
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 208659000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": 0.1684539442369398
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 48351000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.42229739667598176
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 57597000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.6891606545838466
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 71081000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.08552099082176509
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 210830000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": 0.21216825353019642
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 43943000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.42122966460752287
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 35518000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.4776386404293381
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 50857000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.4898347785329271
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 70404000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.33713178736254346
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 49672000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.40078962210941904
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 249775000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.26487567731807365
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 64484000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.44440462324164504
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 120669000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.7418586523471332
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 186278000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.8917041565537062
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 43185000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.35490854328114707
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 73970000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": 0.13072854566021586
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 31334000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.30286902286902284
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 81149000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.5158404004931445
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 41214000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.49190950226244345
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 176606000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 1.1988346323364625
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 31000000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.2940390716313241
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 229866000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": 0.3251663188479321
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 222139000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": 0.2535565750788626
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 87645000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.5879443417762801
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 99435000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.5039476072357675
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 203731000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": 0.18283896213981735
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 132752000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.45193643293850005
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 33053000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.4047173820654484
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 325122000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.38339191040686244
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 63682000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.16623019869975278
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 223236000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.23657956981504152
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 253326000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": 0.29363462274990426
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 70893000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.5422585768050993
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 115453000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.5318570215476064
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 335118000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.3914837959598895
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 41845000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.3517573329887582
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 195287000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": 0.11570894797582185
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 129650000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.7483649113343672
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 44033000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.417036750981528
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 190252000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.08465647679914255
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 328832000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.3429991545809867
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 31155000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.27433736910994766
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 97979000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.6840956358823631
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 40960000,
+        "fleet": [
+          "h3"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.31611078979500035
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 94118000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 1.6542019176536944
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 33022000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.3784438136583737
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 308016000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": 0.5729145921103026
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 69543000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.5577233222829495
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 226492000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": 0.26831562855238916
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 339219000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.40851205181971056
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 377868000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.5432695252992661
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 51486000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.5145168407118694
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 202984000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": 0.17850196529241344
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 32424000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.34819126819126817
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 78180000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.19393411829385623
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 68742000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.6170783345095272
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 101871000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.5466166669197018
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 191864000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 1.75460862573939
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 168296000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 1.0953709006698373
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 104875000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.5862272369774336
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 46020000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.5626485568760611
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 215850000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": 0.2180670063823664
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 46750000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.5102080372141103
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 34296000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.45754356141096475
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 73535000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.5997345922074532
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 90919000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 1.0696806210020715
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 81560000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.5235177644114021
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 72019000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.3678043036484151
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 105822000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.8189037281493322
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 56025000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.4665078658744078
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 222069000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.23011516282882893
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 130303000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.7571707909109298
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 169508000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.7214002091986473
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 216212000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": 0.24645167241240157
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 128150000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.4016033949098227
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 44664000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.4433815925542916
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 49809000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.4591340520271854
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 208966000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.1913479244938798
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 54411000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.4910799923268751
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 129003000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.8621600554304522
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 233590000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": 0.3055117758179359
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 70995000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.3001556634007875
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 48436000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.6349152771214474
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 267742000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.35586164987086644
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 50225000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.6138101664417454
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 143554000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.6104691601785994
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 169467000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.5380922127427845
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 58633000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.7498731608320649
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 208054000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": 0.1886490624678634
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 33638000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.37589986910994766
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 121247000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.608733149347203
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 343068000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.4597520189942898
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 71128000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": 0.087284845149653
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 53722000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.5542311586865326
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 42829000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.3437392150095692
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 80657000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": 0.1828273940460478
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 42164000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.3636922280798215
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 87275000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.5812407145704244
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 206459000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": 0.19952706589122515
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 34742000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.4453550775887174
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 50410000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.4783858290808845
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 252369000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": 0.45099696426107355
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 43510000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.4002059599665315
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 39465000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.4285972850678733
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 306051000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": 0.5628801225584067
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 88888000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.688184908742142
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 125701000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.9012190695141872
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 193401000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.9640401742645043
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 116549000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.5463990022290627
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 51860000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.6663453505558768
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 38367000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.5953014553014553
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 42963000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.4588455008488964
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 35539000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.5103697407564811
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 97300000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.7628727760263797
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 63156000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.7307281247430873
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 437299000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.8607042864801845
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 82361000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.9374500117619383
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 192788000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.7497549464512616
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 150704000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 1.0322837300249477
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 91116000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.7020211454402809
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 58350000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.7164288866009707
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 73536000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.5997563469445472
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 61107000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.8237084788253201
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 59761000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.7526247873775588
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 48569000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.5238289461299532
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 73403000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.6441851088612132
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 78216000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.7805094584443079
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 266335000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": 0.5029598153571812
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 41460000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.5008144796380091
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 167875000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.8360840415176471
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 39031000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.6292786775755552
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 97806000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.4936546479131351
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 383051000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.5905121763863226
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 96156000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": 0.41011878574571053
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 231440000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": 0.3306655627616025
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 230217000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": 0.33756107763904786
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 232442000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": 0.34953175529351654
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 246848000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": 0.37960944748108155
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 268375000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.4866197300126851
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 51883000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.6766739917269907
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 57693000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.6269881556683587
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 155214000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 1.2405161960852242
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 36405000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.5145400840371095
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 283554000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.4359345723401023
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 81202000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.4870799377346397
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 98269000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": 0.5021706563942646
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 57898000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.6960979610967893
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 243121000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": 0.3614351232241554
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 64236000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.6814386304740465
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 227289000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": 0.3103100390863705
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 233515000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.3313056219106857
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 58806000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.7013163604802546
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 51246000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.6554464401085411
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 38956000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.59342277486911
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 191606000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 1.3855922707238726
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 46933000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.5841828123945183
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 51036000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.6424020081096736
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 105805000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.8186115264958146
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 116219000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.7644495726236203
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 51192000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.6556809728645816
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 167377000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.8777289147165069
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 383779000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.567410934902736
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 132433000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.9013524378338024
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 222250000,
+        "fleet": [
+          "h5"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": 0.2697533050721574
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 166654000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": -0.06858701362574472
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 54550000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": -0.0010072337698013004
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 36106000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.13280833307187903
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 31054000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.12412669683257918
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 152513000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.5488113251617227
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 37066000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.19737692208295646
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 150375000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 0.8722453248337857
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 30889000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": -0.005953530282551329
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 59978000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.34347280709613837
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 32885000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.05664803033224086
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 60458000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.31524789522918617
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 63735000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": -0.02572686416582592
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 185880000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": -0.050785139793182686
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 263660000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.09477443062677766
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 29197000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.2146690518783542
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 168490000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": -0.04919105904394296
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 168599000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": -0.055875056698231014
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 47564000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.3933677056479962
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 42011000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.1847433728144388
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 30470000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.24631871727748691
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 89185000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.2804370298053179
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 73977000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.11889708996309517
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 43627000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.14197837866136168
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 64892000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.212164232076811
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 58209000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.32506999931707986
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 160598000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": -0.06758631901021256
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 133905000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.5022212748771567
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 33893000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.15086587436332768
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 28121000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.1951126221844454
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 193633000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.07259855866435491
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 91966000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.39623787329011495
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 25358000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.054386694386694384
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 169968000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": -0.02014274019670014
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 84184000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.21519718228535134
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 47453000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.39166520030500324
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 33276000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.07536194415718718
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 67069000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": -0.016439360610060127
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 78816000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.20364685939432814
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 30494000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": -0.01374559332449303
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 135490000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.4818825124957618
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 161365000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": -0.07809339899676634
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 165773000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": -0.04688721769927786
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 45748000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.34572731284012354
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 26412000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.10252128902988812
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 96112000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.2752361745037682
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 52545000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": -0.00205116517577346
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 161414000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": -0.06218444430242219
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 42817000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.17335781425556987
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 159563000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.44820294064258487
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 274547000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.16819562756895218
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 69795000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.26453962387216
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 67682000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.16334072431633406
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 59344000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.7168812382467814
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 47584000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.4201211687110156
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 51303000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.2068454481298518
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 201972000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.022798399756925103
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 115241000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.5540556941541366
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 292149000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.19318028662563458
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 30106000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.016201984743131035
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 183796000,
+        "fleet": [
+          "h6"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.047849808726190546
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 190194000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": -0.03684610320555021
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 25869000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.05812336387434555
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 258171000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.054409043941367946
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 270009000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.12113687794548135
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 36953000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.25477079796264857
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 25912000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.08164969110035064
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 159849000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": -0.07127709639373217
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 32720000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.05824897312332223
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 32942000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.06456825232678387
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 54349000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.03221089016770175
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 156367000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": -0.1066478512746095
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 161032000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": -0.10000782446374479
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 30862000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": -0.00835421888053467
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 100016000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.32703534656618194
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 45255000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.35061330468260365
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 40165000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.05135722325471822
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 40072000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.13006204173716865
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 149591000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": -0.13149170629183868
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 160449000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": -0.08525509825943683
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 23472000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": -0.0024649383765405863
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 49304000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.44594990908557686
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 266830000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.1353598447778468
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 35458000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.14543222638583797
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 52405000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.1929477110792415
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 34495000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.16434888273813542
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 27093000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.12713732994966093
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 188554000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.04446426296343483
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 52322000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.23081627852270054
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 166583000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": -0.03965710069064118
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 158904000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.4422218188418951
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 160099000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": -0.10347357162456532
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 34357000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.07793430176011044
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 149744000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": -0.13904604204038454
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 48225000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.4185909692601853
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 134826000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 0.6786523568813965
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 58699000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.09648074121119289
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 55928000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.024228550499038548
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 146080000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.4834824466086462
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 104127000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.4041804328770818
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 28740000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.040361990950226245
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 147348000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": -0.16849785843674348
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 51683000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.12435007722931668
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 32184000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.035721181695307976
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 190184000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": -0.02880633218434827
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 67232000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.01687942404259181
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 59772000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": -0.08630652114097037
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 46024000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.3315203240271951
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 30826000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.28174636174636175
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 44068000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.29095383173189593
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 36684000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.0052889753637883315
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 110250000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.20582734521114282
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 78902000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.1978987960587244
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 51831000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.16098467879222292
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 146805000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.646940698691916
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 64161000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.10282060537307276
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 61191000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": -0.06551518761167362
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 68077000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": -0.0016571344771960698
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 81528000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.1705047952679033
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 73840000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.33782657535239335
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 81635000,
+        "fleet": [
+          "h7"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.17840233269819272
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 40373000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.4614660633484163
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 71245000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.5499162442621881
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 117830000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.5633956055620423
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 66890000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.5226843315349768
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 246145000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.40331123184894213
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 38128000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.5915845717148105
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 81687000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": 0.24869302026965057
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 160263000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.7979200789786624
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 35795000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.48835758835758836
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 234656000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": 0.31146954606932475
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 137865000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.9900831456781569
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 223777000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": 0.28660710178924614
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 272656000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.3807464424975946
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 48922000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.439093984409472
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 220437000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": 0.25939531748117506
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 46227000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.48534798534798534
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 67332000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.5081981901263327
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 209297000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": 0.18108765455089246
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 91967000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.6662499547052216
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 167812000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.8353949973203837
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 43634000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.40419643431807945
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 51286000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.4054424378613905
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 67429000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.28062978367804303
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 234229000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": 0.35031880181250075
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 48620000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.4243027888446215
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 94624000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.6264287801440382
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 44703000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.508911091608722
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 33324000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.3863626908516038
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 243349000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": 0.4128565539744193
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 165709000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.6828203227346122
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 47435000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.48825024315251153
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 111307000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.6835107992014036
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 373811000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.5905632760043912
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 50510000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.42442188381274676
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 81373000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": 0.1933274673705822
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 42053000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.42794567062818334
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 250974000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": 0.4054105511908028
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 300943000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": 0.5367956083237585
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 60459000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.4222300635144672
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 138327000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.865376576090621
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 332489000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.38056760852866073
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 34075000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.39377454188481675
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 99122000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.5048810481728331
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 112931000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.6213604778039395
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 78961000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.20586124219239169
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 77072000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.4396831919901371
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 43155000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.39461608066184073
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 50161000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.45120786923188194
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 219891000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": 0.2775670038404109
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 49316000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.5930998837059052
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 33914000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.4413089672758181
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 169652000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.5397712833545109
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 56622000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.482134910870874
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 73654000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.3488508378353631
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 50072000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.4943743098457039
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 44966000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.4543161163038908
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 172774000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 1.1511242809830922
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 54419000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.5959587072555576
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 217657000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.2056756053111169
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 347417000,
+        "fleet": [
+          "h8"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.4189030790405515
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 104205000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.49608051455808877
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 156151000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.7517893603177096
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 30868000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.262598167539267
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 231842000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": 0.32455408663459673
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 355210000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.5114161468483265
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 30504000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.2733344464852229
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 43300000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.2684555894070776
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 34654000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.25444343891402715
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 52722000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.44479460688937
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 348251000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.4223092599928936
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 40127000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.3544521703908729
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 266911000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": 0.36300778756542834
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 41878000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.23188704221209
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 115766000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.5611354595104848
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 60791000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.15455909444855945
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 46606000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.36682503372631825
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 99652000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.5129275661560417
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 66708000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.4942209479437326
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 42966000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.2822992210582863
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 219152000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": 0.22481919899846864
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 84001000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.5219226727542848
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 44865000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.44931515699702806
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 329750000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.36919467685344737
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 218491000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.21029541287452846
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 74221000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.3864273172189637
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 215621000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": 0.2518709467658312
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 218811000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": 0.2614347811047953
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 148349000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 0.8470205931422595
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 214953000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.22548075004418397
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 78795000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.3543546640540401
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 76679000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.17101143843252242
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 74002000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": 0.13121770766455715
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 286434000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.45051906618726895
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 79788000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": 0.1700835899692037
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 65672000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.2026737478252907
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 114944000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.5251034921982805
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 30044000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.24990639430877398
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 225481000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": 0.2626542051887981
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 100871000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.5256670094984572
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 44647000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.44399883566738896
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 28725000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.1943866943866944
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 30073000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.27807054823629407
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 56992000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.3406727828746177
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 211768000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": 0.2175612897290833
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 62091000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.413439868879328
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 39147000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.32926994906621393
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 42515000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.3681856214198365
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 164604000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.49395534579778544
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 206344000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": 0.19885891573755063
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 43706000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.4124224405377456
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 45142000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.4163084742572083
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 143167000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.5658474696765867
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 49109000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.42077245768841315
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 140714000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.42898924556468404
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 51823000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.3565165039394812
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 65853000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.4326147018513281
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 45467000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.4609279609279609
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 218181000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": 0.23122111429006756
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 99451000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.4355765344419424
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 47192000,
+        "fleet": [
+          "h9"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.3308516638465877
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 90723000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.6437112729644526
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 246130000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": 0.3889406174699645
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 36613000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.5560135996600085
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 236580000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": 0.3735565115914514
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 241981000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": 0.39500870507661623
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 246128000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": 0.36338608629180125
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 399663000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": 0.6322835706905072
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 245848000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": 0.37670584677758057
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 186647000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 1.3238501954729949
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 224959000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": 0.30701209061278084
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 42651000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": 0.448251273344652
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 45335000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": 0.45668658826553565
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 99552000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.5114093552158137
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 53418000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.545436134818458
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 102872000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": 0.76819814709775
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 242118000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": 0.35317393782904666
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 176955000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.9851802822589693
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 113552000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.506634115274387
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 60459000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.7711213967658777
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 58133000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.7048800516159306
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 223004000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": 0.2740610395694551
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 47011000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": 0.5192282833505688
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 40417000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": 0.46305882352941174
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 44331000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": 0.3908637404699903
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 122453000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.7676107165540735
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 83351000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": 0.22233465317495235
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 45217000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": 0.5262607169378248
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 51143000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": 0.6458454013001222
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 362933000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": 0.5442774595988392
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 55417000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.5628031584884376
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 71090000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.592375235193979
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 32401000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": 0.3253026832460733
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 53977000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.4791866487627086
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 104136000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.5750499122753948
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 265875000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": 0.34640704917202614
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 85879000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": 0.8682750668958166
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 59644000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.7544933078393882
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 386723000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.6057591296946042
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 47118000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.5239173323846179
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 73470000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.6724714880830431
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 195634000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.9867169014227539
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 34750000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": 0.44490644490644493
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 83596000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.5615496693689992
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 139688000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.8837300249477446
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 83915000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.5367640325977474
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 196492000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.7833726629152297
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 80033000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": 0.22223240329255814
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 53340000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.5919061688602382
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 66952000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.27157047081837693
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 244180000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": 0.4039142633733499
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 56833000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": 0.4876580373269115
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 90114000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": 0.3775107768504081
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 277831000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": 0.4187718626324524
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 43805000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": 0.8285606946067791
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 65012000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.5293342742884027
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 127189000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 0.8260638603342331
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 34749000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.4456462952947539
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 255445000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": 0.4563319897607224
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 135736000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.48457306602793365
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 43552000,
+        "fleet": [
+          "h10"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": 0.40690011629409484
+      },
+      {
+        "case": "jvm-pairs-short",
+        "cpu_ns": 44056000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 33995000,
+        "relative_error": 0.2959552875422856
+      },
+      {
+        "case": "jvm-rank-short",
+        "cpu_ns": 40419000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 34136000,
+        "relative_error": 0.18405788610264823
+      },
+      {
+        "case": "beam-intervals-medium",
+        "cpu_ns": 133686000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 178577000,
+        "relative_error": -0.25138175688918507
+      },
+      {
+        "case": "jvm-pairs-long",
+        "cpu_ns": 133073000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 110180000,
+        "relative_error": 0.20777818115810492
+      },
+      {
+        "case": "pypy-walk-medium",
+        "cpu_ns": 47046000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 43929000,
+        "relative_error": 0.07095540531311889
+      },
+      {
+        "case": "js-walk-medium",
+        "cpu_ns": 29416000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 29450000,
+        "relative_error": -0.0011544991511035654
+      },
+      {
+        "case": "jvm-bfs-short",
+        "cpu_ns": 44421000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 34098000,
+        "relative_error": 0.30274502903396094
+      },
+      {
+        "case": "js-bfs-short",
+        "cpu_ns": 23280000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 23956000,
+        "relative_error": -0.02821840040073468
+      },
+      {
+        "case": "jvm-pairs-medium",
+        "cpu_ns": 57415000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 65481000,
+        "relative_error": -0.1231807699943495
+      },
+      {
+        "case": "beam-walk-medium",
+        "cpu_ns": 144143000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 177207000,
+        "relative_error": -0.18658405142009063
+      },
+      {
+        "case": "beam-pairs-medium",
+        "cpu_ns": 138584000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 178926000,
+        "relative_error": -0.2254675117087511
+      },
+      {
+        "case": "jvm-rank-medium",
+        "cpu_ns": 58986000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 52653000,
+        "relative_error": 0.12027804683493817
+      },
+      {
+        "case": "js-intervals-short",
+        "cpu_ns": 21467000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 24050000,
+        "relative_error": -0.1074012474012474
+      },
+      {
+        "case": "beam-intervals-short",
+        "cpu_ns": 155315000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 175034000,
+        "relative_error": -0.11265811213821315
+      },
+      {
+        "case": "pypy-pairs-long",
+        "cpu_ns": 55666000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 58179000,
+        "relative_error": -0.04319427972292408
+      },
+      {
+        "case": "js-pairs-medium",
+        "cpu_ns": 29129000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 29626000,
+        "relative_error": -0.016775805036116923
+      },
+      {
+        "case": "js-bfs-medium",
+        "cpu_ns": 30786000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 31873000,
+        "relative_error": -0.03410410064945252
+      },
+      {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 69427000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": -0.0032303451444323206
+      },
+      {
+        "case": "pypy-bfs-medium",
+        "cpu_ns": 44942000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 45967000,
+        "relative_error": -0.022298605521352273
+      },
+      {
+        "case": "js-intervals-medium",
+        "cpu_ns": 38227000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 35460000,
+        "relative_error": 0.07803158488437677
+      },
+      {
+        "case": "pypy-walk-short",
+        "cpu_ns": 30441000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 30956000,
+        "relative_error": -0.01663651634578111
+      },
+      {
+        "case": "pypy-intervals-short",
+        "cpu_ns": 27944000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 31074000,
+        "relative_error": -0.10072729613181437
+      },
+      {
+        "case": "jvm-bfs-medium",
+        "cpu_ns": 59632000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 68190000,
+        "relative_error": -0.12550227306056608
+      },
+      {
+        "case": "pypy-bfs-long",
+        "cpu_ns": 79993000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 69276000,
+        "relative_error": 0.154700040418038
+      },
+      {
+        "case": "beam-rank-short",
+        "cpu_ns": 131332000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 172239000,
+        "relative_error": -0.23750137889792672
+      },
+      {
+        "case": "jvm-walk-short",
+        "cpu_ns": 43818000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 33507000,
+        "relative_error": 0.30772674366550273
+      },
+      {
+        "case": "pypy-pairs-short",
+        "cpu_ns": 31020000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 30919000,
+        "relative_error": 0.0032665998253501084
+      },
+      {
+        "case": "beam-walk-short",
+        "cpu_ns": 150368000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 173928000,
+        "relative_error": -0.13545835058184996
+      },
+      {
+        "case": "js-bfs-long",
+        "cpu_ns": 94086000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 74155000,
+        "relative_error": 0.2687748634616681
+      },
+      {
+        "case": "beam-walk-long",
+        "cpu_ns": 157586000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 195825000,
+        "relative_error": -0.19527128813992084
+      },
+      {
+        "case": "beam-bfs-medium",
+        "cpu_ns": 139662000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 180527000,
+        "relative_error": -0.22636503126956078
+      },
+      {
+        "case": "js-rank-long",
+        "cpu_ns": 70068000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 65867000,
+        "relative_error": 0.06378004159897976
+      },
+      {
+        "case": "js-intervals-long",
+        "cpu_ns": 115378000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 80318000,
+        "relative_error": 0.4365148534575064
+      },
+      {
+        "case": "js-pairs-long",
+        "cpu_ns": 60984000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 55194000,
+        "relative_error": 0.10490270681595826
+      },
+      {
+        "case": "beam-bfs-short",
+        "cpu_ns": 144972000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 173462000,
+        "relative_error": -0.16424346542758644
+      },
+      {
+        "case": "jvm-walk-medium",
+        "cpu_ns": 58943000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 54605000,
+        "relative_error": 0.07944327442541892
+      },
+      {
+        "case": "js-walk-short",
+        "cpu_ns": 25035000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 24037000,
+        "relative_error": 0.04151932437492199
+      },
+      {
+        "case": "beam-rank-medium",
+        "cpu_ns": 139014000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 175403000,
+        "relative_error": -0.20745939351094336
+      },
+      {
+        "case": "js-pairs-short",
+        "cpu_ns": 21997000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 24448000,
+        "relative_error": -0.10025359947643979
+      },
+      {
+        "case": "pypy-walk-long",
+        "cpu_ns": 71460000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 66116000,
+        "relative_error": 0.08082763627563676
+      },
+      {
+        "case": "jvm-bfs-long",
+        "cpu_ns": 127245000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 98471000,
+        "relative_error": 0.2922078581511308
+      },
+      {
+        "case": "pypy-pairs-medium",
+        "cpu_ns": 37603000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 38203000,
+        "relative_error": -0.015705572860770095
+      },
+      {
+        "case": "pypy-rank-long",
+        "cpu_ns": 59373000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 53534000,
+        "relative_error": 0.10907087084843277
+      },
+      {
+        "case": "js-rank-short",
+        "cpu_ns": 23922000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 23530000,
+        "relative_error": 0.01665958351041224
+      },
+      {
+        "case": "jvm-walk-long",
+        "cpu_ns": 86184000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 75368000,
+        "relative_error": 0.14350918161553974
+      },
+      {
+        "case": "beam-pairs-short",
+        "cpu_ns": 126968000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 172117000,
+        "relative_error": -0.26231575033262255
+      },
+      {
+        "case": "pypy-rank-medium",
+        "cpu_ns": 38270000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 36491000,
+        "relative_error": 0.048751747006111096
+      },
+      {
+        "case": "pypy-intervals-medium",
+        "cpu_ns": 45054000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 44644000,
+        "relative_error": 0.009183764895618672
+      },
+      {
+        "case": "beam-rank-long",
+        "cpu_ns": 177251000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 197470000,
+        "relative_error": -0.10239023649161898
+      },
+      {
+        "case": "pypy-rank-short",
+        "cpu_ns": 26376000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 30944000,
+        "relative_error": -0.14762150982419855
+      },
+      {
+        "case": "pypy-bfs-short",
+        "cpu_ns": 29417000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "pypy",
+        "reference_ns": 31122000,
+        "relative_error": -0.054784396889660046
+      },
+      {
+        "case": "beam-intervals-long",
+        "cpu_ns": 215607000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 235018000,
+        "relative_error": -0.08259367367605885
+      },
+      {
+        "case": "jvm-intervals-short",
+        "cpu_ns": 43018000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 34565000,
+        "relative_error": 0.24455373933169391
+      },
+      {
+        "case": "js-rank-medium",
+        "cpu_ns": 27552000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 27625000,
+        "relative_error": -0.002642533936651584
+      },
+      {
+        "case": "jvm-rank-long",
+        "cpu_ns": 106747000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 91431000,
+        "relative_error": 0.1675143004013956
+      },
+      {
+        "case": "beam-pairs-long",
+        "cpu_ns": 250670000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 240835000,
+        "relative_error": 0.04083708763261154
+      },
+      {
+        "case": "jvm-intervals-medium",
+        "cpu_ns": 54248000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 65418000,
+        "relative_error": -0.17074811214038949
+      },
+      {
+        "case": "jvm-intervals-long",
+        "cpu_ns": 124211000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "jvm",
+        "reference_ns": 89138000,
+        "relative_error": 0.39346855437636025
+      },
+      {
+        "case": "js-walk-long",
+        "cpu_ns": 43645000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "js",
+        "reference_ns": 42510000,
+        "relative_error": 0.026699600094095506
+      },
+      {
+        "case": "beam-bfs-long",
+        "cpu_ns": 237856000,
+        "fleet": [
+          "h11"
+        ],
+        "language": "beam",
+        "reference_ns": 244849000,
+        "relative_error": -0.02856045971190407
+      }
+    ],
+    "overall": {
+      "common_scale_floor": {
+        "lower_ratio": {
+          "case": "beam-walk-short",
+          "fleet": [
+            "h2"
+          ],
+          "ratio": 0.7129501862839795
+        },
+        "minimum_worst_error": 0.5887884099834702,
+        "upper_ratio": {
+          "case": "pypy-intervals-long",
+          "fleet": [
+            "h4"
+          ],
+          "ratio": 2.7546086257393902
+        }
+      },
+      "median_abs_error": 0.3217904671079112,
+      "total": 720,
+      "within_30": 343,
+      "worst": {
+        "case": "pypy-intervals-long",
+        "cpu_ns": 191864000,
+        "fleet": [
+          "h4"
+        ],
+        "language": "pypy",
+        "reference_ns": 69652000,
+        "relative_error": 1.75460862573939
+      }
+    }
+  }
+}
