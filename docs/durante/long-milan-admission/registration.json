@@ -1,0 +1,121 @@
+{
+  "batch_size": 3,
+  "cloud_order": [
+    [
+      "jvm-subset-sum-extended",
+      0
+    ],
+    [
+      "pypy-euler-trail-extended",
+      0
+    ],
+    [
+      "beam-euler-trail-extended",
+      0
+    ],
+    [
+      "js-subset-sum-extended",
+      0
+    ],
+    [
+      "jvm-euler-trail-extended",
+      0
+    ],
+    [
+      "beam-subset-sum-extended",
+      0
+    ],
+    [
+      "js-euler-trail-extended",
+      0
+    ],
+    [
+      "pypy-subset-sum-extended",
+      0
+    ],
+    [
+      "pypy-euler-trail-extended",
+      1
+    ],
+    [
+      "beam-euler-trail-extended",
+      1
+    ],
+    [
+      "beam-subset-sum-extended",
+      1
+    ],
+    [
+      "jvm-euler-trail-extended",
+      1
+    ],
+    [
+      "js-euler-trail-extended",
+      1
+    ],
+    [
+      "js-subset-sum-extended",
+      1
+    ],
+    [
+      "pypy-subset-sum-extended",
+      1
+    ],
+    [
+      "jvm-subset-sum-extended",
+      1
+    ],
+    [
+      "jvm-subset-sum-extended",
+      2
+    ],
+    [
+      "js-euler-trail-extended",
+      2
+    ],
+    [
+      "beam-euler-trail-extended",
+      2
+    ],
+    [
+      "pypy-subset-sum-extended",
+      2
+    ],
+    [
+      "beam-subset-sum-extended",
+      2
+    ],
+    [
+      "pypy-euler-trail-extended",
+      2
+    ],
+    [
+      "jvm-euler-trail-extended",
+      2
+    ],
+    [
+      "js-subset-sum-extended",
+      2
+    ]
+  ],
+  "cloud_repetitions": 3,
+  "cpu_model": "AMD EPYC 7B13",
+  "gce_repetitions": 7,
+  "max_placements": 12,
+  "original_freeze": "7cf266ac597a3083856745610ef758f575806829",
+  "original_registration_sha256": "2a10b48815d410a198d0932bb95fc84b8fbbe17eb13bda8d6ad33a5c2a9b352a",
+  "payload_sha256": "17f44c6e15e3176ce25a0eb6921001890f9da21fc6f488db3319c79f485f7842",
+  "reference_identity_sha256": "3ec6601b652824fcc6278fba4a19317e73ae6c73b4c99328a34cb46c7833a917",
+  "reference_journal_gzip_sha256": "fce469d6c549d2dd0ff2de889ce29f0216f0e7c6b9ff076aa743f4d75b579186",
+  "region": "asia-northeast3",
+  "scale": [
+    183855269,
+    261566250
+  ],
+  "source_commit": "843e295098525aaaa0b9446c4422ff736e6bf116",
+  "target_count": 8,
+  "target_fraction": [
+    3,
+    10
+  ]
+}
