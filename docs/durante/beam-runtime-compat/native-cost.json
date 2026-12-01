@@ -1,0 +1,1807 @@
+{
+  "affinity": [
+    0
+  ],
+  "cases": {
+    "beam-bfs-long": {
+      "emu_over_jit": 0.7518813326318291,
+      "median_us": {
+        "emu": 221508,
+        "jit": 294605
+      }
+    },
+    "beam-bfs-medium": {
+      "emu_over_jit": 0.7433563905902625,
+      "median_us": {
+        "emu": 150129,
+        "jit": 201961
+      }
+    },
+    "beam-bfs-short": {
+      "emu_over_jit": 0.6912310068960604,
+      "median_us": {
+        "emu": 155265,
+        "jit": 224621
+      }
+    },
+    "beam-intervals-long": {
+      "emu_over_jit": 0.8197869624448902,
+      "median_us": {
+        "emu": 229269,
+        "jit": 279669
+      }
+    },
+    "beam-intervals-medium": {
+      "emu_over_jit": 0.7290026373034054,
+      "median_us": {
+        "emu": 151478,
+        "jit": 207788
+      }
+    },
+    "beam-intervals-short": {
+      "emu_over_jit": 0.6676787286943914,
+      "median_us": {
+        "emu": 137222,
+        "jit": 205521
+      }
+    },
+    "beam-pairs-long": {
+      "emu_over_jit": 0.7882337009234283,
+      "median_us": {
+        "emu": 215362,
+        "jit": 273221
+      }
+    },
+    "beam-pairs-medium": {
+      "emu_over_jit": 0.688730984052326,
+      "median_us": {
+        "emu": 149945,
+        "jit": 217712
+      }
+    },
+    "beam-pairs-short": {
+      "emu_over_jit": 0.695532727015692,
+      "median_us": {
+        "emu": 147599,
+        "jit": 212210
+      }
+    },
+    "beam-rank-long": {
+      "emu_over_jit": 0.7969119628522648,
+      "median_us": {
+        "emu": 181574,
+        "jit": 227847
+      }
+    },
+    "beam-rank-medium": {
+      "emu_over_jit": 0.7103099523531218,
+      "median_us": {
+        "emu": 143413,
+        "jit": 201902
+      }
+    },
+    "beam-rank-short": {
+      "emu_over_jit": 0.7369936922674795,
+      "median_us": {
+        "emu": 149438,
+        "jit": 202767
+      }
+    },
+    "beam-walk-long": {
+      "emu_over_jit": 0.6672104940884452,
+      "median_us": {
+        "emu": 162357,
+        "jit": 243337
+      }
+    },
+    "beam-walk-medium": {
+      "emu_over_jit": 0.6958370580362214,
+      "median_us": {
+        "emu": 140891,
+        "jit": 202477
+      }
+    },
+    "beam-walk-short": {
+      "emu_over_jit": 0.6923020199884965,
+      "median_us": {
+        "emu": 140826,
+        "jit": 203417
+      }
+    }
+  },
+  "cpu_model": "AMD EPYC 7B12",
+  "flavors": {
+    "emu": {
+      "executable_sha256": "7008690466d98d31ddeece71dfaf8db9942852c53caa6af4e7fd02e33e2eee64",
+      "version": "Erlang/OTP 25 [erts-13.1.5] [source] [64-bit] [smp:1:1] [ds:1:1:1] [async-threads:1]"
+    },
+    "jit": {
+      "executable_sha256": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+      "version": "Erlang/OTP 25 [erts-13.1.5] [source] [64-bit] [smp:1:1] [ds:1:1:1] [async-threads:1] [jit:ns]"
+    }
+  },
+  "hostname": "beam-study.invalid",
+  "panel_sha256": "1b18ed139ff99f9bcbef707ddec3b9792e2176e5189249c75c4972cbf944812a",
+  "rows": [
+    {
+      "case": "beam-rank-medium",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 35308,
+      "user_us": 149056
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 50809,
+      "user_us": 218944
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 44159,
+      "user_us": 100408
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 44906,
+      "user_us": 155130
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 56259,
+      "user_us": 141048
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 66144,
+      "user_us": 73926
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 48215,
+      "user_us": 225006
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 51482,
+      "user_us": 182405
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 50554,
+      "user_us": 89412
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 27720,
+      "user_us": 174241
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 55561,
+      "user_us": 146841
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 57376,
+      "user_us": 81966
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 60660,
+      "user_us": 161447
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 67157,
+      "user_us": 209307
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 35937,
+      "user_us": 103796
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 39751,
+      "user_us": 155031
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 28218,
+      "user_us": 104810
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 36273,
+      "user_us": 169248
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 71213,
+      "user_us": 130449
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 36199,
+      "user_us": 104576
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 41176,
+      "user_us": 164657
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 27877,
+      "user_us": 127388
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 66637,
+      "user_us": 149019
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 67406,
+      "user_us": 245729
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 50938,
+      "user_us": 192157
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 86944,
+      "user_us": 245043
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 87246,
+      "user_us": 222081
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 59625,
+      "user_us": 214652
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "emu",
+      "rep": 0,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 37302,
+      "user_us": 103589
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "jit",
+      "rep": 0,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 27811,
+      "user_us": 174666
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 71542,
+      "user_us": 103494
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 59970,
+      "user_us": 163902
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 43825,
+      "user_us": 119525
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 52727,
+      "user_us": 150040
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 39950,
+      "user_us": 163795
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 42991,
+      "user_us": 93800
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 63825,
+      "user_us": 139722
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 32655,
+      "user_us": 106001
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 79946,
+      "user_us": 227564
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 44174,
+      "user_us": 168782
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 35546,
+      "user_us": 106615
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 48682,
+      "user_us": 154141
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 54887,
+      "user_us": 152901
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 44319,
+      "user_us": 120848
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 52806,
+      "user_us": 187133
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 68030,
+      "user_us": 228048
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 55540,
+      "user_us": 142818
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 39910,
+      "user_us": 95784
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 47193,
+      "user_us": 145585
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 47917,
+      "user_us": 83854
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 28548,
+      "user_us": 150900
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 48572,
+      "user_us": 169982
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 47490,
+      "user_us": 90997
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 39291,
+      "user_us": 161073
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 47314,
+      "user_us": 153773
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 32136,
+      "user_us": 104442
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 28266,
+      "user_us": 173636
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 23762,
+      "user_us": 118887
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "emu",
+      "rep": 1,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 56127,
+      "user_us": 156353
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "jit",
+      "rep": 1,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 72011,
+      "user_us": 207985
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 37962,
+      "user_us": 105451
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 36875,
+      "user_us": 163848
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 43369,
+      "user_us": 181315
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 51859,
+      "user_us": 95740
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 36070,
+      "user_us": 252845
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 35687,
+      "user_us": 198237
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 51985,
+      "user_us": 228621
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 31623,
+      "user_us": 158044
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 56687,
+      "user_us": 218690
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 50813,
+      "user_us": 140651
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 47453,
+      "user_us": 138406
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 36285,
+      "user_us": 181427
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 39882,
+      "user_us": 103694
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 39515,
+      "user_us": 158031
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 40231,
+      "user_us": 189038
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 71926,
+      "user_us": 207743
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 47367,
+      "user_us": 134207
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 44768,
+      "user_us": 183079
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 38969,
+      "user_us": 120806
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 63517,
+      "user_us": 162833
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 59020,
+      "user_us": 157388
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 27539,
+      "user_us": 114092
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 36418,
+      "user_us": 105208
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 64843,
+      "user_us": 141844
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 42951,
+      "user_us": 121045
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 47735,
+      "user_us": 182962
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 44220,
+      "user_us": 96481
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 35986,
+      "user_us": 163940
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "jit",
+      "rep": 2,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 51485,
+      "user_us": 221785
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "emu",
+      "rep": 2,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 43510,
+      "user_us": 177998
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 27631,
+      "user_us": 146050
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 51679,
+      "user_us": 174915
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 68188,
+      "user_us": 156433
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 41438,
+      "user_us": 99501
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 51917,
+      "user_us": 87860
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 58678,
+      "user_us": 144739
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 44181,
+      "user_us": 180896
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 64289,
+      "user_us": 212939
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 24469,
+      "user_us": 114192
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 47023,
+      "user_us": 152826
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 50941,
+      "user_us": 97922
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 35780,
+      "user_us": 166976
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 35519,
+      "user_us": 177577
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 48100,
+      "user_us": 232411
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 35869,
+      "user_us": 99637
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 24398,
+      "user_us": 182955
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 32334,
+      "user_us": 242505
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 52923,
+      "user_us": 162841
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 16652,
+      "user_us": 145705
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 48854,
+      "user_us": 179079
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 35347,
+      "user_us": 161025
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 23700,
+      "user_us": 106650
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 54517,
+      "user_us": 148021
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 35857,
+      "user_us": 115621
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 40027,
+      "user_us": 160091
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 40143,
+      "user_us": 96344
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 55407,
+      "user_us": 146382
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 50965,
+      "user_us": 86248
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "jit",
+      "rep": 3,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 36001,
+      "user_us": 167971
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "emu",
+      "rep": 3,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 40395,
+      "user_us": 109043
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 55224,
+      "user_us": 142006
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 35869,
+      "user_us": 107505
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 24623,
+      "user_us": 114893
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 39529,
+      "user_us": 162053
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 70912,
+      "user_us": 232725
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 52273,
+      "user_us": 221527
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 47844,
+      "user_us": 135537
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 51609,
+      "user_us": 214432
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 73701,
+      "user_us": 108628
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 64690,
+      "user_us": 198115
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 63341,
+      "user_us": 201852
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 28634,
+      "user_us": 147261
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 63713,
+      "user_us": 191516
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 46834,
+      "user_us": 97855
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 51209,
+      "user_us": 153443
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 43772,
+      "user_us": 218864
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 39528,
+      "user_us": 154160
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 57812,
+      "user_us": 103997
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 67934,
+      "user_us": 231583
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 31925,
+      "user_us": 191412
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 39728,
+      "user_us": 170722
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 40594,
+      "user_us": 142081
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 74619,
+      "user_us": 223594
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 55444,
+      "user_us": 130590
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 52039,
+      "user_us": 216163
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 51766,
+      "user_us": 171106
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 35231,
+      "user_us": 121753
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 64027,
+      "user_us": 180076
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "jit",
+      "rep": 4,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 39200,
+      "user_us": 184244
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "emu",
+      "rep": 4,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 24215,
+      "user_us": 113007
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 44579,
+      "user_us": 178423
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 51535,
+      "user_us": 114940
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 44900,
+      "user_us": 175612
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 32515,
+      "user_us": 138162
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 59150,
+      "user_us": 110397
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 50619,
+      "user_us": 163495
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 43424,
+      "user_us": 153934
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 41087,
+      "user_us": 98609
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 39476,
+      "user_us": 161227
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 36198,
+      "user_us": 104628
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 53159,
+      "user_us": 163087
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 23673,
+      "user_us": 110596
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 39858,
+      "user_us": 166512
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 47209,
+      "user_us": 102920
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 63593,
+      "user_us": 131214
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 46675,
+      "user_us": 112866
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 52038,
+      "user_us": 140083
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 64297,
+      "user_us": 212828
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 63609,
+      "user_us": 194805
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 20801,
+      "user_us": 120629
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 96463,
+      "user_us": 269293
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 75111,
+      "user_us": 202345
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 95549,
+      "user_us": 258750
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 77155,
+      "user_us": 202980
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 52187,
+      "user_us": 208750
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 51332,
+      "user_us": 122379
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 74476,
+      "user_us": 196051
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 35414,
+      "user_us": 125917
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "emu",
+      "rep": 5,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 55725,
+      "user_us": 155161
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "jit",
+      "rep": 5,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 35629,
+      "user_us": 229585
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 35518,
+      "user_us": 165751
+    },
+    {
+      "case": "beam-bfs-medium",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "system_us": 15867,
+      "user_us": 134833
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 20657,
+      "user_us": 119652
+    },
+    {
+      "case": "beam-rank-short",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "system_us": 48198,
+      "user_us": 164837
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 67866,
+      "user_us": 163744
+    },
+    {
+      "case": "beam-rank-long",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "system_us": 72062,
+      "user_us": 196209
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 72637,
+      "user_us": 221968
+    },
+    {
+      "case": "beam-bfs-long",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "system_us": 48176,
+      "user_us": 172578
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 28437,
+      "user_us": 121508
+    },
+    {
+      "case": "beam-pairs-medium",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "system_us": 64922,
+      "user_us": 154255
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 35963,
+      "user_us": 179904
+    },
+    {
+      "case": "beam-walk-medium",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "system_us": 49277,
+      "user_us": 102722
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 40555,
+      "user_us": 121666
+    },
+    {
+      "case": "beam-walk-long",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "system_us": 55865,
+      "user_us": 187472
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 51630,
+      "user_us": 118899
+    },
+    {
+      "case": "beam-bfs-short",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "system_us": 32715,
+      "user_us": 232976
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 43788,
+      "user_us": 147288
+    },
+    {
+      "case": "beam-pairs-short",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "system_us": 48047,
+      "user_us": 164163
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 51429,
+      "user_us": 126594
+    },
+    {
+      "case": "beam-rank-medium",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "system_us": 65055,
+      "user_us": 203297
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 56567,
+      "user_us": 193891
+    },
+    {
+      "case": "beam-walk-short",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "system_us": 19227,
+      "user_us": 123059
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 20367,
+      "user_us": 187260
+    },
+    {
+      "case": "beam-intervals-medium",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "system_us": 42619,
+      "user_us": 92987
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 55406,
+      "user_us": 213663
+    },
+    {
+      "case": "beam-pairs-long",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "system_us": 59837,
+      "user_us": 155525
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 32329,
+      "user_us": 161648
+    },
+    {
+      "case": "beam-intervals-short",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "system_us": 69916,
+      "user_us": 98741
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "emu",
+      "rep": 6,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 60104,
+      "user_us": 216482
+    },
+    {
+      "case": "beam-intervals-long",
+      "flavor": "jit",
+      "rep": 6,
+      "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "system_us": 72681,
+      "user_us": 266537
+    }
+  ]
+}
