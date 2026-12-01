@@ -79,6 +79,12 @@ def native(result, answer, status):
         and audit["wait_target_ns"] == cpu,
         "unexpected native CPU accounting",
     )
+    components = [audit[k] for k in ("wait_user_ns", "wait_system_ns", "rusage_baseline_ns")]
+    check(
+        all(type(value) is int and value >= 0 for value in components)
+        and cpu == components[0] + components[1] - components[2],
+        "wait-rusage components disagree with the charged CPU",
+    )
     return cpu
 
 
@@ -402,6 +408,14 @@ def cloud(folder, reg, cases, shared, ref, freeze):
                 "unavailable result lacks the registered artifact mismatch",
             )
             continue
+        common_request = packet.execute_request(
+            key, cases[key], arts[0, key], verdict=expected, limit_ms=limit
+        )
+        check(
+            all(arts[i, key] == arts[0, key] for i in range(5))
+            and d["body_sha256"] == packet.fingerprint(common_request),
+            "SDK common request differs from the enrolled artifacts or limits",
+        )
         check(
             d["status"] == expected
             and d["launches"] == len(runs)

@@ -3,6 +3,7 @@
 from fractions import Fraction
 import json
 import unittest
+from unittest.mock import patch
 
 import replay
 
@@ -16,6 +17,19 @@ class ProductStudy(unittest.TestCase):
         decisions = result["compile_once"]["sdk"]
         self.assertEqual([d["launches"] for d in decisions], [15, 15, 15, 8])
         self.assertIsNone(decisions[-1]["reference_cpu_ns"])
+
+    def test_sdk_request_must_match_the_artifact_and_common_cutoff(self):
+        read = replay.read
+
+        def tampered(path):
+            value = read(path)
+            if path.name == "decisions.json" and path.parent.name == "cloud-shared":
+                value[0]["body_sha256"] = value[1]["body_sha256"]
+            return value
+
+        with patch.object(replay, "read", side_effect=tampered):
+            with self.assertRaisesRegex(ValueError, "SDK common request differs"):
+                replay.evaluate()
 
     def test_inclusive_limits_and_request_matching(self):
         reference = {(mode, "test"): ("hash", 1000) for mode in ("ordinary", "standard")}
