@@ -1,5 +1,20 @@
 # Fixed AMD EPYC 9B14 clock on two managed algorithms
 
+**The registered 24/24 gate failed.** One fresh 9B14 worker produced 21/24 estimates within ±30% of the previously recorded, CPU-pinned GCE reference. All 72 fresh executions returned the exact registered output. All estimates were below their GCE medians. The median absolute error was 15.75%. [Per-case signed errors and exact medians](results.json) · [Cloud Run timing and admission records](evidence/)
+
+| Runtime | Within ±30% | Lowest error | Highest error |
+| --- | ---: | ---: | ---: |
+| JVM | 6/6 | −17.68% | −4.11% |
+| Erlang/OTP | 3/6 | −32.08% | −23.96% |
+| PyPy | 6/6 | −9.06% | −0.77% |
+| Node.js | 6/6 | −23.60% | −5.79% |
+
+The three OTP misses were short Euler trails (−32.0759%), medium Euler trails (−30.0235%), and short subset sum (−30.4189%). The shortest Euler input used 157.042 ms raw Cloud Run CPU against 178.672 ms on GCE. The registered scale estimated 121.36 ms. The worker fails the prospective maximum error target for general judging. No runtime or input received a separate factor.
+
+The first three placements reported Intel Xeon @ 2.20 GHz. The second batch reported the same Intel label, AMD EPYC 9B14, and Intel Xeon Platinum 8481C. Slot 4 was the first and only match. Separate API reads confirmed deletion of all six services and revisions. The earlier GCE journal supplied all 168 reference observations. The trial allocated no new GCE instance. [Deletion checks](evidence/independent-deletion.json) · [Freeze published before enrollment](https://github.com/seo-rii/aonohako/commit/ad41b0a60fd30c0eac6ca596e5b0131ed9fa483e)
+
+Run `python3 -B score.py` to reproduce the outcome, reference, actual stdout, and enrollment and deletion checks. Run `python3 -B -m unittest test_score` for admission boundary cases.
+
 ## Registration before a new placement
 
 Use one scale of **7360513367 / 9524527494** (0.7727956449) for every problem and runtime on a worker reporting exactly `AMD EPYC 9B14`. The factor uses the original set of 20 C++, CPython and PyPy inputs and their pinned GCE measurements. For each input take the median of the two three-run batch medians from each of the three historical 9B14 workers combined as six observations. Divide its seven-run GCE median by that value. The median of the 20 exact ratios is the factor. Both batch starts, the per-case vote and the median follow the earlier common-clock study. [Calibration method](../cloud-run-managed-clock/transfer.md) · [Historical CPU observations](../cloud-run-balanced-clock/evidence/)
