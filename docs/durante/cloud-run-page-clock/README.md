@@ -1,0 +1,15 @@
+# Comparing the same page policy on Cloud Run and a pinned GCE CPU
+
+The [local paired experiment](../local-page-policy/) found that disabling transparent huge pages more than doubled Erlang subset-sum CPU time while changing Node subset-sum by less than 1%. The earlier cloud trial recorded the CPU time discrepancy but did not record transparent huge page settings or faults. This experiment tests the Linux memory setting directly with the same programs, inputs and runtime binaries.
+
+## Registered design
+
+Use one fresh pinned n2d-standard-4 EPYC 7B13 VM, SMT disabled, logical CPU 1, and the first five new private Gen2 Cloud Run workers in enrollment order. Each worker uses one vCPU, concurrency one, 2 GiB, boost off and its first allowed logical CPU. No host substitution or model selection. The payload retains all 24 fixed boot probes and all eight long JVM, Erlang, PyPy and Node cases from the preceding trial.
+
+Each process receives either its inherited transparent huge page policy or the process-level Linux setting that disables transparent huge pages. Check the inherited setting and the ability to apply and restore the disabled setting before measurement. Record the effective bit before every child launch, visible global kernel policy, defragmentation policy, user/kernel CPU, total CPU, minor and major page faults, peak RSS, exact output digest and program identity. An unsupported policy or missing output makes the hardware comparison incomplete. The host-wide setting remains the provider's setting.
+
+For each repetition, run both policies for each case. Fix case order by a hash of phase, repetition and case, and alternate the within-pair order by repetition and case position. Complete all boot probes before any held-out target. Each Cloud Run worker runs 192 processes (32 cases × 2 policies × 3 repetitions); the reference runs 448 (32 × 2 × 7).
+
+The primary alternative uses one clock for all cases with transparent huge pages disabled on both platforms. Per worker, fit the existing median-of-ratios scale on the 24 **disabled** pinned GCE probe medians only. Price each held-out submission with the second-smallest of five scaled worker medians. Compare to that submission's disabled pinned GCE median. Every one of the eight errors must fall within ±30%, inclusive. Report all cases and the observed range of reference times.
+
+Report three comparisons alongside the primary result. First, price default-policy targets using the original immutable #247 default-policy probe medians and compare to the fresh default GCE reference. Second, use same-boot default-policy GCE probe medians with default targets to separate reference renewal from page policy. Third, compare the primary disabled-policy estimates with the **ordinary default-policy GCE** medians. A result against the disabled reference alone does not qualify a clock against the original reference. No coefficient uses the target name, runtime, native target time or page-fault count. The trial makes no changes to the deployed execution environment or grading defaults.
