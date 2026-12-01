@@ -1,0 +1,14 @@
+{
+  "accounting": "linux_wait4_child_user_plus_system_us",
+  "cpu_model": "AMD EPYC 7B13",
+  "guest_sha256": "b524a9290b03f2062a4152570788a22abc36f41a131064e508a11bfbb091dd79",
+  "instance_uuid": "9c4efd08-54d7-4afe-8df9-11840e9cfba6",
+  "kernel": "6.18.60",
+  "panel_sha256": "f8072bb6d333f8a77b5c87b198fd30905182e373e5bdd27325cf414596d209e2",
+  "revision": "aono-bal-h4-65827104c5-00001-5lf",
+  "runtime_sha256": {
+    "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+    "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+  },
+  "service": "aono-bal-h4-65827104c5"
+}
