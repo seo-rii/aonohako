@@ -1,0 +1,3391 @@
+{
+  "complete": true,
+  "hosts": {
+    "gce": {
+      "cpu_model": "AMD EPYC 7B13",
+      "inherited_thp_disable": 0,
+      "kernel": "6.1.0-56-cloud-amd64",
+      "nursery_bytes": {
+        "default": 4194304,
+        "off": 4194304
+      },
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "[always] madvise never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h0": {
+      "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "nursery_bytes": {
+        "default": 264241152,
+        "off": 4194304
+      },
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h1": {
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "nursery_bytes": {
+        "default": 55050240,
+        "off": 4194304
+      },
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h2": {
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "nursery_bytes": {
+        "default": 55050240,
+        "off": 4194304
+      },
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h3": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "nursery_bytes": {
+        "default": 20185088,
+        "off": 4194304
+      },
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h4": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "nursery_bytes": {
+        "default": 20185088,
+        "off": 4194304
+      },
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    }
+  },
+  "methods": {
+    "historical_default": {
+      "coverage": {
+        "all": {
+          "cases": 16,
+          "within_30": 14,
+          "worst_case": "beam-subset-sum-extended",
+          "worst_error": 0.8265863281306898
+        },
+        "previous": {
+          "cases": 8,
+          "within_30": 6,
+          "worst_case": "beam-subset-sum-extended",
+          "worst_error": 0.8265863281306898
+        },
+        "unseen": {
+          "cases": 8,
+          "within_30": 8,
+          "worst_case": "jvm-dreaming-long-path",
+          "worst_error": 0.2618774830747268
+        }
+      },
+      "rows": {
+        "beam-dreaming-long-path": {
+          "estimate_ns": [
+            2912378635851325,
+            3411984
+          ],
+          "reference_ns": 710697000,
+          "signed_error": 0.20103694920568715,
+          "within_30": true
+        },
+        "beam-dreaming-many-trees": {
+          "estimate_ns": [
+            28902437701139050,
+            37631187
+          ],
+          "reference_ns": 666036000,
+          "signed_error": 0.15315809584813114,
+          "within_30": true
+        },
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            1321503470610875,
+            652971
+          ],
+          "reference_ns": 1604088000,
+          "signed_error": 0.2616713013152927,
+          "within_30": true
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            750816237592625,
+            1291011
+          ],
+          "reference_ns": 318393000,
+          "signed_error": 0.8265863281306898,
+          "within_30": false
+        },
+        "js-dreaming-long-path": {
+          "estimate_ns": [
+            2465648765160875,
+            6823968
+          ],
+          "reference_ns": 310004000,
+          "signed_error": 0.16553932652248535,
+          "within_30": true
+        },
+        "js-dreaming-many-trees": {
+          "estimate_ns": [
+            4090128041234650,
+            12543729
+          ],
+          "reference_ns": 297758000,
+          "signed_error": 0.09508240812584892,
+          "within_30": true
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            393933122772625,
+            652971
+          ],
+          "reference_ns": 537826000,
+          "signed_error": 0.12172606568912109,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            85268133415250,
+            217657
+          ],
+          "reference_ns": 536027000,
+          "signed_error": -0.26915134643532573,
+          "within_30": true
+        },
+        "jvm-dreaming-long-path": {
+          "estimate_ns": [
+            67464737453000,
+            430337
+          ],
+          "reference_ns": 124237000,
+          "signed_error": 0.2618774830747268,
+          "within_30": true
+        },
+        "jvm-dreaming-many-trees": {
+          "estimate_ns": [
+            89725976596250,
+            652971
+          ],
+          "reference_ns": 120405000,
+          "signed_error": 0.1412473400097952,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            1316135503103125,
+            2582022
+          ],
+          "reference_ns": 452371000,
+          "signed_error": 0.1267975919299132,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            2225823055733975,
+            3411984
+          ],
+          "reference_ns": 513544000,
+          "signed_error": 0.27029910239594623,
+          "within_30": true
+        },
+        "pypy-dreaming-long-path": {
+          "estimate_ns": [
+            1425997327960525,
+            6823968
+          ],
+          "reference_ns": 180611000,
+          "signed_error": 0.15701111986662536,
+          "within_30": true
+        },
+        "pypy-dreaming-many-trees": {
+          "estimate_ns": [
+            660594796413625,
+            3411984
+          ],
+          "reference_ns": 172284000,
+          "signed_error": 0.12378496135133246,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            20261920998798000,
+            34511077
+          ],
+          "reference_ns": 469178000,
+          "signed_error": 0.251366329924976,
+          "within_30": true
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            2883169495399775,
+            6823968
+          ],
+          "reference_ns": 252891000,
+          "signed_error": 0.6707051796063669,
+          "within_30": false
+        }
+      },
+      "within_30": 14,
+      "worker_scales": [
+        [
+          22586119,
+          20656176
+        ],
+        [
+          811782997,
+          752623740
+        ],
+        [
+          5003191,
+          5223768
+        ],
+        [
+          208562231,
+          272958720
+        ],
+        [
+          244363894,
+          310599693
+        ]
+      ],
+      "worst_case": "beam-subset-sum-extended",
+      "worst_error": 0.8265863281306898
+    },
+    "off": {
+      "coverage": {
+        "all": {
+          "cases": 16,
+          "within_30": 16,
+          "worst_case": "js-subset-sum-extended",
+          "worst_error": -0.24522118855397584
+        },
+        "previous": {
+          "cases": 8,
+          "within_30": 8,
+          "worst_case": "js-subset-sum-extended",
+          "worst_error": -0.24522118855397584
+        },
+        "unseen": {
+          "cases": 8,
+          "within_30": 8,
+          "worst_case": "jvm-dreaming-long-path",
+          "worst_error": 0.2201470488904189
+        }
+      },
+      "rows": {
+        "beam-dreaming-long-path": {
+          "estimate_ns": [
+            487796331379370000,
+            572191677
+          ],
+          "reference_ns": 778133000,
+          "signed_error": 0.09557763898823046,
+          "within_30": true
+        },
+        "beam-dreaming-many-trees": {
+          "estimate_ns": [
+            82860803609612500,
+            107183943
+          ],
+          "reference_ns": 733805000,
+          "signed_error": 0.05351020004780873,
+          "within_30": true
+        },
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            230785178998439500,
+            112633917
+          ],
+          "reference_ns": 1869009000,
+          "signed_error": 0.096294751124747,
+          "within_30": true
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            157526229943329500,
+            261192091
+          ],
+          "reference_ns": 722898000,
+          "signed_error": -0.16571231338790646,
+          "within_30": true
+        },
+        "js-dreaming-long-path": {
+          "estimate_ns": [
+            209845012938800000,
+            572191677
+          ],
+          "reference_ns": 301089000,
+          "signed_error": 0.21804189663498255,
+          "within_30": true
+        },
+        "js-dreaming-many-trees": {
+          "estimate_ns": [
+            4089583841842500,
+            11909327
+          ],
+          "reference_ns": 294560000,
+          "signed_error": 0.16578409271081204,
+          "within_30": true
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            164212637136636500,
+            261192091
+          ],
+          "reference_ns": 577747000,
+          "signed_error": 0.08820033274598493,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            105627835055707000,
+            261192091
+          ],
+          "reference_ns": 535795000,
+          "signed_error": -0.24522118855397584,
+          "within_30": true
+        },
+        "jvm-dreaming-long-path": {
+          "estimate_ns": [
+            270813388330822000,
+            1716575031
+          ],
+          "reference_ns": 129299000,
+          "signed_error": 0.2201470488904189,
+          "within_30": true
+        },
+        "jvm-dreaming-many-trees": {
+          "estimate_ns": [
+            15322054507631000,
+            112633917
+          ],
+          "reference_ns": 124073000,
+          "signed_error": 0.09640380012105684,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            57637488340066000,
+            112633917
+          ],
+          "reference_ns": 483981000,
+          "signed_error": 0.05732267791980981,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            1126809058867828000,
+            1716575031
+          ],
+          "reference_ns": 560137000,
+          "signed_error": 0.1719073488935316,
+          "within_30": true
+        },
+        "pypy-dreaming-long-path": {
+          "estimate_ns": [
+            7750125486372500,
+            35727981
+          ],
+          "reference_ns": 181555000,
+          "signed_error": 0.1947912842538467,
+          "within_30": true
+        },
+        "pypy-dreaming-many-trees": {
+          "estimate_ns": [
+            18471078295757500,
+            107183943
+          ],
+          "reference_ns": 179575000,
+          "signed_error": -0.040341654062766734,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            1050608921894956000,
+            1716575031
+          ],
+          "reference_ns": 557814000,
+          "signed_error": 0.09720779292335074,
+          "within_30": true
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            22872306492872000,
+            74633697
+          ],
+          "reference_ns": 254459000,
+          "signed_error": 0.20436240667154565,
+          "within_30": true
+        }
+      },
+      "within_30": 16,
+      "worker_scales": [
+        [
+          122393290,
+          111821619
+        ],
+        [
+          927658805,
+          857471544
+        ],
+        [
+          524054173,
+          522384182
+        ],
+        [
+          1333195762,
+          1716575031
+        ],
+        [
+          173662339,
+          225267834
+        ]
+      ],
+      "worst_case": "js-subset-sum-extended",
+      "worst_error": -0.24522118855397584
+    },
+    "off_vs_ordinary": {
+      "coverage": {
+        "all": {
+          "cases": 16,
+          "within_30": 14,
+          "worst_case": "beam-subset-sum-extended",
+          "worst_error": 0.8942153253259626
+        },
+        "previous": {
+          "cases": 8,
+          "within_30": 6,
+          "worst_case": "beam-subset-sum-extended",
+          "worst_error": 0.8942153253259626
+        },
+        "unseen": {
+          "cases": 8,
+          "within_30": 8,
+          "worst_case": "jvm-dreaming-long-path",
+          "worst_error": 0.2698615812880404
+        }
+      },
+      "rows": {
+        "beam-dreaming-long-path": {
+          "estimate_ns": [
+            487796331379370000,
+            572191677
+          ],
+          "reference_ns": 710697000,
+          "signed_error": 0.19953385895652961,
+          "within_30": true
+        },
+        "beam-dreaming-many-trees": {
+          "estimate_ns": [
+            82860803609612500,
+            107183943
+          ],
+          "reference_ns": 666036000,
+          "signed_error": 0.16070460507552486,
+          "within_30": true
+        },
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            230785178998439500,
+            112633917
+          ],
+          "reference_ns": 1604088000,
+          "signed_error": 0.27735183886726433,
+          "within_30": true
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            157526229943329500,
+            261192091
+          ],
+          "reference_ns": 318393000,
+          "signed_error": 0.8942153253259626,
+          "within_30": false
+        },
+        "js-dreaming-long-path": {
+          "estimate_ns": [
+            209845012938800000,
+            572191677
+          ],
+          "reference_ns": 310004000,
+          "signed_error": 0.18301382116337292,
+          "within_30": true
+        },
+        "js-dreaming-many-trees": {
+          "estimate_ns": [
+            4089583841842500,
+            11909327
+          ],
+          "reference_ns": 297758000,
+          "signed_error": 0.15326326194055842,
+          "within_30": true
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            164212637136636500,
+            261192091
+          ],
+          "reference_ns": 537826000,
+          "signed_error": 0.16897375292937597,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            105627835055707000,
+            261192091
+          ],
+          "reference_ns": 536027000,
+          "signed_error": -0.245547867404585,
+          "within_30": true
+        },
+        "jvm-dreaming-long-path": {
+          "estimate_ns": [
+            270813388330822000,
+            1716575031
+          ],
+          "reference_ns": 124237000,
+          "signed_error": 0.2698615812880404,
+          "within_30": true
+        },
+        "jvm-dreaming-many-trees": {
+          "estimate_ns": [
+            15322054507631000,
+            112633917
+          ],
+          "reference_ns": 120405000,
+          "signed_error": 0.12980448230903938,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            57637488340066000,
+            112633917
+          ],
+          "reference_ns": 452371000,
+          "signed_error": 0.13120444719557062,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            1126809058867828000,
+            1716575031
+          ],
+          "reference_ns": 513544000,
+          "signed_error": 0.2782325695308992,
+          "within_30": true
+        },
+        "pypy-dreaming-long-path": {
+          "estimate_ns": [
+            7750125486372500,
+            35727981
+          ],
+          "reference_ns": 180611000,
+          "signed_error": 0.20103610307626413,
+          "within_30": true
+        },
+        "pypy-dreaming-many-trees": {
+          "estimate_ns": [
+            18471078295757500,
+            107183943
+          ],
+          "reference_ns": 172284000,
+          "signed_error": 0.000270759163234332,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            1050608921894956000,
+            1716575031
+          ],
+          "reference_ns": 469178000,
+          "signed_error": 0.3044896985829386,
+          "within_30": false
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            22872306492872000,
+            74633697
+          ],
+          "reference_ns": 252891000,
+          "signed_error": 0.21182981458112324,
+          "within_30": true
+        }
+      },
+      "within_30": 14,
+      "worker_scales": [
+        [
+          122393290,
+          111821619
+        ],
+        [
+          927658805,
+          857471544
+        ],
+        [
+          524054173,
+          522384182
+        ],
+        [
+          1333195762,
+          1716575031
+        ],
+        [
+          173662339,
+          225267834
+        ]
+      ],
+      "worst_case": "beam-subset-sum-extended",
+      "worst_error": 0.8942153253259626
+    },
+    "same_boot_default": {
+      "coverage": {
+        "all": {
+          "cases": 16,
+          "within_30": 14,
+          "worst_case": "beam-subset-sum-extended",
+          "worst_error": 0.8069952641681608
+        },
+        "previous": {
+          "cases": 8,
+          "within_30": 6,
+          "worst_case": "beam-subset-sum-extended",
+          "worst_error": 0.8069952641681608
+        },
+        "unseen": {
+          "cases": 8,
+          "within_30": 8,
+          "worst_case": "jvm-dreaming-long-path",
+          "worst_error": 0.24834320763257353
+        }
+      },
+      "rows": {
+        "beam-dreaming-long-path": {
+          "estimate_ns": [
+            8552289369269075,
+            10035568
+          ],
+          "reference_ns": 710697000,
+          "signed_error": 0.19910150127387255,
+          "within_30": true
+        },
+        "beam-dreaming-many-trees": {
+          "estimate_ns": [
+            9660001330349100,
+            12731117
+          ],
+          "reference_ns": 666036000,
+          "signed_error": 0.13923409210870935,
+          "within_30": true
+        },
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            420253126168867625,
+            208030977
+          ],
+          "reference_ns": 1604088000,
+          "signed_error": 0.25937409030326186,
+          "within_30": true
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            1733114490287500,
+            3012359
+          ],
+          "reference_ns": 318393000,
+          "signed_error": 0.8069952641681608,
+          "within_30": false
+        },
+        "js-dreaming-long-path": {
+          "estimate_ns": [
+            7240453374797125,
+            20071136
+          ],
+          "reference_ns": 310004000,
+          "signed_error": 0.16366108232653578,
+          "within_30": true
+        },
+        "js-dreaming-many-trees": {
+          "estimate_ns": [
+            4101104833596900,
+            12731117
+          ],
+          "reference_ns": 297758000,
+          "signed_error": 0.08185964916450744,
+          "within_30": true
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            125275211173022875,
+            208030977
+          ],
+          "reference_ns": 537826000,
+          "signed_error": 0.1196836625149372,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            27116235732455750,
+            69343659
+          ],
+          "reference_ns": 536027000,
+          "signed_error": -0.27048205243882,
+          "within_30": true
+        },
+        "jvm-dreaming-long-path": {
+          "estimate_ns": [
+            467188007700000,
+            3012359
+          ],
+          "reference_ns": 124237000,
+          "signed_error": 0.24834320763257353,
+          "within_30": true
+        },
+        "jvm-dreaming-many-trees": {
+          "estimate_ns": [
+            28533880539638750,
+            208030977
+          ],
+          "reference_ns": 120405000,
+          "signed_error": 0.1391693931196755,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            52546922671522500,
+            103872719
+          ],
+          "reference_ns": 452371000,
+          "signed_error": 0.11828121949127234,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            6536197808587225,
+            10035568
+          ],
+          "reference_ns": 513544000,
+          "signed_error": 0.26825203983709306,
+          "within_30": true
+        },
+        "pypy-dreaming-long-path": {
+          "estimate_ns": [
+            4187484978222275,
+            20071136
+          ],
+          "reference_ns": 180611000,
+          "signed_error": 0.1551466187115915,
+          "within_30": true
+        },
+        "pypy-dreaming-many-trees": {
+          "estimate_ns": [
+            1939856921492375,
+            10035568
+          ],
+          "reference_ns": 172284000,
+          "signed_error": 0.12197400351136738,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            11764800834804425,
+            20071136
+          ],
+          "reference_ns": 469178000,
+          "signed_error": 0.24932372129001484,
+          "within_30": true
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            8466515830659025,
+            20071136
+          ],
+          "reference_ns": 252891000,
+          "signed_error": 0.6680128703591954,
+          "within_30": false
+        }
+      },
+      "within_30": 14,
+      "worker_scales": [
+        [
+          13033925,
+          12049436
+        ],
+        [
+          135660267,
+          127311170
+        ],
+        [
+          1591071613,
+          1664247816
+        ],
+        [
+          612449401,
+          802845440
+        ],
+        [
+          640296865,
+          830981752
+        ]
+      ],
+      "worst_case": "beam-subset-sum-extended",
+      "worst_error": 0.8069952641681608
+    }
+  },
+  "target_medians": {
+    "gce": {
+      "beam-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 710697000,
+          "cpu_range_ns": [
+            685265000,
+            782833000
+          ],
+          "major_faults": 0,
+          "minor_faults": 23725,
+          "peak_rss_kib": 129468,
+          "system_ns": 95857000,
+          "user_ns": 620934000
+        },
+        "off": {
+          "cpu_ns": 778133000,
+          "cpu_range_ns": [
+            763392000,
+            816967000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59894,
+          "peak_rss_kib": 125988,
+          "system_ns": 142885000,
+          "user_ns": 628744000
+        }
+      },
+      "beam-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 666036000,
+          "cpu_range_ns": [
+            651404000,
+            698853000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22509,
+          "peak_rss_kib": 107456,
+          "system_ns": 95652000,
+          "user_ns": 574307000
+        },
+        "off": {
+          "cpu_ns": 733805000,
+          "cpu_range_ns": [
+            716613000,
+            760494000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53822,
+          "peak_rss_kib": 103356,
+          "system_ns": 131394000,
+          "user_ns": 599195000
+        }
+      },
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 1604088000,
+          "cpu_range_ns": [
+            1584092000,
+            1661848000
+          ],
+          "major_faults": 0,
+          "minor_faults": 16272,
+          "peak_rss_kib": 638764,
+          "system_ns": 131988000,
+          "user_ns": 1476400000
+        },
+        "off": {
+          "cpu_ns": 1869009000,
+          "cpu_range_ns": [
+            1853220000,
+            1896895000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161444,
+          "peak_rss_kib": 636340,
+          "system_ns": 367412000,
+          "user_ns": 1502178000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 318393000,
+          "cpu_range_ns": [
+            314252000,
+            344412000
+          ],
+          "major_faults": 0,
+          "minor_faults": 8330,
+          "peak_rss_kib": 1172540,
+          "system_ns": 139821000,
+          "user_ns": 183765000
+        },
+        "off": {
+          "cpu_ns": 722898000,
+          "cpu_range_ns": [
+            719981000,
+            725287000
+          ],
+          "major_faults": 0,
+          "minor_faults": 237369,
+          "peak_rss_kib": 958028,
+          "system_ns": 444765000,
+          "user_ns": 276475000
+        }
+      },
+      "js-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 310004000,
+          "cpu_range_ns": [
+            298278000,
+            316882000
+          ],
+          "major_faults": 0,
+          "minor_faults": 24633,
+          "peak_rss_kib": 133620,
+          "system_ns": 59616000,
+          "user_ns": 248886000
+        },
+        "off": {
+          "cpu_ns": 301089000,
+          "cpu_range_ns": [
+            295200000,
+            314562000
+          ],
+          "major_faults": 0,
+          "minor_faults": 25060,
+          "peak_rss_kib": 133532,
+          "system_ns": 56139000,
+          "user_ns": 243674000
+        }
+      },
+      "js-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 297758000,
+          "cpu_range_ns": [
+            292047000,
+            311956000
+          ],
+          "major_faults": 0,
+          "minor_faults": 24609,
+          "peak_rss_kib": 133472,
+          "system_ns": 55992000,
+          "user_ns": 244649000
+        },
+        "off": {
+          "cpu_ns": 294560000,
+          "cpu_range_ns": [
+            288523000,
+            308496000
+          ],
+          "major_faults": 0,
+          "minor_faults": 24855,
+          "peak_rss_kib": 132632,
+          "system_ns": 56101000,
+          "user_ns": 232717000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 537826000,
+          "cpu_range_ns": [
+            537144000,
+            542772000
+          ],
+          "major_faults": 0,
+          "minor_faults": 33520,
+          "peak_rss_kib": 238768,
+          "system_ns": 80244000,
+          "user_ns": 458547000
+        },
+        "off": {
+          "cpu_ns": 577747000,
+          "cpu_range_ns": [
+            576325000,
+            579226000
+          ],
+          "major_faults": 0,
+          "minor_faults": 55891,
+          "peak_rss_kib": 236724,
+          "system_ns": 127677000,
+          "user_ns": 451397000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 536027000,
+          "cpu_range_ns": [
+            531086000,
+            560607000
+          ],
+          "major_faults": 0,
+          "minor_faults": 180022,
+          "peak_rss_kib": 87428,
+          "system_ns": 407299000,
+          "user_ns": 128040000
+        },
+        "off": {
+          "cpu_ns": 535795000,
+          "cpu_range_ns": [
+            528181000,
+            548798000
+          ],
+          "major_faults": 0,
+          "minor_faults": 180024,
+          "peak_rss_kib": 85452,
+          "system_ns": 381476000,
+          "user_ns": 154974000
+        }
+      },
+      "jvm-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 124237000,
+          "cpu_range_ns": [
+            122757000,
+            142421000
+          ],
+          "major_faults": 0,
+          "minor_faults": 5520,
+          "peak_rss_kib": 54052,
+          "system_ns": 15962000,
+          "user_ns": 107891000
+        },
+        "off": {
+          "cpu_ns": 129299000,
+          "cpu_range_ns": [
+            118598000,
+            139927000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7007,
+          "peak_rss_kib": 47092,
+          "system_ns": 23920000,
+          "user_ns": 105931000
+        }
+      },
+      "jvm-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 120405000,
+          "cpu_range_ns": [
+            112799000,
+            124641000
+          ],
+          "major_faults": 0,
+          "minor_faults": 5755,
+          "peak_rss_kib": 54892,
+          "system_ns": 19448000,
+          "user_ns": 101212000
+        },
+        "off": {
+          "cpu_ns": 124073000,
+          "cpu_range_ns": [
+            118893000,
+            131558000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7061,
+          "peak_rss_kib": 47880,
+          "system_ns": 16149000,
+          "user_ns": 108064000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 452371000,
+          "cpu_range_ns": [
+            424032000,
+            455405000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7249,
+          "peak_rss_kib": 119412,
+          "system_ns": 32002000,
+          "user_ns": 398525000
+        },
+        "off": {
+          "cpu_ns": 483981000,
+          "cpu_range_ns": [
+            454933000,
+            491769000
+          ],
+          "major_faults": 0,
+          "minor_faults": 24573,
+          "peak_rss_kib": 114804,
+          "system_ns": 63816000,
+          "user_ns": 418056000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 513544000,
+          "cpu_range_ns": [
+            505818000,
+            519496000
+          ],
+          "major_faults": 0,
+          "minor_faults": 5439,
+          "peak_rss_kib": 122116,
+          "system_ns": 20033000,
+          "user_ns": 492818000
+        },
+        "off": {
+          "cpu_ns": 560137000,
+          "cpu_range_ns": [
+            548089000,
+            563984000
+          ],
+          "major_faults": 0,
+          "minor_faults": 23071,
+          "peak_rss_kib": 112904,
+          "system_ns": 59900000,
+          "user_ns": 496122000
+        }
+      },
+      "pypy-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 180611000,
+          "cpu_range_ns": [
+            168344000,
+            205180000
+          ],
+          "major_faults": 0,
+          "minor_faults": 13968,
+          "peak_rss_kib": 94124,
+          "system_ns": 32065000,
+          "user_ns": 144880000
+        },
+        "off": {
+          "cpu_ns": 181555000,
+          "cpu_range_ns": [
+            171406000,
+            203413000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14988,
+          "peak_rss_kib": 94120,
+          "system_ns": 24459000,
+          "user_ns": 161383000
+        }
+      },
+      "pypy-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 172284000,
+          "cpu_range_ns": [
+            167548000,
+            197229000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14419,
+          "peak_rss_kib": 93796,
+          "system_ns": 28326000,
+          "user_ns": 144238000
+        },
+        "off": {
+          "cpu_ns": 179575000,
+          "cpu_range_ns": [
+            167564000,
+            190008000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14928,
+          "peak_rss_kib": 93788,
+          "system_ns": 31924000,
+          "user_ns": 147651000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 469178000,
+          "cpu_range_ns": [
+            462257000,
+            475371000
+          ],
+          "major_faults": 0,
+          "minor_faults": 39175,
+          "peak_rss_kib": 278380,
+          "system_ns": 100463000,
+          "user_ns": 367514000
+        },
+        "off": {
+          "cpu_ns": 557814000,
+          "cpu_range_ns": [
+            553667000,
+            561397000
+          ],
+          "major_faults": 0,
+          "minor_faults": 88226,
+          "peak_rss_kib": 278380,
+          "system_ns": 160041000,
+          "user_ns": 400103000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 252891000,
+          "cpu_range_ns": [
+            250564000,
+            257801000
+          ],
+          "major_faults": 0,
+          "minor_faults": 13972,
+          "peak_rss_kib": 94128,
+          "system_ns": 32037000,
+          "user_ns": 223540000
+        },
+        "off": {
+          "cpu_ns": 254459000,
+          "cpu_range_ns": [
+            250175000,
+            259530000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14481,
+          "peak_rss_kib": 94148,
+          "system_ns": 28062000,
+          "user_ns": 224797000
+        }
+      }
+    },
+    "h0": {
+      "beam-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 722514000,
+          "cpu_range_ns": [
+            719738000,
+            775827000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59701,
+          "peak_rss_kib": 125624,
+          "system_ns": 78534000,
+          "user_ns": 664068000
+        },
+        "off": {
+          "cpu_ns": 719298000,
+          "cpu_range_ns": [
+            709336000,
+            732110000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59705,
+          "peak_rss_kib": 125616,
+          "system_ns": 91513000,
+          "user_ns": 632825000
+        }
+      },
+      "beam-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 652948000,
+          "cpu_range_ns": [
+            640712000,
+            672002000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53832,
+          "peak_rss_kib": 103676,
+          "system_ns": 107448000,
+          "user_ns": 541469000
+        },
+        "off": {
+          "cpu_ns": 642985000,
+          "cpu_range_ns": [
+            610960000,
+            652344000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53834,
+          "peak_rss_kib": 103844,
+          "system_ns": 91487000,
+          "user_ns": 547137000
+        }
+      },
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 1813369000,
+          "cpu_range_ns": [
+            1779624000,
+            1850471000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161474,
+          "peak_rss_kib": 652056,
+          "system_ns": 285374000,
+          "user_ns": 1541164000
+        },
+        "off": {
+          "cpu_ns": 1808576000,
+          "cpu_range_ns": [
+            1767725000,
+            1813365000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161471,
+          "peak_rss_kib": 651996,
+          "system_ns": 290806000,
+          "user_ns": 1517770000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 531878000,
+          "cpu_range_ns": [
+            521491000,
+            555912000
+          ],
+          "major_faults": 0,
+          "minor_faults": 234306,
+          "peak_rss_kib": 945580,
+          "system_ns": 355889000,
+          "user_ns": 184286000
+        },
+        "off": {
+          "cpu_ns": 532407000,
+          "cpu_range_ns": [
+            519636000,
+            558421000
+          ],
+          "major_faults": 0,
+          "minor_faults": 234222,
+          "peak_rss_kib": 945340,
+          "system_ns": 377453000,
+          "user_ns": 170567000
+        }
+      },
+      "js-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 309913000,
+          "cpu_range_ns": [
+            296968000,
+            311356000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21541,
+          "peak_rss_kib": 120104,
+          "system_ns": 42982000,
+          "user_ns": 268003000
+        },
+        "off": {
+          "cpu_ns": 308799000,
+          "cpu_range_ns": [
+            303991000,
+            328448000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21569,
+          "peak_rss_kib": 120292,
+          "system_ns": 35179000,
+          "user_ns": 273620000
+        }
+      },
+      "js-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 288082000,
+          "cpu_range_ns": [
+            286537000,
+            299642000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22064,
+          "peak_rss_kib": 122264,
+          "system_ns": 35517000,
+          "user_ns": 252565000
+        },
+        "off": {
+          "cpu_ns": 288519000,
+          "cpu_range_ns": [
+            275375000,
+            292567000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21471,
+          "peak_rss_kib": 120068,
+          "system_ns": 28054000,
+          "user_ns": 247439000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 546594000,
+          "cpu_range_ns": [
+            539436000,
+            551892000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51797,
+          "peak_rss_kib": 220952,
+          "system_ns": 90443000,
+          "user_ns": 456151000
+        },
+        "off": {
+          "cpu_ns": 549938000,
+          "cpu_range_ns": [
+            540538000,
+            589330000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51897,
+          "peak_rss_kib": 221332,
+          "system_ns": 101407000,
+          "user_ns": 448531000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 346128000,
+          "cpu_range_ns": [
+            330089000,
+            351767000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179901,
+          "peak_rss_kib": 89680,
+          "system_ns": 210010000,
+          "user_ns": 136118000
+        },
+        "off": {
+          "cpu_ns": 343846000,
+          "cpu_range_ns": [
+            342756000,
+            348248000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179901,
+          "peak_rss_kib": 89700,
+          "system_ns": 238348000,
+          "user_ns": 105498000
+        }
+      },
+      "jvm-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 143376000,
+          "cpu_range_ns": [
+            136308000,
+            149112000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6775,
+          "peak_rss_kib": 45924,
+          "system_ns": 18931000,
+          "user_ns": 127446000
+        },
+        "off": {
+          "cpu_ns": 140256000,
+          "cpu_range_ns": [
+            139516000,
+            142187000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6640,
+          "peak_rss_kib": 45660,
+          "system_ns": 15944000,
+          "user_ns": 123572000
+        }
+      },
+      "jvm-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 131462000,
+          "cpu_range_ns": [
+            124128000,
+            140170000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6772,
+          "peak_rss_kib": 46176,
+          "system_ns": 15466000,
+          "user_ns": 115996000
+        },
+        "off": {
+          "cpu_ns": 129244000,
+          "cpu_range_ns": [
+            124419000,
+            131323000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6908,
+          "peak_rss_kib": 46740,
+          "system_ns": 18851000,
+          "user_ns": 105568000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 466175000,
+          "cpu_range_ns": [
+            430497000,
+            468890000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9477,
+          "peak_rss_kib": 54180,
+          "system_ns": 19868000,
+          "user_ns": 449022000
+        },
+        "off": {
+          "cpu_ns": 459918000,
+          "cpu_range_ns": [
+            443709000,
+            474723000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9565,
+          "peak_rss_kib": 54056,
+          "system_ns": 19616000,
+          "user_ns": 451989000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 487485000,
+          "cpu_range_ns": [
+            482842000,
+            494396000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7986,
+          "peak_rss_kib": 51596,
+          "system_ns": 20144000,
+          "user_ns": 467341000
+        },
+        "off": {
+          "cpu_ns": 494445000,
+          "cpu_range_ns": [
+            472028000,
+            497347000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7976,
+          "peak_rss_kib": 51380,
+          "system_ns": 19833000,
+          "user_ns": 470521000
+        }
+      },
+      "pypy-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 150440000,
+          "cpu_range_ns": [
+            145533000,
+            154502000
+          ],
+          "major_faults": 0,
+          "minor_faults": 26877,
+          "peak_rss_kib": 142924,
+          "system_ns": 65663000,
+          "user_ns": 88839000
+        },
+        "off": {
+          "cpu_ns": 159388000,
+          "cpu_range_ns": [
+            154571000,
+            166423000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14826,
+          "peak_rss_kib": 92928,
+          "system_ns": 23325000,
+          "user_ns": 136063000
+        }
+      },
+      "pypy-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 137703000,
+          "cpu_range_ns": [
+            137313000,
+            151535000
+          ],
+          "major_faults": 0,
+          "minor_faults": 28140,
+          "peak_rss_kib": 148088,
+          "system_ns": 54925000,
+          "user_ns": 87731000
+        },
+        "off": {
+          "cpu_ns": 151273000,
+          "cpu_range_ns": [
+            148265000,
+            162863000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14777,
+          "peak_rss_kib": 92876,
+          "system_ns": 27151000,
+          "user_ns": 124122000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 569103000,
+          "cpu_range_ns": [
+            563725000,
+            571663000
+          ],
+          "major_faults": 0,
+          "minor_faults": 158046,
+          "peak_rss_kib": 667500,
+          "system_ns": 260554000,
+          "user_ns": 311109000
+        },
+        "off": {
+          "cpu_ns": 544433000,
+          "cpu_range_ns": [
+            541486000,
+            552738000
+          ],
+          "major_faults": 0,
+          "minor_faults": 88084,
+          "peak_rss_kib": 277748,
+          "system_ns": 160725000,
+          "user_ns": 388881000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 634717000,
+          "cpu_range_ns": [
+            619261000,
+            691219000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235306,
+          "peak_rss_kib": 976436,
+          "system_ns": 434899000,
+          "user_ns": 190841000
+        },
+        "off": {
+          "cpu_ns": 230918000,
+          "cpu_range_ns": [
+            229478000,
+            231526000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14563,
+          "peak_rss_kib": 93680,
+          "system_ns": 26940000,
+          "user_ns": 203978000
+        }
+      }
+    },
+    "h1": {
+      "beam-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 801714000,
+          "cpu_range_ns": [
+            800872000,
+            804498000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59702,
+          "peak_rss_kib": 125556,
+          "system_ns": 112744000,
+          "user_ns": 688465000
+        },
+        "off": {
+          "cpu_ns": 823420000,
+          "cpu_range_ns": [
+            786418000,
+            861671000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59703,
+          "peak_rss_kib": 125568,
+          "system_ns": 102748000,
+          "user_ns": 738372000
+        }
+      },
+      "beam-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 712073000,
+          "cpu_range_ns": [
+            675413000,
+            739728000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53833,
+          "peak_rss_kib": 103872,
+          "system_ns": 89495000,
+          "user_ns": 622578000
+        },
+        "off": {
+          "cpu_ns": 714580000,
+          "cpu_range_ns": [
+            712355000,
+            753725000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53829,
+          "peak_rss_kib": 103580,
+          "system_ns": 97851000,
+          "user_ns": 639981000
+        }
+      },
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 1988140000,
+          "cpu_range_ns": [
+            1965868000,
+            1999228000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161474,
+          "peak_rss_kib": 652056,
+          "system_ns": 307274000,
+          "user_ns": 1691954000
+        },
+        "off": {
+          "cpu_ns": 2050059000,
+          "cpu_range_ns": [
+            1907493000,
+            2050184000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161473,
+          "peak_rss_kib": 652036,
+          "system_ns": 296206000,
+          "user_ns": 1753853000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 554025000,
+          "cpu_range_ns": [
+            546838000,
+            571271000
+          ],
+          "major_faults": 0,
+          "minor_faults": 234900,
+          "peak_rss_kib": 948060,
+          "system_ns": 354188000,
+          "user_ns": 209427000
+        },
+        "off": {
+          "cpu_ns": 568998000,
+          "cpu_range_ns": [
+            538754000,
+            586500000
+          ],
+          "major_faults": 0,
+          "minor_faults": 234939,
+          "peak_rss_kib": 948180,
+          "system_ns": 361802000,
+          "user_ns": 224698000
+        }
+      },
+      "js-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 347940000,
+          "cpu_range_ns": [
+            346438000,
+            370667000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21684,
+          "peak_rss_kib": 120916,
+          "system_ns": 42472000,
+          "user_ns": 317352000
+        },
+        "off": {
+          "cpu_ns": 346090000,
+          "cpu_range_ns": [
+            340941000,
+            414965000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21606,
+          "peak_rss_kib": 120628,
+          "system_ns": 47194000,
+          "user_ns": 298896000
+        }
+      },
+      "js-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 302307000,
+          "cpu_range_ns": [
+            289804000,
+            325857000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22072,
+          "peak_rss_kib": 122576,
+          "system_ns": 41945000,
+          "user_ns": 267426000
+        },
+        "off": {
+          "cpu_ns": 317412000,
+          "cpu_range_ns": [
+            296178000,
+            331253000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21536,
+          "peak_rss_kib": 120168,
+          "system_ns": 47024000,
+          "user_ns": 270388000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 613201000,
+          "cpu_range_ns": [
+            574492000,
+            653912000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51887,
+          "peak_rss_kib": 221404,
+          "system_ns": 98480000,
+          "user_ns": 517389000
+        },
+        "off": {
+          "cpu_ns": 608644000,
+          "cpu_range_ns": [
+            563938000,
+            653750000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51888,
+          "peak_rss_kib": 221336,
+          "system_ns": 92071000,
+          "user_ns": 531601000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 376300000,
+          "cpu_range_ns": [
+            376095000,
+            409869000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179899,
+          "peak_rss_kib": 89616,
+          "system_ns": 273673000,
+          "user_ns": 107255000
+        },
+        "off": {
+          "cpu_ns": 391644000,
+          "cpu_range_ns": [
+            382136000,
+            403334000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179901,
+          "peak_rss_kib": 89700,
+          "system_ns": 243518000,
+          "user_ns": 138618000
+        }
+      },
+      "jvm-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 152630000,
+          "cpu_range_ns": [
+            146598000,
+            170356000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6901,
+          "peak_rss_kib": 46144,
+          "system_ns": 11740000,
+          "user_ns": 140729000
+        },
+        "off": {
+          "cpu_ns": 166123000,
+          "cpu_range_ns": [
+            159360000,
+            187293000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6837,
+          "peak_rss_kib": 45912,
+          "system_ns": 24429000,
+          "user_ns": 147700000
+        }
+      },
+      "jvm-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 154246000,
+          "cpu_range_ns": [
+            145374000,
+            159271000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6771,
+          "peak_rss_kib": 46336,
+          "system_ns": 14910000,
+          "user_ns": 130464000
+        },
+        "off": {
+          "cpu_ns": 160546000,
+          "cpu_range_ns": [
+            145940000,
+            182556000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6801,
+          "peak_rss_kib": 46312,
+          "system_ns": 19112000,
+          "user_ns": 141434000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 528853000,
+          "cpu_range_ns": [
+            468928000,
+            581556000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9540,
+          "peak_rss_kib": 53892,
+          "system_ns": 26825000,
+          "user_ns": 502028000
+        },
+        "off": {
+          "cpu_ns": 509891000,
+          "cpu_range_ns": [
+            506310000,
+            562284000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9476,
+          "peak_rss_kib": 54032,
+          "system_ns": 38628000,
+          "user_ns": 479461000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 628490000,
+          "cpu_range_ns": [
+            613514000,
+            691080000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7967,
+          "peak_rss_kib": 51640,
+          "system_ns": 19538000,
+          "user_ns": 609093000
+        },
+        "off": {
+          "cpu_ns": 635632000,
+          "cpu_range_ns": [
+            626567000,
+            683081000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7964,
+          "peak_rss_kib": 51324,
+          "system_ns": 23688000,
+          "user_ns": 611944000
+        }
+      },
+      "pypy-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 209429000,
+          "cpu_range_ns": [
+            207074000,
+            231284000
+          ],
+          "major_faults": 0,
+          "minor_faults": 31249,
+          "peak_rss_kib": 160284,
+          "system_ns": 57821000,
+          "user_ns": 154108000
+        },
+        "off": {
+          "cpu_ns": 200508000,
+          "cpu_range_ns": [
+            172726000,
+            211685000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14824,
+          "peak_rss_kib": 92904,
+          "system_ns": 22699000,
+          "user_ns": 177809000
+        }
+      },
+      "pypy-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 183013000,
+          "cpu_range_ns": [
+            172487000,
+            194170000
+          ],
+          "major_faults": 0,
+          "minor_faults": 30525,
+          "peak_rss_kib": 157284,
+          "system_ns": 72338000,
+          "user_ns": 121832000
+        },
+        "off": {
+          "cpu_ns": 159292000,
+          "cpu_range_ns": [
+            158642000,
+            184638000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14785,
+          "peak_rss_kib": 92880,
+          "system_ns": 22608000,
+          "user_ns": 138812000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 557283000,
+          "cpu_range_ns": [
+            551519000,
+            598754000
+          ],
+          "major_faults": 0,
+          "minor_faults": 119127,
+          "peak_rss_kib": 344428,
+          "system_ns": 209754000,
+          "user_ns": 356358000
+        },
+        "off": {
+          "cpu_ns": 604962000,
+          "cpu_range_ns": [
+            539546000,
+            608592000
+          ],
+          "major_faults": 0,
+          "minor_faults": 88078,
+          "peak_rss_kib": 277852,
+          "system_ns": 159755000,
+          "user_ns": 445161000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 489677000,
+          "cpu_range_ns": [
+            486520000,
+            543283000
+          ],
+          "major_faults": 0,
+          "minor_faults": 125216,
+          "peak_rss_kib": 536192,
+          "system_ns": 221885000,
+          "user_ns": 267792000
+        },
+        "off": {
+          "cpu_ns": 286262000,
+          "cpu_range_ns": [
+            271793000,
+            287231000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14559,
+          "peak_rss_kib": 93412,
+          "system_ns": 30638000,
+          "user_ns": 255315000
+        }
+      }
+    },
+    "h2": {
+      "beam-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 921334000,
+          "cpu_range_ns": [
+            890003000,
+            940799000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59702,
+          "peak_rss_kib": 125588,
+          "system_ns": 108553000,
+          "user_ns": 832246000
+        },
+        "off": {
+          "cpu_ns": 901320000,
+          "cpu_range_ns": [
+            892838000,
+            931612000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59704,
+          "peak_rss_kib": 125580,
+          "system_ns": 114641000,
+          "user_ns": 786679000
+        }
+      },
+      "beam-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 808041000,
+          "cpu_range_ns": [
+            787804000,
+            833981000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53832,
+          "peak_rss_kib": 103740,
+          "system_ns": 100238000,
+          "user_ns": 717383000
+        },
+        "off": {
+          "cpu_ns": 793577000,
+          "cpu_range_ns": [
+            791613000,
+            798322000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53811,
+          "peak_rss_kib": 103780,
+          "system_ns": 100291000,
+          "user_ns": 698031000
+        }
+      },
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 2113057000,
+          "cpu_range_ns": [
+            2058016000,
+            2153184000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161465,
+          "peak_rss_kib": 652068,
+          "system_ns": 286560000,
+          "user_ns": 1824734000
+        },
+        "off": {
+          "cpu_ns": 2140160000,
+          "cpu_range_ns": [
+            2122435000,
+            2192770000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161469,
+          "peak_rss_kib": 652040,
+          "system_ns": 308936000,
+          "user_ns": 1813499000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 588744000,
+          "cpu_range_ns": [
+            587151000,
+            611113000
+          ],
+          "major_faults": 0,
+          "minor_faults": 234584,
+          "peak_rss_kib": 946580,
+          "system_ns": 397029000,
+          "user_ns": 214084000
+        },
+        "off": {
+          "cpu_ns": 601183000,
+          "cpu_range_ns": [
+            566908000,
+            602869000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235041,
+          "peak_rss_kib": 948468,
+          "system_ns": 381169000,
+          "user_ns": 217444000
+        }
+      },
+      "js-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 387771000,
+          "cpu_range_ns": [
+            381532000,
+            405904000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21428,
+          "peak_rss_kib": 119704,
+          "system_ns": 47482000,
+          "user_ns": 342601000
+        },
+        "off": {
+          "cpu_ns": 384596000,
+          "cpu_range_ns": [
+            376486000,
+            397247000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21455,
+          "peak_rss_kib": 119708,
+          "system_ns": 43139000,
+          "user_ns": 333347000
+        }
+      },
+      "js-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 361790000,
+          "cpu_range_ns": [
+            321180000,
+            363807000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22230,
+          "peak_rss_kib": 123112,
+          "system_ns": 43498000,
+          "user_ns": 299547000
+        },
+        "off": {
+          "cpu_ns": 362145000,
+          "cpu_range_ns": [
+            321037000,
+            389838000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22227,
+          "peak_rss_kib": 122968,
+          "system_ns": 39796000,
+          "user_ns": 322349000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 629891000,
+          "cpu_range_ns": [
+            626046000,
+            643885000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51790,
+          "peak_rss_kib": 220916,
+          "system_ns": 101093000,
+          "user_ns": 528798000
+        },
+        "off": {
+          "cpu_ns": 626701000,
+          "cpu_range_ns": [
+            624384000,
+            669785000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51801,
+          "peak_rss_kib": 221004,
+          "system_ns": 101462000,
+          "user_ns": 522922000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 409026000,
+          "cpu_range_ns": [
+            396787000,
+            422564000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179898,
+          "peak_rss_kib": 89636,
+          "system_ns": 260635000,
+          "user_ns": 138914000
+        },
+        "off": {
+          "cpu_ns": 403118000,
+          "cpu_range_ns": [
+            398510000,
+            417853000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179900,
+          "peak_rss_kib": 89720,
+          "system_ns": 270050000,
+          "user_ns": 133068000
+        }
+      },
+      "jvm-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 174182000,
+          "cpu_range_ns": [
+            166580000,
+            177263000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6883,
+          "peak_rss_kib": 46116,
+          "system_ns": 11876000,
+          "user_ns": 162306000
+        },
+        "off": {
+          "cpu_ns": 158156000,
+          "cpu_range_ns": [
+            149390000,
+            168981000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6691,
+          "peak_rss_kib": 45952,
+          "system_ns": 15815000,
+          "user_ns": 145353000
+        }
+      },
+      "jvm-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 143470000,
+          "cpu_range_ns": [
+            141201000,
+            168648000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6663,
+          "peak_rss_kib": 45620,
+          "system_ns": 11632000,
+          "user_ns": 131838000
+        },
+        "off": {
+          "cpu_ns": 154637000,
+          "cpu_range_ns": [
+            153527000,
+            162069000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6776,
+          "peak_rss_kib": 46196,
+          "system_ns": 15811000,
+          "user_ns": 138175000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 543897000,
+          "cpu_range_ns": [
+            525288000,
+            566641000
+          ],
+          "major_faults": 1,
+          "minor_faults": 9227,
+          "peak_rss_kib": 53892,
+          "system_ns": 31700000,
+          "user_ns": 508167000
+        },
+        "off": {
+          "cpu_ns": 551823000,
+          "cpu_range_ns": [
+            544955000,
+            606916000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9341,
+          "peak_rss_kib": 53872,
+          "system_ns": 27591000,
+          "user_ns": 524232000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 685380000,
+          "cpu_range_ns": [
+            682729000,
+            730498000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7978,
+          "peak_rss_kib": 51328,
+          "system_ns": 20158000,
+          "user_ns": 665222000
+        },
+        "off": {
+          "cpu_ns": 695382000,
+          "cpu_range_ns": [
+            610877000,
+            756406000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7961,
+          "peak_rss_kib": 51512,
+          "system_ns": 20117000,
+          "user_ns": 667246000
+        }
+      },
+      "pypy-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 246787000,
+          "cpu_range_ns": [
+            235321000,
+            264409000
+          ],
+          "major_faults": 0,
+          "minor_faults": 31250,
+          "peak_rss_kib": 160408,
+          "system_ns": 54841000,
+          "user_ns": 191946000
+        },
+        "off": {
+          "cpu_ns": 237035000,
+          "cpu_range_ns": [
+            229683000,
+            252515000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14824,
+          "peak_rss_kib": 93000,
+          "system_ns": 27250000,
+          "user_ns": 202433000
+        }
+      },
+      "pypy-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 212528000,
+          "cpu_range_ns": [
+            206360000,
+            217894000
+          ],
+          "major_faults": 0,
+          "minor_faults": 30520,
+          "peak_rss_kib": 157188,
+          "system_ns": 54510000,
+          "user_ns": 154566000
+        },
+        "off": {
+          "cpu_ns": 211931000,
+          "cpu_range_ns": [
+            203338000,
+            212944000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14775,
+          "peak_rss_kib": 92732,
+          "system_ns": 31397000,
+          "user_ns": 180534000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 622577000,
+          "cpu_range_ns": [
+            567572000,
+            636258000
+          ],
+          "major_faults": 0,
+          "minor_faults": 119128,
+          "peak_rss_kib": 344592,
+          "system_ns": 215286000,
+          "user_ns": 400784000
+        },
+        "off": {
+          "cpu_ns": 623718000,
+          "cpu_range_ns": [
+            577102000,
+            626652000
+          ],
+          "major_faults": 0,
+          "minor_faults": 88089,
+          "peak_rss_kib": 277660,
+          "system_ns": 158597000,
+          "user_ns": 440501000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 531939000,
+          "cpu_range_ns": [
+            524279000,
+            537101000
+          ],
+          "major_faults": 0,
+          "minor_faults": 125217,
+          "peak_rss_kib": 536240,
+          "system_ns": 239147000,
+          "user_ns": 297954000
+        },
+        "off": {
+          "cpu_ns": 320500000,
+          "cpu_range_ns": [
+            291936000,
+            323574000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14564,
+          "peak_rss_kib": 93680,
+          "system_ns": 26964000,
+          "user_ns": 281886000
+        }
+      }
+    },
+    "h3": {
+      "beam-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 1117126000,
+          "cpu_range_ns": [
+            1055352000,
+            1122075000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59705,
+          "peak_rss_kib": 126220,
+          "system_ns": 128129000,
+          "user_ns": 988997000
+        },
+        "off": {
+          "cpu_ns": 1097655000,
+          "cpu_range_ns": [
+            1095303000,
+            1121452000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59705,
+          "peak_rss_kib": 126236,
+          "system_ns": 151351000,
+          "user_ns": 943952000
+        }
+      },
+      "beam-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 1010753000,
+          "cpu_range_ns": [
+            996509000,
+            1062044000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53831,
+          "peak_rss_kib": 103680,
+          "system_ns": 164745000,
+          "user_ns": 840978000
+        },
+        "off": {
+          "cpu_ns": 1005664000,
+          "cpu_range_ns": [
+            952547000,
+            1005726000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53834,
+          "peak_rss_kib": 103760,
+          "system_ns": 127703000,
+          "user_ns": 877961000
+        }
+      },
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 2672090000,
+          "cpu_range_ns": [
+            2580745000,
+            2705703000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161468,
+          "peak_rss_kib": 651984,
+          "system_ns": 388013000,
+          "user_ns": 2284077000
+        },
+        "off": {
+          "cpu_ns": 2731119000,
+          "cpu_range_ns": [
+            2594681000,
+            2816504000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161472,
+          "peak_rss_kib": 652120,
+          "system_ns": 398791000,
+          "user_ns": 2332328000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 864564000,
+          "cpu_range_ns": [
+            791104000,
+            893850000
+          ],
+          "major_faults": 0,
+          "minor_faults": 236381,
+          "peak_rss_kib": 953800,
+          "system_ns": 500743000,
+          "user_ns": 363821000
+        },
+        "off": {
+          "cpu_ns": 845587000,
+          "cpu_range_ns": [
+            843792000,
+            850412000
+          ],
+          "major_faults": 0,
+          "minor_faults": 236179,
+          "peak_rss_kib": 952840,
+          "system_ns": 484262000,
+          "user_ns": 366150000
+        }
+      },
+      "js-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 472885000,
+          "cpu_range_ns": [
+            439940000,
+            487566000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21556,
+          "peak_rss_kib": 120260,
+          "system_ns": 59110000,
+          "user_ns": 413775000
+        },
+        "off": {
+          "cpu_ns": 472200000,
+          "cpu_range_ns": [
+            458747000,
+            472578000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21224,
+          "peak_rss_kib": 118956,
+          "system_ns": 66655000,
+          "user_ns": 404743000
+        }
+      },
+      "js-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 469281000,
+          "cpu_range_ns": [
+            454157000,
+            473222000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22263,
+          "peak_rss_kib": 123228,
+          "system_ns": 59152000,
+          "user_ns": 402800000
+        },
+        "off": {
+          "cpu_ns": 469854000,
+          "cpu_range_ns": [
+            430732000,
+            486534000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22016,
+          "peak_rss_kib": 122256,
+          "system_ns": 67122000,
+          "user_ns": 402732000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 891500000,
+          "cpu_range_ns": [
+            857625000,
+            902949000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51786,
+          "peak_rss_kib": 220936,
+          "system_ns": 137063000,
+          "user_ns": 749172000
+        },
+        "off": {
+          "cpu_ns": 869358000,
+          "cpu_range_ns": [
+            839661000,
+            887848000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51796,
+          "peak_rss_kib": 220828,
+          "system_ns": 137681000,
+          "user_ns": 731677000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 587288000,
+          "cpu_range_ns": [
+            571514000,
+            599698000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179898,
+          "peak_rss_kib": 89628,
+          "system_ns": 346150000,
+          "user_ns": 252254000
+        },
+        "off": {
+          "cpu_ns": 573332000,
+          "cpu_range_ns": [
+            527924000,
+            579777000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179896,
+          "peak_rss_kib": 89720,
+          "system_ns": 321228000,
+          "user_ns": 219908000
+        }
+      },
+      "jvm-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 192323000,
+          "cpu_range_ns": [
+            177707000,
+            195203000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6763,
+          "peak_rss_kib": 45856,
+          "system_ns": 15616000,
+          "user_ns": 179587000
+        },
+        "off": {
+          "cpu_ns": 203131000,
+          "cpu_range_ns": [
+            179086000,
+            203242000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6697,
+          "peak_rss_kib": 46028,
+          "system_ns": 19925000,
+          "user_ns": 175251000
+        }
+      },
+      "jvm-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 172012000,
+          "cpu_range_ns": [
+            160405000,
+            193405000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6614,
+          "peak_rss_kib": 45604,
+          "system_ns": 31275000,
+          "user_ns": 144365000
+        },
+        "off": {
+          "cpu_ns": 166386000,
+          "cpu_range_ns": [
+            164660000,
+            189989000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6774,
+          "peak_rss_kib": 46308,
+          "system_ns": 19807000,
+          "user_ns": 146579000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 664208000,
+          "cpu_range_ns": [
+            662177000,
+            698312000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9478,
+          "peak_rss_kib": 53944,
+          "system_ns": 47727000,
+          "user_ns": 616481000
+        },
+        "off": {
+          "cpu_ns": 665802000,
+          "cpu_range_ns": [
+            638073000,
+            677112000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9568,
+          "peak_rss_kib": 53980,
+          "system_ns": 43336000,
+          "user_ns": 622317000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 853778000,
+          "cpu_range_ns": [
+            849106000,
+            865125000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7830,
+          "peak_rss_kib": 51296,
+          "system_ns": 31891000,
+          "user_ns": 829245000
+        },
+        "off": {
+          "cpu_ns": 845194000,
+          "cpu_range_ns": [
+            830553000,
+            869004000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7836,
+          "peak_rss_kib": 51264,
+          "system_ns": 27951000,
+          "user_ns": 802602000
+        }
+      },
+      "pypy-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 273491000,
+          "cpu_range_ns": [
+            266421000,
+            280521000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22185,
+          "peak_rss_kib": 111572,
+          "system_ns": 63216000,
+          "user_ns": 217305000
+        },
+        "off": {
+          "cpu_ns": 288372000,
+          "cpu_range_ns": [
+            273650000,
+            328196000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14821,
+          "peak_rss_kib": 92904,
+          "system_ns": 35072000,
+          "user_ns": 253821000
+        }
+      },
+      "pypy-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 253390000,
+          "cpu_range_ns": [
+            240681000,
+            273545000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21424,
+          "peak_rss_kib": 108776,
+          "system_ns": 51292000,
+          "user_ns": 205880000
+        },
+        "off": {
+          "cpu_ns": 281569000,
+          "cpu_range_ns": [
+            259670000,
+            294511000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14777,
+          "peak_rss_kib": 92876,
+          "system_ns": 29036000,
+          "user_ns": 250284000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 768377000,
+          "cpu_range_ns": [
+            742683000,
+            769973000
+          ],
+          "major_faults": 0,
+          "minor_faults": 89727,
+          "peak_rss_kib": 296712,
+          "system_ns": 202820000,
+          "user_ns": 565557000
+        },
+        "off": {
+          "cpu_ns": 788038000,
+          "cpu_range_ns": [
+            773707000,
+            831159000
+          ],
+          "major_faults": 0,
+          "minor_faults": 88077,
+          "peak_rss_kib": 277472,
+          "system_ns": 184266000,
+          "user_ns": 643695000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 552961000,
+          "cpu_range_ns": [
+            505861000,
+            558736000
+          ],
+          "major_faults": 0,
+          "minor_faults": 48615,
+          "peak_rss_kib": 229676,
+          "system_ns": 111528000,
+          "user_ns": 443819000
+        },
+        "off": {
+          "cpu_ns": 394588000,
+          "cpu_range_ns": [
+            372700000,
+            397378000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14565,
+          "peak_rss_kib": 93524,
+          "system_ns": 42854000,
+          "user_ns": 354524000
+        }
+      }
+    },
+    "h4": {
+      "beam-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 1166419000,
+          "cpu_range_ns": [
+            1109007000,
+            1186446000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59703,
+          "peak_rss_kib": 126192,
+          "system_ns": 137958000,
+          "user_ns": 1039462000
+        },
+        "off": {
+          "cpu_ns": 1126041000,
+          "cpu_range_ns": [
+            1091441000,
+            1128028000
+          ],
+          "major_faults": 0,
+          "minor_faults": 59706,
+          "peak_rss_kib": 126200,
+          "system_ns": 149092000,
+          "user_ns": 961414000
+        }
+      },
+      "beam-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 1032817000,
+          "cpu_range_ns": [
+            1021759000,
+            1038049000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53832,
+          "peak_rss_kib": 103748,
+          "system_ns": 138670000,
+          "user_ns": 899379000
+        },
+        "off": {
+          "cpu_ns": 1042930000,
+          "cpu_range_ns": [
+            1029896000,
+            1190255000
+          ],
+          "major_faults": 0,
+          "minor_faults": 53833,
+          "peak_rss_kib": 103712,
+          "system_ns": 153892000,
+          "user_ns": 883971000
+        }
+      },
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 2721162000,
+          "cpu_range_ns": [
+            2636920000,
+            2886973000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161470,
+          "peak_rss_kib": 652124,
+          "system_ns": 368042000,
+          "user_ns": 2353120000
+        },
+        "off": {
+          "cpu_ns": 2657861000,
+          "cpu_range_ns": [
+            2559851000,
+            2686082000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161472,
+          "peak_rss_kib": 651984,
+          "system_ns": 363618000,
+          "user_ns": 2224642000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 828191000,
+          "cpu_range_ns": [
+            826103000,
+            896822000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235750,
+          "peak_rss_kib": 951248,
+          "system_ns": 477652000,
+          "user_ns": 348451000
+        },
+        "off": {
+          "cpu_ns": 815661000,
+          "cpu_range_ns": [
+            807466000,
+            923030000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235773,
+          "peak_rss_kib": 951576,
+          "system_ns": 476602000,
+          "user_ns": 388851000
+        }
+      },
+      "js-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 504520000,
+          "cpu_range_ns": [
+            456712000,
+            531101000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21428,
+          "peak_rss_kib": 119868,
+          "system_ns": 59451000,
+          "user_ns": 448463000
+        },
+        "off": {
+          "cpu_ns": 487475000,
+          "cpu_range_ns": [
+            481425000,
+            503000000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21247,
+          "peak_rss_kib": 119016,
+          "system_ns": 47527000,
+          "user_ns": 443880000
+        }
+      },
+      "js-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 469129000,
+          "cpu_range_ns": [
+            463001000,
+            478301000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22154,
+          "peak_rss_kib": 122588,
+          "system_ns": 55340000,
+          "user_ns": 421822000
+        },
+        "off": {
+          "cpu_ns": 479591000,
+          "cpu_range_ns": [
+            468958000,
+            491111000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22020,
+          "peak_rss_kib": 122100,
+          "system_ns": 46404000,
+          "user_ns": 441603000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 858052000,
+          "cpu_range_ns": [
+            822834000,
+            933755000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51794,
+          "peak_rss_kib": 220872,
+          "system_ns": 108712000,
+          "user_ns": 749340000
+        },
+        "off": {
+          "cpu_ns": 863019000,
+          "cpu_range_ns": [
+            846658000,
+            884160000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51795,
+          "peak_rss_kib": 220900,
+          "system_ns": 109059000,
+          "user_ns": 745681000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 625701000,
+          "cpu_range_ns": [
+            597467000,
+            657669000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179900,
+          "peak_rss_kib": 89636,
+          "system_ns": 371510000,
+          "user_ns": 254191000
+        },
+        "off": {
+          "cpu_ns": 614518000,
+          "cpu_range_ns": [
+            603603000,
+            652078000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179903,
+          "peak_rss_kib": 89696,
+          "system_ns": 416161000,
+          "user_ns": 219978000
+        }
+      },
+      "jvm-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 204783000,
+          "cpu_range_ns": [
+            184099000,
+            212794000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6433,
+          "peak_rss_kib": 45452,
+          "system_ns": 12273000,
+          "user_ns": 193091000
+        },
+        "off": {
+          "cpu_ns": 207887000,
+          "cpu_range_ns": [
+            205530000,
+            215453000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6647,
+          "peak_rss_kib": 45800,
+          "system_ns": 23534000,
+          "user_ns": 184353000
+        }
+      },
+      "jvm-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 188370000,
+          "cpu_range_ns": [
+            168603000,
+            188828000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6689,
+          "peak_rss_kib": 45988,
+          "system_ns": 27537000,
+          "user_ns": 160315000
+        },
+        "off": {
+          "cpu_ns": 176458000,
+          "cpu_range_ns": [
+            169609000,
+            211764000
+          ],
+          "major_faults": 0,
+          "minor_faults": 6784,
+          "peak_rss_kib": 46092,
+          "system_ns": 19606000,
+          "user_ns": 156852000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 656532000,
+          "cpu_range_ns": [
+            646589000,
+            671079000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9566,
+          "peak_rss_kib": 53944,
+          "system_ns": 27519000,
+          "user_ns": 622642000
+        },
+        "off": {
+          "cpu_ns": 663788000,
+          "cpu_range_ns": [
+            658161000,
+            697327000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9541,
+          "peak_rss_kib": 53892,
+          "system_ns": 35141000,
+          "user_ns": 628647000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 845408000,
+          "cpu_range_ns": [
+            820904000,
+            876148000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7814,
+          "peak_rss_kib": 51376,
+          "system_ns": 23592000,
+          "user_ns": 821816000
+        },
+        "off": {
+          "cpu_ns": 860384000,
+          "cpu_range_ns": [
+            858697000,
+            907053000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7812,
+          "peak_rss_kib": 51132,
+          "system_ns": 23869000,
+          "user_ns": 848379000
+        }
+      },
+      "pypy-dreaming-long-path": {
+        "default": {
+          "cpu_ns": 277348000,
+          "cpu_range_ns": [
+            252988000,
+            284655000
+          ],
+          "major_faults": 0,
+          "minor_faults": 22187,
+          "peak_rss_kib": 111624,
+          "system_ns": 46792000,
+          "user_ns": 226566000
+        },
+        "off": {
+          "cpu_ns": 312229000,
+          "cpu_range_ns": [
+            293961000,
+            316864000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14824,
+          "peak_rss_kib": 93004,
+          "system_ns": 40029000,
+          "user_ns": 272200000
+        }
+      },
+      "pypy-dreaming-many-trees": {
+        "default": {
+          "cpu_ns": 255100000,
+          "cpu_range_ns": [
+            248180000,
+            288083000
+          ],
+          "major_faults": 0,
+          "minor_faults": 21428,
+          "peak_rss_kib": 108572,
+          "system_ns": 43333000,
+          "user_ns": 215854000
+        },
+        "off": {
+          "cpu_ns": 291643000,
+          "cpu_range_ns": [
+            290072000,
+            326964000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14778,
+          "peak_rss_kib": 92988,
+          "system_ns": 31139000,
+          "user_ns": 270473000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 746253000,
+          "cpu_range_ns": [
+            736354000,
+            783609000
+          ],
+          "major_faults": 0,
+          "minor_faults": 89729,
+          "peak_rss_kib": 296820,
+          "system_ns": 190450000,
+          "user_ns": 555803000
+        },
+        "off": {
+          "cpu_ns": 815660000,
+          "cpu_range_ns": [
+            773331000,
+            818692000
+          ],
+          "major_faults": 0,
+          "minor_faults": 88085,
+          "peak_rss_kib": 277584,
+          "system_ns": 187474000,
+          "user_ns": 614019000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 515007000,
+          "cpu_range_ns": [
+            512916000,
+            545136000
+          ],
+          "major_faults": 0,
+          "minor_faults": 48612,
+          "peak_rss_kib": 229644,
+          "system_ns": 108422000,
+          "user_ns": 407201000
+        },
+        "off": {
+          "cpu_ns": 406594000,
+          "cpu_range_ns": [
+            405992000,
+            424905000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14558,
+          "peak_rss_kib": 93372,
+          "system_ns": 31185000,
+          "user_ns": 378962000
+        }
+      }
+    }
+  }
+}

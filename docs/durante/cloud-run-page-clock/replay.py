@@ -37,10 +37,10 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def observations(folder, phase, reg, cases):
+def observations(folder, phase, reg, cases, *, extra_identity=()):
     identity = read(folder / "identity.json")
     raw = gzip.decompress((folder / "trials.jsonl.gz").read_bytes())
-    require(all(identity[k] == reg[k] for k in IDENTITY_KEYS)
+    require(all(identity[k] == reg[k] for k in (*IDENTITY_KEYS, *extra_identity))
             and identity["accounting"] == "linux_wait4_child_user_plus_system_us"
             and identity["instance_uuid"] and identity["affinity"] == [min(identity["available_affinity"])],
             f"{phase} has different runtime, trial, clock or affinity")
@@ -75,12 +75,12 @@ def observations(folder, phase, reg, cases):
     return identity, groups, digest(raw)
 
 
-def check_cloud(folder, slot, reg, identity, journal_hash, deletion):
+def check_cloud(folder, slot, reg, identity, journal_hash, deletion, *, freeze=FREEZE):
     receipt = read(folder / "cloud.json")
     rev, = receipt["revisions"]
-    require(receipt["freeze"] == FREEZE and receipt["slot"] == slot and receipt["absent_before"] is True
+    require(receipt["freeze"] == freeze and receipt["slot"] == slot and receipt["absent_before"] is True
             and receipt["unauthenticated_status"] in (401, 403)
-            and receipt["rows"] == (192 if identity["policy_supported"] else 0)
+            and receipt["rows"] == (len(reg["orders"][f"h{slot}"]) if identity["policy_supported"] else 0)
             and receipt["policy_supported"] is identity["policy_supported"] and receipt["policy_error"] == identity["policy_error"]
             and receipt["service"] == identity["service"] and rev["name"].endswith("/revisions/" + identity["revision"])
             and receipt["panel_sha256"] == reg["payload_sha256"] and receipt["image"] == reg["image"]
@@ -98,9 +98,9 @@ def check_cloud(folder, slot, reg, identity, journal_hash, deletion):
     return (receipt["uid"], receipt["service"], rev["name"], rev["uid"], identity["instance_uuid"])
 
 
-def check_reference(folder, reg, identity, journal_hash, samples, cases):
+def check_reference(folder, reg, identity, journal_hash, samples, cases, *, freeze=FREEZE, registration_sha=REG_SHA):
     host, cleanup, audit = (read(folder / name) for name in ("platform.json", "cleanup.json", "audit.json"))
-    require(host["source"] == FREEZE and host["registration_sha256"] == REG_SHA
+    require(host["source"] == freeze and host["registration_sha256"] == registration_sha
             and host["cpu_platform"] == "AMD Milan" and host["threads_per_core"] == 1
             and host["machine_type"] == "n2d-standard-4" and host["disk_auto_delete"] is True
             and host["external_ip"] is False and host["service_account"] is False
@@ -110,9 +110,9 @@ def check_reference(folder, reg, identity, journal_hash, samples, cases):
     require(cleanup == dict(name=host["name"], instance=host["instance_id"], disk=host["disk_id"], instance_http=404,
                             boot_disk_http=404) and audit["private_key_removed"] is True
             and audit["second_deletion_check"] == dict(disks=404, instances=404), "GCE cleanup differs")
-    require(audit["freeze"] == FREEZE and audit["registration_sha256"] == REG_SHA and audit["trials_sha256"] == journal_hash
+    require(audit["freeze"] == freeze and audit["registration_sha256"] == registration_sha and audit["trials_sha256"] == journal_hash
             and audit["identity_sha256"] == digest((folder / "identity.json").read_bytes())
-            and audit["rows"] == (448 if identity["policy_supported"] else 0)
+            and audit["rows"] == (len(reg["orders"]["gce"]) if identity["policy_supported"] else 0)
             and audit["cases"] == len(cases) and audit["unique_inputs"] == len({c["input_sha256"] for c in cases.values()})
             and audit["policy_supported"] is identity["policy_supported"]
             and audit["page_settings"] == identity["page_settings"]
@@ -160,26 +160,25 @@ def score(reg, reference, workers, historical):
     return computed
 
 
-def evaluate(evidence):
-    reg_file = HERE / "registration.json"
-    require(digest(reg_file.read_bytes()) == REG_SHA, "different freeze")
+def evaluate(evidence, *, reg_file=HERE / "registration.json", registration_sha=REG_SHA, freeze=FREEZE, extra_identity=()):
+    require(digest(reg_file.read_bytes()) == registration_sha, "different freeze")
     reg = read(reg_file)
     cases = {c["case"]: c for c in reg["control_cases"] + reg["targets"]}
     fixed = export_reference(ORIGINAL)
-    require(len(cases) == 32 and reg["controls"] == fixed["control_keys"] and
+    require(len(cases) == len(reg["control_cases"]) + len(reg["targets"]) and reg["controls"] == fixed["control_keys"] and
             fixed["source"]["journal_sha256"] == reg["boot_reference_journal_sha256"], "different fixed calibration panel")
     deleted = read(evidence / "independent-deletion.json")
     require(len(deleted) == 5, "missing deletion evidence")
     hosts, samples, seen = {}, {}, set()
     for phase in ("gce", "h0", "h1", "h2", "h3", "h4"):
         folder = evidence / phase
-        ident, data, journal_hash = observations(folder, phase, reg, cases)
+        ident, data, journal_hash = observations(folder, phase, reg, cases, extra_identity=extra_identity)
         if phase == "gce":
-            check_reference(folder, reg, ident, journal_hash, data, cases)
+            check_reference(folder, reg, ident, journal_hash, data, cases, freeze=freeze, registration_sha=registration_sha)
             ids = (ident["instance_uuid"],)
         else:
             slot = int(phase[1:])
-            ids = check_cloud(folder, slot, reg, ident, journal_hash, deleted[slot])
+            ids = check_cloud(folder, slot, reg, ident, journal_hash, deleted[slot], freeze=freeze)
         require(all(ids) and len(set(ids)) == len(ids) and not seen.intersection(ids), "reused placement")
         seen.update(ids)
         hosts[phase] = {k: ident[k] for k in ("cpu_model", "kernel", "page_settings", "inherited_thp_disable",

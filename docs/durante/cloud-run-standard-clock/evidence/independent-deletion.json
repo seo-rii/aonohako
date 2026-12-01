@@ -1,0 +1,47 @@
+[
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-std-3ad08e198cb6-0/revisions/aono-std-3ad08e198cb6-0-00001-stg",
+    "revision_http": 404,
+    "revision_uid": "727fa3a6-dc80-44cb-b7fa-8e5af23f9044",
+    "service": "aono-std-3ad08e198cb6-0",
+    "service_http": 404,
+    "service_uid": "869283ec-3cdd-4ccf-87de-8b340b4169e5",
+    "slot": 0
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-std-3ad08e198cb6-1/revisions/aono-std-3ad08e198cb6-1-00001-rrz",
+    "revision_http": 404,
+    "revision_uid": "243c76ca-1268-485a-ac3b-652b5a68dbc0",
+    "service": "aono-std-3ad08e198cb6-1",
+    "service_http": 404,
+    "service_uid": "75d1b2ae-f31d-48ae-8a4c-b540cd6ae8ad",
+    "slot": 1
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-std-3ad08e198cb6-2/revisions/aono-std-3ad08e198cb6-2-00001-md2",
+    "revision_http": 404,
+    "revision_uid": "c6e16ed8-2ad6-483a-a840-6c5ed7d792d3",
+    "service": "aono-std-3ad08e198cb6-2",
+    "service_http": 404,
+    "service_uid": "484ed979-5261-4686-ade7-14a12f07114f",
+    "slot": 2
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-std-3ad08e198cb6-3/revisions/aono-std-3ad08e198cb6-3-00001-bxg",
+    "revision_http": 404,
+    "revision_uid": "905b12b6-3c19-4d83-b060-5387be24a4e8",
+    "service": "aono-std-3ad08e198cb6-3",
+    "service_http": 404,
+    "service_uid": "10e0dae1-5728-41de-86cd-20601713af82",
+    "slot": 3
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-std-3ad08e198cb6-4/revisions/aono-std-3ad08e198cb6-4-00001-mxf",
+    "revision_http": 404,
+    "revision_uid": "3093cd93-35c8-4da0-a8fb-9ffb5f5ce710",
+    "service": "aono-std-3ad08e198cb6-4",
+    "service_http": 404,
+    "service_uid": "24a9dd61-3753-4842-ae66-ca0f9daa7836",
+    "slot": 4
+  }
+]
