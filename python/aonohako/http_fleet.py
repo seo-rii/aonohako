@@ -218,7 +218,11 @@ def main():
             body = json.loads(name.read_bytes())
             limit_ms = _request_limit(body)
             if clock is None:
-                verdict = judge_milan(workers, body, limit_ms)
+                try:
+                    verdict = judge_milan(workers, body, limit_ms)
+                except FleetUnavailable as exc:
+                    print(json.dumps(dict(request=str(name), status="Unavailable", reason=str(exc))), flush=True)
+                    return 2
             else:
                 verdict = clock.judge(body, limit_ms, report_time=args.report_time)
             row = dict(request=str(name), status=verdict.status, within_limit=verdict.within_limit,

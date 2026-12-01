@@ -46,7 +46,7 @@ The live two-submission trial returned 97.106 ms for an AC and 115.364 ms for a 
 
 ## Judge on a matched Milan worker
 
-For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. An empty eligible set returns an unavailable result.
+For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. If no worker qualifies, the CLI writes a JSON record with the request, status `Unavailable` and reason, then exits with code 2. Python callers can catch `FleetUnavailable`.
 
 Use a private Gen2 embedded-helper service with one vCPU, startup CPU boost off, concurrency one and one active run. The operator supplies worker URLs and authentication. The image's existing entrypoint can launch the server on the first allowed logical CPU by receiving the following command and arguments. The mask also applies to subsequently launched helper processes.
 

@@ -171,6 +171,22 @@ class WireTests(unittest.TestCase):
             reference.assert_not_called()
             self.assertEqual(json.loads(output.getvalue())["reference_cpu_ns"], [7, 2])
 
+    def test_cli_returns_machine_readable_unavailability_without_executing(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text(json.dumps([{"url": self.client.origin, "bearer_env": ""}]))
+            request = Path(directory) / "submission.json"
+            request.write_text('{"limits":{"time_ms":80}}')
+            args = ["http_fleet", "--clock", "milan", "--report-time", "--workers", str(workers), str(request)]
+            output = StringIO()
+            with patch.object(sys, "argv", args), redirect_stdout(output):
+                self.assertEqual(main(), 2)
+            row = json.loads(output.getvalue())
+            self.assertEqual((row["request"], row["status"]), (str(request), "Unavailable"))
+            self.assertIn("no enrolled worker", row["reason"])
+            self.assertNotIn("reference_cpu_ns", row)
+            self.assertIsNone(self.server.last)
+
     def test_installed_reference_matches_all_168_original_pinned_runs(self):
         study = PYTHON.parent / "docs/durante/cloud-run-global-probes"
         keys = json.loads((study / "registration.json").read_bytes())["control_keys"]
