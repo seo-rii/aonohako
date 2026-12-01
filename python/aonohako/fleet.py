@@ -53,13 +53,16 @@ class FleetClock:
     """
 
     def __init__(self, reference: Mapping[str, Sequence[int]], workers: Sequence[Worker], *,
-                 max_restarts: int = 2):
+                 max_restarts: int = 2, worker_rank: int = 3):
         if len(workers) != 5:
             raise ValueError("the enrolled clock requires exactly five worker slots")
         if type(max_restarts) is not int or max_restarts < 0:
             raise ValueError("max_restarts must be a nonnegative integer")
         if not isinstance(reference, Mapping) or any(not isinstance(k, str) or not k for k in reference):
             raise ValueError("expected fixed reference measurements keyed by probe ID")
+        if type(worker_rank) is not int or worker_rank not in (2, 3):
+            raise ValueError("worker_rank must be 2 or 3")
+        self._worker_rank = worker_rank
         self._keys = tuple(reference)
         self._reference = reference_medians([reference[key] for key in self._keys])
         self._workers = tuple(workers)
@@ -120,8 +123,8 @@ class FleetClock:
                         return receipt
 
                     decision = decide(profile, limit_ms * 1_000_000, launch, selection="enrolled",
-                                      report_time=report_time)
-                    # A majority may have skipped a slot. Include it in the
+                                      report_time=report_time, worker_rank=self._worker_rank)
+                    # A threshold may have skipped a slot. Include it in the
                     # final snapshot so membership changes cannot mix epochs.
                     if self._snapshot() != instances:
                         raise InstanceChanged("fleet membership changed during the decision")

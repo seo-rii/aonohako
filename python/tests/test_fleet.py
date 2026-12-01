@@ -98,6 +98,15 @@ class FleetTest(unittest.TestCase):
             worker.result = lambda *_: completed(1_200_000)
         self.assertEqual(self.clock.judge(self.target, 1, report_time=True).reference_cpu_ns, MS)
 
+    def test_rank_two_is_an_explicit_alternative_with_the_same_worker_guards(self):
+        for slot, worker in enumerate(self.workers):
+            worker.result = (lambda _, raw: timeout(raw)) if slot >= 2 else (
+                lambda _, raw, n=slot: completed((n + 1) * MS))
+        clock = FleetClock(REFERENCE, self.workers, worker_rank=2)
+        outcome = clock.judge(self.target, 2, report_time=True)
+        self.assertEqual((outcome.status, outcome.reference_cpu_ns), ("Accepted", 2 * MS))
+        self.assertEqual(self.clock.judge(self.target, 2).status, "Time Limit Exceeded")
+
     def test_time_mode_has_no_duration_for_verified_tle(self):
         # A completed native execution inside its rounded-up raw cutoff can
         # still exceed the common limit. Both it and a native TLE vote over.

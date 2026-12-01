@@ -46,6 +46,19 @@ This option uses the same rounded-up native cutoffs, scale and process-bound rec
 
 The live two-submission trial returned 97.106 ms for an AC and 115.364 ms for a WA. The WA was 42.23% slower on the common clock than on the second pinned reference boot. [Live numeric comparison](durante/cloud-run-report-time/)
 
+## Judge on five workers with a standardized runtime
+
+Use the experimental `--clock standard-v1` with five distinct workers started with `AONOHAKO_NATIVE_CPU_PROFILE=standard-v1` and the registered boot probes installed. The CLI defaults to `fleet`. Each standardized worker must attest the pinned reference receipt, disabled process transparent huge pages and an observed PyPy nursery of 4,194,304 bytes when it runs its calibration probes. The client rejects an incomplete or different profile before sending a submission. A worker replacement requires a new calibration against its new process identity.
+
+```sh
+PYTHONPATH=python python3 -B -m aonohako.http_fleet --clock standard-v1 --report-time \
+  --workers workers.json submission.json
+```
+
+This mode uses the second-smallest of five scaled worker medians. Each scale comes from the same 24 standardized GCE controls. A passing threshold requires two workers with at least two of three runs within the limit. Four workers over the limit establish a CPU TLE. With `--report-time`, a completed verdict includes the exact second-smallest scaled median in nanoseconds.
+
+In one five-worker Cloud Run cohort, 16 of 16 JVM, Erlang/OTP, PyPy and Node.js cases fell within ±30% of pinned GCE time under the identical standardized runtime. Against ordinary GCE process settings, 14 of 16 did so. The largest ordinary-reference error was +89.42% on Erlang subset sum. The experiment covers these four runtimes and this cohort. [Measurements, executable identities and per-case results](https://github.com/seo-rii/aonohako/pull/280)
+
 ## Judge on a matched Milan worker
 
 For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. If no worker qualifies, the CLI writes a JSON record with the request, status `Unavailable` and reason, then exits with code 2. Python callers can catch `FleetUnavailable`.
