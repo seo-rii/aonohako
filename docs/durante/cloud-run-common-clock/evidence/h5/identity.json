@@ -1,0 +1,14 @@
+{
+  "accounting": "linux_wait4_child_user_plus_system_us",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "guest_sha256": "b524a9290b03f2062a4152570788a22abc36f41a131064e508a11bfbb091dd79",
+  "instance_uuid": "6a63fc78-de95-481b-88ae-c93b6c29c33d",
+  "kernel": "6.18.60",
+  "panel_sha256": "8b3e4364efe664389291e4fda37dfc475b6e356290f134ead08762c924a8fbd4",
+  "revision": "aono-clock-h5-32b170dc9d-00001-q77",
+  "runtime_sha256": {
+    "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+    "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+  },
+  "service": "aono-clock-h5-32b170dc9d"
+}
