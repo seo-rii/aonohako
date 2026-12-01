@@ -9,6 +9,7 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"aonohako/internal/config"
 	"aonohako/internal/model"
 	"aonohako/internal/platform"
 )
@@ -104,6 +105,9 @@ func TestOptionalClockProfileOnWorkerDiscovery(t *testing.T) {
 		}
 	}
 	check(want)
+	s.cfg.Execution.RuntimeTuning.NativeCPUProfile = config.NativeCPUProfileStandardV1
+	check("")
+	s.cfg.Execution.RuntimeTuning.NativeCPUProfile = ""
 	s.cfg.Execution.CPUNormalization.Enabled = true
 	check("")
 	s.cfg.Execution.CPUNormalization.Enabled = false

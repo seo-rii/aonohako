@@ -149,3 +149,25 @@ func TestClockBatchRejectsCorruption(t *testing.T) {
 		}
 	}
 }
+
+func TestStandardWorkerOmitsLegacyClockProbes(t *testing.T) {
+	cfg := configForTest(t)
+	cfg.InboundAuth = config.InboundAuthConfig{Mode: config.InboundAuthBearer, BearerToken: "token"}
+	cfg.ClockProbeDir = t.TempDir()
+	cfg.Execution.RuntimeTuning.NativeCPUProfile = config.NativeCPUProfileStandardV1
+	s := NewWithServices(cfg, nil, nil)
+	s.clockProbe.measure = func(context.Context, string, int) ([]byte, error) {
+		t.Fatal("standardized runtime dispatched a legacy calibration")
+		return nil, nil
+	}
+	for _, method := range []string{http.MethodGet, http.MethodPost} {
+		r := httptest.NewRequest(method, "/internal/clock-probes", strings.NewReader(`{"slot":0}`))
+		r.Header.Set("Authorization", "Bearer token")
+		r.Header.Set(model.WorkerInstanceHeader, s.workerInstance)
+		w := httptest.NewRecorder()
+		s.Handler().ServeHTTP(w, r)
+		if w.Code != http.StatusNotFound || !strings.Contains(w.Body.String(), "unsupported_capability") {
+			t.Fatalf("standardized %s legacy probe: %d %s", method, w.Code, w.Body)
+		}
+	}
+}

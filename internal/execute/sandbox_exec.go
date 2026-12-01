@@ -395,7 +395,7 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 	if prepared, ok := streams.stdin.(*sandboxPreparedStdin); ok && prepared.file != nil {
 		workspaceAvailableBytes -= prepared.outsideWorkspaceBytes
 	}
-	innerEnv := sandboxBaseEnvironment(ws, req)
+	innerEnv := sandboxBaseEnvironment(ws, req, tuning.NativeCPUProfile)
 	imgPath := firstImagePath(req.SidecarOutputs)
 
 	runLang := profiles.NormalizeRunLang(req.Lang)
