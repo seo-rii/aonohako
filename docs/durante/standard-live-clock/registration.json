@@ -1,0 +1,99 @@
+{
+  "accepted_limit_ms": 5000,
+  "bootstrap_sha256": "db33a81a814e50110a65beabd33381d644dc9430dd807ec30fcf2e66164d6c88",
+  "bootstrap_source": "8aa38cac6207daff535cfa8f490040c8244b0cff",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "cases": {
+    "diagnostic": {
+      "compile_body_sha256": "ff2e107a201ecbee97f3ecb96c5387bfff46f67ffaa5b5b4cf06b1bddfa8912d",
+      "expected_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "program_sha256": "efefc0afd0b29fb5e2e9b8c8e54f4fc428ff8f61b36f239041bb998acbe0fe7c"
+    },
+    "pypy-dreaming-long-path": {
+      "compile_body_sha256": "a3cb1ef13b10ef977ffbfdaa724571246ff8a251b95871d19d7caa549a7ef300",
+      "expected_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958"
+    },
+    "pypy-subset-sum-extended": {
+      "compile_body_sha256": "db6cf625be432c4221f4970bfdf266e67f2f61237edec973e4314f9de96c34be",
+      "expected_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8",
+      "input_sha256": "604c3a5d3db4618e80b1e782ea6df761bb60d6af6ca65a70e48cd0b7364fe115",
+      "program_sha256": "40865a0da310bea560b5a4d44eb85305f3bd82859944aef5ccc5c6d73080b6ca"
+    }
+  },
+  "cloud": {
+    "boost": false,
+    "concurrency": 1,
+    "cpu": 1,
+    "first_eligible_affinity": true,
+    "generation": 2,
+    "max_instances": 1,
+    "memory": "2Gi",
+    "region": "asia-northeast3",
+    "replace_workers": false
+  },
+  "cloud_repeats": 3,
+  "cutoff_ms": 1,
+  "gce": {
+    "alternating_mode_and_case_order": true,
+    "cases": [
+      "pypy-subset-sum-extended",
+      "pypy-dreaming-long-path"
+    ],
+    "cpu": 1,
+    "diagnostics_per_mode": 2,
+    "machine_type": "n2d-standard-4",
+    "model": "AMD EPYC 7B13",
+    "policies": [
+      "ordinary",
+      "standard"
+    ],
+    "region": "asia-northeast3",
+    "rounds": 7,
+    "threads_per_core": 1
+  },
+  "gce_repeats": 7,
+  "guest_archive_sha256": "39cb9a4969e71f5d783ba4b5e05b71c02d8b65d5f5b36c6f6dd9048e4e4a38ef",
+  "guest_source_commit": "f64dbb899f90eab07fa1cd0922a95020b02d63be",
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "memory_mb": 1536,
+  "numeric_cases": [
+    "pypy-subset-sum-extended",
+    "pypy-dreaming-long-path"
+  ],
+  "packet_sha256": "a1833c45410c55397ac092a6f126f23a5c9ce28fef5695d75246acc5adee541d",
+  "profile": "standard-v1",
+  "pypy_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+  "pypy_version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]",
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "sdk_cases": [
+    [
+      "pypy-subset-sum-extended",
+      "Accepted",
+      5000
+    ],
+    [
+      "pypy-dreaming-long-path",
+      "Accepted",
+      5000
+    ],
+    [
+      "pypy-subset-sum-extended",
+      "Wrong Answer",
+      5000
+    ],
+    [
+      "pypy-subset-sum-extended",
+      "Time Limit Exceeded",
+      1
+    ]
+  ],
+  "sdk_commit": "fe074aaf191b45e5938a66758d39b30ca7ee8feb",
+  "server_commit": "f2fdd76e8e22320482652eb485a83c0396fec9e8",
+  "server_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
+  "targets_sha256": "77e177e80e30b3262395c844489314dc47027a60ecb79c42ea713f2d0409b251",
+  "wall_time_ms": 30000,
+  "workers": 5
+}
