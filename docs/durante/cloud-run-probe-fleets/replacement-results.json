@@ -1,0 +1,2309 @@
+{
+  "reference_sha256": "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038",
+  "studies": {
+    "247": {
+      "first5": {
+        "baseline": {
+          "cases": 36,
+          "missed": [],
+          "within_30": 36,
+          "worst": {
+            "added": null,
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              89020263153278000,
+              929444481
+            ],
+            "reference_ns": 74359000,
+            "relative_error": 0.28804750348771213,
+            "removed": null
+          }
+        },
+        "fleets": [
+          {
+            "added": 5,
+            "removed": 0,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.40250335274394816
+          },
+          {
+            "added": 7,
+            "removed": 0,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2951264650920026
+          },
+          {
+            "added": 8,
+            "removed": 0,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.368258060735682
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33364346588077926
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3958027106998079
+          },
+          {
+            "added": 5,
+            "removed": 1,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.40250335274394816
+          },
+          {
+            "added": 7,
+            "removed": 1,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2951264650920026
+          },
+          {
+            "added": 8,
+            "removed": 1,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2771506461280474
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.368258060735682
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33364346588077926
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3958027106998079
+          },
+          {
+            "added": 5,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 6,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 7,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-dag-long",
+            "worst_signed_error": 0.2540399681129511
+          },
+          {
+            "added": 8,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-medium",
+            "worst_signed_error": 0.24295417519114626
+          },
+          {
+            "added": 9,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 10,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 11,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 5,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 6,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 7,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.23831413324347495
+          },
+          {
+            "added": 8,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "beam-lis-short",
+            "worst_signed_error": -0.23942955150639622
+          },
+          {
+            "added": 9,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 10,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 11,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 5,
+            "removed": 4,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.40250335274394816
+          },
+          {
+            "added": 7,
+            "removed": 4,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2951264650920026
+          },
+          {
+            "added": 8,
+            "removed": 4,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.368258060735682
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33364346588077926
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3958027106998079
+          }
+        ],
+        "replacements": {
+          "all_cases_pass": 23,
+          "comparisons": 1260,
+          "fleets": 35,
+          "highest": {
+            "added": 6,
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              8356550281365625,
+              80128974
+            ],
+            "reference_ns": 74359000,
+            "relative_error": 0.40250335274394816,
+            "removed": 0
+          },
+          "lowest": {
+            "added": 6,
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              13132215577306500,
+              103271609
+            ],
+            "reference_ns": 169252000,
+            "relative_error": -0.24868293955973958,
+            "removed": 2
+          },
+          "missed_by_runtime": {
+            "pypy": {
+              "distinct_cases": 2,
+              "missed_comparisons": 15
+            }
+          },
+          "missed_cases": {
+            "pypy-components-long": {
+              "fleets": 12,
+              "language": "pypy",
+              "worst": {
+                "added": 6,
+                "case": "pypy-components-long",
+                "estimate_ns": [
+                  8356550281365625,
+                  80128974
+                ],
+                "reference_ns": 74359000,
+                "relative_error": 0.40250335274394816,
+                "removed": 0
+              }
+            },
+            "pypy-lis-long": {
+              "fleets": 3,
+              "language": "pypy",
+              "worst": {
+                "added": 6,
+                "case": "pypy-lis-long",
+                "estimate_ns": [
+                  2257618928540125,
+                  26709658
+                ],
+                "reference_ns": 60931000,
+                "relative_error": 0.38721572973645835,
+                "removed": 0
+              }
+            }
+          },
+          "over_30": 15,
+          "under_minus_30": 0,
+          "within_30": 1245,
+          "worst": {
+            "added": 6,
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              8356550281365625,
+              80128974
+            ],
+            "reference_ns": 74359000,
+            "relative_error": 0.40250335274394816,
+            "removed": 0
+          }
+        }
+      },
+      "first7": {
+        "baseline": {
+          "cases": 36,
+          "missed": [],
+          "within_30": 36,
+          "worst": {
+            "added": null,
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              89020263153278000,
+              929444481
+            ],
+            "reference_ns": 74359000,
+            "relative_error": 0.28804750348771213,
+            "removed": null
+          }
+        },
+        "fleets": [
+          {
+            "added": 7,
+            "removed": 0,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2951264650920026
+          },
+          {
+            "added": 8,
+            "removed": 0,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.368258060735682
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33364346588077926
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3958027106998079
+          },
+          {
+            "added": 7,
+            "removed": 1,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2951264650920026
+          },
+          {
+            "added": 8,
+            "removed": 1,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2771506461280474
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.368258060735682
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33364346588077926
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3958027106998079
+          },
+          {
+            "added": 7,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 8,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 9,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 10,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 11,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 7,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 8,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 9,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 10,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 11,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 7,
+            "removed": 4,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2951264650920026
+          },
+          {
+            "added": 8,
+            "removed": 4,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.368258060735682
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33364346588077926
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3958027106998079
+          },
+          {
+            "added": 7,
+            "removed": 5,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2951264650920026
+          },
+          {
+            "added": 8,
+            "removed": 5,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 5,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.368258060735682
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 5,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33364346588077926
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 5,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3958027106998079
+          },
+          {
+            "added": 7,
+            "removed": 6,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 8,
+            "removed": 6,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.27567726644781443
+          },
+          {
+            "added": 9,
+            "removed": 6,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 10,
+            "removed": 6,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          },
+          {
+            "added": 11,
+            "removed": 6,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.28804750348771213
+          }
+        ],
+        "replacements": {
+          "all_cases_pass": 23,
+          "comparisons": 1260,
+          "fleets": 35,
+          "highest": {
+            "added": 11,
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              27742870071290250,
+              267296831
+            ],
+            "reference_ns": 74359000,
+            "relative_error": 0.3958027106998079,
+            "removed": 0
+          },
+          "lowest": {
+            "added": 10,
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              13132215577306500,
+              103271609
+            ],
+            "reference_ns": 169252000,
+            "relative_error": -0.24868293955973958,
+            "removed": 2
+          },
+          "missed_by_runtime": {
+            "pypy": {
+              "distinct_cases": 1,
+              "missed_comparisons": 12
+            }
+          },
+          "missed_cases": {
+            "pypy-components-long": {
+              "fleets": 12,
+              "language": "pypy",
+              "worst": {
+                "added": 11,
+                "case": "pypy-components-long",
+                "estimate_ns": [
+                  27742870071290250,
+                  267296831
+                ],
+                "reference_ns": 74359000,
+                "relative_error": 0.3958027106998079,
+                "removed": 0
+              }
+            }
+          },
+          "over_30": 12,
+          "under_minus_30": 0,
+          "within_30": 1248,
+          "worst": {
+            "added": 11,
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              27742870071290250,
+              267296831
+            ],
+            "reference_ns": 74359000,
+            "relative_error": 0.3958027106998079,
+            "removed": 0
+          }
+        }
+      },
+      "trimmed5": {
+        "baseline": {
+          "cases": 36,
+          "missed": [
+            "pypy-components-long"
+          ],
+          "within_30": 35,
+          "worst": {
+            "added": null,
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              714004756999175306689057077100925,
+              7380825714989869091622498
+            ],
+            "reference_ns": 74359000,
+            "relative_error": 0.3009560174783811,
+            "removed": null
+          }
+        },
+        "fleets": [
+          {
+            "added": 5,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3220760408931582
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 34,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.3818226759630485
+          },
+          {
+            "added": 7,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3096216631583784
+          },
+          {
+            "added": 8,
+            "removed": 0,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.29783997536212653
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.35293630565578077
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.34139810737081316
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 0,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3621178556438227
+          },
+          {
+            "added": 5,
+            "removed": 1,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.2968326051317485
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 34,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.3821178089625528
+          },
+          {
+            "added": 7,
+            "missed": [
+              "pypy-lis-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.3034217518284781
+          },
+          {
+            "added": 8,
+            "removed": 1,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.29742981217382636
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.327692869894371
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3161546716094034
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 1,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.33687441988241296
+          },
+          {
+            "added": 5,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.25868065537966983
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 2,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3009560174783811
+          },
+          {
+            "added": 7,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-dag-long",
+            "worst_signed_error": 0.25573042089444814
+          },
+          {
+            "added": 8,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.24403712281449366
+          },
+          {
+            "added": 9,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.2895409201422923
+          },
+          {
+            "added": 10,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.2780027218573248
+          },
+          {
+            "added": 11,
+            "removed": 2,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.2987224701303343
+          },
+          {
+            "added": 5,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.25868065537966983
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 3,
+            "within_30": 34,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.3287251196032201
+          },
+          {
+            "added": 7,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.2500290624691454
+          },
+          {
+            "added": 8,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.24403712281449366
+          },
+          {
+            "added": 9,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.2895409201422923
+          },
+          {
+            "added": 10,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.2780027218573248
+          },
+          {
+            "added": 11,
+            "removed": 3,
+            "within_30": 36,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.2987224701303343
+          },
+          {
+            "added": 5,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3220760408931582
+          },
+          {
+            "added": 6,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 34,
+            "worst_case": "pypy-lis-long",
+            "worst_signed_error": 0.3821178089625528
+          },
+          {
+            "added": 7,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3096216631583784
+          },
+          {
+            "added": 8,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3009560174783811
+          },
+          {
+            "added": 9,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.35293630565578077
+          },
+          {
+            "added": 10,
+            "missed": [
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 35,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.34139810737081316
+          },
+          {
+            "added": 11,
+            "missed": [
+              "pypy-lis-long",
+              "pypy-components-long"
+            ],
+            "removed": 4,
+            "within_30": 34,
+            "worst_case": "pypy-components-long",
+            "worst_signed_error": 0.3621178556438227
+          }
+        ],
+        "replacements": {
+          "all_cases_pass": 15,
+          "comparisons": 1260,
+          "fleets": 35,
+          "highest": {
+            "added": 6,
+            "case": "pypy-lis-long",
+            "estimate_ns": [
+              380366544458796367666380637025,
+              4516676045269349265318
+            ],
+            "reference_ns": 60931000,
+            "relative_error": 0.3821178089625528,
+            "removed": 1
+          },
+          "lowest": {
+            "added": 6,
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              320423021504697853287626426000,
+              2494787265590396108577
+            ],
+            "reference_ns": 169252000,
+            "relative_error": -0.24114922237693204,
+            "removed": 3
+          },
+          "missed_by_runtime": {
+            "pypy": {
+              "distinct_cases": 2,
+              "missed_comparisons": 29
+            }
+          },
+          "missed_cases": {
+            "pypy-components-long": {
+              "fleets": 19,
+              "language": "pypy",
+              "worst": {
+                "added": 6,
+                "case": "pypy-components-long",
+                "estimate_ns": [
+                  732963762420911269262302700247925,
+                  7223095089880347068489826
+                ],
+                "reference_ns": 74359000,
+                "relative_error": 0.3646636728828167,
+                "removed": 0
+              }
+            },
+            "pypy-lis-long": {
+              "fleets": 10,
+              "language": "pypy",
+              "worst": {
+                "added": 6,
+                "case": "pypy-lis-long",
+                "estimate_ns": [
+                  380366544458796367666380637025,
+                  4516676045269349265318
+                ],
+                "reference_ns": 60931000,
+                "relative_error": 0.3821178089625528,
+                "removed": 1
+              }
+            }
+          },
+          "over_30": 29,
+          "under_minus_30": 0,
+          "within_30": 1231,
+          "worst": {
+            "added": 6,
+            "case": "pypy-lis-long",
+            "estimate_ns": [
+              380366544458796367666380637025,
+              4516676045269349265318
+            ],
+            "reference_ns": 60931000,
+            "relative_error": 0.3821178089625528,
+            "removed": 1
+          }
+        }
+      }
+    },
+    "249": {
+      "first5": {
+        "baseline": {
+          "cases": 48,
+          "missed": [],
+          "within_30": 48,
+          "worst": {
+            "added": null,
+            "case": "fresh-cpython-mst-medium",
+            "estimate_ns": [
+              4756282335293125,
+              30158567
+            ],
+            "reference_ns": 121627000,
+            "relative_error": 0.2966624369500077,
+            "removed": null
+          }
+        },
+        "fleets": [
+          {
+            "added": 5,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 6,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 7,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 8,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 9,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 10,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 11,
+            "missed": [
+              "fresh-cpython-mst-medium"
+            ],
+            "removed": 0,
+            "within_30": 47,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.31733767045630873
+          },
+          {
+            "added": 5,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.26878690218186424
+          },
+          {
+            "added": 6,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 7,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.26878690218186424
+          },
+          {
+            "added": 8,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.27940844371978013
+          },
+          {
+            "added": 9,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.28586518538439437
+          },
+          {
+            "added": 10,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 11,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 5,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 6,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 7,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 8,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 9,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 11,
+            "missed": [
+              "fresh-cpython-mst-medium"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.31733767045630873
+          },
+          {
+            "added": 5,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.26878690218186424
+          },
+          {
+            "added": 6,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 3,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 7,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.26878690218186424
+          },
+          {
+            "added": 8,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.27940844371978013
+          },
+          {
+            "added": 9,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.28586518538439437
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 3,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 11,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 5,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 6,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 7,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 8,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 9,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 11,
+            "missed": [
+              "fresh-cpython-mst-medium"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.31733767045630873
+          }
+        ],
+        "replacements": {
+          "all_cases_pass": 26,
+          "comparisons": 1680,
+          "fleets": 35,
+          "highest": {
+            "added": 6,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              45021222222934125,
+              298292756
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.33067943209127026,
+            "removed": 2
+          },
+          "lowest": {
+            "added": 6,
+            "case": "fresh-beam-components-short",
+            "estimate_ns": [
+              11624575401648500,
+              90061661
+            ],
+            "reference_ns": 170685000,
+            "relative_error": -0.2437910901843768,
+            "removed": 1
+          },
+          "missed_by_runtime": {
+            "cpython": {
+              "distinct_cases": 1,
+              "missed_comparisons": 3
+            },
+            "jvm": {
+              "distinct_cases": 1,
+              "missed_comparisons": 6
+            }
+          },
+          "missed_cases": {
+            "fresh-cpython-mst-medium": {
+              "fleets": 3,
+              "language": "cpython",
+              "worst": {
+                "added": 11,
+                "case": "fresh-cpython-mst-medium",
+                "estimate_ns": [
+                  1569582909665250,
+                  9796189
+                ],
+                "reference_ns": 121627000,
+                "relative_error": 0.31733767045630873,
+                "removed": 0
+              }
+            },
+            "fresh-jvm-components-long": {
+              "fleets": 6,
+              "language": "jvm",
+              "worst": {
+                "added": 6,
+                "case": "fresh-jvm-components-long",
+                "estimate_ns": [
+                  45021222222934125,
+                  298292756
+                ],
+                "reference_ns": 113423000,
+                "relative_error": 0.33067943209127026,
+                "removed": 2
+              }
+            }
+          },
+          "over_30": 9,
+          "under_minus_30": 0,
+          "within_30": 1671,
+          "worst": {
+            "added": 6,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              45021222222934125,
+              298292756
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.33067943209127026,
+            "removed": 2
+          }
+        }
+      },
+      "first7": {
+        "baseline": {
+          "cases": 48,
+          "missed": [],
+          "within_30": 48,
+          "worst": {
+            "added": null,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              1438873820721750,
+              9796189
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.2949840682430088,
+            "removed": null
+          }
+        },
+        "fleets": [
+          {
+            "added": 7,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.26878690218186424
+          },
+          {
+            "added": 8,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.27940844371978013
+          },
+          {
+            "added": 9,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.28586518538439437
+          },
+          {
+            "added": 10,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 11,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 7,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.25816213343719835
+          },
+          {
+            "added": 8,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.27940844371978013
+          },
+          {
+            "added": 9,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.28586518538439437
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-cpp-kmp-long"
+            ],
+            "removed": 1,
+            "within_30": 47,
+            "worst_case": "fresh-cpp-kmp-long",
+            "worst_signed_error": 0.32585308748363007
+          },
+          {
+            "added": 11,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2706373127987403
+          },
+          {
+            "added": 7,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 8,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 9,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long",
+              "fresh-cpp-kmp-long"
+            ],
+            "removed": 2,
+            "within_30": 46,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 11,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 7,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.25816213343719835
+          },
+          {
+            "added": 8,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.27940844371978013
+          },
+          {
+            "added": 9,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.28586518538439437
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long",
+              "fresh-cpp-kmp-long"
+            ],
+            "removed": 3,
+            "within_30": 46,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 11,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2706373127987403
+          },
+          {
+            "added": 7,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 8,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 9,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long",
+              "fresh-cpp-kmp-long"
+            ],
+            "removed": 4,
+            "within_30": 46,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 11,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 7,
+            "removed": 5,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 8,
+            "removed": 5,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 9,
+            "removed": 5,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 5,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33067943209127026
+          },
+          {
+            "added": 11,
+            "removed": 5,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          },
+          {
+            "added": 7,
+            "removed": 6,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.26878690218186424
+          },
+          {
+            "added": 8,
+            "removed": 6,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.27940844371978013
+          },
+          {
+            "added": 9,
+            "removed": 6,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.28586518538439437
+          },
+          {
+            "added": 10,
+            "removed": 6,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2949840682430088
+          },
+          {
+            "added": 11,
+            "removed": 6,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.2966624369500077
+          }
+        ],
+        "replacements": {
+          "all_cases_pass": 30,
+          "comparisons": 1680,
+          "fleets": 35,
+          "highest": {
+            "added": 10,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              45021222222934125,
+              298292756
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.33067943209127026,
+            "removed": 2
+          },
+          "lowest": {
+            "added": 10,
+            "case": "fresh-beam-dag-short",
+            "estimate_ns": [
+              11609464076968500,
+              90061661
+            ],
+            "reference_ns": 171431000,
+            "relative_error": -0.24806056594164363,
+            "removed": 1
+          },
+          "missed_by_runtime": {
+            "cpp": {
+              "distinct_cases": 1,
+              "missed_comparisons": 4
+            },
+            "jvm": {
+              "distinct_cases": 1,
+              "missed_comparisons": 4
+            }
+          },
+          "missed_cases": {
+            "fresh-cpp-kmp-long": {
+              "fleets": 4,
+              "language": "cpp",
+              "worst": {
+                "added": 10,
+                "case": "fresh-cpp-kmp-long",
+                "estimate_ns": [
+                  9933956651181000,
+                  178469387
+                ],
+                "reference_ns": 41982000,
+                "relative_error": 0.32585308748363007,
+                "removed": 1
+              }
+            },
+            "fresh-jvm-components-long": {
+              "fleets": 4,
+              "language": "jvm",
+              "worst": {
+                "added": 10,
+                "case": "fresh-jvm-components-long",
+                "estimate_ns": [
+                  45021222222934125,
+                  298292756
+                ],
+                "reference_ns": 113423000,
+                "relative_error": 0.33067943209127026,
+                "removed": 2
+              }
+            }
+          },
+          "over_30": 8,
+          "under_minus_30": 0,
+          "within_30": 1672,
+          "worst": {
+            "added": 10,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              45021222222934125,
+              298292756
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.33067943209127026,
+            "removed": 2
+          }
+        }
+      },
+      "trimmed5": {
+        "baseline": {
+          "cases": 48,
+          "missed": [],
+          "within_30": 48,
+          "worst": {
+            "added": null,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              38821420101780878483390705383375,
+              264381960576478119825684
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.29460854459049246,
+            "removed": null
+          }
+        },
+        "fleets": [
+          {
+            "added": 5,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.29426233652939354
+          },
+          {
+            "added": 6,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.29460854459049246
+          },
+          {
+            "added": 7,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.29426233652939354
+          },
+          {
+            "added": 8,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.29426233652939354
+          },
+          {
+            "added": 9,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.29523168449673487
+          },
+          {
+            "added": 10,
+            "removed": 0,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.29460854459049246
+          },
+          {
+            "added": 11,
+            "missed": [
+              "fresh-cpython-mst-medium"
+            ],
+            "removed": 0,
+            "within_30": 47,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.33210055486720974
+          },
+          {
+            "added": 5,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.25714267000129026
+          },
+          {
+            "added": 6,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 1,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.3101487140315962
+          },
+          {
+            "added": 7,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-pypy-components-long",
+            "worst_signed_error": 0.2736040310151338
+          },
+          {
+            "added": 8,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2775182151333291
+          },
+          {
+            "added": 9,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2796704623548672
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 1,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33240739815010273
+          },
+          {
+            "added": 11,
+            "removed": 1,
+            "within_30": 48,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.29426233652939354
+          },
+          {
+            "added": 5,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.29460854459049246
+          },
+          {
+            "added": 6,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33432114691628684
+          },
+          {
+            "added": 7,
+            "removed": 2,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.29460854459049246
+          },
+          {
+            "added": 8,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.30169064801801976
+          },
+          {
+            "added": 9,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.3038428952395578
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.35657983103479335
+          },
+          {
+            "added": 11,
+            "missed": [
+              "fresh-cpython-mst-medium"
+            ],
+            "removed": 2,
+            "within_30": 47,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.33210055486720974
+          },
+          {
+            "added": 5,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.26361315712298744
+          },
+          {
+            "added": 6,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 3,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.32204716864768335
+          },
+          {
+            "added": 7,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.275895950463235
+          },
+          {
+            "added": 8,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.28941666974941627
+          },
+          {
+            "added": 9,
+            "removed": 3,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.29156891697095433
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 3,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.34430585276618986
+          },
+          {
+            "added": 11,
+            "missed": [
+              "fresh-cpython-mst-medium"
+            ],
+            "removed": 3,
+            "within_30": 47,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.3159169654423949
+          },
+          {
+            "added": 5,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.27588713539159093
+          },
+          {
+            "added": 6,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.33432114691628684
+          },
+          {
+            "added": 7,
+            "removed": 4,
+            "within_30": 48,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.2881699287318385
+          },
+          {
+            "added": 8,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.30169064801801976
+          },
+          {
+            "added": 9,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.3038428952395578
+          },
+          {
+            "added": 10,
+            "missed": [
+              "fresh-jvm-components-long"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-jvm-components-long",
+            "worst_signed_error": 0.35657983103479335
+          },
+          {
+            "added": 11,
+            "missed": [
+              "fresh-cpython-mst-medium"
+            ],
+            "removed": 4,
+            "within_30": 47,
+            "worst_case": "fresh-cpython-mst-medium",
+            "worst_signed_error": 0.32280870994449523
+          }
+        ],
+        "replacements": {
+          "all_cases_pass": 19,
+          "comparisons": 1680,
+          "fleets": 35,
+          "highest": {
+            "added": 10,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              39230319338238360608566118078375,
+              254961941397282360012564
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.35657983103479335,
+            "removed": 2
+          },
+          "lowest": {
+            "added": 10,
+            "case": "fresh-beam-components-short",
+            "estimate_ns": [
+              6706075081206795069575347955500,
+              52017942695274550584717
+            ],
+            "reference_ns": 170685000,
+            "relative_error": -0.24469930710551244,
+            "removed": 1
+          },
+          "missed_by_runtime": {
+            "cpython": {
+              "distinct_cases": 1,
+              "missed_comparisons": 4
+            },
+            "jvm": {
+              "distinct_cases": 1,
+              "missed_comparisons": 12
+            }
+          },
+          "missed_cases": {
+            "fresh-cpython-mst-medium": {
+              "fleets": 4,
+              "language": "cpython",
+              "worst": {
+                "added": 11,
+                "case": "fresh-cpython-mst-medium",
+                "estimate_ns": [
+                  822002648447801242687609644875,
+                  5073483039319981139633
+                ],
+                "reference_ns": 121627000,
+                "relative_error": 0.33210055486720974,
+                "removed": 0
+              }
+            },
+            "fresh-jvm-components-long": {
+              "fleets": 12,
+              "language": "jvm",
+              "worst": {
+                "added": 10,
+                "case": "fresh-jvm-components-long",
+                "estimate_ns": [
+                  39230319338238360608566118078375,
+                  254961941397282360012564
+                ],
+                "reference_ns": 113423000,
+                "relative_error": 0.35657983103479335,
+                "removed": 2
+              }
+            }
+          },
+          "over_30": 16,
+          "under_minus_30": 0,
+          "within_30": 1664,
+          "worst": {
+            "added": 10,
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              39230319338238360608566118078375,
+              254961941397282360012564
+            ],
+            "reference_ns": 113423000,
+            "relative_error": 0.35657983103479335,
+            "removed": 2
+          }
+        }
+      }
+    }
+  }
+}
