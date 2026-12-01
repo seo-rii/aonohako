@@ -1,0 +1,5 @@
+# Secondary checks of reference reuse and cutoff sensitivity
+
+The primary freeze is commit 3a5d88fd55f080cbc5ba3776c86bb408a4cecd49. This secondary plan was written after starting the collectors and before inspecting any fresh timing values. Use the original Milan reference from the previous managed study for only the 24 fixed rank/walk probe medians. Apply exactly the frozen 12-worker ranking and five-worker clock derived from those previous medians, and compare to the newly pinned 36 holdout references. This tests reuse of a persistent reference profile across GCE boots. No reference time for a new submission enters a price or selection.
+
+On the primary and persistent-reference results, report how often the estimate and the native GCE median fall on opposite sides of fixed example cutoffs at 70%, 95%, 105% and 130% of the GCE time. Equality is a completion. This is a sensitivity calculation on completed times. A stopped process supplies no completed-time ground truth. Preserve the preregistered maximum ±30% criterion regardless of near-deadline results.
