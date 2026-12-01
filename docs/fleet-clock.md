@@ -2,7 +2,7 @@
 
 Each worker gets one scale from 24 fixed probes and an immutable Milan reference. The client sends an ordinary compiled submission through the native execute handler with an upward-rounded CPU cutoff. It stops when the five-worker majority is determined and preserves the native stdout checker's AC or WA for a completion within the common time limit.
 
-Supply five distinct authenticated, single-instance worker origins in enrollment order. Each must use the fixed probe provider and direct embedded helper. The probes and submissions share one pinned logical CPU. The client checks the reference receipt and binds each request to the enrolled worker process. On replacement it refreshes the affected slot, discards every vote already cast for the pending submission, and restarts. The default allows two restarts. [Fixed-reference measurements](durante/cloud-run-probe-fleets/)
+Supply five distinct authenticated, single-instance worker origins in enrollment order. Each must use the fixed probe provider and direct embedded helper. The probes and submissions share one pinned logical CPU. The client checks the reference receipt and binds each request to the enrolled worker process. On replacement it refreshes the affected slot, discards every vote already cast for the pending submission, and restarts. The default allows two restarts. [Worker installation](../scripts/clock-probes/README.md) · [Fixed-reference measurements](durante/cloud-run-probe-fleets/)
 
 Create a local JSON array with five items of the following form.
 
