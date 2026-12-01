@@ -1,0 +1,7 @@
+# Second of five on a fresh Cloud Run fleet
+
+Freeze this rule before creating any service. Enroll the first five newly created private Seoul Gen2 services in slot order. Give every service one vCPU, 2 GiB, one request at a time, maximum one instance and startup boost off. The worker pins its process to the lowest available CPU. Preserve the anonymous HTTP rejection, five distinct identities, complete journals and deletion receipts for services and revisions.
+
+Use the exact 72-case panel, image, runtime bundles and h0 through h4 schedules registered in the probe-fleets study. Each worker runs 24 controls and 48 targets three times. For each worker take the median of 24 ratios of the fixed global-probes Milan reference median to that worker's control median. For every target sort the five scaled three-run CPU medians. **Report the second smallest.** Compare it to the seven-run pinned Milan reference median in probe-fleets. Report the third smallest as a paired comparison. Use exact arithmetic and require every one of the 48 estimates to be within the inclusive ±30% interval. Publish errors for all 48 cases, including the shortest native programs. Keep all placements and failures.
+
+The four managed runtimes are OpenJDK, BEAM, PyPy and Node. The native panel adds C++ and CPython. Only the placements are new. The algorithm families and data were available when choosing the statistic. This trial measures transfer to a new fleet. It does not establish transfer to new programs.
