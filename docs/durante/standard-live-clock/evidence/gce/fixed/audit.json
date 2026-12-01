@@ -1,0 +1,43 @@
+{
+  "append_only": true,
+  "cleanup": {
+    "disks": 404,
+    "instances": 404
+  },
+  "cloud0_request_sha256": {
+    "diagnostic": "6ed2c5c38c3bcfd985ba49109ed8189a72c6539f17fc559c1fe042c5b09554e9",
+    "pypy-dreaming-long-path": "c89f36df6b888bbe23246c7b35e89620f41dca658557be9f2ad25e859a501e76",
+    "pypy-subset-sum-extended": "6bf9e72aadf2f4aeb0dcc6c72f07147a8d003aee9550e5efb3acb2e62a672a89"
+  },
+  "diagnostics": 4,
+  "differences_vs_original_gce": {
+    "diagnostic": {},
+    "pypy-dreaming-long-path": {},
+    "pypy-subset-sum-extended": {}
+  },
+  "followup_commit": "cee31532443f054f0f71d0cbff5e9ebdba1df13d",
+  "freeze": "0dfe574e1e8f3d654094897b1c091a08babae5fd",
+  "median_ns": {
+    "ordinary": {
+      "pypy-dreaming-long-path": 229522000,
+      "pypy-subset-sum-extended": 289669000
+    },
+    "standard": {
+      "pypy-dreaming-long-path": 234374000,
+      "pypy-subset-sum-extended": 290313000
+    }
+  },
+  "primary_audit_sha256": "c4a11ce81d02087c115b1f7668fe12ed9112014d76f28b214a57e91eb3ad8ec1",
+  "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+  "registration_timing": "The original public 0dfe574 trial and local fixed-binary protocol preceded collection. The separate cee3153 public follow-up commit was created after the append-only GCE run started and before local results were read.",
+  "rows": 28,
+  "same_vm": true,
+  "server_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
+  "sha256": {
+    "diagnostics.json": "1a1ea501547b460f07ba3f839eb59bff1f8f67c4cf3f93ccc68cbbea612ac26a",
+    "fixed-source.json": "a6d3493b82d8820e23a5ba363ba7fc25646a7fb7f7e51766558ad796bad24771",
+    "identity.json": "d2870e7299fc1d3b50d1193fe4a4bd00d9f09dfbe730ce4dac39ea20b4be1a62",
+    "trials.jsonl": "cc396a4652614f7e3078950ba30cadd6800c1cfc0dd524e05421cf55fa19b601"
+  },
+  "source_artifacts_sha256": "6aedd30c79222ec9042b82c8ab5c9df36d24345d5cecb08a85d02b5d1224d7c8"
+}
