@@ -112,6 +112,10 @@ class WireTests(unittest.TestCase):
             standard.probes(self.old, 2)
         with self.assertRaises(ProtocolError):
             self.client.probes(self.old, 2)
+        for field in ("thp_disabled", "pypy_nursery_bytes"):
+            self.server.attestation = {field: expected[field]}
+            with self.subTest(mixed=field), self.assertRaises(ProtocolError):
+                self.client.probes(self.old, 2)
         self.server.epoch = self.new
         with self.assertRaises(InstanceChanged):
             standard.probes(self.old, 2)

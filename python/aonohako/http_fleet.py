@@ -174,7 +174,8 @@ class HTTPWorker:
                             or type(data.get("pypy_nursery_bytes")) is not int
                             or data["pypy_nursery_bytes"] != STANDARD_NURSERY_BYTES):
                         raise ProtocolError("worker did not attest the standard-v1 calibration and runtime")
-                elif data.get("reference_sha256") != REFERENCE_RECEIPT or data.get("runtime_profile") is not None:
+                elif (data.get("reference_sha256") != REFERENCE_RECEIPT or data.get("runtime_profile") is not None
+                      or data.get("thp_disabled") is not None or data.get("pypy_nursery_bytes") is not None):
                     raise ProtocolError("worker used a different calibration reference")
                 return data["probes"]
             raise ProtocolError(f"unexpected content type for {path}")
