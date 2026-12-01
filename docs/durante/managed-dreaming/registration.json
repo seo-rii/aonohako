@@ -1,0 +1,205 @@
+{
+  "problem": "IOI 2013 Dreaming",
+  "targets": [
+    {
+      "case": "jvm-dreaming-single",
+      "expected": "single.out",
+      "input": "single.in",
+      "input_sha256": "eafcfdec95a27508eb33de8af7109925e59cd38c50e38777803c0b8d2070380e",
+      "language": "jvm",
+      "program": "Main.java",
+      "program_sha256": "139a9e436b8c6a204c19dc053635cf355b6ec14ca9cb3c4dd5d02fc4249b1ad8",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "case": "jvm-dreaming-mixed",
+      "expected": "mixed.out",
+      "input": "mixed.in",
+      "input_sha256": "267c889ccf4c7584b250d4b552d6779deadeb84e13b628df0b9deeb7f2f64cdd",
+      "language": "jvm",
+      "program": "Main.java",
+      "program_sha256": "139a9e436b8c6a204c19dc053635cf355b6ec14ca9cb3c4dd5d02fc4249b1ad8",
+      "stdout_sha256": "5d6cc7c8681cf9d2675e3e60ab43bd37be42d23571ed2a8ccac1c7f25bf93a45"
+    },
+    {
+      "case": "jvm-dreaming-shuffled",
+      "expected": "shuffled.out",
+      "input": "shuffled.in",
+      "input_sha256": "1cda2de868a9ec1f0dc4e8632bd6d2fbe08969b21a47951188798c34513e876d",
+      "language": "jvm",
+      "program": "Main.java",
+      "program_sha256": "139a9e436b8c6a204c19dc053635cf355b6ec14ca9cb3c4dd5d02fc4249b1ad8",
+      "stdout_sha256": "403c6f1730d5a990201e68cce2fe7b29878e8813e0db691612874e1a6e061727"
+    },
+    {
+      "case": "jvm-dreaming-long-path",
+      "expected": "long-path.out",
+      "input": "long-path.in",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "jvm",
+      "program": "Main.java",
+      "program_sha256": "139a9e436b8c6a204c19dc053635cf355b6ec14ca9cb3c4dd5d02fc4249b1ad8",
+      "stdout_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7"
+    },
+    {
+      "case": "jvm-dreaming-many-trees",
+      "expected": "many-trees.out",
+      "input": "many-trees.in",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "jvm",
+      "program": "Main.java",
+      "program_sha256": "139a9e436b8c6a204c19dc053635cf355b6ec14ca9cb3c4dd5d02fc4249b1ad8",
+      "stdout_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8"
+    },
+    {
+      "case": "beam-dreaming-single",
+      "expected": "single.out",
+      "input": "single.in",
+      "input_sha256": "eafcfdec95a27508eb33de8af7109925e59cd38c50e38777803c0b8d2070380e",
+      "language": "beam",
+      "program": "dreaming.erl",
+      "program_sha256": "fb5c17e3299f9280e4a86ccae2d26af69e0b0107527952ce5b65c3a16066c2cd",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "case": "beam-dreaming-mixed",
+      "expected": "mixed.out",
+      "input": "mixed.in",
+      "input_sha256": "267c889ccf4c7584b250d4b552d6779deadeb84e13b628df0b9deeb7f2f64cdd",
+      "language": "beam",
+      "program": "dreaming.erl",
+      "program_sha256": "fb5c17e3299f9280e4a86ccae2d26af69e0b0107527952ce5b65c3a16066c2cd",
+      "stdout_sha256": "5d6cc7c8681cf9d2675e3e60ab43bd37be42d23571ed2a8ccac1c7f25bf93a45"
+    },
+    {
+      "case": "beam-dreaming-shuffled",
+      "expected": "shuffled.out",
+      "input": "shuffled.in",
+      "input_sha256": "1cda2de868a9ec1f0dc4e8632bd6d2fbe08969b21a47951188798c34513e876d",
+      "language": "beam",
+      "program": "dreaming.erl",
+      "program_sha256": "fb5c17e3299f9280e4a86ccae2d26af69e0b0107527952ce5b65c3a16066c2cd",
+      "stdout_sha256": "403c6f1730d5a990201e68cce2fe7b29878e8813e0db691612874e1a6e061727"
+    },
+    {
+      "case": "beam-dreaming-long-path",
+      "expected": "long-path.out",
+      "input": "long-path.in",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "beam",
+      "program": "dreaming.erl",
+      "program_sha256": "fb5c17e3299f9280e4a86ccae2d26af69e0b0107527952ce5b65c3a16066c2cd",
+      "stdout_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7"
+    },
+    {
+      "case": "beam-dreaming-many-trees",
+      "expected": "many-trees.out",
+      "input": "many-trees.in",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "beam",
+      "program": "dreaming.erl",
+      "program_sha256": "fb5c17e3299f9280e4a86ccae2d26af69e0b0107527952ce5b65c3a16066c2cd",
+      "stdout_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8"
+    },
+    {
+      "case": "pypy-dreaming-single",
+      "expected": "single.out",
+      "input": "single.in",
+      "input_sha256": "eafcfdec95a27508eb33de8af7109925e59cd38c50e38777803c0b8d2070380e",
+      "language": "pypy",
+      "program": "solve.py",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "case": "pypy-dreaming-mixed",
+      "expected": "mixed.out",
+      "input": "mixed.in",
+      "input_sha256": "267c889ccf4c7584b250d4b552d6779deadeb84e13b628df0b9deeb7f2f64cdd",
+      "language": "pypy",
+      "program": "solve.py",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958",
+      "stdout_sha256": "5d6cc7c8681cf9d2675e3e60ab43bd37be42d23571ed2a8ccac1c7f25bf93a45"
+    },
+    {
+      "case": "pypy-dreaming-shuffled",
+      "expected": "shuffled.out",
+      "input": "shuffled.in",
+      "input_sha256": "1cda2de868a9ec1f0dc4e8632bd6d2fbe08969b21a47951188798c34513e876d",
+      "language": "pypy",
+      "program": "solve.py",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958",
+      "stdout_sha256": "403c6f1730d5a990201e68cce2fe7b29878e8813e0db691612874e1a6e061727"
+    },
+    {
+      "case": "pypy-dreaming-long-path",
+      "expected": "long-path.out",
+      "input": "long-path.in",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "pypy",
+      "program": "solve.py",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958",
+      "stdout_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7"
+    },
+    {
+      "case": "pypy-dreaming-many-trees",
+      "expected": "many-trees.out",
+      "input": "many-trees.in",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "pypy",
+      "program": "solve.py",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958",
+      "stdout_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8"
+    },
+    {
+      "case": "js-dreaming-single",
+      "expected": "single.out",
+      "input": "single.in",
+      "input_sha256": "eafcfdec95a27508eb33de8af7109925e59cd38c50e38777803c0b8d2070380e",
+      "language": "js",
+      "program": "solve.js",
+      "program_sha256": "8cf9703fdd4fc7004979f4d42b612f06db48d003f3e969ca53e517ac58401a9a",
+      "stdout_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "case": "js-dreaming-mixed",
+      "expected": "mixed.out",
+      "input": "mixed.in",
+      "input_sha256": "267c889ccf4c7584b250d4b552d6779deadeb84e13b628df0b9deeb7f2f64cdd",
+      "language": "js",
+      "program": "solve.js",
+      "program_sha256": "8cf9703fdd4fc7004979f4d42b612f06db48d003f3e969ca53e517ac58401a9a",
+      "stdout_sha256": "5d6cc7c8681cf9d2675e3e60ab43bd37be42d23571ed2a8ccac1c7f25bf93a45"
+    },
+    {
+      "case": "js-dreaming-shuffled",
+      "expected": "shuffled.out",
+      "input": "shuffled.in",
+      "input_sha256": "1cda2de868a9ec1f0dc4e8632bd6d2fbe08969b21a47951188798c34513e876d",
+      "language": "js",
+      "program": "solve.js",
+      "program_sha256": "8cf9703fdd4fc7004979f4d42b612f06db48d003f3e969ca53e517ac58401a9a",
+      "stdout_sha256": "403c6f1730d5a990201e68cce2fe7b29878e8813e0db691612874e1a6e061727"
+    },
+    {
+      "case": "js-dreaming-long-path",
+      "expected": "long-path.out",
+      "input": "long-path.in",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "js",
+      "program": "solve.js",
+      "program_sha256": "8cf9703fdd4fc7004979f4d42b612f06db48d003f3e969ca53e517ac58401a9a",
+      "stdout_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7"
+    },
+    {
+      "case": "js-dreaming-many-trees",
+      "expected": "many-trees.out",
+      "input": "many-trees.in",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "js",
+      "program": "solve.js",
+      "program_sha256": "8cf9703fdd4fc7004979f4d42b612f06db48d003f3e969ca53e517ac58401a9a",
+      "stdout_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8"
+    }
+  ]
+}
