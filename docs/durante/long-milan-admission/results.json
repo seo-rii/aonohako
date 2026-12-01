@@ -1,0 +1,26 @@
+{
+  "available": false,
+  "cloud_runs": 0,
+  "cpu_models": [
+    "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "AMD EPYC 9B14",
+    "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "AMD EPYC 9B14",
+    "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz"
+  ],
+  "gce_runs": 56,
+  "placements": 12,
+  "qualifies": false,
+  "scale": [
+    183855269,
+    261566250
+  ],
+  "selected_slot": null
+}

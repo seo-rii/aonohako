@@ -1,5 +1,11 @@
 # First matching Milan worker on eight longer inputs
 
+**The first-match policy supplied no eligible worker in 12 private Seoul placements.** The four registered batches reported four Intel Xeon @ 2.00 GHz, three Intel Xeon @ 2.20 GHz, three Intel Xeon Platinum 8481C, and two AMD EPYC 9B14 instances. None reported AMD EPYC 7B13. Admission stopped at the registered cap. There were zero Cloud Run submission launches and therefore no signed errors or pass count for these eight longer inputs. The pinned reference still contains all 56 native observations. [Enrollment outcome](results.json) · [All placement identities](evidence/enrollment.json)
+
+All twelve services and their twelve revisions were deleted. A second read of each service and revision returned HTTP 404. This trial created no GCE resource. [Independent deletion receipts](evidence/independent-deletion.json) · [Freeze published before enrollment](https://github.com/seo-rii/aonohako/commit/adffba815bef91ce570ff7afc27806f728eec02e)
+
+Run `python3 -B score.py` in this directory to replay the admission decision, all 24 deletion checks, and the original 56 GCE measurements. With the previously exported payload, `python3 -B score.py --archive /path/to/panel.tar.gz` also verifies the exact input, program, and oracle bytes. Use `python3 -B -m unittest test_score` for admission, accounting and tolerance checks.
+
 ## Protocol fixed before allocation
 
 The earlier five-worker study enrolled no AMD EPYC 7B13 and overestimated the long Erlang bitset by 88.71%. Test the existing model-gated policy on the identical eight longer subset-sum and Euler-trail inputs. This follow-up retains the original 56 pinned GCE native receipts, image, guest, runtime bundle, answers and program bytes. Its only new measurements come from a fresh Cloud Run placement. [Original study and GCE journal](../cloud-run-long-clock/) · [Exact archive, registration, reference and schedule](registration.json)
