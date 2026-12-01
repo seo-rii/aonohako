@@ -1,0 +1,20 @@
+{
+  "backend": "helper",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+  "cpu_normalization": false,
+  "guest_sha256": "230d18a3c25cacc0f916bcb42c1bd4f1c71333b956373c8d8917b43ac9117a2a",
+  "instance_uuid": "5f9504e1-99c6-467f-8ce4-51ad7673969e",
+  "kernel": "6.18.60",
+  "panel_sha256": "ebd80c8078695b7f5becde33c2195e32d92683c15b062789e95c3882c240112c",
+  "revision": "aono-live-h0-ea55b47461-00001-kgq",
+  "runtime_sha256": {
+    "/usr/bin/pypy3": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+    "/usr/bin/python3": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+  },
+  "service": "aono-live-h0-ea55b47461",
+  "short_case_sampling": false,
+  "transport": "embedded",
+  "worker_endpoint": "/execute",
+  "worker_pid": 11,
+  "worker_sha256": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437"
+}
