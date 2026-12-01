@@ -1,0 +1,87 @@
+{
+  "bootstrap": "6dee2183c41a7da8d030e775b2f09c593ce79abe08ce85a2fe464010da629944",
+  "cases": [
+    {
+      "body_sha256": "54a9d454d6df4ed213a82438f998ad9e488a9626a2d37e74fe273b74d90a7c0a",
+      "case": "long-bundles-2000",
+      "input_sha256": "84e2fe98f974e581c38abb79dc60c1822e1ded952b445de5a3ffbb36bbe1d4be",
+      "program_sha256": "2cf1597ad21c7855d1c990f821b5e12e138e4edb5e2fed2544094b41b6555c20",
+      "stdin": "873241 6\n1 11 77 991 8603 9001\n"
+    },
+    {
+      "body_sha256": "dce66d92defa90c366362fb937cef3394f821bf9e48910281f7dd1122fc8da19",
+      "case": "dense-paths-heap-2000",
+      "input_sha256": "fc4ef0bdc9e88aa5185a791508dd59ffb5f4a9ccf71f42ef761517473661fa70",
+      "program_sha256": "3329d2981760ac275e2ffd17ed4ddc22b409fb6046b7bd05703510602597a091",
+      "stdin": "42013 319943 43 128013\n"
+    },
+    {
+      "body_sha256": "1119a2450bcd4e06dd57373c71c72748b65f6bcb7f30bdce048e7fc34d827278",
+      "case": "broad-rmq-table-2000",
+      "input_sha256": "a0582710492545a1c07b5705d65e70a096aa4c5d5acf954a7ac2702aca3c9c1c",
+      "program_sha256": "e2a610213d9b6d5fee9be7063f0381fba062ddec34de8a7dfc8a7b0c023eaeb7",
+      "stdin": "101119 503979 255 7609 501219\n"
+    },
+    {
+      "body_sha256": "0f6fab34e1f92d49c0740d4016b3e341478ae30551088c53adc19f28b87a6a37",
+      "case": "historic-python3-2000",
+      "input_sha256": "0f3633c0ecb81f7639c3fe70873b438e74fb8960c68f7c39e6a8eac795e70a32",
+      "program_sha256": "1f51a18f888757ade1b0007d9dfbfe23a2f2bdc281c0fa04a2580e9e7f3cbfce",
+      "stdin": "65536\n"
+    },
+    {
+      "body_sha256": "ded8bb64c8821739616b552bdcfe11c5c2d1b67a9e77d736cefc698aa2be5494",
+      "case": "historic-pypy3-2000",
+      "input_sha256": "0f3633c0ecb81f7639c3fe70873b438e74fb8960c68f7c39e6a8eac795e70a32",
+      "program_sha256": "1f51a18f888757ade1b0007d9dfbfe23a2f2bdc281c0fa04a2580e9e7f3cbfce",
+      "stdin": "65536\n"
+    },
+    {
+      "body_sha256": "e5f69a7f5cf5a540e13dda188847ef55b438d8e7b489378a12a5a20b07de51e7",
+      "case": "radix-2000",
+      "input_sha256": "c5cf74a7d28c9e1610bacf9a6d6ca35fabbc9507bb9bf9161b3a6a672fc1d1e2",
+      "program_sha256": "125067b56a1887b552e2bb043b90c2ff0fac4f58c78741766aa69aa1dfbf7217",
+      "stdin": "256 3072 4096 658417\n"
+    },
+    {
+      "body_sha256": "f222d71528683b8cc5bef10645d7a28fdf4ea00bccdcd776f3dbc9daebd55849",
+      "case": "radix-ties-2000",
+      "input_sha256": "c5cf74a7d28c9e1610bacf9a6d6ca35fabbc9507bb9bf9161b3a6a672fc1d1e2",
+      "program_sha256": "d944084057b48968881cde3caad43459f2acc819b78c68b65e3cf1a1a1abe657",
+      "stdin": "256 3072 4096 658417\n"
+    }
+  ],
+  "files": {
+    "panel": {
+      "parts": [
+        "panel-0"
+      ],
+      "sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6"
+    },
+    "runtime": {
+      "parts": [
+        "runtime-0",
+        "runtime-1",
+        "runtime-2",
+        "runtime-3",
+        "runtime-4",
+        "runtime-5"
+      ],
+      "sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873"
+    },
+    "server": {
+      "parts": [
+        "server-0",
+        "server-1"
+      ],
+      "sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e"
+    }
+  },
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "parent_bootstrap": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+  "scale": [
+    183855269,
+    261566250
+  ],
+  "source": "1f2a808c0e9ffcac93d2bd49db0ab64110c6aae0"
+}

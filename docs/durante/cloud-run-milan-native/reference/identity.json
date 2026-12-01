@@ -1,0 +1,28 @@
+{
+  "cpu_model": "AMD EPYC 7B13",
+  "cpu": 1,
+  "cpu_affinity": [
+    1
+  ],
+  "thread_siblings_list": "1",
+  "interpreter": {
+    "python3": {
+      "path": "/usr/bin/python3.13",
+      "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+      "version": "Python 3.13.5"
+    },
+    "pypy3": {
+      "path": "/usr/bin/pypy3.11",
+      "sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "version": "Python 3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    }
+  },
+  "path": "/usr/local/go/bin:/usr/local/cargo/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin",
+  "boot_id": "c514ff27-e939-4de2-97d2-7c4d3f3412db",
+  "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "registration_sha256": "38613dc2241a415dc1f6e36d8e249eebceafc28d43a17afb569311ed7bb1a76c",
+  "kernel": "6.1.0-56-cloud-amd64",
+  "deploy_target": "dev",
+  "worker_endpoint": "/execute"
+}
