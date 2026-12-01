@@ -37,7 +37,9 @@ COPY --chmod=0755 scripts/install_durante_runtime.sh /install_durante_runtime.sh
 COPY --chmod=0755 scripts/build_durante_client.sh /build_durante_client.sh
 ARG DURANTE_VERSION
 RUN python3 /verify_durante_vendor.py --root /vendor/durante --version "$DURANTE_VERSION" --output /durante
-RUN python3 /durante/toolkit/fetch_sdk.py
+RUN --mount=type=bind,source=scripts/durante_sdk,target=/opt/durante-sdk-fetch,ro \
+    python3 -B /opt/durante-sdk-fetch/prefetch.py /durante/toolkit/fetch_sdk.py && \
+    python3 /durante/toolkit/fetch_sdk.py
 RUN /build_durante_client.sh /durante /durante/toolkit/sdk/DynamoRIO-Linux-11.3.0-1 /build
 RUN /install_durante_runtime.sh /durante/toolkit/sdk/DynamoRIO-Linux-11.3.0-1 /build/libdurante.so /durante /out/durante
 COPY internal/execute/testdata/durante/probe.c /probe.c
