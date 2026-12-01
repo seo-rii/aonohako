@@ -25,11 +25,12 @@ MODES = ("auto", "4M", "16M", "64M", "128M", "256M")
 REPEATS = 5
 METRICS = ("cpu_ns", "user_ns", "system_ns", "elapsed_ns", "minor_faults", "major_faults", "peak_rss_kib")
 PROBE = """
-import ctypes, gc, json, os, sys
+import ctypes, gc, json, sys
 s = gc.get_stats()
+mask = int(next(line.split()[1] for line in open('/proc/self/status') if line.startswith('Cpus_allowed:')).replace(',', ''), 16)
 libs = sorted({line.split()[-1] for line in open('/proc/self/maps') if '/' in line})
 print(json.dumps(dict(nursery_bytes=s._s.nursery_size, nursery_display=s.nursery_size,
-    affinity=sorted(os.sched_getaffinity(0)), thp_disable=ctypes.CDLL(None).prctl(42,0,0,0,0),
+    affinity=[i for i in range(mask.bit_length()) if mask & (1 << i)], thp_disable=ctypes.CDLL(None).prctl(42,0,0,0,0),
     version=sys.version, libraries=[p for p in libs if any(p.endswith(n) for n in
     ('/libpypy3.11-c.so','/libc.so.6','/ld-linux-x86-64.so.2'))])))
 """
