@@ -10,6 +10,7 @@ import (
 	"testing/fstest"
 
 	"aonohako/internal/model"
+	"aonohako/internal/platform"
 )
 
 const milanCPUs = "processor : 0\nvendor_id : AuthenticAMD\nmodel name : AMD EPYC 7B13\n\n" +
@@ -81,6 +82,12 @@ func TestWorkerClockProfileOmitsChangingThreadSet(t *testing.T) {
 
 func TestOptionalClockProfileOnWorkerDiscovery(t *testing.T) {
 	const instance = "00000000000000000000000000000001"
+	s := Server{cfg: configForTest(t), workerInstance: instance}
+	s.cfg.Execution.Platform.DeploymentTarget = platform.DeploymentTargetCloudRun
+	s.cfg.MaxActiveRuns = 1
+	for _, key := range []string{"K_SERVICE", "K_REVISION", "K_CONFIGURATION"} {
+		t.Setenv(key, "test-worker")
+	}
 	proc := clockProcFixture(milanCPUs, "1", "1")
 	want := model.Milan7B13PinnedProfile
 	if runtime.GOOS != "linux" || runtime.GOARCH != "amd64" {
@@ -89,13 +96,24 @@ func TestOptionalClockProfileOnWorkerDiscovery(t *testing.T) {
 	check := func(want string) {
 		t.Helper()
 		w := httptest.NewRecorder()
-		writeWorkerInstance(w, instance, proc)
+		s.writeWorkerInstance(w, proc)
 		if w.Code != http.StatusNoContent || w.Body.Len() != 0 || w.Header().Get(model.WorkerInstanceHeader) != instance ||
 			w.Header().Get(model.WorkerClockProfileHeader) != want {
 			t.Fatalf("unexpected discovery response: %d %v %q", w.Code, w.Header(), w.Body.String())
 		}
 	}
 	check(want)
+	s.cfg.Execution.Platform.DeploymentTarget = platform.DeploymentTargetSelfHosted
+	check("")
+	s.cfg.Execution.Platform.DeploymentTarget = platform.DeploymentTargetCloudRun
+	s.cfg.MaxActiveRuns = 2
+	check("")
+	s.cfg.MaxActiveRuns = 1
+	for _, key := range []string{"K_SERVICE", "K_REVISION", "K_CONFIGURATION"} {
+		t.Setenv(key, "")
+		check("")
+		t.Setenv(key, "test-worker")
+	}
 	proc["self/task/101/status"] = &fstest.MapFile{Data: []byte("Cpus_allowed_list: 0-1\n")}
 	check("")
 	proc = clockProcFixture(milanCPUs, "1", "1")
