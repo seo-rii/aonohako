@@ -132,3 +132,27 @@ func setCPUNormalizationTestValue(t *testing.T, value string) {
 		}
 	}
 }
+
+func TestClockProbeEnrollmentRejectsMismatchedImageAndWorker(t *testing.T) {
+	t.Setenv("AONOHAKO_DEPLOYMENT_TARGET", "dev")
+	t.Setenv("AONOHAKO_EXECUTION_TRANSPORT", "embedded")
+	t.Setenv("AONOHAKO_SANDBOX_BACKEND", "helper")
+	t.Setenv("AONOHAKO_CLOCK_PROBE_DIR", t.TempDir())
+	t.Setenv("AONOHAKO_CLOCK_PROBE_IMAGE", ClockProbeImage)
+	t.Setenv("AONOHAKO_MAX_ACTIVE_RUNS", "1")
+	for _, tc := range []struct{ key, value string }{
+		{"AONOHAKO_CLOCK_PROBE_DIR", "relative/path"},
+		{"AONOHAKO_CLOCK_PROBE_IMAGE", "other"},
+		{"AONOHAKO_MAX_ACTIVE_RUNS", "2"},
+		{"AONOHAKO_EXECUTION_TRANSPORT", "remote"},
+		{"AONOHAKO_CPU_SHORT_CASE_SAMPLING", "true"},
+	} {
+		t.Run(tc.key, func(t *testing.T) {
+			t.Setenv(tc.key, tc.value)
+			_, err := Load()
+			if err == nil || !strings.Contains(err.Error(), "AONOHAKO_CLOCK_PROBE_DIR") {
+				t.Fatalf("wrong error %v", err)
+			}
+		})
+	}
+}
