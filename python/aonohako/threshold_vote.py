@@ -3,7 +3,6 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from math import ceil
-from statistics import median
 
 from .clock_model import Calibration, selected_workers
 
@@ -77,61 +76,69 @@ def _receipt_vote(request: RunRequest, response: BoundResult, scale: Fraction,
     return cpu is not None and cpu <= limit_ns
 
 
-def _majority(votes: Iterable[bool], needed: int) -> bool:
+def _threshold(votes: Iterable[bool], passing: int, failing: int) -> bool:
     counts = [0, 0]
     for vote in votes:
         counts[vote] += 1
-        if counts[vote] == needed:
+        if counts[vote] == (passing if vote else failing):
             return vote
     raise AssertionError("incomplete vote schedule")
 
 
 def decide(calibrated: Sequence[Calibration], limit_ns: int | Fraction,
            launch: Callable[[RunRequest], BoundResult], *, selection: str = "ranked",
-           report_time: bool = False) -> TimingDecision:
+           report_time: bool = False, worker_rank: int = 3) -> TimingDecision:
     """Call launch serially with a fresh request until the threshold is decided.
 
     The caller checks the enrolled identity, exact request body and native CPU
     settings and binds the result to the original request object. Callback
-    failures and ambiguous worker results abort the decision.
+    failures and ambiguous worker results abort the decision. Each worker casts
+    its median-of-three vote. The one-based worker_rank selects the second or
+    third of the five scaled medians. report_time returns this exact value for
+    a within-limit result.
     """
     if (type(limit_ns) is not int and not isinstance(limit_ns, Fraction)) or limit_ns <= 0:
         raise ValueError("expected a positive integer or rational threshold in nanoseconds")
+    if type(worker_rank) is not int or worker_rank not in (2, 3):
+        raise ValueError("worker_rank must be 2 or 3")
     selected = selected_workers(calibrated, selection=selection)
     limits = [ceil(limit_ns / (worker.scale * 1_000_000)) for worker in selected]
     if any(raw_ms > MAX_RAW_LIMIT_MS for raw_ms in limits):
         raise ValueError("a selected worker's raw CPU cutoff exceeds the /execute limit")
+    failures_needed = len(selected) - worker_rank + 1
     launches = 0
 
-    def sample(worker: Calibration, raw_ms: int, rep: int) -> Fraction:
+    def sample(worker: Calibration, raw_ms: int, rep: int) -> Fraction | None:
         nonlocal launches
         request = RunRequest(worker.slot, rep, raw_ms)
         response = launch(request)
         launches += 1
         cpu = _completed_cpu_ns(request, response, worker.scale)
-        # A verified native timeout crossed the rounded-up raw cutoff. Its
-        # completion time is unknown but sorts after every within-limit sample.
-        return cpu if cpu is not None else Fraction(limit_ns + 1)
+        # A verified timeout is above the cutoff but has no completion time.
+        return cpu if cpu is not None and cpu <= limit_ns else None
 
     if report_time:
         worker_medians = []
         over_limit = 0
         for worker, raw_ms in zip(selected, limits):
-            first, second = (sample(worker, raw_ms, rep) for rep in range(2))
-            if min(first, second) <= limit_ns:
-                middle = median((first, second, sample(worker, raw_ms, 2)))
-                if middle <= limit_ns:
-                    worker_medians.append(middle)
-                    continue
-            over_limit += 1
-            if over_limit == 3:
-                return TimingDecision(False, launches)
-        # Every omitted worker is above the limit. The third order statistic
-        # of all five is therefore the third of the remaining exact medians.
-        return TimingDecision(True, launches, sorted(worker_medians)[2])
+            first_two = (sample(worker, raw_ms, rep) for rep in range(2))
+            within = [cpu for cpu in first_two if cpu is not None]
+            if within:
+                third = sample(worker, raw_ms, 2)
+                if third is not None:
+                    within.append(third)
+            if len(within) >= 2:
+                # Missing or over-limit samples sort after all of these times.
+                worker_medians.append(sorted(within)[1])
+            else:
+                over_limit += 1
+                if over_limit == failures_needed:
+                    return TimingDecision(False, launches)
+        return TimingDecision(True, launches, sorted(worker_medians)[worker_rank - 1])
 
     def worker_vote(worker: Calibration, raw_ms: int) -> bool:
-        return _majority((sample(worker, raw_ms, rep) <= limit_ns for rep in range(3)), 2)
+        return _threshold((sample(worker, raw_ms, rep) is not None for rep in range(3)), 2, 2)
 
-    within_limit = _majority((worker_vote(w, raw_ms) for w, raw_ms in zip(selected, limits)), 3)
+    votes = (worker_vote(worker, raw_ms) for worker, raw_ms in zip(selected, limits))
+    within_limit = _threshold(votes, worker_rank, failures_needed)
     return TimingDecision(within_limit, launches)
