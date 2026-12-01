@@ -1,0 +1,262 @@
+{
+  "programs": {
+    "beam": {
+      "source": "managed_panel.erl",
+      "source_sha256": "895817df9a48c3800364ac211c193805bb315d9fab2d7ce4904be5d49fa310ca"
+    },
+    "js": {
+      "source": "solve.js",
+      "source_sha256": "1f22a9bccd5e710b9d7af8b73419e3816d54b6ffc5a4cd2199280624cb4074e1"
+    },
+    "jvm": {
+      "source": "Main.java",
+      "source_sha256": "f48c7f50eecbe0e5732682c5e48b592da03310421dc7df7a8a8f070d1ed7e7d0"
+    },
+    "pypy": {
+      "source": "solve.py",
+      "source_sha256": "40865a0da310bea560b5a4d44eb85305f3bd82859944aef5ccc5c6d73080b6ca"
+    }
+  },
+  "targets": [
+    {
+      "case": "jvm-subset-sum-short",
+      "expected": "subset-sum-short.out",
+      "input": "subset-sum-short.in",
+      "input_sha256": "fba16f0af3e804acc286d6d1c23b2a3fc1ce544d563850ad60d8d640b1b8dde6",
+      "language": "jvm",
+      "problem": "subset-sum",
+      "scale": "short",
+      "stdout_sha256": "8270bdede89fb11ad2a003a54a214d315831ca360593bfd7df525fb872bde02d"
+    },
+    {
+      "case": "beam-subset-sum-short",
+      "expected": "subset-sum-short.out",
+      "input": "subset-sum-short.in",
+      "input_sha256": "fba16f0af3e804acc286d6d1c23b2a3fc1ce544d563850ad60d8d640b1b8dde6",
+      "language": "beam",
+      "problem": "subset-sum",
+      "scale": "short",
+      "stdout_sha256": "8270bdede89fb11ad2a003a54a214d315831ca360593bfd7df525fb872bde02d"
+    },
+    {
+      "case": "pypy-subset-sum-short",
+      "expected": "subset-sum-short.out",
+      "input": "subset-sum-short.in",
+      "input_sha256": "fba16f0af3e804acc286d6d1c23b2a3fc1ce544d563850ad60d8d640b1b8dde6",
+      "language": "pypy",
+      "problem": "subset-sum",
+      "scale": "short",
+      "stdout_sha256": "8270bdede89fb11ad2a003a54a214d315831ca360593bfd7df525fb872bde02d"
+    },
+    {
+      "case": "js-subset-sum-short",
+      "expected": "subset-sum-short.out",
+      "input": "subset-sum-short.in",
+      "input_sha256": "fba16f0af3e804acc286d6d1c23b2a3fc1ce544d563850ad60d8d640b1b8dde6",
+      "language": "js",
+      "problem": "subset-sum",
+      "scale": "short",
+      "stdout_sha256": "8270bdede89fb11ad2a003a54a214d315831ca360593bfd7df525fb872bde02d"
+    },
+    {
+      "case": "jvm-euler-trail-short",
+      "expected": "euler-trail-short.out",
+      "input": "euler-trail-short.in",
+      "input_sha256": "1409017f4050f3d6e37c75e29c6793b3e663b7d13eb126d7bd633917a9c20e28",
+      "language": "jvm",
+      "problem": "euler-trail",
+      "scale": "short",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "beam-euler-trail-short",
+      "expected": "euler-trail-short.out",
+      "input": "euler-trail-short.in",
+      "input_sha256": "1409017f4050f3d6e37c75e29c6793b3e663b7d13eb126d7bd633917a9c20e28",
+      "language": "beam",
+      "problem": "euler-trail",
+      "scale": "short",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "pypy-euler-trail-short",
+      "expected": "euler-trail-short.out",
+      "input": "euler-trail-short.in",
+      "input_sha256": "1409017f4050f3d6e37c75e29c6793b3e663b7d13eb126d7bd633917a9c20e28",
+      "language": "pypy",
+      "problem": "euler-trail",
+      "scale": "short",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "js-euler-trail-short",
+      "expected": "euler-trail-short.out",
+      "input": "euler-trail-short.in",
+      "input_sha256": "1409017f4050f3d6e37c75e29c6793b3e663b7d13eb126d7bd633917a9c20e28",
+      "language": "js",
+      "problem": "euler-trail",
+      "scale": "short",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "jvm-subset-sum-medium",
+      "expected": "subset-sum-medium.out",
+      "input": "subset-sum-medium.in",
+      "input_sha256": "b827a715c1a4a84f60dfc4cdd41c642acc691c7b66d8cb40195114341326d9f7",
+      "language": "jvm",
+      "problem": "subset-sum",
+      "scale": "medium",
+      "stdout_sha256": "75c6a1ef866a30d1ab19cc282f1aa8aa362d86ef765cbc4eb9856d5d0118c96c"
+    },
+    {
+      "case": "beam-subset-sum-medium",
+      "expected": "subset-sum-medium.out",
+      "input": "subset-sum-medium.in",
+      "input_sha256": "b827a715c1a4a84f60dfc4cdd41c642acc691c7b66d8cb40195114341326d9f7",
+      "language": "beam",
+      "problem": "subset-sum",
+      "scale": "medium",
+      "stdout_sha256": "75c6a1ef866a30d1ab19cc282f1aa8aa362d86ef765cbc4eb9856d5d0118c96c"
+    },
+    {
+      "case": "pypy-subset-sum-medium",
+      "expected": "subset-sum-medium.out",
+      "input": "subset-sum-medium.in",
+      "input_sha256": "b827a715c1a4a84f60dfc4cdd41c642acc691c7b66d8cb40195114341326d9f7",
+      "language": "pypy",
+      "problem": "subset-sum",
+      "scale": "medium",
+      "stdout_sha256": "75c6a1ef866a30d1ab19cc282f1aa8aa362d86ef765cbc4eb9856d5d0118c96c"
+    },
+    {
+      "case": "js-subset-sum-medium",
+      "expected": "subset-sum-medium.out",
+      "input": "subset-sum-medium.in",
+      "input_sha256": "b827a715c1a4a84f60dfc4cdd41c642acc691c7b66d8cb40195114341326d9f7",
+      "language": "js",
+      "problem": "subset-sum",
+      "scale": "medium",
+      "stdout_sha256": "75c6a1ef866a30d1ab19cc282f1aa8aa362d86ef765cbc4eb9856d5d0118c96c"
+    },
+    {
+      "case": "jvm-euler-trail-medium",
+      "expected": "euler-trail-medium.out",
+      "input": "euler-trail-medium.in",
+      "input_sha256": "f2afd27e6be63220048b1637209bcca130ce03190706a30825c95e050ac424f8",
+      "language": "jvm",
+      "problem": "euler-trail",
+      "scale": "medium",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "beam-euler-trail-medium",
+      "expected": "euler-trail-medium.out",
+      "input": "euler-trail-medium.in",
+      "input_sha256": "f2afd27e6be63220048b1637209bcca130ce03190706a30825c95e050ac424f8",
+      "language": "beam",
+      "problem": "euler-trail",
+      "scale": "medium",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "pypy-euler-trail-medium",
+      "expected": "euler-trail-medium.out",
+      "input": "euler-trail-medium.in",
+      "input_sha256": "f2afd27e6be63220048b1637209bcca130ce03190706a30825c95e050ac424f8",
+      "language": "pypy",
+      "problem": "euler-trail",
+      "scale": "medium",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "js-euler-trail-medium",
+      "expected": "euler-trail-medium.out",
+      "input": "euler-trail-medium.in",
+      "input_sha256": "f2afd27e6be63220048b1637209bcca130ce03190706a30825c95e050ac424f8",
+      "language": "js",
+      "problem": "euler-trail",
+      "scale": "medium",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "jvm-subset-sum-long",
+      "expected": "subset-sum-long.out",
+      "input": "subset-sum-long.in",
+      "input_sha256": "59cece0b5bf59f84ef7fe7b4e76377f827b3f64ee21dcc1a2c380f132976d628",
+      "language": "jvm",
+      "problem": "subset-sum",
+      "scale": "long",
+      "stdout_sha256": "b1a822e14fdf4ea52520af45211617da799c07ac9aae971dfd49cd8899a9539b"
+    },
+    {
+      "case": "beam-subset-sum-long",
+      "expected": "subset-sum-long.out",
+      "input": "subset-sum-long.in",
+      "input_sha256": "59cece0b5bf59f84ef7fe7b4e76377f827b3f64ee21dcc1a2c380f132976d628",
+      "language": "beam",
+      "problem": "subset-sum",
+      "scale": "long",
+      "stdout_sha256": "b1a822e14fdf4ea52520af45211617da799c07ac9aae971dfd49cd8899a9539b"
+    },
+    {
+      "case": "pypy-subset-sum-long",
+      "expected": "subset-sum-long.out",
+      "input": "subset-sum-long.in",
+      "input_sha256": "59cece0b5bf59f84ef7fe7b4e76377f827b3f64ee21dcc1a2c380f132976d628",
+      "language": "pypy",
+      "problem": "subset-sum",
+      "scale": "long",
+      "stdout_sha256": "b1a822e14fdf4ea52520af45211617da799c07ac9aae971dfd49cd8899a9539b"
+    },
+    {
+      "case": "js-subset-sum-long",
+      "expected": "subset-sum-long.out",
+      "input": "subset-sum-long.in",
+      "input_sha256": "59cece0b5bf59f84ef7fe7b4e76377f827b3f64ee21dcc1a2c380f132976d628",
+      "language": "js",
+      "problem": "subset-sum",
+      "scale": "long",
+      "stdout_sha256": "b1a822e14fdf4ea52520af45211617da799c07ac9aae971dfd49cd8899a9539b"
+    },
+    {
+      "case": "jvm-euler-trail-long",
+      "expected": "euler-trail-long.out",
+      "input": "euler-trail-long.in",
+      "input_sha256": "90ee0437a83f99e13da515e4adab2b9c745478bb969079f3886aba5571208372",
+      "language": "jvm",
+      "problem": "euler-trail",
+      "scale": "long",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "beam-euler-trail-long",
+      "expected": "euler-trail-long.out",
+      "input": "euler-trail-long.in",
+      "input_sha256": "90ee0437a83f99e13da515e4adab2b9c745478bb969079f3886aba5571208372",
+      "language": "beam",
+      "problem": "euler-trail",
+      "scale": "long",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "pypy-euler-trail-long",
+      "expected": "euler-trail-long.out",
+      "input": "euler-trail-long.in",
+      "input_sha256": "90ee0437a83f99e13da515e4adab2b9c745478bb969079f3886aba5571208372",
+      "language": "pypy",
+      "problem": "euler-trail",
+      "scale": "long",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    },
+    {
+      "case": "js-euler-trail-long",
+      "expected": "euler-trail-long.out",
+      "input": "euler-trail-long.in",
+      "input_sha256": "90ee0437a83f99e13da515e4adab2b9c745478bb969079f3886aba5571208372",
+      "language": "js",
+      "problem": "euler-trail",
+      "scale": "long",
+      "stdout_sha256": "92c372b3133753453ffd469685013635f2256ec384d911a524c202d7bf70cd2d"
+    }
+  ]
+}

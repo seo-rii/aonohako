@@ -964,3 +964,5 @@ additional child-process or network permissions.
 All envelope responses retain diagnostic-only authority and never grant student
 AC/TLE or credited memory. Stable instruction counts cannot establish adversarial
 counter integrity, calibrated milliseconds, or an instrumentation-free RSS peak.
+
+The managed-runtime algorithm panel adds ordinary JVM, Erlang/OTP, PyPy and Node.js submissions for subset-sum bitsets and Euler trails, each at three sizes with independently generated answers. [Run or export the 24-target panel](durante/managed-algorithms/)
