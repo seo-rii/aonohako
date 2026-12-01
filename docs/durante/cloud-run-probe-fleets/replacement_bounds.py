@@ -17,6 +17,10 @@ def scale_bounds(low, high):
     return ((1 - TOLERANCE) / low, (1 + TOLERANCE) / high, (high - low) / (high + low))
 
 
+def misses_every_sample(estimate, samples):
+    return all(abs(estimate / sample - 1) > TOLERANCE for sample in samples)
+
+
 def probe_distance(initial, candidate):
     """Largest symmetric relative change of the fleet median across the 24 probes."""
     return max(max(old / new, new / old) for old, new in zip(initial, candidate, strict=True))
@@ -56,7 +60,7 @@ def analyze(study, reg, truth, workers, fixed):
             samples = truth[k]
             ratio = estimate / median(samples)
             passes += abs(ratio - 1) <= TOLERANCE
-            if estimate > (1 + TOLERANCE) * max(samples) or estimate < (1 - TOLERANCE) * min(samples):
+            if misses_every_sample(estimate, samples):
                 persistent[k] = persistent.get(k, 0) + 1
             if low is None or ratio < low[0]:
                 low = ratio, witness(study, k, removed, added, estimate, samples)
