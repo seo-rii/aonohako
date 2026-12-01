@@ -16,6 +16,12 @@ negotiate downstream capabilities. See
 
 When `aonohako` is configured with remote execution transport, the local server keeps the same SSE contract for `/compile` and `/execute`. `/execute` forwards `log`, `image`, `error`, and `result` from the remote runner for legacy modes, except that request-level `emit_logs=false` suppresses contestant stdout/stderr `log` events. Pipeline V1 requires an authenticated worker capability check and confirmation on the execution response. Pipeline streams expose the native outcome and verified per-step observations while keeping artifacts and checker output private. `/compile` returns the remote compile result with the same buffered `log` and `result` shape, also honoring `emit_logs=false`.
 
+## Bind execution to a calibrated worker
+
+An authenticated direct embedded helper exposes a bodyless `GET /internal/worker-instance`. It returns HTTP 204, `Cache-Control: no-store` and an opaque `X-Aonohako-Worker-Instance` response header containing 32 lowercase hexadecimal characters. The value lasts for one server lifetime. Discovery uses the same authenticated worker eligibility as the Pipeline V1 worker capability (bearer credentials or a signed or source-verified platform principal).
+
+Send that exact header on each `POST /execute` that needs the calibrated worker. Check the echoed header before using its CPU measurement. HTTP 412 with `worker_instance_changed` means a different worker received the request. It returns its own ID and stops before execution. Invalidate the old calibration, enroll the new worker and retry. A service URL can route consecutive requests to different processes. The header supplies a precondition for each request. Requests without the header use the ordinary execution path.
+
 ## Event Types
 
 | Event | Emitted by | Description |
