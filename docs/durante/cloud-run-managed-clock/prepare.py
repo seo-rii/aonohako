@@ -12,7 +12,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 COMMON = HERE.parent / "cloud-run-common-clock"
-sys.path.insert(0, str(COMMON))
+sys.path.append(str(COMMON))
 from register import BASE_IMAGE, encoded, order_for
 from corpus import generate_panel
 
