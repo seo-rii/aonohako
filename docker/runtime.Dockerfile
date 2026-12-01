@@ -41,7 +41,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY third_party/durante/ /durante/
 COPY scripts/verify_durante_vendor.py /verify_durante_vendor.py
 COPY --chmod=0755 scripts/install_durante_runtime.sh /install_durante_runtime.sh
-RUN python3 /verify_durante_vendor.py --root /durante && \
+RUN --mount=type=bind,source=scripts/durante_sdk,target=/opt/durante-sdk-fetch,ro \
+    python3 /verify_durante_vendor.py --root /durante && \
+    python3 -B /opt/durante-sdk-fetch/prefetch.py /durante/toolkit/fetch_sdk.py && \
     python3 /durante/toolkit/fetch_sdk.py && \
     cmake -S /durante/client -B /build -DCMAKE_BUILD_TYPE=Release \
       -DDynamoRIO_DIR=/durante/toolkit/sdk/DynamoRIO-Linux-11.3.0-1/cmake && \

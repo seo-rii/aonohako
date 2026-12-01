@@ -58,7 +58,7 @@ def summary(rows):
                 worst=dict(case=worst, estimate_ns=price.as_integer_ratio(), reference_ns=truth, signed_error=float(err)))
 
 
-def historical(docs):
+def historical_inputs(docs, count):
     affinity = docs / "cloud-run-affinity-clock"
     managed = docs / "cloud-run-managed-clock"
     fixed = docs / "cloud-run-global-probes"
@@ -91,13 +91,18 @@ def historical(docs):
     forecast = medians(fixed / "evidence/gce", g["orders"]["gce"], fixed_cases, "gce")
     local = []
     scales = []
-    for i in range(5):
+    for i in range(count):
         phase = f"h{i}"
         samples = medians(affinity / "evidence" / phase, a["orders"][phase], cases, "single")
         scales.append(median(Fraction(forecast[k], samples[k]) for k in controls))
         local.append(samples)
-    # No target time is used to compute these five scales.
+    # Only the same 24 fixed probes contribute to each worker scale.
     truth = medians(managed / "evidence/gce", m["orders"]["gce"], cases, "gce")
+    return cases, controls, holdouts, local, scales, truth
+
+
+def historical(docs):
+    cases, controls, holdouts, local, scales, truth = historical_inputs(docs, 5)
     rows = {}
     for key in holdouts:
         price = median(scale * host[key] for scale, host in zip(scales, local))
@@ -107,7 +112,7 @@ def historical(docs):
                 shared_program_hashes=len(shared), common_control_cases=len(controls),
                 selection=[0, 1, 2, 3, 4], mode="single", scales=[s.as_integer_ratio() for s in scales],
                 overall=summary(rows), by_runtime={lang: summary({k: v for k, v in rows.items() if cases[k]["language"] == lang})
-                                                   for lang in sorted(old_ref["runtime_sha256"])},
+                                                   for lang in sorted({r["language"] for r in cases.values()})},
                 cases={k: dict(estimate_ns=p.as_integer_ratio(), reference_ns=t, relative_error=float(e))
                        for k, (p, t, e) in rows.items()})
 
