@@ -1,0 +1,93 @@
+{
+  "archive_sha256": "d1585ef6c03497984a24456593a9b6dc7315a741ed69defe30b3044a4dde2012",
+  "targets": [
+    {
+      "case": "jvm-subset-sum-extended",
+      "expected": "inputs/subset-sum.out",
+      "input": "inputs/subset-sum.in",
+      "input_sha256": "639a75f3c5fd715e71f3cffe0f1cb4aaadb48c2e79eba42514d0d34845ce471a",
+      "problem": "subset-sum",
+      "program": "bin/Main.class",
+      "program_sha256": "5eae1070382255cee052f7d0fc4985d8756bd7c75722c348939425a72d75871d",
+      "runtime": "jvm",
+      "stdout_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8"
+    },
+    {
+      "case": "beam-subset-sum-extended",
+      "expected": "inputs/subset-sum.out",
+      "input": "inputs/subset-sum.in",
+      "input_sha256": "639a75f3c5fd715e71f3cffe0f1cb4aaadb48c2e79eba42514d0d34845ce471a",
+      "problem": "subset-sum",
+      "program": "bin/managed_panel.beam",
+      "program_sha256": "432de4da49d1006944738ac5bd7920b6875b69f087a4a2f250036c9b793d7945",
+      "runtime": "beam",
+      "stdout_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8"
+    },
+    {
+      "case": "pypy-subset-sum-extended",
+      "expected": "inputs/subset-sum.out",
+      "input": "inputs/subset-sum.in",
+      "input_sha256": "639a75f3c5fd715e71f3cffe0f1cb4aaadb48c2e79eba42514d0d34845ce471a",
+      "problem": "subset-sum",
+      "program": "src/solve.py",
+      "program_sha256": "40865a0da310bea560b5a4d44eb85305f3bd82859944aef5ccc5c6d73080b6ca",
+      "runtime": "pypy",
+      "stdout_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8"
+    },
+    {
+      "case": "js-subset-sum-extended",
+      "expected": "inputs/subset-sum.out",
+      "input": "inputs/subset-sum.in",
+      "input_sha256": "639a75f3c5fd715e71f3cffe0f1cb4aaadb48c2e79eba42514d0d34845ce471a",
+      "problem": "subset-sum",
+      "program": "src/solve.js",
+      "program_sha256": "1f22a9bccd5e710b9d7af8b73419e3816d54b6ffc5a4cd2199280624cb4074e1",
+      "runtime": "js",
+      "stdout_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8"
+    },
+    {
+      "case": "jvm-euler-trail-extended",
+      "expected": "inputs/euler-trail.out",
+      "input": "inputs/euler-trail.in",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "problem": "euler-trail",
+      "program": "bin/Main.class",
+      "program_sha256": "5eae1070382255cee052f7d0fc4985d8756bd7c75722c348939425a72d75871d",
+      "runtime": "jvm",
+      "stdout_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7"
+    },
+    {
+      "case": "beam-euler-trail-extended",
+      "expected": "inputs/euler-trail.out",
+      "input": "inputs/euler-trail.in",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "problem": "euler-trail",
+      "program": "bin/managed_panel.beam",
+      "program_sha256": "432de4da49d1006944738ac5bd7920b6875b69f087a4a2f250036c9b793d7945",
+      "runtime": "beam",
+      "stdout_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7"
+    },
+    {
+      "case": "pypy-euler-trail-extended",
+      "expected": "inputs/euler-trail.out",
+      "input": "inputs/euler-trail.in",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "problem": "euler-trail",
+      "program": "src/solve.py",
+      "program_sha256": "40865a0da310bea560b5a4d44eb85305f3bd82859944aef5ccc5c6d73080b6ca",
+      "runtime": "pypy",
+      "stdout_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7"
+    },
+    {
+      "case": "js-euler-trail-extended",
+      "expected": "inputs/euler-trail.out",
+      "input": "inputs/euler-trail.in",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "problem": "euler-trail",
+      "program": "src/solve.js",
+      "program_sha256": "1f22a9bccd5e710b9d7af8b73419e3816d54b6ffc5a4cd2199280624cb4074e1",
+      "runtime": "js",
+      "stdout_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7"
+    }
+  ]
+}
