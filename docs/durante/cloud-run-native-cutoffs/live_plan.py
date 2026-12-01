@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 COMMON=HERE.parent/"cloud-run-common-clock"
-sys.path.insert(0,str(COMMON))
+sys.path.append(str(COMMON))
 from register import register, encoded, order_for
 
 PHASES=("h0","h1")

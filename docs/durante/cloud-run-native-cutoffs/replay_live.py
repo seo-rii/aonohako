@@ -4,11 +4,11 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-from live_plan import COMMON, HERE, PHASES, make
+from live_plan import HERE, PHASES, make
 from register import encoded
 
-FREEZE="pending"
-REGISTRATION="pending"
+FREEZE="75c43baa669e5fa1b78175997313c5f118e0c978"
+REGISTRATION="da522dc255fed34c712993fc7beccb1160dcf7e0899461b16f52c7d2b4095a71"
 WORKER="83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437"
 AC,WA,TLE="Accepted","Wrong Answer","Time Limit Exceeded"
 
@@ -42,6 +42,58 @@ def analyze(cases, series):
         all_gates["ample_completion"] &= valid
         all_gates["middle_stable_agreement"] &= mismatches in (None,0)
     return dict(criteria=all_gates,by_solver=out)
+
+
+def pair_middle_controls(cases, series):
+    disagreements = []
+    compared = 0
+    for case in cases:
+        if case["limit_ms"] != 80:
+            continue
+        solver = case["solver"]
+        success = AC if case["correct"] else WA
+        controls = {r["rep"]: r for r in series[solver, 2000]}
+        for trial in series[solver, 80]:
+            control = controls[trial["rep"]]
+            if control["status"] != success or control["cpu_ns"] is None:
+                continue
+            expected = TLE if control["cpu_ns"] > 80_000_000 else success
+            compared += 1
+            if trial["status"] != expected:
+                disagreements.append(dict(solver=solver, rep=trial["rep"], ample_cpu_ns=control["cpu_ns"],
+                                          expected=expected, observed=trial["status"]))
+    return dict(compared=compared, agreements=compared-len(disagreements), disagreements=disagreements)
+
+
+def setup_failures(reg, ids):
+    root = HERE / "attempt1"
+    registered = "851b4029331ef6013df7104cfe0ad691166d0bbdae655c43a16c274fed797363"
+    before = json.loads(load(root / "registration.json", registered))
+    for field in ("cases", "orders", "image", "region"):
+        if before[field] != reg[field]:
+            raise ValueError("changed retry request or platform")
+    results = {}
+    for phase in PHASES:
+        path = root / "evidence" / phase
+        cloud = json.loads((path / "cloud.json").read_bytes())
+        ident = json.loads(load(path / "identity.json", cloud["identity_sha256"]))
+        rows = [json.loads(line) for line in load(path / "trials.jsonl", cloud["journal_sha256"]).splitlines()]
+        if (cloud["registration_sha256"] != registered or cloud["archive_sha256"] != before["payload_sha256"]
+                or cloud["frozen_commit"] != "b8e0eb94c81ed188ca3549d87eb7ccf9eda82cae"
+                or cloud["image"] != before["image"] or cloud["deleted_http"] != 404
+                or ident["instance_uuid"] in ids or ident["service"] != cloud["service"]
+                or ident["revision"] != cloud["revision"] or ident["worker_sha256"] != WORKER
+                or len(rows) != len(before["orders"][phase]) or cloud["rows"] != len(rows)):
+            raise ValueError("incomplete first enrollment")
+        ids.add(ident["instance_uuid"])
+        for ordinal, (r, expected) in enumerate(zip(rows, before["orders"][phase]), 1):
+            if (r["status"] != "Container Initialization Failed" or r["result"]["status"] != r["status"]
+                    or "permission denied" not in r["result"].get("reason", "")
+                    or [r["case"], r["rep"]] != expected or r["ordinal"] != ordinal
+                    or any(r[k] != v for k, v in ident.items())):
+                raise ValueError("unexpected first-enrollment result")
+        results[phase] = dict(rows=len(rows), setup_failures=len(rows), deleted_http=cloud["deleted_http"])
+    return results
 
 
 def replay(payload=None):
@@ -85,8 +137,16 @@ def replay(payload=None):
                 raise ValueError("unmatched execute response")
             if row["status"] in (AC,WA) and row["stdout"]!=c["solver_stdout"]:
                 raise ValueError("unexpected completed output")
+            if (res.get("cpu_accounting", {}).get("selected_source") != "wait_rusage"
+                    or res["cpu_accounting"].get("wait_target_ns") != row["cpu_ns"]):
+                raise ValueError("unexpected worker CPU clock")
+            if row["status"] == TLE and (res.get("verdict_source") != "cpu_time"
+                    or row["cpu_ns"] <= c["limit_ms"] * 1_000_000):
+                raise ValueError("timeout without a crossed CPU deadline")
             series[(c["solver"],c["limit_ms"])].append(row)
         results[phase]=dict(cpu_model=ident["cpu_model"],rows=len(rows),**analyze(list(cases.values()),series))
+        results[phase]["same_repetition_80ms"] = pair_middle_controls(cases.values(), series)
+    results["attempt1"] = setup_failures(reg, ids)
     return results
 
 
