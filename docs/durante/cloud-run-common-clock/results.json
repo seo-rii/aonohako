@@ -1,0 +1,4022 @@
+{
+  "cross_instance": {
+    "by_case": {
+      "broad-rmq-table": {
+        "deadline_disagreements": {
+          "105": 202,
+          "130": 76,
+          "70": 6,
+          "95": 145
+        },
+        "median_error": 0.17342246095338107,
+        "passed": false,
+        "total": 392,
+        "within_30": 310,
+        "worst": {
+          "case": "broad-rmq-table",
+          "hosts": [
+            "h0",
+            "h1",
+            "h5"
+          ],
+          "ns": 19977000,
+          "reference_ns": 11674000,
+          "rep": 1
+        },
+        "worst_error": 0.7112386499914339
+      },
+      "broad-rmq-tree": {
+        "deadline_disagreements": {
+          "105": 94,
+          "130": 27,
+          "70": 0,
+          "95": 114
+        },
+        "median_error": 0.07218571428571428,
+        "passed": false,
+        "total": 392,
+        "within_30": 365,
+        "worst": {
+          "case": "broad-rmq-tree",
+          "hosts": [
+            "h0",
+            "h4",
+            "h5"
+          ],
+          "ns": 77771000,
+          "reference_ns": 55886000,
+          "rep": 3
+        },
+        "worst_error": 0.3916007586873278
+      },
+      "coprime-bundles": {
+        "deadline_disagreements": {
+          "105": 196,
+          "130": 37,
+          "70": 0,
+          "95": 106
+        },
+        "median_error": 0.20981308411214952,
+        "passed": false,
+        "total": 392,
+        "within_30": 355,
+        "worst": {
+          "case": "coprime-bundles",
+          "hosts": [
+            "h0",
+            "h3",
+            "h5"
+          ],
+          "ns": 11731000,
+          "reference_ns": 7518000,
+          "rep": 4
+        },
+        "worst_error": 0.5603884011705241
+      },
+      "coprime-frontier": {
+        "deadline_disagreements": {
+          "105": 160,
+          "130": 66,
+          "70": 53,
+          "95": 187
+        },
+        "median_error": 0.1956521739130435,
+        "passed": false,
+        "total": 392,
+        "within_30": 273,
+        "worst": {
+          "case": "coprime-frontier",
+          "hosts": [
+            "h0",
+            "h2",
+            "h3"
+          ],
+          "ns": 3715000,
+          "reference_ns": 2147000,
+          "rep": 2
+        },
+        "worst_error": 0.7303213786679087
+      },
+      "coprime-residue": {
+        "deadline_disagreements": {
+          "105": 211,
+          "130": 72,
+          "70": 3,
+          "95": 109
+        },
+        "median_error": 0.16769725110481293,
+        "passed": false,
+        "total": 392,
+        "within_30": 317,
+        "worst": {
+          "case": "coprime-residue",
+          "hosts": [
+            "h0",
+            "h2",
+            "h5"
+          ],
+          "ns": 1206000,
+          "reference_ns": 631000,
+          "rep": 2
+        },
+        "worst_error": 0.9112519809825673
+      },
+      "dense-paths-dial": {
+        "deadline_disagreements": {
+          "105": 181,
+          "130": 54,
+          "70": 9,
+          "95": 130
+        },
+        "median_error": 0.14205436100677293,
+        "passed": false,
+        "total": 392,
+        "within_30": 329,
+        "worst": {
+          "case": "dense-paths-dial",
+          "hosts": [
+            "h0",
+            "h2",
+            "h5"
+          ],
+          "ns": 68616000,
+          "reference_ns": 33670000,
+          "rep": 4
+        },
+        "worst_error": 1.037897237897238
+      },
+      "dense-paths-heap": {
+        "deadline_disagreements": {
+          "105": 172,
+          "130": 21,
+          "70": 0,
+          "95": 139
+        },
+        "median_error": 0.10766185080662145,
+        "passed": false,
+        "total": 392,
+        "within_30": 371,
+        "worst": {
+          "case": "dense-paths-heap",
+          "hosts": [
+            "h0",
+            "h1",
+            "h5"
+          ],
+          "ns": 69736000,
+          "reference_ns": 46114000,
+          "rep": 3
+        },
+        "worst_error": 0.5122522444376979
+      },
+      "historic-pypy3": {
+        "deadline_disagreements": {
+          "105": 140,
+          "130": 59,
+          "70": 6,
+          "95": 135
+        },
+        "median_error": 0.12021036821579055,
+        "passed": false,
+        "total": 392,
+        "within_30": 327,
+        "worst": {
+          "case": "historic-pypy3",
+          "hosts": [
+            "h0",
+            "h2",
+            "h6"
+          ],
+          "ns": 105896000,
+          "reference_ns": 40356000,
+          "rep": 0
+        },
+        "worst_error": 1.624045990682922
+      },
+      "historic-python3": {
+        "deadline_disagreements": {
+          "105": 119,
+          "130": 29,
+          "70": 18,
+          "95": 123
+        },
+        "median_error": 0.1120951295365232,
+        "passed": false,
+        "total": 392,
+        "within_30": 345,
+        "worst": {
+          "case": "historic-python3",
+          "hosts": [
+            "h0",
+            "h2",
+            "h5"
+          ],
+          "ns": 73487000,
+          "reference_ns": 48550000,
+          "rep": 0
+        },
+        "worst_error": 0.5136354273944387
+      },
+      "large-pypy3": {
+        "deadline_disagreements": {
+          "105": 124,
+          "130": 22,
+          "70": 9,
+          "95": 123
+        },
+        "median_error": 0.08633459864827331,
+        "passed": false,
+        "total": 392,
+        "within_30": 361,
+        "worst": {
+          "case": "large-pypy3",
+          "hosts": [
+            "h0",
+            "h2",
+            "h3"
+          ],
+          "ns": 132453000,
+          "reference_ns": 73087000,
+          "rep": 0
+        },
+        "worst_error": 0.8122648350595865
+      },
+      "large-python3": {
+        "deadline_disagreements": {
+          "105": 151,
+          "130": 9,
+          "70": 9,
+          "95": 142
+        },
+        "median_error": 0.1199440506061861,
+        "passed": false,
+        "total": 392,
+        "within_30": 374,
+        "worst": {
+          "case": "large-python3",
+          "hosts": [
+            "h0",
+            "h2",
+            "h5"
+          ],
+          "ns": 529393000,
+          "reference_ns": 391621000,
+          "rep": 3
+        },
+        "worst_error": 0.35179931617558813
+      },
+      "long-bundles": {
+        "deadline_disagreements": {
+          "105": 166,
+          "130": 52,
+          "70": 6,
+          "95": 130
+        },
+        "median_error": 0.18854649091556822,
+        "passed": false,
+        "total": 392,
+        "within_30": 334,
+        "worst": {
+          "case": "long-bundles",
+          "hosts": [
+            "h0",
+            "h4",
+            "h5"
+          ],
+          "ns": 80565000,
+          "reference_ns": 53181000,
+          "rep": 4
+        },
+        "worst_error": 0.5149207423703954
+      },
+      "long-frontier": {
+        "deadline_disagreements": {
+          "105": 134,
+          "130": 61,
+          "70": 12,
+          "95": 180
+        },
+        "median_error": 0.19424460431654678,
+        "passed": false,
+        "total": 392,
+        "within_30": 319,
+        "worst": {
+          "case": "long-frontier",
+          "hosts": [
+            "h0",
+            "h2",
+            "h3"
+          ],
+          "ns": 20706000,
+          "reference_ns": 12522000,
+          "rep": 1
+        },
+        "worst_error": 0.6535697172975563
+      },
+      "long-residue": {
+        "deadline_disagreements": {
+          "105": 217,
+          "130": 85,
+          "70": 19,
+          "95": 106
+        },
+        "median_error": 0.19606796983275374,
+        "passed": false,
+        "total": 392,
+        "within_30": 288,
+        "worst": {
+          "case": "long-residue",
+          "hosts": [
+            "h0",
+            "h1",
+            "h5"
+          ],
+          "ns": 4033000,
+          "reference_ns": 2075000,
+          "rep": 3
+        },
+        "worst_error": 0.9436144578313252
+      },
+      "short-rmq-table": {
+        "deadline_disagreements": {
+          "105": 202,
+          "130": 106,
+          "70": 31,
+          "95": 145
+        },
+        "median_error": 0.24228712464006583,
+        "passed": false,
+        "total": 392,
+        "within_30": 255,
+        "worst": {
+          "case": "short-rmq-table",
+          "hosts": [
+            "h0",
+            "h1",
+            "h7"
+          ],
+          "ns": 4299000,
+          "reference_ns": 2431000,
+          "rep": 5
+        },
+        "worst_error": 0.7684080625257096
+      },
+      "short-rmq-tree": {
+        "deadline_disagreements": {
+          "105": 178,
+          "130": 37,
+          "70": 0,
+          "95": 118
+        },
+        "median_error": 0.12669948429442102,
+        "passed": false,
+        "total": 392,
+        "within_30": 355,
+        "worst": {
+          "case": "short-rmq-tree",
+          "hosts": [
+            "h0",
+            "h5",
+            "h6"
+          ],
+          "ns": 10959000,
+          "reference_ns": 7522000,
+          "rep": 3
+        },
+        "worst_error": 0.4569263493751662
+      },
+      "sparse-paths-dial": {
+        "deadline_disagreements": {
+          "105": 158,
+          "130": 36,
+          "70": 15,
+          "95": 153
+        },
+        "median_error": 0.10716435881998795,
+        "passed": false,
+        "total": 392,
+        "within_30": 341,
+        "worst": {
+          "case": "sparse-paths-dial",
+          "hosts": [
+            "h0",
+            "h2",
+            "h5"
+          ],
+          "ns": 8424000,
+          "reference_ns": 5378000,
+          "rep": 4
+        },
+        "worst_error": 0.5663815544812197
+      },
+      "sparse-paths-heap": {
+        "deadline_disagreements": {
+          "105": 130,
+          "130": 31,
+          "70": 3,
+          "95": 168
+        },
+        "median_error": 0.1318379491874571,
+        "passed": false,
+        "total": 392,
+        "within_30": 358,
+        "worst": {
+          "case": "sparse-paths-heap",
+          "hosts": [
+            "h0",
+            "h5",
+            "h6"
+          ],
+          "ns": 11613000,
+          "reference_ns": 7087000,
+          "rep": 5
+        },
+        "worst_error": 0.638634118809087
+      },
+      "workers0-partition-sum": {
+        "deadline_disagreements": {
+          "105": 138,
+          "130": 0,
+          "70": 0,
+          "95": 138
+        },
+        "median_error": 0.06876583423814694,
+        "passed": true,
+        "total": 392,
+        "within_30": 392,
+        "worst": {
+          "case": "workers0-partition-sum",
+          "hosts": [
+            "h0",
+            "h4",
+            "h7"
+          ],
+          "ns": 43005000,
+          "reference_ns": 34595000,
+          "rep": 0
+        },
+        "worst_error": 0.243098713686949
+      },
+      "workers2-partition-sum": {
+        "deadline_disagreements": {
+          "105": 85,
+          "130": 6,
+          "70": 0,
+          "95": 74
+        },
+        "median_error": 0.03818361197770845,
+        "passed": false,
+        "total": 392,
+        "within_30": 386,
+        "worst": {
+          "case": "workers2-partition-sum",
+          "hosts": [
+            "h0",
+            "h4",
+            "h5"
+          ],
+          "ns": 50476000,
+          "reference_ns": 35473000,
+          "rep": 0
+        },
+        "worst_error": 0.4229413920446537
+      }
+    },
+    "launches_per_submission": 3,
+    "single": {
+      "deadline_disagreements": {
+        "105": 10383,
+        "130": 4086,
+        "70": 1458,
+        "95": 9288
+      },
+      "median_error": 0.18268535915594739,
+      "passed": false,
+      "total": 23520,
+      "within_30": 17985,
+      "worst": {
+        "case": "coprime-residue",
+        "host": "h0",
+        "hosts": [
+          "h0",
+          "h2",
+          "h3"
+        ],
+        "ns": 4481000,
+        "reference_ns": 631000,
+        "rep": 2
+      },
+      "worst_error": 6.101426307448494
+    },
+    "triple": {
+      "deadline_disagreements": {
+        "105": 3158,
+        "130": 886,
+        "70": 199,
+        "95": 2665
+      },
+      "median_error": 0.1254724111866969,
+      "passed": false,
+      "total": 7840,
+      "within_30": 6755,
+      "worst": {
+        "case": "historic-pypy3",
+        "hosts": [
+          "h0",
+          "h2",
+          "h6"
+        ],
+        "ns": 105896000,
+        "reference_ns": 40356000,
+        "rep": 0
+      },
+      "worst_error": 1.624045990682922
+    }
+  },
+  "hosts": {
+    "h0": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    },
+    "h1": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 3.10GHz",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    },
+    "h2": {
+      "cpu_model": "AMD EPYC 9B14",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    },
+    "h3": {
+      "cpu_model": "AMD EPYC 9B14",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    },
+    "h4": {
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    },
+    "h5": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    },
+    "h6": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    },
+    "h7": {
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "rows": 140,
+      "runtime_sha256": {
+        "/usr/bin/pypy3.11": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+        "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    }
+  },
+  "quartets": [
+    {
+      "methods": {
+        "host_median": {
+          "by_case": {
+            "broad-rmq-table": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.12554537114744846,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "broad-rmq-table",
+                "host": "h0",
+                "ns": 19977000,
+                "reference_ns": 11674000,
+                "rep": 0
+              },
+              "worst_error": 0.7112386499914339
+            },
+            "broad-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 1,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.00976148101941554,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "broad-rmq-tree",
+                "host": "h0",
+                "ns": 77515000,
+                "reference_ns": 55828000,
+                "rep": 0
+              },
+              "worst_error": 0.38846098731819156
+            },
+            "coprime-bundles": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.026221944484727915,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "coprime-bundles",
+                "host": "h0",
+                "ns": 9756000,
+                "reference_ns": 7518000,
+                "rep": 0
+              },
+              "worst_error": 0.29768555466879487
+            },
+            "coprime-frontier": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.15533310321021745,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "coprime-frontier",
+                "host": "h1",
+                "ns": 2147000,
+                "reference_ns": 3093000,
+                "rep": 0
+              },
+              "worst_error": 0.3058519236986744
+            },
+            "coprime-residue": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.07919662420893091,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h0",
+                "ns": 865000,
+                "reference_ns": 671000,
+                "rep": 0
+              },
+              "worst_error": 0.28912071535022354
+            },
+            "dense-paths-dial": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.052804423149536754,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h0",
+                "ns": 64153000,
+                "reference_ns": 33811000,
+                "rep": 0
+              },
+              "worst_error": 0.8974002543550915
+            },
+            "dense-paths-heap": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 1,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.016871119559647745,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "dense-paths-heap",
+                "host": "h0",
+                "ns": 64956000,
+                "reference_ns": 47249000,
+                "rep": 0
+              },
+              "worst_error": 0.37475925416410927
+            },
+            "historic-pypy3": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.05644360805244978,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h0",
+                "ns": 57796000,
+                "reference_ns": 45097000,
+                "rep": 0
+              },
+              "worst_error": 0.2815930106215491
+            },
+            "historic-python3": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 1,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.0975624463852227,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h0",
+                "ns": 82889000,
+                "reference_ns": 60073000,
+                "rep": 0
+              },
+              "worst_error": 0.3798045711051554
+            },
+            "large-pypy3": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.10104329441677223,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h0",
+                "ns": 107169000,
+                "reference_ns": 86408000,
+                "rep": 0
+              },
+              "worst_error": 0.24026710489769465
+            },
+            "large-python3": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.0629197437645376,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "large-python3",
+                "host": "h0",
+                "ns": 529393000,
+                "reference_ns": 433505000,
+                "rep": 0
+              },
+              "worst_error": 0.22119237379038303
+            },
+            "long-bundles": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 1,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.04202363412990164,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "long-bundles",
+                "host": "h0",
+                "ns": 75787000,
+                "reference_ns": 51898000,
+                "rep": 0
+              },
+              "worst_error": 0.4603067555589811
+            },
+            "long-frontier": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.2235851942490058,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h1",
+                "ns": 12522000,
+                "reference_ns": 19523000,
+                "rep": 0
+              },
+              "worst_error": 0.3586026737694002
+            },
+            "long-residue": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 1,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.04225876323606299,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "long-residue",
+                "host": "h0",
+                "ns": 3302000,
+                "reference_ns": 2075000,
+                "rep": 0
+              },
+              "worst_error": 0.5913253012048193
+            },
+            "short-rmq-table": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.12728138734330685,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h0",
+                "ns": 3851000,
+                "reference_ns": 2431000,
+                "rep": 0
+              },
+              "worst_error": 0.5841217605923489
+            },
+            "short-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 1,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.02233252038482976,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "short-rmq-tree",
+                "host": "h0",
+                "ns": 10213000,
+                "reference_ns": 7374000,
+                "rep": 0
+              },
+              "worst_error": 0.38500135611608355
+            },
+            "sparse-paths-dial": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.06952380952380953,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "sparse-paths-dial",
+                "host": "h1",
+                "ns": 5378000,
+                "reference_ns": 6470000,
+                "rep": 0
+              },
+              "worst_error": 0.1687789799072643
+            },
+            "sparse-paths-heap": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.11249471004592741,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "sparse-paths-heap",
+                "host": "h0",
+                "ns": 10341000,
+                "reference_ns": 8434000,
+                "rep": 0
+              },
+              "worst_error": 0.22610860801517665
+            },
+            "workers0-partition-sum": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.0873819000403686,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "workers0-partition-sum",
+                "host": "h0",
+                "ns": 40662000,
+                "reference_ns": 34336000,
+                "rep": 0
+              },
+              "worst_error": 0.1842381174277726
+            },
+            "workers2-partition-sum": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.06430683547210977,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "workers2-partition-sum",
+                "host": "h1",
+                "ns": 29769000,
+                "reference_ns": 35473000,
+                "rep": 0
+              },
+              "worst_error": 0.16079835367744483
+            }
+          },
+          "by_host": {
+            "h0": {
+              "deadline_disagreements": {
+                "105": 18,
+                "130": 9,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.2934031350095092,
+              "passed": false,
+              "total": 20,
+              "within_30": 11,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h0",
+                "ns": 64153000,
+                "reference_ns": 33811000,
+                "rep": 0
+              },
+              "worst_error": 0.8974002543550915
+            },
+            "h1": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 2,
+                "95": 12
+              },
+              "median_error": 0.10957989616868699,
+              "passed": false,
+              "total": 20,
+              "within_30": 18,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h1",
+                "ns": 12522000,
+                "reference_ns": 19523000,
+                "rep": 0
+              },
+              "worst_error": 0.3586026737694002
+            },
+            "h2": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 0,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.025096377269136435,
+              "passed": true,
+              "total": 20,
+              "within_30": 20,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h2",
+                "ns": 20476000,
+                "reference_ns": 16345000,
+                "rep": 0
+              },
+              "worst_error": 0.2527378403181401
+            },
+            "h3": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 0,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.02627291579705182,
+              "passed": true,
+              "total": 20,
+              "within_30": 20,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h3",
+                "ns": 19523000,
+                "reference_ns": 16345000,
+                "rep": 0
+              },
+              "worst_error": 0.19443254817987152
+            }
+          },
+          "by_runtime": {
+            "CPP20": {
+              "deadline_disagreements": {
+                "105": 22,
+                "130": 8,
+                "70": 2,
+                "95": 16
+              },
+              "median_error": 0.07078565644923325,
+              "passed": false,
+              "total": 64,
+              "within_30": 54,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h0",
+                "ns": 64153000,
+                "reference_ns": 33811000,
+                "rep": 0
+              },
+              "worst_error": 0.8974002543550915
+            },
+            "PYPY3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.06752783166789848,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h0",
+                "ns": 57796000,
+                "reference_ns": 45097000,
+                "rep": 0
+              },
+              "worst_error": 0.2815930106215491
+            },
+            "PYTHON3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.0629197437645376,
+              "passed": false,
+              "total": 8,
+              "within_30": 7,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h0",
+                "ns": 82889000,
+                "reference_ns": 60073000,
+                "rep": 0
+              },
+              "worst_error": 0.3798045711051554
+            }
+          },
+          "overall": {
+            "deadline_disagreements": {
+              "105": 26,
+              "130": 9,
+              "70": 2,
+              "95": 20
+            },
+            "median_error": 0.07078565644923325,
+            "passed": false,
+            "total": 80,
+            "within_30": 69,
+            "worst": {
+              "case": "dense-paths-dial",
+              "host": "h0",
+              "ns": 64153000,
+              "reference_ns": 33811000,
+              "rep": 0
+            },
+            "worst_error": 0.8974002543550915
+          }
+        },
+        "single": {
+          "by_case": {
+            "broad-rmq-table": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 8,
+                "70": 0,
+                "95": 12
+              },
+              "median_error": 0.14763794847848083,
+              "passed": false,
+              "total": 28,
+              "within_30": 20,
+              "worst": {
+                "case": "broad-rmq-table",
+                "host": "h0",
+                "ns": 21718000,
+                "reference_ns": 11674000,
+                "rep": 5
+              },
+              "worst_error": 0.8603734795271544
+            },
+            "broad-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 10,
+                "130": 6,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.04054076113106854,
+              "passed": false,
+              "total": 28,
+              "within_30": 22,
+              "worst": {
+                "case": "broad-rmq-tree",
+                "host": "h0",
+                "ns": 93868000,
+                "reference_ns": 55828000,
+                "rep": 6
+              },
+              "worst_error": 0.6813785197391989
+            },
+            "coprime-bundles": {
+              "deadline_disagreements": {
+                "105": 11,
+                "130": 4,
+                "70": 0,
+                "95": 7
+              },
+              "median_error": 0.0875781713429223,
+              "passed": false,
+              "total": 28,
+              "within_30": 24,
+              "worst": {
+                "case": "coprime-bundles",
+                "host": "h0",
+                "ns": 12860000,
+                "reference_ns": 7518000,
+                "rep": 4
+              },
+              "worst_error": 0.710561319499867
+            },
+            "coprime-frontier": {
+              "deadline_disagreements": {
+                "105": 12,
+                "130": 2,
+                "70": 4,
+                "95": 11
+              },
+              "median_error": 0.15919553333487343,
+              "passed": false,
+              "total": 28,
+              "within_30": 22,
+              "worst": {
+                "case": "coprime-frontier",
+                "host": "h2",
+                "ns": 4163000,
+                "reference_ns": 2897000,
+                "rep": 0
+              },
+              "worst_error": 0.4370037970314118
+            },
+            "coprime-residue": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 3,
+                "70": 0,
+                "95": 7
+              },
+              "median_error": 0.11615891886871314,
+              "passed": false,
+              "total": 28,
+              "within_30": 25,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h0",
+                "ns": 4481000,
+                "reference_ns": 671000,
+                "rep": 2
+              },
+              "worst_error": 5.678092399403875
+            },
+            "dense-paths-dial": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 8,
+                "70": 0,
+                "95": 7
+              },
+              "median_error": 0.09406010176257273,
+              "passed": false,
+              "total": 28,
+              "within_30": 20,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h0",
+                "ns": 78593000,
+                "reference_ns": 33811000,
+                "rep": 1
+              },
+              "worst_error": 1.3244801987518855
+            },
+            "dense-paths-heap": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 6,
+                "70": 0,
+                "95": 8
+              },
+              "median_error": 0.09100329616124465,
+              "passed": false,
+              "total": 28,
+              "within_30": 22,
+              "worst": {
+                "case": "dense-paths-heap",
+                "host": "h0",
+                "ns": 76306000,
+                "reference_ns": 47249000,
+                "rep": 3
+              },
+              "worst_error": 0.6149759783275837
+            },
+            "historic-pypy3": {
+              "deadline_disagreements": {
+                "105": 8,
+                "130": 5,
+                "70": 0,
+                "95": 8
+              },
+              "median_error": 0.06536009982093013,
+              "passed": false,
+              "total": 28,
+              "within_30": 23,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h0",
+                "ns": 216792000,
+                "reference_ns": 45097000,
+                "rep": 0
+              },
+              "worst_error": 3.807237731999911
+            },
+            "historic-python3": {
+              "deadline_disagreements": {
+                "105": 7,
+                "130": 4,
+                "70": 0,
+                "95": 8
+              },
+              "median_error": 0.0649020487513085,
+              "passed": false,
+              "total": 28,
+              "within_30": 24,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h0",
+                "ns": 104193000,
+                "reference_ns": 60073000,
+                "rep": 5
+              },
+              "worst_error": 0.734439764952641
+            },
+            "large-pypy3": {
+              "deadline_disagreements": {
+                "105": 9,
+                "130": 4,
+                "70": 0,
+                "95": 7
+              },
+              "median_error": 0.10779094528284418,
+              "passed": false,
+              "total": 28,
+              "within_30": 24,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h3",
+                "ns": 137518000,
+                "reference_ns": 86408000,
+                "rep": 0
+              },
+              "worst_error": 0.5914961577631701
+            },
+            "large-python3": {
+              "deadline_disagreements": {
+                "105": 9,
+                "130": 1,
+                "70": 0,
+                "95": 8
+              },
+              "median_error": 0.08738712852612213,
+              "passed": false,
+              "total": 28,
+              "within_30": 27,
+              "worst": {
+                "case": "large-python3",
+                "host": "h0",
+                "ns": 582313000,
+                "reference_ns": 433505000,
+                "rep": 5
+              },
+              "worst_error": 0.3432670903449787
+            },
+            "long-bundles": {
+              "deadline_disagreements": {
+                "105": 9,
+                "130": 7,
+                "70": 0,
+                "95": 6
+              },
+              "median_error": 0.06168556439329836,
+              "passed": false,
+              "total": 28,
+              "within_30": 21,
+              "worst": {
+                "case": "long-bundles",
+                "host": "h0",
+                "ns": 86078000,
+                "reference_ns": 51898000,
+                "rep": 4
+              },
+              "worst_error": 0.658599560676712
+            },
+            "long-frontier": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 2,
+                "70": 7,
+                "95": 12
+              },
+              "median_error": 0.24863872743958398,
+              "passed": false,
+              "total": 28,
+              "within_30": 19,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h3",
+                "ns": 27335000,
+                "reference_ns": 16345000,
+                "rep": 1
+              },
+              "worst_error": 0.6723768736616702
+            },
+            "long-residue": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 8,
+                "70": 0,
+                "95": 6
+              },
+              "median_error": 0.11741501054288686,
+              "passed": false,
+              "total": 28,
+              "within_30": 20,
+              "worst": {
+                "case": "long-residue",
+                "host": "h0",
+                "ns": 5714000,
+                "reference_ns": 2075000,
+                "rep": 3
+              },
+              "worst_error": 1.753734939759036
+            },
+            "short-rmq-table": {
+              "deadline_disagreements": {
+                "105": 12,
+                "130": 7,
+                "70": 0,
+                "95": 11
+              },
+              "median_error": 0.14396284829721362,
+              "passed": false,
+              "total": 28,
+              "within_30": 21,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h0",
+                "ns": 4498000,
+                "reference_ns": 2431000,
+                "rep": 0
+              },
+              "worst_error": 0.8502673796791443
+            },
+            "short-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 12,
+                "130": 6,
+                "70": 0,
+                "95": 5
+              },
+              "median_error": 0.06519905772107451,
+              "passed": false,
+              "total": 28,
+              "within_30": 22,
+              "worst": {
+                "case": "short-rmq-tree",
+                "host": "h0",
+                "ns": 11009000,
+                "reference_ns": 7374000,
+                "rep": 1
+              },
+              "worst_error": 0.4929481963656089
+            },
+            "sparse-paths-dial": {
+              "deadline_disagreements": {
+                "105": 11,
+                "130": 4,
+                "70": 0,
+                "95": 12
+              },
+              "median_error": 0.10577905350702878,
+              "passed": false,
+              "total": 28,
+              "within_30": 24,
+              "worst": {
+                "case": "sparse-paths-dial",
+                "host": "h0",
+                "ns": 13818000,
+                "reference_ns": 6300000,
+                "rep": 4
+              },
+              "worst_error": 1.1933333333333334
+            },
+            "sparse-paths-heap": {
+              "deadline_disagreements": {
+                "105": 10,
+                "130": 4,
+                "70": 0,
+                "95": 10
+              },
+              "median_error": 0.12887482860060315,
+              "passed": false,
+              "total": 28,
+              "within_30": 24,
+              "worst": {
+                "case": "sparse-paths-heap",
+                "host": "h0",
+                "ns": 18574000,
+                "reference_ns": 8434000,
+                "rep": 0
+              },
+              "worst_error": 1.2022764998814324
+            },
+            "workers0-partition-sum": {
+              "deadline_disagreements": {
+                "105": 8,
+                "130": 0,
+                "70": 0,
+                "95": 7
+              },
+              "median_error": 0.08090027896696254,
+              "passed": true,
+              "total": 28,
+              "within_30": 28,
+              "worst": {
+                "case": "workers0-partition-sum",
+                "host": "h0",
+                "ns": 44169000,
+                "reference_ns": 34336000,
+                "rep": 1
+              },
+              "worst_error": 0.28637581547064306
+            },
+            "workers2-partition-sum": {
+              "deadline_disagreements": {
+                "105": 10,
+                "130": 0,
+                "70": 0,
+                "95": 6
+              },
+              "median_error": 0.07788591278385439,
+              "passed": true,
+              "total": 28,
+              "within_30": 28,
+              "worst": {
+                "case": "workers2-partition-sum",
+                "host": "h0",
+                "ns": 41898000,
+                "reference_ns": 34833000,
+                "rep": 5
+              },
+              "worst_error": 0.20282490741538198
+            }
+          },
+          "by_host": {
+            "h0": {
+              "deadline_disagreements": {
+                "105": 122,
+                "130": 76,
+                "70": 0,
+                "95": 9
+              },
+              "median_error": 0.3392401907858102,
+              "passed": false,
+              "total": 140,
+              "within_30": 64,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h0",
+                "ns": 4481000,
+                "reference_ns": 671000,
+                "rep": 2
+              },
+              "worst_error": 5.678092399403875
+            },
+            "h1": {
+              "deadline_disagreements": {
+                "105": 28,
+                "130": 3,
+                "70": 11,
+                "95": 81
+              },
+              "median_error": 0.1269196822981397,
+              "passed": false,
+              "total": 140,
+              "within_30": 126,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h1",
+                "ns": 94672000,
+                "reference_ns": 45282000,
+                "rep": 0
+              },
+              "worst_error": 1.0907203745417606
+            },
+            "h2": {
+              "deadline_disagreements": {
+                "105": 36,
+                "130": 6,
+                "70": 0,
+                "95": 29
+              },
+              "median_error": 0.040075725909188085,
+              "passed": false,
+              "total": 140,
+              "within_30": 134,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h2",
+                "ns": 91545000,
+                "reference_ns": 45282000,
+                "rep": 0
+              },
+              "worst_error": 1.0216642374453426
+            },
+            "h3": {
+              "deadline_disagreements": {
+                "105": 39,
+                "130": 4,
+                "70": 0,
+                "95": 40
+              },
+              "median_error": 0.05972403599969164,
+              "passed": false,
+              "total": 140,
+              "within_30": 136,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h3",
+                "ns": 27335000,
+                "reference_ns": 16345000,
+                "rep": 1
+              },
+              "worst_error": 0.6723768736616702
+            }
+          },
+          "by_runtime": {
+            "CPP20": {
+              "deadline_disagreements": {
+                "105": 192,
+                "130": 75,
+                "70": 11,
+                "95": 128
+              },
+              "median_error": 0.11181560482298729,
+              "passed": false,
+              "total": 448,
+              "within_30": 362,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h0",
+                "ns": 4481000,
+                "reference_ns": 671000,
+                "rep": 2
+              },
+              "worst_error": 5.678092399403875
+            },
+            "PYPY3": {
+              "deadline_disagreements": {
+                "105": 17,
+                "130": 9,
+                "70": 0,
+                "95": 15
+              },
+              "median_error": 0.07591316637957687,
+              "passed": false,
+              "total": 56,
+              "within_30": 47,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h0",
+                "ns": 216792000,
+                "reference_ns": 45097000,
+                "rep": 0
+              },
+              "worst_error": 3.807237731999911
+            },
+            "PYTHON3": {
+              "deadline_disagreements": {
+                "105": 16,
+                "130": 5,
+                "70": 0,
+                "95": 16
+              },
+              "median_error": 0.07784025370831403,
+              "passed": false,
+              "total": 56,
+              "within_30": 51,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h0",
+                "ns": 104193000,
+                "reference_ns": 60073000,
+                "rep": 5
+              },
+              "worst_error": 0.734439764952641
+            }
+          },
+          "overall": {
+            "deadline_disagreements": {
+              "105": 225,
+              "130": 89,
+              "70": 11,
+              "95": 159
+            },
+            "median_error": 0.10818287395977709,
+            "passed": false,
+            "total": 560,
+            "within_30": 460,
+            "worst": {
+              "case": "coprime-residue",
+              "host": "h0",
+              "ns": 4481000,
+              "reference_ns": 671000,
+              "rep": 2
+            },
+            "worst_error": 5.678092399403875
+          }
+        },
+        "triple": {
+          "by_case": {
+            "broad-rmq-table": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.13803398558869898,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "broad-rmq-table",
+                "host": "h0",
+                "ns": 19977000,
+                "reference_ns": 11674000,
+                "rep": 0
+              },
+              "worst_error": 0.7112386499914339
+            },
+            "broad-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.034884004531574246,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "broad-rmq-tree",
+                "host": "h0",
+                "ns": 77515000,
+                "reference_ns": 55828000,
+                "rep": 3
+              },
+              "worst_error": 0.38846098731819156
+            },
+            "coprime-bundles": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 1,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.050097975343999,
+              "passed": false,
+              "total": 8,
+              "within_30": 7,
+              "worst": {
+                "case": "coprime-bundles",
+                "host": "h0",
+                "ns": 10073000,
+                "reference_ns": 7518000,
+                "rep": 3
+              },
+              "worst_error": 0.3398510242085661
+            },
+            "coprime-frontier": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 1,
+                "70": 1,
+                "95": 3
+              },
+              "median_error": 0.12219537452537108,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "coprime-frontier",
+                "host": "h2",
+                "ns": 4035000,
+                "reference_ns": 2897000,
+                "rep": 0
+              },
+              "worst_error": 0.39282015878494997
+            },
+            "coprime-residue": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.07152974504249292,
+              "passed": false,
+              "total": 8,
+              "within_30": 7,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h0",
+                "ns": 1280000,
+                "reference_ns": 671000,
+                "rep": 0
+              },
+              "worst_error": 0.9076005961251863
+            },
+            "dense-paths-dial": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.06392488685238805,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h0",
+                "ns": 66148000,
+                "reference_ns": 33811000,
+                "rep": 0
+              },
+              "worst_error": 0.9564047203572802
+            },
+            "dense-paths-heap": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 2,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.07383684952907327,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "dense-paths-heap",
+                "host": "h0",
+                "ns": 65408000,
+                "reference_ns": 47249000,
+                "rep": 3
+              },
+              "worst_error": 0.3843255941924697
+            },
+            "historic-pypy3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.0589376597688381,
+              "passed": false,
+              "total": 8,
+              "within_30": 7,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h0",
+                "ns": 63234000,
+                "reference_ns": 45097000,
+                "rep": 0
+              },
+              "worst_error": 0.4021775284386988
+            },
+            "historic-python3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.06380570306127545,
+              "passed": false,
+              "total": 8,
+              "within_30": 7,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h0",
+                "ns": 97322000,
+                "reference_ns": 60073000,
+                "rep": 3
+              },
+              "worst_error": 0.6200622575866029
+            },
+            "large-pypy3": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.10570201833163596,
+              "passed": false,
+              "total": 8,
+              "within_30": 7,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h0",
+                "ns": 121215000,
+                "reference_ns": 86408000,
+                "rep": 0
+              },
+              "worst_error": 0.40282149800944356
+            },
+            "large-python3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.07190902503129196,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "large-python3",
+                "host": "h0",
+                "ns": 529393000,
+                "reference_ns": 433505000,
+                "rep": 3
+              },
+              "worst_error": 0.22119237379038303
+            },
+            "long-bundles": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 0,
+                "95": 3
+              },
+              "median_error": 0.06168556439329836,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "long-bundles",
+                "host": "h0",
+                "ns": 83157000,
+                "reference_ns": 51898000,
+                "rep": 3
+              },
+              "worst_error": 0.6023160815445682
+            },
+            "long-frontier": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 0,
+                "70": 2,
+                "95": 4
+              },
+              "median_error": 0.24151515792990444,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h1",
+                "ns": 12517000,
+                "reference_ns": 19523000,
+                "rep": 3
+              },
+              "worst_error": 0.35885878194949544
+            },
+            "long-residue": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.07796852646638054,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "long-residue",
+                "host": "h0",
+                "ns": 5143000,
+                "reference_ns": 2075000,
+                "rep": 3
+              },
+              "worst_error": 1.47855421686747
+            },
+            "short-rmq-table": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 2,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.12826647037173353,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h0",
+                "ns": 3873000,
+                "reference_ns": 2431000,
+                "rep": 3
+              },
+              "worst_error": 0.593171534348005
+            },
+            "short-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 2,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.0261974512229095,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "short-rmq-tree",
+                "host": "h0",
+                "ns": 10297000,
+                "reference_ns": 7374000,
+                "rep": 0
+              },
+              "worst_error": 0.3963927312177922
+            },
+            "sparse-paths-dial": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 0,
+                "70": 0,
+                "95": 3
+              },
+              "median_error": 0.09681460219327298,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "sparse-paths-dial",
+                "host": "h1",
+                "ns": 5378000,
+                "reference_ns": 6470000,
+                "rep": 3
+              },
+              "worst_error": 0.1687789799072643
+            },
+            "sparse-paths-heap": {
+              "deadline_disagreements": {
+                "105": 3,
+                "130": 0,
+                "70": 0,
+                "95": 3
+              },
+              "median_error": 0.1001897083234527,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "sparse-paths-heap",
+                "host": "h0",
+                "ns": 10341000,
+                "reference_ns": 8434000,
+                "rep": 3
+              },
+              "worst_error": 0.22610860801517665
+            },
+            "workers0-partition-sum": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.09073925310613952,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "workers0-partition-sum",
+                "host": "h0",
+                "ns": 43005000,
+                "reference_ns": 34336000,
+                "rep": 0
+              },
+              "worst_error": 0.2524755358807083
+            },
+            "workers2-partition-sum": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.06638819510234548,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "workers2-partition-sum",
+                "host": "h1",
+                "ns": 29205000,
+                "reference_ns": 35473000,
+                "rep": 3
+              },
+              "worst_error": 0.17669777013503227
+            }
+          },
+          "by_host": {
+            "h0": {
+              "deadline_disagreements": {
+                "105": 36,
+                "130": 21,
+                "70": 0,
+                "95": 3
+              },
+              "median_error": 0.33111410868833774,
+              "passed": false,
+              "total": 40,
+              "within_30": 19,
+              "worst": {
+                "case": "long-residue",
+                "host": "h0",
+                "ns": 5143000,
+                "reference_ns": 2075000,
+                "rep": 3
+              },
+              "worst_error": 1.47855421686747
+            },
+            "h1": {
+              "deadline_disagreements": {
+                "105": 7,
+                "130": 0,
+                "70": 3,
+                "95": 23
+              },
+              "median_error": 0.12404121056218503,
+              "passed": false,
+              "total": 40,
+              "within_30": 37,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h1",
+                "ns": 12517000,
+                "reference_ns": 19523000,
+                "rep": 3
+              },
+              "worst_error": 0.35885878194949544
+            },
+            "h2": {
+              "deadline_disagreements": {
+                "105": 8,
+                "130": 1,
+                "70": 0,
+                "95": 6
+              },
+              "median_error": 0.02679317461636493,
+              "passed": false,
+              "total": 40,
+              "within_30": 39,
+              "worst": {
+                "case": "coprime-frontier",
+                "host": "h2",
+                "ns": 4035000,
+                "reference_ns": 2897000,
+                "rep": 0
+              },
+              "worst_error": 0.39282015878494997
+            },
+            "h3": {
+              "deadline_disagreements": {
+                "105": 7,
+                "130": 0,
+                "70": 0,
+                "95": 12
+              },
+              "median_error": 0.04475772386221946,
+              "passed": true,
+              "total": 40,
+              "within_30": 40,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h3",
+                "ns": 19523000,
+                "reference_ns": 16345000,
+                "rep": 0
+              },
+              "worst_error": 0.19443254817987152
+            }
+          },
+          "by_runtime": {
+            "CPP20": {
+              "deadline_disagreements": {
+                "105": 49,
+                "130": 19,
+                "70": 3,
+                "95": 36
+              },
+              "median_error": 0.08524236819093887,
+              "passed": false,
+              "total": 128,
+              "within_30": 106,
+              "worst": {
+                "case": "long-residue",
+                "host": "h0",
+                "ns": 5143000,
+                "reference_ns": 2075000,
+                "rep": 3
+              },
+              "worst_error": 1.47855421686747
+            },
+            "PYPY3": {
+              "deadline_disagreements": {
+                "105": 5,
+                "130": 2,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.0634520068603528,
+              "passed": false,
+              "total": 16,
+              "within_30": 14,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h0",
+                "ns": 121215000,
+                "reference_ns": 86408000,
+                "rep": 0
+              },
+              "worst_error": 0.40282149800944356
+            },
+            "PYTHON3": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 1,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.07190902503129196,
+              "passed": false,
+              "total": 16,
+              "within_30": 15,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h0",
+                "ns": 97322000,
+                "reference_ns": 60073000,
+                "rep": 3
+              },
+              "worst_error": 0.6200622575866029
+            }
+          },
+          "overall": {
+            "deadline_disagreements": {
+              "105": 58,
+              "130": 22,
+              "70": 3,
+              "95": 44
+            },
+            "median_error": 0.0825874750047724,
+            "passed": false,
+            "total": 160,
+            "within_30": 135,
+            "worst": {
+              "case": "long-residue",
+              "host": "h0",
+              "ns": 5143000,
+              "reference_ns": 2075000,
+              "rep": 3
+            },
+            "worst_error": 1.47855421686747
+          }
+        }
+      },
+      "triple_to_single_child_cpu": 2.904709392338805
+    },
+    {
+      "methods": {
+        "host_median": {
+          "by_case": {
+            "broad-rmq-table": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.2647630324582565,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "broad-rmq-table",
+                "host": "h5",
+                "ns": 17400000,
+                "reference_ns": 11878000,
+                "rep": 0
+              },
+              "worst_error": 0.46489307964303755
+            },
+            "broad-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.007639138574892292,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "broad-rmq-tree",
+                "host": "h5",
+                "ns": 75053000,
+                "reference_ns": 70470000,
+                "rep": 0
+              },
+              "worst_error": 0.06503476656733362
+            },
+            "coprime-bundles": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.22402144658486448,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "coprime-bundles",
+                "host": "h5",
+                "ns": 10339000,
+                "reference_ns": 7938000,
+                "rep": 0
+              },
+              "worst_error": 0.30246913580246915
+            },
+            "coprime-frontier": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.34322056416032193,
+              "passed": false,
+              "total": 4,
+              "within_30": 2,
+              "worst": {
+                "case": "coprime-frontier",
+                "host": "h5",
+                "ns": 2899000,
+                "reference_ns": 1868000,
+                "rep": 0
+              },
+              "worst_error": 0.5519271948608137
+            },
+            "coprime-residue": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 2,
+                "95": 2
+              },
+              "median_error": 0.4197858381418663,
+              "passed": false,
+              "total": 4,
+              "within_30": 0,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 1020000,
+                "reference_ns": 608000,
+                "rep": 0
+              },
+              "worst_error": 0.6776315789473685
+            },
+            "dense-paths-dial": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 2,
+                "95": 2
+              },
+              "median_error": 0.41347994192548915,
+              "passed": false,
+              "total": 4,
+              "within_30": 0,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h5",
+                "ns": 45996000,
+                "reference_ns": 29548000,
+                "rep": 0
+              },
+              "worst_error": 0.5566535806145932
+            },
+            "dense-paths-heap": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.34306590119461117,
+              "passed": false,
+              "total": 4,
+              "within_30": 1,
+              "worst": {
+                "case": "dense-paths-heap",
+                "host": "h5",
+                "ns": 60848000,
+                "reference_ns": 37907000,
+                "rep": 0
+              },
+              "worst_error": 0.6051916532566545
+            },
+            "historic-pypy3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.34622888428336035,
+              "passed": false,
+              "total": 4,
+              "within_30": 1,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h6",
+                "ns": 50910000,
+                "reference_ns": 36484000,
+                "rep": 0
+              },
+              "worst_error": 0.39540620545992766
+            },
+            "historic-python3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 2,
+                "95": 2
+              },
+              "median_error": 0.41445353423622694,
+              "passed": false,
+              "total": 4,
+              "within_30": 0,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h5",
+                "ns": 68893000,
+                "reference_ns": 41605000,
+                "rep": 0
+              },
+              "worst_error": 0.6558827064054801
+            },
+            "large-pypy3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.35952692195461283,
+              "passed": false,
+              "total": 4,
+              "within_30": 1,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h5",
+                "ns": 98880000,
+                "reference_ns": 65377000,
+                "rep": 0
+              },
+              "worst_error": 0.5124585098735029
+            },
+            "large-python3": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.38126527131160953,
+              "passed": false,
+              "total": 4,
+              "within_30": 1,
+              "worst": {
+                "case": "large-python3",
+                "host": "h5",
+                "ns": 492648000,
+                "reference_ns": 352207000,
+                "rep": 0
+              },
+              "worst_error": 0.3987456240222369
+            },
+            "long-bundles": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.25404936042188525,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "long-bundles",
+                "host": "h5",
+                "ns": 74417000,
+                "reference_ns": 56274000,
+                "rep": 0
+              },
+              "worst_error": 0.32240466289938513
+            },
+            "long-frontier": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.34379438043021093,
+              "passed": false,
+              "total": 4,
+              "within_30": 1,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h6",
+                "ns": 16458000,
+                "reference_ns": 12108000,
+                "rep": 0
+              },
+              "worst_error": 0.35926660059464816
+            },
+            "long-residue": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 1,
+                "95": 2
+              },
+              "median_error": 0.3074733655865523,
+              "passed": false,
+              "total": 4,
+              "within_30": 1,
+              "worst": {
+                "case": "long-residue",
+                "host": "h5",
+                "ns": 3089000,
+                "reference_ns": 2158000,
+                "rep": 0
+              },
+              "worst_error": 0.4314179796107507
+            },
+            "short-rmq-table": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 2,
+                "95": 2
+              },
+              "median_error": 0.45044160346485135,
+              "passed": false,
+              "total": 4,
+              "within_30": 0,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h5",
+                "ns": 3474000,
+                "reference_ns": 2191000,
+                "rep": 0
+              },
+              "worst_error": 0.5855773619351894
+            },
+            "short-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.12633121430158242,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "short-rmq-tree",
+                "host": "h5",
+                "ns": 11110000,
+                "reference_ns": 8578000,
+                "rep": 0
+              },
+              "worst_error": 0.2951737001632082
+            },
+            "sparse-paths-dial": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 2,
+                "70": 2,
+                "95": 2
+              },
+              "median_error": 0.3910454335222241,
+              "passed": false,
+              "total": 4,
+              "within_30": 0,
+              "worst": {
+                "case": "sparse-paths-dial",
+                "host": "h5",
+                "ns": 7359000,
+                "reference_ns": 4539000,
+                "rep": 0
+              },
+              "worst_error": 0.62128222075347
+            },
+            "sparse-paths-heap": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 1,
+                "70": 0,
+                "95": 2
+              },
+              "median_error": 0.2884171997983359,
+              "passed": false,
+              "total": 4,
+              "within_30": 3,
+              "worst": {
+                "case": "sparse-paths-heap",
+                "host": "h5",
+                "ns": 10144000,
+                "reference_ns": 6868000,
+                "rep": 0
+              },
+              "worst_error": 0.47699475829935933
+            },
+            "workers0-partition-sum": {
+              "deadline_disagreements": {
+                "105": 0,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.011823478237945852,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "workers0-partition-sum",
+                "host": "h4",
+                "ns": 35919000,
+                "reference_ns": 38373000,
+                "rep": 0
+              },
+              "worst_error": 0.06395121569853804
+            },
+            "workers2-partition-sum": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.03911195566610189,
+              "passed": true,
+              "total": 4,
+              "within_30": 4,
+              "worst": {
+                "case": "workers2-partition-sum",
+                "host": "h5",
+                "ns": 43015000,
+                "reference_ns": 37503000,
+                "rep": 0
+              },
+              "worst_error": 0.14697490867397275
+            }
+          },
+          "by_host": {
+            "h4": {
+              "deadline_disagreements": {
+                "105": 0,
+                "130": 0,
+                "70": 11,
+                "95": 18
+              },
+              "median_error": 0.3041061287365959,
+              "passed": false,
+              "total": 20,
+              "within_30": 9,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h4",
+                "ns": 26265000,
+                "reference_ns": 42637000,
+                "rep": 0
+              },
+              "worst_error": 0.38398574008490277
+            },
+            "h5": {
+              "deadline_disagreements": {
+                "105": 19,
+                "130": 16,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.44815552962689414,
+              "passed": false,
+              "total": 20,
+              "within_30": 4,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 1020000,
+                "reference_ns": 608000,
+                "rep": 0
+              },
+              "worst_error": 0.6776315789473685
+            },
+            "h6": {
+              "deadline_disagreements": {
+                "105": 17,
+                "130": 12,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.36943993231779526,
+              "passed": false,
+              "total": 20,
+              "within_30": 8,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h6",
+                "ns": 3384000,
+                "reference_ns": 2191000,
+                "rep": 0
+              },
+              "worst_error": 0.5445002282062985
+            },
+            "h7": {
+              "deadline_disagreements": {
+                "105": 0,
+                "130": 0,
+                "70": 5,
+                "95": 17
+              },
+              "median_error": 0.26424741368317295,
+              "passed": false,
+              "total": 20,
+              "within_30": 15,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h7",
+                "ns": 2178000,
+                "reference_ns": 3384000,
+                "rep": 0
+              },
+              "worst_error": 0.35638297872340424
+            }
+          },
+          "by_runtime": {
+            "CPP20": {
+              "deadline_disagreements": {
+                "105": 28,
+                "130": 20,
+                "70": 11,
+                "95": 27
+              },
+              "median_error": 0.29514360267875683,
+              "passed": false,
+              "total": 64,
+              "within_30": 33,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 1020000,
+                "reference_ns": 608000,
+                "rep": 0
+              },
+              "worst_error": 0.6776315789473685
+            },
+            "PYPY3": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 2,
+                "95": 4
+              },
+              "median_error": 0.34622888428336035,
+              "passed": false,
+              "total": 8,
+              "within_30": 2,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h5",
+                "ns": 98880000,
+                "reference_ns": 65377000,
+                "rep": 0
+              },
+              "worst_error": 0.5124585098735029
+            },
+            "PYTHON3": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 3,
+                "95": 4
+              },
+              "median_error": 0.38497058860552963,
+              "passed": false,
+              "total": 8,
+              "within_30": 1,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h5",
+                "ns": 68893000,
+                "reference_ns": 41605000,
+                "rep": 0
+              },
+              "worst_error": 0.6558827064054801
+            }
+          },
+          "overall": {
+            "deadline_disagreements": {
+              "105": 36,
+              "130": 28,
+              "70": 16,
+              "95": 35
+            },
+            "median_error": 0.31011995068483705,
+            "passed": false,
+            "total": 80,
+            "within_30": 36,
+            "worst": {
+              "case": "coprime-residue",
+              "host": "h5",
+              "ns": 1020000,
+              "reference_ns": 608000,
+              "rep": 0
+            },
+            "worst_error": 0.6776315789473685
+          }
+        },
+        "single": {
+          "by_case": {
+            "broad-rmq-table": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 9,
+                "70": 1,
+                "95": 14
+              },
+              "median_error": 0.26183672139208575,
+              "passed": false,
+              "total": 28,
+              "within_30": 18,
+              "worst": {
+                "case": "broad-rmq-table",
+                "host": "h5",
+                "ns": 23266000,
+                "reference_ns": 11878000,
+                "rep": 1
+              },
+              "worst_error": 0.9587472638491329
+            },
+            "broad-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 7,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.024234736772932527,
+              "passed": true,
+              "total": 28,
+              "within_30": 28,
+              "worst": {
+                "case": "broad-rmq-tree",
+                "host": "h7",
+                "ns": 84042000,
+                "reference_ns": 70470000,
+                "rep": 5
+              },
+              "worst_error": 0.1925925925925926
+            },
+            "coprime-bundles": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 6,
+                "70": 2,
+                "95": 11
+              },
+              "median_error": 0.21394875707292263,
+              "passed": false,
+              "total": 28,
+              "within_30": 20,
+              "worst": {
+                "case": "coprime-bundles",
+                "host": "h6",
+                "ns": 21030000,
+                "reference_ns": 7938000,
+                "rep": 1
+              },
+              "worst_error": 1.6492819349962207
+            },
+            "coprime-frontier": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 14,
+                "70": 5,
+                "95": 14
+              },
+              "median_error": 0.3250524415172035,
+              "passed": false,
+              "total": 28,
+              "within_30": 9,
+              "worst": {
+                "case": "coprime-frontier",
+                "host": "h5",
+                "ns": 3404000,
+                "reference_ns": 1868000,
+                "rep": 2
+              },
+              "worst_error": 0.8222698072805139
+            },
+            "coprime-residue": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 14,
+                "70": 9,
+                "95": 14
+              },
+              "median_error": 0.3699719866526782,
+              "passed": false,
+              "total": 28,
+              "within_30": 5,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 3366000,
+                "reference_ns": 608000,
+                "rep": 4
+              },
+              "worst_error": 4.536184210526316
+            },
+            "dense-paths-dial": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 13,
+                "70": 10,
+                "95": 14
+              },
+              "median_error": 0.3836302059027465,
+              "passed": false,
+              "total": 28,
+              "within_30": 5,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h5",
+                "ns": 68861000,
+                "reference_ns": 29548000,
+                "rep": 4
+              },
+              "worst_error": 1.3304792202517937
+            },
+            "dense-paths-heap": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 12,
+                "70": 4,
+                "95": 14
+              },
+              "median_error": 0.3131154750750521,
+              "passed": false,
+              "total": 28,
+              "within_30": 12,
+              "worst": {
+                "case": "dense-paths-heap",
+                "host": "h5",
+                "ns": 69736000,
+                "reference_ns": 37907000,
+                "rep": 3
+              },
+              "worst_error": 0.839660221067349
+            },
+            "historic-pypy3": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 12,
+                "70": 7,
+                "95": 13
+              },
+              "median_error": 0.3234779812272627,
+              "passed": false,
+              "total": 28,
+              "within_30": 9,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h6",
+                "ns": 105896000,
+                "reference_ns": 36484000,
+                "rep": 0
+              },
+              "worst_error": 1.9025326170376056
+            },
+            "historic-python3": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 14,
+                "70": 10,
+                "95": 13
+              },
+              "median_error": 0.39785177783837083,
+              "passed": false,
+              "total": 28,
+              "within_30": 4,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h5",
+                "ns": 75672000,
+                "reference_ns": 41605000,
+                "rep": 3
+              },
+              "worst_error": 0.8188198533830069
+            },
+            "large-pypy3": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 13,
+                "70": 7,
+                "95": 13
+              },
+              "median_error": 0.3347739724532338,
+              "passed": false,
+              "total": 28,
+              "within_30": 8,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h5",
+                "ns": 130289000,
+                "reference_ns": 65377000,
+                "rep": 4
+              },
+              "worst_error": 0.9928874068862138
+            },
+            "large-python3": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 13,
+                "70": 10,
+                "95": 14
+              },
+              "median_error": 0.3594251179484681,
+              "passed": false,
+              "total": 28,
+              "within_30": 5,
+              "worst": {
+                "case": "large-python3",
+                "host": "h5",
+                "ns": 577873000,
+                "reference_ns": 352207000,
+                "rep": 3
+              },
+              "worst_error": 0.6407198039789102
+            },
+            "long-bundles": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 6,
+                "70": 1,
+                "95": 12
+              },
+              "median_error": 0.25505612056345434,
+              "passed": false,
+              "total": 28,
+              "within_30": 21,
+              "worst": {
+                "case": "long-bundles",
+                "host": "h6",
+                "ns": 94496000,
+                "reference_ns": 56274000,
+                "rep": 5
+              },
+              "worst_error": 0.6792124249209226
+            },
+            "long-frontier": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 10,
+                "70": 8,
+                "95": 13
+              },
+              "median_error": 0.3321850993781246,
+              "passed": false,
+              "total": 28,
+              "within_30": 10,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h6",
+                "ns": 21912000,
+                "reference_ns": 12108000,
+                "rep": 6
+              },
+              "worst_error": 0.8097125867195243
+            },
+            "long-residue": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 10,
+                "70": 6,
+                "95": 14
+              },
+              "median_error": 0.3063573985426533,
+              "passed": false,
+              "total": 28,
+              "within_30": 12,
+              "worst": {
+                "case": "long-residue",
+                "host": "h6",
+                "ns": 4497000,
+                "reference_ns": 2158000,
+                "rep": 6
+              },
+              "worst_error": 1.0838739573679332
+            },
+            "short-rmq-table": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 15,
+                "70": 9,
+                "95": 12
+              },
+              "median_error": 0.4158107581736159,
+              "passed": false,
+              "total": 28,
+              "within_30": 4,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h5",
+                "ns": 4549000,
+                "reference_ns": 2191000,
+                "rep": 3
+              },
+              "worst_error": 1.0762209036969421
+            },
+            "short-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 17,
+                "130": 3,
+                "70": 0,
+                "95": 10
+              },
+              "median_error": 0.12870063842850113,
+              "passed": false,
+              "total": 28,
+              "within_30": 25,
+              "worst": {
+                "case": "short-rmq-tree",
+                "host": "h5",
+                "ns": 12824000,
+                "reference_ns": 8578000,
+                "rep": 5
+              },
+              "worst_error": 0.4949871764980182
+            },
+            "sparse-paths-dial": {
+              "deadline_disagreements": {
+                "105": 15,
+                "130": 14,
+                "70": 8,
+                "95": 12
+              },
+              "median_error": 0.3704093919325707,
+              "passed": false,
+              "total": 28,
+              "within_30": 6,
+              "worst": {
+                "case": "sparse-paths-dial",
+                "host": "h5",
+                "ns": 8424000,
+                "reference_ns": 4539000,
+                "rep": 4
+              },
+              "worst_error": 0.8559153998678123
+            },
+            "sparse-paths-heap": {
+              "deadline_disagreements": {
+                "105": 14,
+                "130": 8,
+                "70": 3,
+                "95": 14
+              },
+              "median_error": 0.2884171997983359,
+              "passed": false,
+              "total": 28,
+              "within_30": 17,
+              "worst": {
+                "case": "sparse-paths-heap",
+                "host": "h5",
+                "ns": 12718000,
+                "reference_ns": 6868000,
+                "rep": 5
+              },
+              "worst_error": 0.8517763541059988
+            },
+            "workers0-partition-sum": {
+              "deadline_disagreements": {
+                "105": 5,
+                "130": 0,
+                "70": 0,
+                "95": 7
+              },
+              "median_error": 0.037566235204175784,
+              "passed": true,
+              "total": 28,
+              "within_30": 28,
+              "worst": {
+                "case": "workers0-partition-sum",
+                "host": "h7",
+                "ns": 43095000,
+                "reference_ns": 37933000,
+                "rep": 0
+              },
+              "worst_error": 0.13608203938523186
+            },
+            "workers2-partition-sum": {
+              "deadline_disagreements": {
+                "105": 8,
+                "130": 3,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.040253654616765104,
+              "passed": false,
+              "total": 28,
+              "within_30": 25,
+              "worst": {
+                "case": "workers2-partition-sum",
+                "host": "h5",
+                "ns": 53816000,
+                "reference_ns": 37503000,
+                "rep": 6
+              },
+              "worst_error": 0.4349785350505293
+            }
+          },
+          "by_host": {
+            "h4": {
+              "deadline_disagreements": {
+                "105": 9,
+                "130": 1,
+                "70": 61,
+                "95": 116
+              },
+              "median_error": 0.28550401199818365,
+              "passed": false,
+              "total": 140,
+              "within_30": 78,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h4",
+                "ns": 23723000,
+                "reference_ns": 42637000,
+                "rep": 3
+              },
+              "worst_error": 0.4436053193235922
+            },
+            "h5": {
+              "deadline_disagreements": {
+                "105": 130,
+                "130": 101,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.4399372053023637,
+              "passed": false,
+              "total": 140,
+              "within_30": 39,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 3366000,
+                "reference_ns": 608000,
+                "rep": 4
+              },
+              "worst_error": 4.536184210526316
+            },
+            "h6": {
+              "deadline_disagreements": {
+                "105": 119,
+                "130": 85,
+                "70": 0,
+                "95": 3
+              },
+              "median_error": 0.34882534957128325,
+              "passed": false,
+              "total": 140,
+              "within_30": 55,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h6",
+                "ns": 105896000,
+                "reference_ns": 36484000,
+                "rep": 0
+              },
+              "worst_error": 1.9025326170376056
+            },
+            "h7": {
+              "deadline_disagreements": {
+                "105": 9,
+                "130": 2,
+                "70": 39,
+                "95": 113
+              },
+              "median_error": 0.2397924138926349,
+              "passed": false,
+              "total": 140,
+              "within_30": 99,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h7",
+                "ns": 87652000,
+                "reference_ns": 49753000,
+                "rep": 0
+              },
+              "worst_error": 0.7617430104717303
+            }
+          },
+          "by_runtime": {
+            "CPP20": {
+              "deadline_disagreements": {
+                "105": 209,
+                "130": 137,
+                "70": 66,
+                "95": 180
+              },
+              "median_error": 0.28266066901756254,
+              "passed": false,
+              "total": 448,
+              "within_30": 245,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 3366000,
+                "reference_ns": 608000,
+                "rep": 4
+              },
+              "worst_error": 4.536184210526316
+            },
+            "PYPY3": {
+              "deadline_disagreements": {
+                "105": 29,
+                "130": 25,
+                "70": 14,
+                "95": 26
+              },
+              "median_error": 0.33220374129613867,
+              "passed": false,
+              "total": 56,
+              "within_30": 17,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h6",
+                "ns": 105896000,
+                "reference_ns": 36484000,
+                "rep": 0
+              },
+              "worst_error": 1.9025326170376056
+            },
+            "PYTHON3": {
+              "deadline_disagreements": {
+                "105": 29,
+                "130": 27,
+                "70": 20,
+                "95": 27
+              },
+              "median_error": 0.3845418116455863,
+              "passed": false,
+              "total": 56,
+              "within_30": 9,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h5",
+                "ns": 75672000,
+                "reference_ns": 41605000,
+                "rep": 3
+              },
+              "worst_error": 0.8188198533830069
+            }
+          },
+          "overall": {
+            "deadline_disagreements": {
+              "105": 267,
+              "130": 189,
+              "70": 100,
+              "95": 233
+            },
+            "median_error": 0.30415544440169295,
+            "passed": false,
+            "total": 560,
+            "within_30": 271,
+            "worst": {
+              "case": "coprime-residue",
+              "host": "h5",
+              "ns": 3366000,
+              "reference_ns": 608000,
+              "rep": 4
+            },
+            "worst_error": 4.536184210526316
+          }
+        },
+        "triple": {
+          "by_case": {
+            "broad-rmq-table": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.25541802488122334,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "broad-rmq-table",
+                "host": "h5",
+                "ns": 17400000,
+                "reference_ns": 11878000,
+                "rep": 0
+              },
+              "worst_error": 0.46489307964303755
+            },
+            "broad-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 2,
+                "130": 0,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.017650490923409392,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "broad-rmq-tree",
+                "host": "h5",
+                "ns": 75729000,
+                "reference_ns": 70470000,
+                "rep": 3
+              },
+              "worst_error": 0.07462750106428268
+            },
+            "coprime-bundles": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.22402144658486448,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "coprime-bundles",
+                "host": "h6",
+                "ns": 11940000,
+                "reference_ns": 7938000,
+                "rep": 0
+              },
+              "worst_error": 0.5041572184429327
+            },
+            "coprime-frontier": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 1,
+                "95": 4
+              },
+              "median_error": 0.3460393472040391,
+              "passed": false,
+              "total": 8,
+              "within_30": 3,
+              "worst": {
+                "case": "coprime-frontier",
+                "host": "h5",
+                "ns": 3057000,
+                "reference_ns": 1868000,
+                "rep": 0
+              },
+              "worst_error": 0.6365096359743041
+            },
+            "coprime-residue": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 3,
+                "95": 4
+              },
+              "median_error": 0.38997748732295856,
+              "passed": false,
+              "total": 8,
+              "within_30": 1,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 1092000,
+                "reference_ns": 608000,
+                "rep": 0
+              },
+              "worst_error": 0.7960526315789473
+            },
+            "dense-paths-dial": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 4,
+                "95": 4
+              },
+              "median_error": 0.41347994192548915,
+              "passed": false,
+              "total": 8,
+              "within_30": 0,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h5",
+                "ns": 51849000,
+                "reference_ns": 29548000,
+                "rep": 3
+              },
+              "worst_error": 0.7547380533369433
+            },
+            "dense-paths-heap": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 3,
+                "70": 1,
+                "95": 4
+              },
+              "median_error": 0.2991180836543613,
+              "passed": false,
+              "total": 8,
+              "within_30": 4,
+              "worst": {
+                "case": "dense-paths-heap",
+                "host": "h5",
+                "ns": 65473000,
+                "reference_ns": 37907000,
+                "rep": 0
+              },
+              "worst_error": 0.7272007808584167
+            },
+            "historic-pypy3": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 2,
+                "95": 4
+              },
+              "median_error": 0.33869165034771825,
+              "passed": false,
+              "total": 8,
+              "within_30": 2,
+              "worst": {
+                "case": "historic-pypy3",
+                "host": "h5",
+                "ns": 56258000,
+                "reference_ns": 36484000,
+                "rep": 3
+              },
+              "worst_error": 0.541991009757702
+            },
+            "historic-python3": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 3,
+                "95": 4
+              },
+              "median_error": 0.3956096452805725,
+              "passed": false,
+              "total": 8,
+              "within_30": 1,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h5",
+                "ns": 71610000,
+                "reference_ns": 41605000,
+                "rep": 0
+              },
+              "worst_error": 0.7211873572887874
+            },
+            "large-pypy3": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 2,
+                "95": 4
+              },
+              "median_error": 0.35952692195461283,
+              "passed": false,
+              "total": 8,
+              "within_30": 2,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h5",
+                "ns": 101859000,
+                "reference_ns": 65377000,
+                "rep": 3
+              },
+              "worst_error": 0.5580249934992428
+            },
+            "large-python3": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 3,
+                "95": 4
+              },
+              "median_error": 0.3594251179484681,
+              "passed": false,
+              "total": 8,
+              "within_30": 1,
+              "worst": {
+                "case": "large-python3",
+                "host": "h5",
+                "ns": 510053000,
+                "reference_ns": 352207000,
+                "rep": 0
+              },
+              "worst_error": 0.44816258620640703
+            },
+            "long-bundles": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 1,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.2896186515975406,
+              "passed": false,
+              "total": 8,
+              "within_30": 7,
+              "worst": {
+                "case": "long-bundles",
+                "host": "h5",
+                "ns": 75763000,
+                "reference_ns": 56274000,
+                "rep": 3
+              },
+              "worst_error": 0.3463233464832782
+            },
+            "long-frontier": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 2,
+                "95": 4
+              },
+              "median_error": 0.2933801704667745,
+              "passed": false,
+              "total": 8,
+              "within_30": 4,
+              "worst": {
+                "case": "long-frontier",
+                "host": "h6",
+                "ns": 16633000,
+                "reference_ns": 12108000,
+                "rep": 0
+              },
+              "worst_error": 0.3737198546415593
+            },
+            "long-residue": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 1,
+                "95": 4
+              },
+              "median_error": 0.2902300805196793,
+              "passed": false,
+              "total": 8,
+              "within_30": 5,
+              "worst": {
+                "case": "long-residue",
+                "host": "h5",
+                "ns": 3592000,
+                "reference_ns": 2158000,
+                "rep": 3
+              },
+              "worst_error": 0.6645041705282669
+            },
+            "short-rmq-table": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 4,
+                "95": 4
+              },
+              "median_error": 0.40062843051253083,
+              "passed": false,
+              "total": 8,
+              "within_30": 0,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h5",
+                "ns": 3708000,
+                "reference_ns": 2191000,
+                "rep": 3
+              },
+              "worst_error": 0.6923779096303058
+            },
+            "short-rmq-tree": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 0,
+                "70": 0,
+                "95": 3
+              },
+              "median_error": 0.12846399505511485,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "short-rmq-tree",
+                "host": "h5",
+                "ns": 11110000,
+                "reference_ns": 8578000,
+                "rep": 3
+              },
+              "worst_error": 0.2951737001632082
+            },
+            "sparse-paths-dial": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 4,
+                "70": 3,
+                "95": 4
+              },
+              "median_error": 0.366440295550808,
+              "passed": false,
+              "total": 8,
+              "within_30": 1,
+              "worst": {
+                "case": "sparse-paths-dial",
+                "host": "h5",
+                "ns": 7359000,
+                "reference_ns": 4539000,
+                "rep": 0
+              },
+              "worst_error": 0.62128222075347
+            },
+            "sparse-paths-heap": {
+              "deadline_disagreements": {
+                "105": 4,
+                "130": 2,
+                "70": 0,
+                "95": 4
+              },
+              "median_error": 0.2884171997983359,
+              "passed": false,
+              "total": 8,
+              "within_30": 6,
+              "worst": {
+                "case": "sparse-paths-heap",
+                "host": "h5",
+                "ns": 10231000,
+                "reference_ns": 6868000,
+                "rep": 0
+              },
+              "worst_error": 0.4896622015142691
+            },
+            "workers0-partition-sum": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.03405910828259356,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "workers0-partition-sum",
+                "host": "h5",
+                "ns": 41467000,
+                "reference_ns": 37933000,
+                "rep": 3
+              },
+              "worst_error": 0.09316426330635594
+            },
+            "workers2-partition-sum": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 0,
+                "95": 1
+              },
+              "median_error": 0.0385603483079163,
+              "passed": true,
+              "total": 8,
+              "within_30": 8,
+              "worst": {
+                "case": "workers2-partition-sum",
+                "host": "h5",
+                "ns": 43015000,
+                "reference_ns": 37503000,
+                "rep": 0
+              },
+              "worst_error": 0.14697490867397275
+            }
+          },
+          "by_host": {
+            "h4": {
+              "deadline_disagreements": {
+                "105": 1,
+                "130": 0,
+                "70": 17,
+                "95": 36
+              },
+              "median_error": 0.2865548117511434,
+              "passed": false,
+              "total": 40,
+              "within_30": 23,
+              "worst": {
+                "case": "dense-paths-dial",
+                "host": "h4",
+                "ns": 26265000,
+                "reference_ns": 42637000,
+                "rep": 3
+              },
+              "worst_error": 0.38398574008490277
+            },
+            "h5": {
+              "deadline_disagreements": {
+                "105": 37,
+                "130": 28,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.4419790247213567,
+              "passed": false,
+              "total": 40,
+              "within_30": 12,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 1092000,
+                "reference_ns": 608000,
+                "rep": 0
+              },
+              "worst_error": 0.7960526315789473
+            },
+            "h6": {
+              "deadline_disagreements": {
+                "105": 34,
+                "130": 22,
+                "70": 0,
+                "95": 0
+              },
+              "median_error": 0.3317351779130708,
+              "passed": false,
+              "total": 40,
+              "within_30": 18,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h6",
+                "ns": 3407000,
+                "reference_ns": 2191000,
+                "rep": 3
+              },
+              "worst_error": 0.554997717937015
+            },
+            "h7": {
+              "deadline_disagreements": {
+                "105": 0,
+                "130": 0,
+                "70": 12,
+                "95": 33
+              },
+              "median_error": 0.26449691060222863,
+              "passed": false,
+              "total": 40,
+              "within_30": 28,
+              "worst": {
+                "case": "short-rmq-table",
+                "host": "h7",
+                "ns": 2146000,
+                "reference_ns": 3384000,
+                "rep": 0
+              },
+              "worst_error": 0.36583924349881797
+            }
+          },
+          "by_runtime": {
+            "CPP20": {
+              "deadline_disagreements": {
+                "105": 56,
+                "130": 34,
+                "70": 19,
+                "95": 53
+              },
+              "median_error": 0.2851552677531529,
+              "passed": false,
+              "total": 128,
+              "within_30": 75,
+              "worst": {
+                "case": "coprime-residue",
+                "host": "h5",
+                "ns": 1092000,
+                "reference_ns": 608000,
+                "rep": 0
+              },
+              "worst_error": 0.7960526315789473
+            },
+            "PYPY3": {
+              "deadline_disagreements": {
+                "105": 8,
+                "130": 8,
+                "70": 4,
+                "95": 8
+              },
+              "median_error": 0.3406227302750242,
+              "passed": false,
+              "total": 16,
+              "within_30": 4,
+              "worst": {
+                "case": "large-pypy3",
+                "host": "h5",
+                "ns": 101859000,
+                "reference_ns": 65377000,
+                "rep": 3
+              },
+              "worst_error": 0.5580249934992428
+            },
+            "PYTHON3": {
+              "deadline_disagreements": {
+                "105": 8,
+                "130": 8,
+                "70": 6,
+                "95": 8
+              },
+              "median_error": 0.36397288359643065,
+              "passed": false,
+              "total": 16,
+              "within_30": 2,
+              "worst": {
+                "case": "historic-python3",
+                "host": "h5",
+                "ns": 71610000,
+                "reference_ns": 41605000,
+                "rep": 0
+              },
+              "worst_error": 0.7211873572887874
+            }
+          },
+          "overall": {
+            "deadline_disagreements": {
+              "105": 72,
+              "130": 50,
+              "70": 29,
+              "95": 69
+            },
+            "median_error": 0.29834278496043054,
+            "passed": false,
+            "total": 160,
+            "within_30": 81,
+            "worst": {
+              "case": "coprime-residue",
+              "host": "h5",
+              "ns": 1092000,
+              "reference_ns": 608000,
+              "rep": 0
+            },
+            "worst_error": 0.7960526315789473
+          }
+        }
+      },
+      "triple_to_single_child_cpu": 2.9186020313387218
+    }
+  ]
+}
