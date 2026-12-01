@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "case": "long-bundles-2000",
+      "estimate_ns": [
+        44558427573764,
+        1046265
+      ],
+      "reference": {},
+      "status": "Accepted"
+    },
+    {
+      "case": "dense-paths-heap-2000",
+      "estimate_ns": [
+        36380545208644,
+        1046265
+      ],
+      "reference": {},
+      "status": "Accepted"
+    },
+    {
+      "case": "broad-rmq-table-2000",
+      "estimate_ns": [
+        8758129594084,
+        1046265
+      ],
+      "reference": {},
+      "status": "Accepted"
+    },
+    {
+      "case": "historic-python3-2000",
+      "estimate_ns": [
+        56789950909796,
+        1046265
+      ],
+      "reference": {},
+      "status": "Accepted"
+    },
+    {
+      "case": "historic-pypy3-2000",
+      "estimate_ns": [
+        80185166179508,
+        1046265
+      ],
+      "reference": {},
+      "status": "Accepted"
+    },
+    {
+      "case": "radix-2000",
+      "estimate_ns": [
+        3985246810844,
+        61545
+      ],
+      "reference": {
+        "primary": {
+          "error": -0.1756622284661993,
+          "pinned_ns": 78552000,
+          "within_30": true
+        },
+        "repeat": {
+          "error": -0.17800623756571654,
+          "pinned_ns": 78776000,
+          "within_30": true
+        }
+      },
+      "status": "Accepted"
+    },
+    {
+      "case": "radix-ties-2000",
+      "estimate_ns": [
+        67395458246792,
+        1046265
+      ],
+      "reference": {
+        "primary": {
+          "error": -0.2063662282701615,
+          "pinned_ns": 81165000,
+          "within_30": true
+        },
+        "repeat": {
+          "error": -0.20585744476899706,
+          "pinned_ns": 81113000,
+          "within_30": true
+        }
+      },
+      "status": "Wrong Answer"
+    }
+  ],
+  "native_executions": 21,
+  "placements": [
+    "Intel(R) Xeon(R) 6985P-C",
+    "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "AMD EPYC 7B13"
+  ],
+  "removed_revisions": 3,
+  "removed_services": 3,
+  "slot": 2
+}

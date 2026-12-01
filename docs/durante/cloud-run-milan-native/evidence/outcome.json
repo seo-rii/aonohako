@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "case": "long-bundles-2000",
+      "native_ns": [
+        60589000,
+        58089000,
+        61969000
+      ],
+      "normalized_ns": [
+        44558427573764,
+        1046265
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "dense-paths-heap-2000",
+      "native_ns": [
+        52867000,
+        49469000,
+        48530000
+      ],
+      "normalized_ns": [
+        36380545208644,
+        1046265
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "broad-rmq-table-2000",
+      "native_ns": [
+        11909000,
+        11470000,
+        15904000
+      ],
+      "normalized_ns": [
+        8758129594084,
+        1046265
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "historic-python3-2000",
+      "native_ns": [
+        77221000,
+        83714000,
+        71729000
+      ],
+      "normalized_ns": [
+        56789950909796,
+        1046265
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "historic-pypy3-2000",
+      "native_ns": [
+        140578000,
+        109033000,
+        87136000
+      ],
+      "normalized_ns": [
+        80185166179508,
+        1046265
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "radix-2000",
+      "native_ns": [
+        89487000,
+        92123000,
+        94500000
+      ],
+      "normalized_ns": [
+        3985246810844,
+        61545
+      ],
+      "status": "Accepted"
+    },
+    {
+      "case": "radix-ties-2000",
+      "native_ns": [
+        101664000,
+        91012000,
+        91642000
+      ],
+      "normalized_ns": [
+        67395458246792,
+        1046265
+      ],
+      "status": "Wrong Answer"
+    }
+  ],
+  "eligible": true,
+  "instance": "6a4dcc7d0cd88fa4399b4fcb3f7b9e95",
+  "slot": 2
+}
