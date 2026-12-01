@@ -18,7 +18,9 @@ def fixture():
 class ScoreTest(unittest.TestCase):
     def test_heldout_and_all_or_nothing(self):
         reg,e=fixture()
-        methods=score(reg,e)["methods"]
+        result=score(reg,e)
+        methods=result["quartets"][0]["methods"]
+        self.assertTrue(result["cross_instance"]["triple"]["passed"])
         self.assertEqual(methods["single"]["overall"]["within_30"],21)
         self.assertEqual(methods["triple"]["overall"]["within_30"],6)
         self.assertEqual(methods["triple"]["overall"]["worst_error"],99)

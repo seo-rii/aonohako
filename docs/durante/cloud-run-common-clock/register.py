@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tarfile
 
-PHASES = ("h0", "h1", "h2", "h3")
+PHASES = tuple(f"h{i}" for i in range(8))
 REGION = "asia-northeast3"
 BASE_IMAGE = "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
 

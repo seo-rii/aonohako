@@ -1,6 +1,7 @@
 """Validate raw Cloud Run CPU samples and compare two common, uncalibrated clocks."""
 from collections import defaultdict
 from fractions import Fraction
+from itertools import combinations
 from statistics import median
 from register import PHASES, order_for
 
@@ -51,14 +52,13 @@ def summarize(observations):
                 worst_error=float(errors[worst]),worst=observations[worst],deadline_disagreements=sides)
 
 
-def score(reg, evidence):
-    raw=checked_samples(reg,evidence)
+def score_quartet(reg, raw, phases):
     categories={c["case"]:c for c in reg["cases"]}
     records=defaultdict(list)
     single_cost=triple_cost=0
-    for phase in PHASES:
+    for phase in phases:
         for name, series in raw[phase].items():
-            reference=median(median(raw[p][name]) for p in PHASES if p!=phase)
+            reference=median(median(raw[p][name]) for p in phases if p!=phase)
             def add(method,rep,value):
                 records[method].append(dict(host=phase,case=name,rep=rep,ns=value,reference_ns=reference))
             for i,n in enumerate(series):
@@ -73,6 +73,26 @@ def score(reg, evidence):
     methods={}
     for method,rows in records.items():
         family=lambda r:categories[r["case"]]["language"]
-        methods[method]=dict(overall=summarize(rows),by_host=subset(rows,lambda r:r["host"],PHASES),
+        methods[method]=dict(overall=summarize(rows),by_host=subset(rows,lambda r:r["host"],phases),
                              by_case=subset(rows,lambda r:r["case"],categories),by_runtime=subset(rows,family,set(map(family,rows))))
     return dict(methods=methods,triple_to_single_child_cpu=triple_cost/single_cost)
+
+def score(reg, evidence):
+    raw=checked_samples(reg,evidence)
+    quartets=[score_quartet(reg,raw,group) for group in (PHASES[:4],PHASES[4:])]
+    observations=[]
+    singles=[]
+    for group in combinations(PHASES,3):
+        other=[p for p in PHASES if p not in group]
+        for case in raw[group[0]]:
+            ref=median(median(raw[p][case]) for p in other)
+            for rep in range(7):
+                values=[raw[p][case][rep] for p in group]
+                shared=dict(hosts=list(group),case=case,rep=rep,reference_ns=ref)
+                observations.append(dict(**shared,ns=median(values)))
+                singles.extend(dict(**shared,host=p,ns=n) for p,n in zip(group,values))
+    by_case={}
+    for name in raw[PHASES[0]]:
+        by_case[name]=summarize([r for r in observations if r["case"]==name])
+    return dict(quartets=quartets,cross_instance=dict(triple=summarize(observations),single=summarize(singles),
+                by_case=by_case,launches_per_submission=3))
