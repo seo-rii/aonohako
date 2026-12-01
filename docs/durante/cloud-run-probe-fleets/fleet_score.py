@@ -80,7 +80,8 @@ def compare(prediction, reference, languages):
     return dict(policies=reports, **metadata)
 
 
-def evaluate(root):
+def read_collections(root):
+    """Load both receipted collections and verify independence of targets and placements."""
     if file_digest(HERE / "registration.json") != REGISTRATION:
         raise ValueError("changed registration")
     reg = json.loads((HERE / "registration.json").read_bytes())
@@ -105,7 +106,12 @@ def evaluate(root):
     if any(i["instance_uuid"] in previous_ids for i in [ref_id, *ids]):
         raise ValueError("reused previous placement")
 
-    languages = {k: cases[k]["language"] for k in targets}
+    return (old, previous_ref, previous_workers), (reg, ref, workers), ids
+
+
+def evaluate(root):
+    (old, previous_ref, previous_workers), (reg, ref, workers), ids = read_collections(root)
+    languages = {c["case"]: c["language"] for c in reg["cases"] if c["case"] in reg["holdout_keys"]}
     fresh = compare(forecast(reg, workers, ref), ref, languages)
     persistent = compare(forecast(reg, workers, previous_ref), ref, languages)
     previous = prices(old, previous_ref, previous_workers)["policies"]["first5"]["cases"]
