@@ -1,0 +1,212 @@
+{
+  "cohorts": {
+    "247": {
+      "outside_all_seven_gce_times": {
+        "pypy-components-long": 12,
+        "pypy-lis-long": 3
+      },
+      "scalar": {
+        "allowed_maximum": [
+          309832139638632,
+          334262011254625
+        ],
+        "best_possible_max_error": 0.30234010612842777,
+        "feasible": false,
+        "high_witness": {
+          "added": 6,
+          "case": "pypy-components-long",
+          "error_vs_fastest": 0.44380256405315155,
+          "error_vs_median": 0.40250335274394816,
+          "error_vs_slowest": 0.3974854180404583,
+          "estimate_ns": [
+            8356550281365625,
+            80128974
+          ],
+          "gce_trials_ns": [
+            74415000,
+            72232000,
+            74004000,
+            74221000,
+            74557000,
+            74626000,
+            74359000
+          ],
+          "removed": 0,
+          "study": "247"
+        },
+        "low_witness": {
+          "added": 6,
+          "case": "beam-dag-short",
+          "error_vs_fastest": -0.24443755465722153,
+          "error_vs_median": -0.24868293955973958,
+          "error_vs_slowest": -0.2532888904399695,
+          "estimate_ns": [
+            13132215577306500,
+            103271609
+          ],
+          "gce_trials_ns": [
+            169979000,
+            170166000,
+            168301000,
+            169141000,
+            170296000,
+            168686000,
+            169252000
+          ],
+          "removed": 2,
+          "study": "247"
+        },
+        "required_minimum": [
+          122352484565276,
+          131322155773065
+        ]
+      },
+      "spare_choices": {
+        "2": {
+          "comparisons": 3780,
+          "fleets_all_pass": 63,
+          "options": 105,
+          "within_30": 3733
+        },
+        "7": {
+          "comparisons": 180,
+          "fleets_all_pass": 2,
+          "options": 5,
+          "within_30": 177
+        }
+      },
+      "targets": 36
+    },
+    "249": {
+      "outside_all_seven_gce_times": {},
+      "scalar": {
+        "allowed_maximum": [
+          1759329481716976,
+          1800848888917365
+        ],
+        "best_possible_max_error": 0.2752761183910419,
+        "feasible": true,
+        "high_witness": {
+          "added": 6,
+          "case": "fresh-jvm-components-long",
+          "error_vs_fastest": 0.45408492756137603,
+          "error_vs_median": 0.33067943209127026,
+          "error_vs_slowest": 0.21832417059716142,
+          "estimate_ns": [
+            45021222222934125,
+            298292756
+          ],
+          "gce_trials_ns": [
+            123883000,
+            119712000,
+            103797000,
+            103970000,
+            109641000,
+            113423000,
+            117056000
+          ],
+          "removed": 2,
+          "study": "249"
+        },
+        "low_witness": {
+          "added": 6,
+          "case": "fresh-beam-components-short",
+          "error_vs_fastest": -0.23537363735957462,
+          "error_vs_median": -0.2437910901843768,
+          "error_vs_slowest": -0.25253202279417164,
+          "estimate_ns": [
+            11624575401648500,
+            90061661
+          ],
+          "gce_trials_ns": [
+            172681000,
+            171926000,
+            169996000,
+            168806000,
+            172032000,
+            170069000,
+            170685000
+          ],
+          "removed": 1,
+          "study": "249"
+        },
+        "required_minimum": [
+          21521044450899,
+          23249150803297
+        ]
+      },
+      "spare_choices": {
+        "2": {
+          "comparisons": 5040,
+          "fleets_all_pass": 78,
+          "options": 105,
+          "within_30": 5013
+        },
+        "7": {
+          "comparisons": 240,
+          "fleets_all_pass": 4,
+          "options": 5,
+          "within_30": 239
+        }
+      },
+      "targets": 48
+    }
+  },
+  "pooled_scalar": {
+    "allowed_maximum": [
+      309832139638632,
+      334262011254625
+    ],
+    "best_possible_max_error": 0.30234010612842777,
+    "feasible": false,
+    "high_witness": {
+      "added": 6,
+      "case": "pypy-components-long",
+      "error_vs_fastest": 0.44380256405315155,
+      "error_vs_median": 0.40250335274394816,
+      "error_vs_slowest": 0.3974854180404583,
+      "estimate_ns": [
+        8356550281365625,
+        80128974
+      ],
+      "gce_trials_ns": [
+        74415000,
+        72232000,
+        74004000,
+        74221000,
+        74557000,
+        74626000,
+        74359000
+      ],
+      "removed": 0,
+      "study": "247"
+    },
+    "low_witness": {
+      "added": 6,
+      "case": "beam-dag-short",
+      "error_vs_fastest": -0.24443755465722153,
+      "error_vs_median": -0.24868293955973958,
+      "error_vs_slowest": -0.2532888904399695,
+      "estimate_ns": [
+        13132215577306500,
+        103271609
+      ],
+      "gce_trials_ns": [
+        169979000,
+        170166000,
+        168301000,
+        169141000,
+        170296000,
+        168686000,
+        169252000
+      ],
+      "removed": 2,
+      "study": "247"
+    },
+    "required_minimum": [
+      122352484565276,
+      131322155773065
+    ]
+  },
+  "reference_sha256": "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
+}
