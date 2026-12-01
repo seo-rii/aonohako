@@ -116,8 +116,9 @@ def study(args):
     else:
         provenance = json.loads((sdk / ".durante-runtime.json").read_bytes())
         expected_patches = upstream["files"]
+        enrolled_core = json.loads((HERE / "build-provenance.json").read_bytes())["vendor_core"]
         inputs = provenance["inputs"]
-        if (upstream["commit"] != VENDOR_COMMIT
+        if (upstream["commit"] != VENDOR_COMMIT or inputs != enrolled_core
                 or inputs["patch_sha256"] != expected_patches["toolkit/patches/dynamorio-vfork-lifetime.patch"]
                 or inputs["code_replay_patch_sha256"] != expected_patches["toolkit/patches/dynamorio-code-replay.patch"]
                 or fixed["dynamorio_sha256"] != provenance["artifacts"]["lib64/release/libdynamorio.so"]):
@@ -138,7 +139,8 @@ def study(args):
             env=env, text=True, timeout=20).splitlines()
         if version[-1] != flavor:
             raise ValueError("unexpected emulator flavor")
-        flavors[flavor] = dict(version=version[0], executable_sha256=digest(bindir / ("beam.smp" if flavor=="jit" else "beam.emu")))
+        emulator = bindir / ("beam.smp" if flavor == "jit" else "beam.emu")
+        flavors[flavor] = dict(version=version[0], executable_sha256=digest(emulator))
         for case in suites:
             args_run = [*prefix, "-pa", str(root / "bin"), "-s", "vm_suite", "main", "-s", "erlang", "halt"]
             for variant in ("native", "metered"):

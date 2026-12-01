@@ -42,3 +42,8 @@ segment and verify that no child work is omitted or double-counted. Repeated
 workload measurements, cost, invalid-result rate and limit-boundary behavior must
 be reported separately. Representative smoke evidence will be recorded alongside
 the PR validation; untested profiles remain unqualified.
+
+The OTP 25 study compares the packaged JIT and the supported interpreter flavor
+on 15 registered inputs, using the sealed v13 package and the Aonohako vendor
+pin. It records complete-process-tree acceptance, golden outputs and native CPU
+cost under a qualified hostname. [Measurements and replay](beam-runtime-compat/)

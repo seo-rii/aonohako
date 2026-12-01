@@ -1,8 +1,9 @@
-"""Recheck each enrolled answer and reaggregate the original v13 process journals."""
+"""Recheck each enrolled answer and reaggregate the original process journals using the matching official collector."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from statistics import median
 import tarfile
 import tempfile
 
@@ -25,6 +26,16 @@ def replay(collector_path, enrollment):
     for key in keys:
         if previous[key] != result[key]:
             raise ValueError("changed package or workload: " + key)
+    provenance = json.loads((HERE / "build-provenance.json").read_bytes())
+    if (result["flavors"]["jit"]["executable_sha256"] != provenance["packaged_emulator_sha256"]
+            or result["flavors"]["emu"]["executable_sha256"] != provenance["interpreter_sha256"]):
+        raise ValueError("emulator executable changed")
+    if package == "vendor":
+        binaries = provenance["vendor_artifacts"]
+        for key, path in (("client_sha256", "lib/libdurante.so"), ("drrun_sha256", "dynamorio/bin64/drrun"),
+                          ("dynamorio_sha256", "dynamorio/lib64/release/libdynamorio.so")):
+            if result[key] != binaries[path]:
+                raise ValueError("changed vendor " + path)
     cases = {r["case"]: r for r in json.loads((MANAGED / "registration.json").read_bytes())["cases"]
              if r["language"] == "beam"}
     expected = {(flavor, case, mode) for flavor in ("jit", "emu") for case in cases for mode in ("native", "metered")}
@@ -70,10 +81,39 @@ def replay(collector_path, enrollment):
     return {f"{key[0]}-{key[1]}": {"passed": stats[key], "total": count} for key, count in sorted(total.items())}
 
 
+def replay_native_cost(data):
+    enrolled = json.loads((MANAGED / "registration.json").read_bytes())
+    reference = json.loads((HERE / "qualified-a/results.json").read_bytes())
+    cases = {row["case"]: row for row in enrolled["cases"] if row["language"] == "beam"}
+    if (data["panel_sha256"] != enrolled["panel_sha256"] or data["flavors"] != reference["flavors"]
+            or data["cpu_model"] != reference["cpu_model"]
+            or data["hostname"] != reference["hostname"] or len(data["affinity"]) != 1
+            or set(data["cases"]) != set(cases)):
+        raise ValueError("different native controls")
+    samples = {}
+    for row in data["rows"]:
+        key = row["case"], row["flavor"], row["rep"]
+        if key in samples or row["case"] not in cases or row["stdout_sha256"] != cases[row["case"]]["stdout_sha256"]:
+            raise ValueError("duplicate execution or different native output")
+        if any(type(row[k]) is not int or row[k] < 0 for k in ("user_us", "system_us")):
+            raise ValueError("invalid native CPU time")
+        samples[key] = row["user_us"] + row["system_us"]
+    expected = {(c, f, rep) for c in cases for f in ("emu", "jit") for rep in range(7)}
+    if set(samples) != expected or any(x == 0 for x in samples.values()):
+        raise ValueError("incomplete native schedule")
+    for case, summary in data["cases"].items():
+        times = {f: median(samples[case, f, n] for n in range(7)) for f in ("jit", "emu")}
+        if summary != dict(median_us=times, emu_over_jit=times["emu"]/times["jit"]):
+            raise ValueError("different native medians")
+    return len(samples)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--collector", type=Path, required=True)
     cli.add_argument("--package", choices=("sealed", "vendor"), default="sealed")
     args = cli.parse_args()
     enrollments = ("short", "qualified-a", "qualified-b") if args.package == "sealed" else ("vendor-short", "vendor-qualified")
-    print(json.dumps({e: replay(args.collector, e) for e in enrollments}, indent=2))
+    result = {e: replay(args.collector, e) for e in enrollments}
+    result["verified_native_cpu_runs"] = replay_native_cost(json.loads((HERE / "native-cost.json").read_bytes()))
+    print(json.dumps(result, indent=2))
