@@ -30,7 +30,12 @@ FROM scratch AS ci-runtime-artifacts
 COPY --from=aonohako-runtime-binaries / /
 COPY --chmod=0755 --from=ci-artifact-builder /out/aonohako-runtime-builder /aonohako-runtime-builder
 
-FROM ${RUNTIME_BASE} AS durante-build
+FROM ${RUNTIME_BASE} AS runtime-package-sources
+
+RUN --mount=type=bind,source=scripts/setup_noble_apt_mirrors.sh,target=/tmp/setup-noble-apt-mirrors.sh,ro \
+    sh /tmp/setup-noble-apt-mirrors.sh
+
+FROM runtime-package-sources AS durante-build
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates gcc g++ libc6-dev make cmake patch python3 && rm -rf /var/lib/apt/lists/*
 COPY third_party/durante/ /durante/
@@ -44,13 +49,16 @@ RUN python3 /verify_durante_vendor.py --root /durante && \
     /install_durante_runtime.sh /durante/toolkit/sdk/DynamoRIO-Linux-11.3.0-1 \
       /build/libdurante.so /durante /out/durante
 
-FROM ${RUNTIME_BASE} AS runtime-foundation
+FROM runtime-package-sources AS runtime-foundation
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends && \
     apt-get install -y --no-install-recommends ca-certificates coreutils tini util-linux && \
+    if [ -f /etc/apt/apt.conf.d/80aonohako-noble-mirrors ]; then \
+      sed -i 's|^http://|https://|' /etc/apt/mirrors/aonohako-noble-*.list; \
+    fi && \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=durante-build /out/durante/ /opt/durante/
