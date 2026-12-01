@@ -33,3 +33,5 @@ workers = [HTTPWorker(origin, header_provider) for origin, header_provider in en
 clock = FleetClock(fixed_reference(), workers)
 verdict = clock.judge(submission, submission["limits"]["time_ms"])
 ```
+
+A live worker replacement after the first vote exercised this path with four ordinary submissions. The replay includes the native outputs, stale-process rejection, calibration and end-to-end latency. [Cloud Run replacement trial](durante/cloud-run-clock-replacement/)

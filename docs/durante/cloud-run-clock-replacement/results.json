@@ -1,0 +1,195 @@
+{
+  "boot_probe_executions": 432,
+  "deleted_revisions": 6,
+  "deleted_services": 5,
+  "discarded_votes": 1,
+  "http_elapsed_ns": {
+    "execute": 3944844029,
+    "identity": 3944253192,
+    "probes": 58060178409
+  },
+  "launches": 25,
+  "mean_http_ns": {
+    "execute": 151724770.34615386,
+    "identity": 87650070.93333334,
+    "probes": 9676696401.5
+  },
+  "mean_judgment_ns": 19845023547.75,
+  "operations": {
+    "execute": 26,
+    "identity": 45,
+    "probes": 6
+  },
+  "protocol_sha256": "a42fc6797dd4e6a751e4c9b85f2dc1cd2b735a0dbe12821991fd721e627c0b66",
+  "scenarios": [
+    {
+      "elapsed_ns": 48240764314,
+      "http_calls": 21,
+      "http_elapsed_ns": 48227149082,
+      "instances": [
+        "17326aaff0d322180a7e9466ecc41dcd",
+        "685668831e9955ac615e43da4036b17c",
+        "757c29469449c4fe76bbaf53aa67eaad",
+        "b6b46a80dcc15583e5bb32bac9455a06",
+        "0f09d4623791a9868db6d9d12117440b"
+      ],
+      "launches": 6,
+      "limit_ms": 2500,
+      "probe_batches": 5,
+      "restarts": 0,
+      "scales": [
+        [
+          1526638273,
+          1725798110
+        ],
+        [
+          189860303,
+          196445772
+        ],
+        [
+          2336559279,
+          3039739789
+        ],
+        [
+          2509424947,
+          3386540016
+        ],
+        [
+          69656513,
+          70972348
+        ]
+      ],
+      "scenario": "warm-ac",
+      "stale_requests": 0,
+      "status": "Accepted",
+      "within_limit": true
+    },
+    {
+      "elapsed_ns": 27161951610,
+      "http_calls": 24,
+      "http_elapsed_ns": 13767102802,
+      "instances": [
+        "6e661890cdc92e16a652003cfb17df30",
+        "685668831e9955ac615e43da4036b17c",
+        "757c29469449c4fe76bbaf53aa67eaad",
+        "b6b46a80dcc15583e5bb32bac9455a06",
+        "0f09d4623791a9868db6d9d12117440b"
+      ],
+      "launches": 7,
+      "limit_ms": 2500,
+      "probe_batches": 1,
+      "restarts": 1,
+      "scales": [
+        [
+          117648313,
+          164790410
+        ],
+        [
+          189860303,
+          196445772
+        ],
+        [
+          2336559279,
+          3039739789
+        ],
+        [
+          2509424947,
+          3386540016
+        ],
+        [
+          69656513,
+          70972348
+        ]
+      ],
+      "scenario": "replace-after-first-vote-wa",
+      "stale_requests": 1,
+      "status": "Wrong Answer",
+      "within_limit": true
+    },
+    {
+      "elapsed_ns": 1619871599,
+      "http_calls": 16,
+      "http_elapsed_ns": 1608312030,
+      "instances": [
+        "6e661890cdc92e16a652003cfb17df30",
+        "685668831e9955ac615e43da4036b17c",
+        "757c29469449c4fe76bbaf53aa67eaad",
+        "b6b46a80dcc15583e5bb32bac9455a06",
+        "0f09d4623791a9868db6d9d12117440b"
+      ],
+      "launches": 6,
+      "limit_ms": 1,
+      "probe_batches": 0,
+      "restarts": 0,
+      "scales": [
+        [
+          117648313,
+          164790410
+        ],
+        [
+          189860303,
+          196445772
+        ],
+        [
+          2336559279,
+          3039739789
+        ],
+        [
+          2509424947,
+          3386540016
+        ],
+        [
+          69656513,
+          70972348
+        ]
+      ],
+      "scenario": "warm-tight",
+      "stale_requests": 0,
+      "status": "Time Limit Exceeded",
+      "within_limit": false
+    },
+    {
+      "elapsed_ns": 2357506668,
+      "http_calls": 16,
+      "http_elapsed_ns": 2346711716,
+      "instances": [
+        "6e661890cdc92e16a652003cfb17df30",
+        "685668831e9955ac615e43da4036b17c",
+        "757c29469449c4fe76bbaf53aa67eaad",
+        "b6b46a80dcc15583e5bb32bac9455a06",
+        "0f09d4623791a9868db6d9d12117440b"
+      ],
+      "launches": 6,
+      "limit_ms": 2500,
+      "probe_batches": 0,
+      "restarts": 0,
+      "scales": [
+        [
+          117648313,
+          164790410
+        ],
+        [
+          189860303,
+          196445772
+        ],
+        [
+          2336559279,
+          3039739789
+        ],
+        [
+          2509424947,
+          3386540016
+        ],
+        [
+          69656513,
+          70972348
+        ]
+      ],
+      "scenario": "warm-new-ac",
+      "stale_requests": 0,
+      "status": "Accepted",
+      "within_limit": true
+    }
+  ],
+  "source_commit": "a106209a4e7df15e7dd1ad5ee5d877f8879fa977"
+}

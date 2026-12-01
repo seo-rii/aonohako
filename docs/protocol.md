@@ -22,6 +22,8 @@ An authenticated direct embedded helper exposes a bodyless `GET /internal/worker
 
 Send that exact header on each `POST /execute` that needs the calibrated worker. Check the echoed header before using its CPU measurement. HTTP 412 with `worker_instance_changed` means a different worker received the request. It returns its own ID and stops before execution. Invalidate the old calibration, enroll the new worker and retry. A service URL can route consecutive requests to different processes. The header supplies a precondition for each request. Requests without the header use the ordinary execution path.
 
+The Python fleet client uses these endpoints to refresh a replaced worker and restart a pending judgment from its first vote. [Submit to five calibrated workers](fleet-clock.md)
+
 ## Event Types
 
 | Event | Emitted by | Description |

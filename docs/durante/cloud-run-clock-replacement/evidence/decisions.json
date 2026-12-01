@@ -1,0 +1,154 @@
+[
+  {
+    "elapsed_ns": 48240764314,
+    "instances": [
+      "17326aaff0d322180a7e9466ecc41dcd",
+      "685668831e9955ac615e43da4036b17c",
+      "757c29469449c4fe76bbaf53aa67eaad",
+      "b6b46a80dcc15583e5bb32bac9455a06",
+      "0f09d4623791a9868db6d9d12117440b"
+    ],
+    "launches": 6,
+    "limit_ms": 2500,
+    "restarts": 0,
+    "scales": [
+      [
+        1526638273,
+        1725798110
+      ],
+      [
+        189860303,
+        196445772
+      ],
+      [
+        2336559279,
+        3039739789
+      ],
+      [
+        2509424947,
+        3386540016
+      ],
+      [
+        69656513,
+        70972348
+      ]
+    ],
+    "scenario": "warm-ac",
+    "status": "Accepted",
+    "within_limit": true
+  },
+  {
+    "elapsed_ns": 27161951610,
+    "instances": [
+      "6e661890cdc92e16a652003cfb17df30",
+      "685668831e9955ac615e43da4036b17c",
+      "757c29469449c4fe76bbaf53aa67eaad",
+      "b6b46a80dcc15583e5bb32bac9455a06",
+      "0f09d4623791a9868db6d9d12117440b"
+    ],
+    "launches": 7,
+    "limit_ms": 2500,
+    "restarts": 1,
+    "scales": [
+      [
+        117648313,
+        164790410
+      ],
+      [
+        189860303,
+        196445772
+      ],
+      [
+        2336559279,
+        3039739789
+      ],
+      [
+        2509424947,
+        3386540016
+      ],
+      [
+        69656513,
+        70972348
+      ]
+    ],
+    "scenario": "replace-after-first-vote-wa",
+    "status": "Wrong Answer",
+    "within_limit": true
+  },
+  {
+    "elapsed_ns": 1619871599,
+    "instances": [
+      "6e661890cdc92e16a652003cfb17df30",
+      "685668831e9955ac615e43da4036b17c",
+      "757c29469449c4fe76bbaf53aa67eaad",
+      "b6b46a80dcc15583e5bb32bac9455a06",
+      "0f09d4623791a9868db6d9d12117440b"
+    ],
+    "launches": 6,
+    "limit_ms": 1,
+    "restarts": 0,
+    "scales": [
+      [
+        117648313,
+        164790410
+      ],
+      [
+        189860303,
+        196445772
+      ],
+      [
+        2336559279,
+        3039739789
+      ],
+      [
+        2509424947,
+        3386540016
+      ],
+      [
+        69656513,
+        70972348
+      ]
+    ],
+    "scenario": "warm-tight",
+    "status": "Time Limit Exceeded",
+    "within_limit": false
+  },
+  {
+    "elapsed_ns": 2357506668,
+    "instances": [
+      "6e661890cdc92e16a652003cfb17df30",
+      "685668831e9955ac615e43da4036b17c",
+      "757c29469449c4fe76bbaf53aa67eaad",
+      "b6b46a80dcc15583e5bb32bac9455a06",
+      "0f09d4623791a9868db6d9d12117440b"
+    ],
+    "launches": 6,
+    "limit_ms": 2500,
+    "restarts": 0,
+    "scales": [
+      [
+        117648313,
+        164790410
+      ],
+      [
+        189860303,
+        196445772
+      ],
+      [
+        2336559279,
+        3039739789
+      ],
+      [
+        2509424947,
+        3386540016
+      ],
+      [
+        69656513,
+        70972348
+      ]
+    ],
+    "scenario": "warm-new-ac",
+    "status": "Accepted",
+    "within_limit": true
+  }
+]
