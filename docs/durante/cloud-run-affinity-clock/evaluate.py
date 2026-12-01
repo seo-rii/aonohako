@@ -113,6 +113,19 @@ def policy(rows, languages):
     return result
 
 
+def per_worker_lower_bounds(rows):
+    """Smallest worst error any single multiplier could attain on each worker."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["mode"], row["host"]].append(Fraction(row["raw_cpu_ns"], row["reference_ns"]))
+    bounds = defaultdict(dict)
+    for (mode, host), ratios in sorted(groups.items()):
+        low, high = min(ratios), max(ratios)
+        # Equal error at the smallest and largest ratio gives the minimax price.
+        bounds[mode][host] = (high - low) / (high + low)
+    return dict(bounds)
+
+
 def evaluate(root=HERE / "evidence"):
     data = (HERE / "registration.json").read_bytes()
     reg = json.loads(data)
@@ -156,7 +169,7 @@ def evaluate(root=HERE / "evidence"):
     return dict(coverage_passed=coverage, observed_primary_accuracy_passed=primary["passed"],
                 primary_passed=coverage and primary["passed"] is True, placements=inventory, matching=matching,
                 target_cpu=reg["cpu_model"], common_scale=reg["common_scale"], measurements=len(rows) * 3,
-                policies=groups, observations=rows)
+                policies=groups, observations=rows, per_worker_error_lower_bounds=per_worker_lower_bounds(rows))
 
 
 def as_decimal(value):
