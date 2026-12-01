@@ -1,16 +1,20 @@
 import gzip
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from io import BytesIO
+from contextlib import redirect_stdout
+from fractions import Fraction
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
+from unittest.mock import Mock, patch
 
 PYTHON = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON))
 from aonohako.http_fleet import (HTTPWorker, INSTANCE, REFERENCE_RECEIPT, InstanceChanged,
-                                 ProtocolError, _request_limit, _terminal, fixed_reference)
+                                 ProtocolError, _request_limit, _terminal, fixed_reference, main)
 
 
 class WireTests(unittest.TestCase):
@@ -97,6 +101,32 @@ class WireTests(unittest.TestCase):
             _request_limit({"stdin_url":"https://example.org/input","limits":{"time_ms":1}})
         with self.assertRaises(ValueError):
             HTTPWorker("https://user:pass@example.org", lambda: {})
+
+    def test_cli_reports_exact_fraction_and_null_only_when_requested(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text(json.dumps([{"url": f"https://slot{i}.example.org"} for i in range(5)]))
+            body = Path(directory) / "request.json"
+            body.write_text(json.dumps({"limits": {"time_ms": 8}}))
+            for report, duration in ((True, Fraction(17, 3)), (True, None), (False, None)):
+                expected = Mock(status="Time Limit Exceeded" if duration is None and report else "Accepted",
+                                within_limit=duration is not None or not report, launches=6, restarts=0,
+                                instances=("worker",), reference_cpu_ns=duration)
+                args = ["http_fleet", "--workers", str(workers), str(body)]
+                if report:
+                    args.insert(1, "--report-time")
+                out = StringIO()
+                with (self.subTest(report=report, duration=duration), patch.object(sys, "argv", args),
+                      patch("aonohako.http_fleet.FleetClock") as clock, redirect_stdout(out)):
+                    clock.return_value.judge.return_value = expected
+                    self.assertEqual(main(), 0)
+                    clock.return_value.judge.assert_called_once_with({"limits": {"time_ms": 8}}, 8,
+                                                                    report_time=report)
+                    result = json.loads(out.getvalue())
+                    if report:
+                        self.assertEqual(result["reference_cpu_ns"], [17, 3] if duration else None)
+                    else:
+                        self.assertNotIn("reference_cpu_ns", result)
 
     def test_installed_reference_matches_all_168_original_pinned_runs(self):
         study = PYTHON.parent / "docs/durante/cloud-run-global-probes"

@@ -40,6 +40,7 @@ class FleetVerdict:
     restarts: int
     instances: tuple[str, ...]
     scales: tuple[Fraction, ...]
+    reference_cpu_ns: Fraction | None = None
 
 
 class FleetClock:
@@ -84,13 +85,15 @@ class FleetClock:
         self._profiles[slot] = (instance, profile)
         return profile
 
-    def judge(self, submission: Any, limit_ms: int) -> FleetVerdict:
+    def judge(self, submission: Any, limit_ms: int, *, report_time: bool = False) -> FleetVerdict:
         """Judge one immutable submission at a common CPU limit in milliseconds.
 
         The native stdout checker decides completed outcomes. An ordinary RE,
         MLE, wall timeout or other ineligible result raises TimingUnavailable
         with the original worker receipt. Launches counts returned native
-        results, including ones discarded when the fleet changed.
+        results, including ones discarded when the fleet changed. With
+        report_time, a completed verdict includes the calibrated fleet CPU
+        time as an exact fraction of a nanosecond.
         """
         if type(limit_ms) is not int or limit_ms <= 0:
             raise ValueError("limit_ms must be a positive integer")
@@ -125,7 +128,8 @@ class FleetClock:
                             completed = observed
                         return receipt
 
-                    decision = decide(profile, limit_ms * 1_000_000, launch, selection="enrolled")
+                    decision = decide(profile, limit_ms * 1_000_000, launch, selection="enrolled",
+                                      report_time=report_time)
                     # A majority may have skipped a slot. Include it in the
                     # final snapshot so membership changes cannot mix epochs.
                     if self._snapshot() != instances:
@@ -134,7 +138,7 @@ class FleetClock:
                         raise FleetUnavailable("no completed native output for a within-limit decision")
                     status = completed[0] if decision.within_limit else "Time Limit Exceeded"
                     return FleetVerdict(status, decision.within_limit, launches, attempt, instances,
-                                       tuple(p.scale for p in profile))
+                                       tuple(p.scale for p in profile), decision.reference_cpu_ns)
                 except InstanceChanged as error:
                     if attempt == self._max_restarts:
                         raise FleetUnavailable("fleet membership kept changing; no verdict issued") from error
