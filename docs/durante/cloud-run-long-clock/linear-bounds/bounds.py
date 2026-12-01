@@ -17,9 +17,7 @@ def panel():
     cases = {c["case"]: c for c in reg["control_cases"] + reg["targets"]}
     fixed = replay.export_reference(replay.ORIGINAL)
     reference = dict(zip(fixed["control_keys"], map(median, fixed["reference"]), strict=True))
-    _, targets, raw_digest = replay.observations(evidence / "gce", "gce", reg, cases)
-    if raw_digest != replay.read(evidence / "gce/audit.json")["trials_sha256"]:
-        raise ValueError("long reference journal digest differs")
+    _, targets, _ = replay.observations(evidence / "gce", "gce", reg, cases)
     reference.update({k: median(u + s for u, s in rows) for k, rows in targets.items()})
     total = {k: [] for k in reference}
     components = {k: [] for k in reference}

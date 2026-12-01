@@ -93,7 +93,17 @@ def evaluate(evidence):
     fixed = export_reference(ORIGINAL)
     require(fixed["control_keys"] == reg["controls"] and read(ORIGINAL / "evidence/gce/cloud.json")["journal_sha256"]
             == reg["boot_reference_journal_sha256"], "different Milan probe reference")
-    ref_id, truth, _ = observations(evidence / "gce", "gce", reg, cases)
+    ref_id, truth, ref_digest = observations(evidence / "gce", "gce", reg, cases)
+    audit = read(evidence / "gce/audit.json")
+    native_medians = {key: median(u + s for u, s in rows) for key, rows in truth.items()}
+    require(audit["freeze"] == FROZEN and audit["registration_sha256"] == REGISTRATION
+            and audit["trials_sha256"] == ref_digest
+            and audit["identity_sha256"] == sha256((evidence / "gce/identity.json").read_bytes()).hexdigest()
+            and audit["rows"] == sum(map(len, truth.values())) == 56 and audit["cases"] == len(truth) == 8
+            and audit["unique_inputs"] == len({cases[key]["input_sha256"] for key in truth})
+            and audit["median_ns"] == native_medians and audit["private_key_removed"] is True
+            and audit["second_deletion_check"] == {"instances": 404, "disks": 404},
+            "GCE reference audit differs from the registered launches or cleanup")
     platform = read(evidence / "gce/platform.json")
     cleanup = read(evidence / "gce/cleanup.json")
     require(ref_id["available_affinity"] == [1] and ref_id["cpu_model"] == "AMD EPYC 7B13"
