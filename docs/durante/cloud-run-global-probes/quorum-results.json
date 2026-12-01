@@ -1,0 +1,917 @@
+{
+  "by_percent_of_reference": {
+    "105": {
+      "cases": {
+        "beam-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "beam-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-components-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 8,
+          "within_limit": false
+        },
+        "js-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 8,
+          "within_limit": true
+        },
+        "js-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-dag-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 8,
+          "within_limit": false
+        },
+        "js-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 3,
+          "launches": 9,
+          "within_limit": true
+        },
+        "js-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "js-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 4,
+          "launches": 11,
+          "within_limit": true
+        },
+        "js-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "js-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 9,
+          "within_limit": true
+        },
+        "jvm-components-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 7,
+          "within_limit": false
+        },
+        "jvm-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 8,
+          "within_limit": true
+        },
+        "jvm-components-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 5,
+          "launches": 8,
+          "within_limit": false
+        },
+        "jvm-dag-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 7,
+          "within_limit": false
+        },
+        "jvm-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "jvm-dag-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 5,
+          "launches": 8,
+          "within_limit": false
+        },
+        "jvm-lis-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 7,
+          "within_limit": false
+        },
+        "jvm-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "jvm-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 4,
+          "launches": 12,
+          "within_limit": true
+        },
+        "pypy-components-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-components-medium": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 10,
+          "within_limit": true
+        },
+        "pypy-dag-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-dag-medium": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 9,
+          "within_limit": false
+        },
+        "pypy-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 14,
+          "within_limit": true
+        },
+        "pypy-lis-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-lis-medium": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 8,
+          "within_limit": false
+        },
+        "pypy-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        }
+      },
+      "comparisons": 36,
+      "completed_samples_above_raw_cutoff": 106,
+      "full_launches": 540,
+      "reference_disagreements": 13,
+      "sequential_launches": 270,
+      "within_limit": 23
+    },
+    "130": {
+      "cases": {
+        "beam-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "js-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "js-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 7,
+          "within_limit": true
+        },
+        "jvm-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 9,
+          "within_limit": true
+        },
+        "jvm-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "jvm-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "jvm-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 9,
+          "within_limit": true
+        },
+        "jvm-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "jvm-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "jvm-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "jvm-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "jvm-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 9,
+          "within_limit": true
+        },
+        "pypy-components-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 9,
+          "within_limit": false
+        },
+        "pypy-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "pypy-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "pypy-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "pypy-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "pypy-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 7,
+          "within_limit": true
+        },
+        "pypy-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 2,
+          "launches": 8,
+          "within_limit": true
+        },
+        "pypy-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "pypy-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        }
+      },
+      "comparisons": 36,
+      "completed_samples_above_raw_cutoff": 19,
+      "full_launches": 540,
+      "reference_disagreements": 1,
+      "sequential_launches": 237,
+      "within_limit": 35
+    },
+    "70": {
+      "cases": {
+        "beam-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "beam-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "beam-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "beam-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "beam-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 5,
+          "launches": 6,
+          "within_limit": false
+        },
+        "beam-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 7,
+          "within_limit": false
+        },
+        "beam-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "beam-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "beam-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        }
+      },
+      "comparisons": 36,
+      "completed_samples_above_raw_cutoff": 215,
+      "full_launches": 540,
+      "reference_disagreements": 0,
+      "sequential_launches": 217,
+      "within_limit": 0
+    },
+    "95": {
+      "cases": {
+        "beam-components-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 3,
+          "launches": 10,
+          "within_limit": true
+        },
+        "beam-components-medium": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-components-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 11,
+          "within_limit": false
+        },
+        "beam-dag-medium": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-dag-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-long": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 6,
+          "within_limit": true
+        },
+        "beam-lis-medium": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "beam-lis-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 1,
+          "launches": 7,
+          "within_limit": true
+        },
+        "js-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 5,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 5,
+          "launches": 7,
+          "within_limit": false
+        },
+        "js-components-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 0,
+          "launches": 7,
+          "within_limit": true
+        },
+        "js-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "js-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 7,
+          "launches": 9,
+          "within_limit": false
+        },
+        "js-dag-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 3,
+          "launches": 10,
+          "within_limit": true
+        },
+        "js-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 7,
+          "within_limit": false
+        },
+        "js-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 4,
+          "launches": 7,
+          "within_limit": false
+        },
+        "js-lis-short": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 5,
+          "launches": 14,
+          "within_limit": true
+        },
+        "jvm-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 8,
+          "within_limit": false
+        },
+        "jvm-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 8,
+          "within_limit": false
+        },
+        "jvm-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "jvm-lis-medium": {
+          "agrees_with_reference": false,
+          "completed_samples_above_raw_cutoff": 5,
+          "launches": 12,
+          "within_limit": true
+        },
+        "jvm-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 7,
+          "within_limit": false
+        },
+        "pypy-components-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-components-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-components-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 8,
+          "within_limit": false
+        },
+        "pypy-dag-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-dag-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-dag-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 11,
+          "within_limit": false
+        },
+        "pypy-lis-long": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-lis-medium": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 6,
+          "launches": 6,
+          "within_limit": false
+        },
+        "pypy-lis-short": {
+          "agrees_with_reference": true,
+          "completed_samples_above_raw_cutoff": 4,
+          "launches": 10,
+          "within_limit": false
+        }
+      },
+      "comparisons": 36,
+      "completed_samples_above_raw_cutoff": 157,
+      "full_launches": 540,
+      "reference_disagreements": 12,
+      "sequential_launches": 268,
+      "within_limit": 12
+    }
+  },
+  "policy": "five-best-individual-probe-fits",
+  "reference": "fresh-pinned-gce",
+  "selected_slots": [
+    9,
+    6,
+    0,
+    10,
+    1
+  ]
+}
