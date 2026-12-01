@@ -89,6 +89,7 @@ type Server struct {
 		Run(context.Context, *model.CompileRequest) model.CompileResponse
 	}
 	execute            execute.Runner
+	clockProbe         clockProbeCache
 	workerInstance     string
 	queue              *queue.Manager
 	work               workLifecycle
@@ -139,6 +140,7 @@ func NewWithServices(cfg config.Config, compileService interface {
 	payloadURLFetchSlots = max(1, payloadURLFetchSlots)
 	return &Server{
 		cfg:                cfg,
+		clockProbe:         clockProbeCache{gate: make(chan struct{}, 1), measure: runClockProbes},
 		compile:            compileService,
 		execute:            executeRunner,
 		workerInstance:     newWorkerInstance(),
@@ -181,6 +183,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/capabilities", s.capabilities)
 	mux.Handle(model.PipelineV1WorkerPath, s.authenticatedWorkerDiscovery(s.pipelineWorkerCapability))
 	mux.Handle(model.WorkerInstancePath, s.authenticatedWorkerDiscovery(s.workerInstanceDiscovery))
+	if s.cfg.ClockProbeDir != "" {
+		mux.Handle("/internal/clock-probes", s.clockProbeHandler())
+	}
 	mux.Handle("/compile", s.withWorkLifecycle(s.withUploadAdmission(s.requireAuth(http.HandlerFunc(s.compileHandler)))))
 	mux.Handle("/execute", s.withWorkLifecycle(s.withUploadAdmission(s.requireAuth(http.HandlerFunc(s.executeHandler)))))
 	return mux

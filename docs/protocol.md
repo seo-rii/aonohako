@@ -615,3 +615,5 @@ non-dev strict mode, missing or mismatched `X-Aonohako-Protocol-Version`
 headers fail the remote request. In backward-compatible `dev` mode, missing
 headers are accepted for older runners, but a present header value that does not
 match the current protocol still fails closed.
+
+The optional authenticated `POST /internal/clock-probes` collects a fixed reference batch on an enrolled direct worker. [Configuration, CPU affinity and wire format](../scripts/clock-probes/)
