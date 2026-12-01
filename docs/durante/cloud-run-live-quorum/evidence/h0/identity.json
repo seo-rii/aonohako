@@ -1,0 +1,81 @@
+{
+  "accounting": "linux_wait4_child_user_plus_system_us",
+  "affinity": [
+    0
+  ],
+  "available_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "backend": "helper",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cpu_normalization": false,
+  "guest_sha256": "5ff8b5cd67174e926a0c730ed7ff6cb179ee3faa347e3d652d1b5cd9ebf52a5c",
+  "instance_uuid": "02f0fb06-8e82-44ab-9086-69a25789d9ca",
+  "kernel": "6.18.60",
+  "live_guest_sha256": "230d18a3c25cacc0f916bcb42c1bd4f1c71333b956373c8d8917b43ac9117a2a",
+  "live_panel_sha256": "ebd80c8078695b7f5becde33c2195e32d92683c15b062789e95c3882c240112c",
+  "live_payload_sha256": "f5e35af36c78512b3da3c980afee980f7c5af762d08c810c308c9d3c043ec676",
+  "managed_guest_sha256": "21f23ce2fbbfad64df6566983c73d996f555b8dc9f0534c8ebd20bd81a65d14a",
+  "native_guest_sha256": "b524a9290b03f2062a4152570788a22abc36f41a131064e508a11bfbb091dd79",
+  "panel_sha256": "63bbbc247b28567095cf7c4acb21bf701f86c07763786b3c7b08b904ebdf50ff",
+  "probe_guest_sha256": "0c82f5d06da97f790afb836b75b5f7a2ac626a1411391e17f5d24c5e663ea6d5",
+  "probe_identity": {
+    "accounting": "linux_wait4_child_user_plus_system_us",
+    "affinity": [
+      0
+    ],
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "guest_sha256": "0c82f5d06da97f790afb836b75b5f7a2ac626a1411391e17f5d24c5e663ea6d5",
+    "instance_uuid": "02f0fb06-8e82-44ab-9086-69a25789d9ca",
+    "kernel": "6.18.60",
+    "managed_guest_sha256": "21f23ce2fbbfad64df6566983c73d996f555b8dc9f0534c8ebd20bd81a65d14a",
+    "native_guest_sha256": "b524a9290b03f2062a4152570788a22abc36f41a131064e508a11bfbb091dd79",
+    "panel_sha256": "dba18a0be3132354fe2fc5b18da5da57ec7de7d595fa1ff5b22bca8457a5476e",
+    "revision": "aono-liveq-h0-bb1199bde8-00001-txl",
+    "runtime_sha256": {
+      "beam": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+      "js": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d",
+      "jvm": "1a7e0b17c39003c75b457d686775ccb032e56fa9c8afe3c492d8eb3715e8951a",
+      "pypy": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9"
+    },
+    "runtime_versions": {
+      "beam": "Erlang/OTP 25 [erts-13.1.5] [source] [64-bit] [smp:1:1] [ds:1:1:1] [async-threads:1] [jit:ns]",
+      "js": "v22.16.0",
+      "jvm": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)",
+      "pypy": "Python 3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "service": "aono-liveq-h0-bb1199bde8"
+  },
+  "probe_panel_sha256": "dba18a0be3132354fe2fc5b18da5da57ec7de7d595fa1ff5b22bca8457a5476e",
+  "probe_payload_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "revision": "aono-liveq-h0-bb1199bde8-00001-txl",
+  "runtime_sha256": {
+    "beam": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+    "js": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d",
+    "jvm": "1a7e0b17c39003c75b457d686775ccb032e56fa9c8afe3c492d8eb3715e8951a",
+    "pypy": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9"
+  },
+  "runtime_versions": {
+    "beam": "Erlang/OTP 25 [erts-13.1.5] [source] [64-bit] [smp:1:1] [ds:1:1:1] [async-threads:1] [jit:ns]",
+    "js": "v22.16.0",
+    "jvm": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)",
+    "pypy": "Python 3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+  },
+  "service": "aono-liveq-h0-bb1199bde8",
+  "short_case_sampling": false,
+  "transport": "embedded",
+  "worker_endpoint": "/execute",
+  "worker_pid": 63,
+  "worker_sha256": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437"
+}
