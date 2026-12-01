@@ -1,0 +1,767 @@
+{
+  "cohorts": {
+    "246": {
+      "all_five_of_twelve": {
+        "2": {
+          "comparisons": 28512,
+          "fleets": 792,
+          "fleets_all_pass": 658,
+          "highest": {
+            "case": "jvm-bfs-long",
+            "estimate_ns": [
+              6822949745920,
+              52029
+            ],
+            "fleet": [
+              0,
+              2,
+              3,
+              7,
+              8
+            ],
+            "reference_ns": 98471000,
+            "signed_error": 0.3317366300400033
+          },
+          "lowest": {
+            "case": "beam-bfs-short",
+            "estimate_ns": [
+              1626399751587150,
+              14119831
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              7
+            ],
+            "reference_ns": 173462000,
+            "signed_error": -0.3359612075211081
+          },
+          "misses_by_case": {
+            "beam-bfs-short": 120,
+            "beam-pairs-short": 120,
+            "jvm-bfs-long": 36
+          },
+          "within_30": 28236
+        },
+        "3": {
+          "comparisons": 28512,
+          "fleets": 792,
+          "fleets_all_pass": 546,
+          "highest": {
+            "case": "jvm-bfs-long",
+            "estimate_ns": [
+              11725380816601800,
+              86660903
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              8
+            ],
+            "reference_ns": 98471000,
+            "signed_error": 0.3740274158872704
+          },
+          "lowest": {
+            "case": "beam-pairs-short",
+            "estimate_ns": [
+              1228230070839000,
+              10023013
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              7,
+              8
+            ],
+            "reference_ns": 172117000,
+            "signed_error": -0.2880366060725641
+          },
+          "misses_by_case": {
+            "jvm-bfs-long": 246,
+            "jvm-intervals-long": 36
+          },
+          "within_30": 28230
+        }
+      },
+      "original": {
+        "2": {
+          "comparisons": 36,
+          "fleets": 1,
+          "fleets_all_pass": 1,
+          "highest": {
+            "case": "jvm-intervals-long",
+            "estimate_ns": [
+              365040282638836500,
+              3366331387
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 89138000,
+            "signed_error": 0.21652500516546916
+          },
+          "lowest": {
+            "case": "beam-bfs-medium",
+            "estimate_ns": [
+              438696354119616000,
+              3366331387
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 180527000,
+            "signed_error": -0.27812002663246344
+          },
+          "misses_by_case": {},
+          "within_30": 36
+        },
+        "3": {
+          "comparisons": 36,
+          "fleets": 1,
+          "fleets_all_pass": 1,
+          "highest": {
+            "case": "js-intervals-long",
+            "estimate_ns": [
+              347721893065453500,
+              3366331387
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 80318000,
+            "signed_error": 0.28606311736045825
+          },
+          "lowest": {
+            "case": "beam-pairs-short",
+            "estimate_ns": [
+              1620132534970000,
+              12380129
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 172117000,
+            "signed_error": -0.23967091189766243
+          },
+          "misses_by_case": {},
+          "within_30": 36
+        }
+      },
+      "single_replacement": {
+        "2": {
+          "comparisons": 1260,
+          "fleets": 35,
+          "fleets_all_pass": 31,
+          "highest": {
+            "case": "jvm-intervals-long",
+            "estimate_ns": [
+              32106893507831100,
+              291237011
+            ],
+            "fleet": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "reference_ns": 89138000,
+            "signed_error": 0.23676970016069313
+          },
+          "lowest": {
+            "case": "beam-bfs-short",
+            "estimate_ns": [
+              1626399751587150,
+              14119831
+            ],
+            "fleet": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "reference_ns": 173462000,
+            "signed_error": -0.3359612075211081
+          },
+          "misses_by_case": {
+            "beam-bfs-short": 4,
+            "beam-pairs-short": 4
+          },
+          "within_30": 1252
+        },
+        "3": {
+          "comparisons": 1260,
+          "fleets": 35,
+          "fleets_all_pass": 26,
+          "highest": {
+            "case": "jvm-bfs-long",
+            "estimate_ns": [
+              11725380816601800,
+              86660903
+            ],
+            "fleet": [
+              1,
+              2,
+              3,
+              4,
+              8
+            ],
+            "reference_ns": 98471000,
+            "signed_error": 0.3740274158872704
+          },
+          "lowest": {
+            "case": "beam-bfs-medium",
+            "estimate_ns": [
+              438696354119616000,
+              3366331387
+            ],
+            "fleet": [
+              0,
+              2,
+              3,
+              4,
+              7
+            ],
+            "reference_ns": 180527000,
+            "signed_error": -0.27812002663246344
+          },
+          "misses_by_case": {
+            "jvm-bfs-long": 9,
+            "jvm-intervals-long": 3
+          },
+          "within_30": 1248
+        }
+      }
+    },
+    "247": {
+      "all_five_of_twelve": {
+        "2": {
+          "comparisons": 28512,
+          "fleets": 792,
+          "fleets_all_pass": 696,
+          "highest": {
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              27742870071290250,
+              267296831
+            ],
+            "fleet": [
+              0,
+              2,
+              3,
+              6,
+              11
+            ],
+            "reference_ns": 74359000,
+            "signed_error": 0.3958027106998079
+          },
+          "lowest": {
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              12115088827924200,
+              99104167
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              6
+            ],
+            "reference_ns": 169252000,
+            "signed_error": -0.2777278356335902
+          },
+          "misses_by_case": {
+            "pypy-components-long": 96
+          },
+          "within_30": 28416
+        },
+        "3": {
+          "comparisons": 28512,
+          "fleets": 792,
+          "fleets_all_pass": 396,
+          "highest": {
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              8356550281365625,
+              80128974
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              6
+            ],
+            "reference_ns": 74359000,
+            "signed_error": 0.40250335274394816
+          },
+          "lowest": {
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              892576706245042000,
+              7246326079
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              6,
+              10
+            ],
+            "reference_ns": 169252000,
+            "signed_error": -0.2722304738957391
+          },
+          "misses_by_case": {
+            "pypy-components-long": 396,
+            "pypy-lis-long": 36
+          },
+          "within_30": 28080
+        }
+      },
+      "original": {
+        "2": {
+          "comparisons": 36,
+          "fleets": 1,
+          "fleets_all_pass": 1,
+          "highest": {
+            "case": "pypy-lis-long",
+            "estimate_ns": [
+              23163191455221250,
+              309814827
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 60931000,
+            "signed_error": 0.2270376616584603
+          },
+          "lowest": {
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              13132215577306500,
+              103271609
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 169252000,
+            "signed_error": -0.24868293955973958
+          },
+          "misses_by_case": {},
+          "within_30": 36
+        },
+        "3": {
+          "comparisons": 36,
+          "fleets": 1,
+          "fleets_all_pass": 1,
+          "highest": {
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              89020263153278000,
+              929444481
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 74359000,
+            "signed_error": 0.28804750348771213
+          },
+          "lowest": {
+            "case": "beam-components-short",
+            "estimate_ns": [
+              75475114526900,
+              568771
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 169041000,
+            "signed_error": -0.21499163854498402
+          },
+          "misses_by_case": {},
+          "within_30": 36
+        }
+      },
+      "single_replacement": {
+        "2": {
+          "comparisons": 1260,
+          "fleets": 35,
+          "fleets_all_pass": 35,
+          "highest": {
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              89020263153278000,
+              929444481
+            ],
+            "fleet": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "reference_ns": 74359000,
+            "signed_error": 0.28804750348771213
+          },
+          "lowest": {
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              12115088827924200,
+              99104167
+            ],
+            "fleet": [
+              0,
+              2,
+              3,
+              4,
+              6
+            ],
+            "reference_ns": 169252000,
+            "signed_error": -0.2777278356335902
+          },
+          "misses_by_case": {},
+          "within_30": 1260
+        },
+        "3": {
+          "comparisons": 1260,
+          "fleets": 35,
+          "fleets_all_pass": 23,
+          "highest": {
+            "case": "pypy-components-long",
+            "estimate_ns": [
+              8356550281365625,
+              80128974
+            ],
+            "fleet": [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "reference_ns": 74359000,
+            "signed_error": 0.40250335274394816
+          },
+          "lowest": {
+            "case": "beam-dag-short",
+            "estimate_ns": [
+              13132215577306500,
+              103271609
+            ],
+            "fleet": [
+              0,
+              1,
+              3,
+              4,
+              6
+            ],
+            "reference_ns": 169252000,
+            "signed_error": -0.24868293955973958
+          },
+          "misses_by_case": {
+            "pypy-components-long": 12,
+            "pypy-lis-long": 3
+          },
+          "within_30": 1245
+        }
+      }
+    },
+    "249": {
+      "all_five_of_twelve": {
+        "2": {
+          "comparisons": 38016,
+          "fleets": 792,
+          "fleets_all_pass": 687,
+          "highest": {
+            "case": "fresh-pypy-components-long",
+            "estimate_ns": [
+              431896217437775,
+              3945674
+            ],
+            "fleet": [
+              0,
+              1,
+              7,
+              9,
+              10
+            ],
+            "reference_ns": 80504000,
+            "signed_error": 0.35969262130671026
+          },
+          "lowest": {
+            "case": "fresh-beam-dag-short",
+            "estimate_ns": [
+              21727897975670700,
+              178469387
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              5,
+              6
+            ],
+            "reference_ns": 171431000,
+            "signed_error": -0.2898262379259698
+          },
+          "misses_by_case": {
+            "fresh-cpp-kmp-long": 8,
+            "fresh-jvm-components-long": 8,
+            "fresh-pypy-components-long": 96,
+            "fresh-pypy-lis-long": 8
+          },
+          "within_30": 37896
+        },
+        "3": {
+          "comparisons": 38016,
+          "fleets": 792,
+          "fleets_all_pass": 315,
+          "highest": {
+            "case": "fresh-cpp-kmp-long",
+            "estimate_ns": [
+              965031907328000,
+              15971593
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              6,
+              10
+            ],
+            "reference_ns": 41982000,
+            "signed_error": 0.4392303673717638
+          },
+          "lowest": {
+            "case": "fresh-beam-dag-short",
+            "estimate_ns": [
+              11246210473410500,
+              87252021
+            ],
+            "fleet": [
+              0,
+              1,
+              5,
+              6,
+              10
+            ],
+            "reference_ns": 171431000,
+            "signed_error": -0.24813242931007715
+          },
+          "misses_by_case": {
+            "fresh-cpp-kmp-long": 120,
+            "fresh-cpp-kmp-medium": 36,
+            "fresh-cpython-mst-medium": 36,
+            "fresh-jvm-components-long": 120,
+            "fresh-pypy-components-long": 396,
+            "fresh-pypy-lis-long": 120
+          },
+          "within_30": 37188
+        }
+      },
+      "original": {
+        "2": {
+          "comparisons": 48,
+          "fleets": 1,
+          "fleets_all_pass": 1,
+          "highest": {
+            "case": "fresh-cpython-mst-medium",
+            "estimate_ns": [
+              30539480012639500,
+              197898707
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 121627000,
+            "signed_error": 0.26878690218186424
+          },
+          "lowest": {
+            "case": "fresh-beam-components-short",
+            "estimate_ns": [
+              11624575401648500,
+              90061661
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 170685000,
+            "signed_error": -0.2437910901843768
+          },
+          "misses_by_case": {},
+          "within_30": 48
+        },
+        "3": {
+          "comparisons": 48,
+          "fleets": 1,
+          "fleets_all_pass": 1,
+          "highest": {
+            "case": "fresh-cpython-mst-medium",
+            "estimate_ns": [
+              4756282335293125,
+              30158567
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 121627000,
+            "signed_error": 0.2966624369500077
+          },
+          "lowest": {
+            "case": "fresh-beam-components-short",
+            "estimate_ns": [
+              130820828807500,
+              972857
+            ],
+            "fleet": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference_ns": 170685000,
+            "signed_error": -0.21216996872946658
+          },
+          "misses_by_case": {},
+          "within_30": 48
+        }
+      },
+      "single_replacement": {
+        "2": {
+          "comparisons": 1680,
+          "fleets": 35,
+          "fleets_all_pass": 35,
+          "highest": {
+            "case": "fresh-cpython-mst-medium",
+            "estimate_ns": [
+              4756282335293125,
+              30158567
+            ],
+            "fleet": [
+              1,
+              2,
+              3,
+              4,
+              11
+            ],
+            "reference_ns": 121627000,
+            "signed_error": 0.2966624369500077
+          },
+          "lowest": {
+            "case": "fresh-beam-components-short",
+            "estimate_ns": [
+              24383339075819500,
+              197898707
+            ],
+            "fleet": [
+              1,
+              2,
+              3,
+              4,
+              10
+            ],
+            "reference_ns": 170685000,
+            "signed_error": -0.2781368624026939
+          },
+          "misses_by_case": {},
+          "within_30": 1680
+        },
+        "3": {
+          "comparisons": 1680,
+          "fleets": 35,
+          "fleets_all_pass": 26,
+          "highest": {
+            "case": "fresh-jvm-components-long",
+            "estimate_ns": [
+              45021222222934125,
+              298292756
+            ],
+            "fleet": [
+              0,
+              1,
+              3,
+              4,
+              6
+            ],
+            "reference_ns": 113423000,
+            "signed_error": 0.33067943209127026
+          },
+          "lowest": {
+            "case": "fresh-beam-components-short",
+            "estimate_ns": [
+              11624575401648500,
+              90061661
+            ],
+            "fleet": [
+              0,
+              2,
+              3,
+              4,
+              6
+            ],
+            "reference_ns": 170685000,
+            "signed_error": -0.2437910901843768
+          },
+          "misses_by_case": {
+            "fresh-cpython-mst-medium": 3,
+            "fresh-jvm-components-long": 6
+          },
+          "within_30": 1671
+        }
+      }
+    }
+  },
+  "reference_sha256": "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
+}
