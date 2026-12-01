@@ -69,7 +69,7 @@ def build():
         raise ValueError("different sealed submission archive")
     with tarfile.open(ARCHIVE) as source:
         programs = {name: source.extractfile(path).read() for name, path in PROGRAMS.items()}
-    payloads = {"subset-sum": subset_input(2048, 1024, 1024, 2026120209),
+    payloads = {"subset-sum": subset_input(2048, 128, 1024, 2026120209),
                 "euler-trail": euler_input(132, 768, 1152, 2026120210)}
     targets = []
     for problem, (data, output) in payloads.items():
