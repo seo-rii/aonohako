@@ -152,6 +152,25 @@ class WireTests(unittest.TestCase):
                     else:
                         self.assertNotIn("reference_cpu_ns", result)
 
+    def test_cli_selects_one_matched_worker_without_loading_probe_reference(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text('[{"url":"https://slot.example.org"}]')
+            request = Path(directory) / "request.json"
+            body = {"limits": {"time_ms": 12}}
+            request.write_text(json.dumps(body))
+            args = ["http_fleet", "--clock", "milan", "--report-time", "--workers", str(workers), str(request)]
+            output = StringIO()
+            with (patch.object(sys, "argv", args), patch("aonohako.http_fleet.fixed_reference") as reference,
+                  patch("aonohako.http_fleet.judge_milan") as judge, redirect_stdout(output)):
+                judge.return_value = Mock(status="Accepted", within_limit=True, launches=3, restarts=0,
+                                          instances=("worker",), reference_cpu_ns=Fraction(7, 2))
+                self.assertEqual(main(), 0)
+            supplied, submission, limit = judge.call_args.args
+            self.assertEqual(([w.origin for w in supplied], submission, limit), (["https://slot.example.org"], body, 12))
+            reference.assert_not_called()
+            self.assertEqual(json.loads(output.getvalue())["reference_cpu_ns"], [7, 2])
+
     def test_installed_reference_matches_all_168_original_pinned_runs(self):
         study = PYTHON.parent / "docs/durante/cloud-run-global-probes"
         keys = json.loads((study / "registration.json").read_bytes())["control_keys"]

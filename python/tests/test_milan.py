@@ -45,6 +45,14 @@ class MilanTests(unittest.TestCase):
         self.assertEqual(worker.requests, [("A", {"program": "p"}, 114)] * 3)
         self.assertFalse(earlier.requests or untouched.requests)
 
+    def test_suppressed_display_logs_still_allow_internal_output_comparison(self):
+        body = {"emit_logs": False}
+        worker = Worker([native(1), native(1), native(1) | {"stdout": "different"}])
+        with self.assertRaises(TimingUnavailable):
+            judge_milan([worker], body, 1)
+        self.assertEqual(body, {"emit_logs": False})
+        self.assertTrue(all(payload["emit_logs"] for _, payload, _ in worker.requests))
+
     def test_every_censoring_order_matches_the_full_three_run_median(self):
         # With a 1 ms common limit the upward-rounded native limit is 2 ms.
         # 1.5 ms completes normally but exceeds the common limit.

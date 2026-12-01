@@ -28,6 +28,10 @@ def judge_milan(workers: Sequence[MilanWorker], submission: Mapping, limit_ms: i
         raise ValueError("max_restarts must be a nonnegative integer")
     raw_ms = ceil(limit_ms / SCALE)
     payload = deepcopy(submission)
+    # Native workers can send all stdout in log events. Keep it available to
+    # compare completed outputs even when the caller suppresses display logs.
+    if payload.get("emit_logs") is False:
+        payload["emit_logs"] = True
     launches = 0
     for attempt in range(max_restarts + 1):
         for slot, worker in enumerate(workers):
