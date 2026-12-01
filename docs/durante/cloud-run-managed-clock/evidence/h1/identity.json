@@ -1,0 +1,30 @@
+{
+  "accounting": "linux_wait4_child_user_plus_system_us",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+  "guest_sha256": "21f23ce2fbbfad64df6566983c73d996f555b8dc9f0534c8ebd20bd81a65d14a",
+  "instance_uuid": "e7944fa4-0d10-44ac-9ff1-c1c5f4277cea",
+  "kernel": "6.18.60",
+  "native_guest_sha256": "b524a9290b03f2062a4152570788a22abc36f41a131064e508a11bfbb091dd79",
+  "panel_sha256": "1b18ed139ff99f9bcbef707ddec3b9792e2176e5189249c75c4972cbf944812a",
+  "revision": "aono-vmclk-h1-6740a02e1b-00001-v54",
+  "runtime_sha256": {
+    "beam": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+    "js": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d",
+    "jvm": "1a7e0b17c39003c75b457d686775ccb032e56fa9c8afe3c492d8eb3715e8951a",
+    "pypy": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9"
+  },
+  "runtime_versions": {
+    "beam": "Erlang/OTP 25 [erts-13.1.5] [source] [64-bit] [smp:1:1] [ds:1:1:1] [async-threads:1] [jit:ns]",
+    "js": "v22.16.0",
+    "jvm": "openjdk version \"21.0.13\" 2026-10-20\nOpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13+9-1-deb13u2-Debian, mixed mode, sharing)",
+    "pypy": "Python 3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+  },
+  "service": "aono-vmclk-h1-6740a02e1b"
+}

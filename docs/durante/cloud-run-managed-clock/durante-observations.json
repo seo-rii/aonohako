@@ -1,0 +1,2051 @@
+{
+  "authority": "diagnostic_only",
+  "cases": [
+    {
+      "case": "jvm-rank-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "input_sha256": "f834002197c20b90468e122234b09bef0e2b6cb124661dda41f7f8e2f069d207",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 107224395,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-rank-short",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "input_sha256": "f834002197c20b90468e122234b09bef0e2b6cb124661dda41f7f8e2f069d207",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199810,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-rank-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "input_sha256": "f834002197c20b90468e122234b09bef0e2b6cb124661dda41f7f8e2f069d207",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 73855711,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-rank-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+      "input_sha256": "f834002197c20b90468e122234b09bef0e2b6cb124661dda41f7f8e2f069d207",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 98222245,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "91d4399022a3a615a6045543e5df2edf54863001aa3898c45dd4341f45fcd5e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-pairs-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "input_sha256": "844a1da2ea4ffa18423611c413e9f4a845e2e9764ed926bf5650dfdfcfc7507d",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 111387253,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-pairs-short",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "input_sha256": "844a1da2ea4ffa18423611c413e9f4a845e2e9764ed926bf5650dfdfcfc7507d",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-pairs-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "input_sha256": "844a1da2ea4ffa18423611c413e9f4a845e2e9764ed926bf5650dfdfcfc7507d",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 73844966,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-pairs-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+      "input_sha256": "844a1da2ea4ffa18423611c413e9f4a845e2e9764ed926bf5650dfdfcfc7507d",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 97430319,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-bfs-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "input_sha256": "f88b689400eb601be98b88b872b6d91b7548cd8f2464c7a5de168ce67b3efbda",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 112225309,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-bfs-short",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "input_sha256": "f88b689400eb601be98b88b872b6d91b7548cd8f2464c7a5de168ce67b3efbda",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199835,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-bfs-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "input_sha256": "f88b689400eb601be98b88b872b6d91b7548cd8f2464c7a5de168ce67b3efbda",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 74518152,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-bfs-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+      "input_sha256": "f88b689400eb601be98b88b872b6d91b7548cd8f2464c7a5de168ce67b3efbda",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 97441935,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7757df589d2dcf60b6ef20aca61d7174620e3e109a7eb27bcd49115a976b40e9",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-intervals-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "input_sha256": "fc56aa996b3463cdebaf80b0270edb3e3a6d3f4a686700e0a3c396a4a8c2989a",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 112945548,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-intervals-short",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "input_sha256": "fc56aa996b3463cdebaf80b0270edb3e3a6d3f4a686700e0a3c396a4a8c2989a",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199802,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-intervals-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "input_sha256": "fc56aa996b3463cdebaf80b0270edb3e3a6d3f4a686700e0a3c396a4a8c2989a",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 74128921,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-intervals-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+      "input_sha256": "fc56aa996b3463cdebaf80b0270edb3e3a6d3f4a686700e0a3c396a4a8c2989a",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 98019739,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "54580bb2ab2b79644483c049f99145e3ca34b078f10b5aa1c794679a4fed73ad",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-walk-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "input_sha256": "794c4da048008cc3c04599682bae35caeafa5e947990515c9f35d5685bd97d58",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 111176804,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-walk-short",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "input_sha256": "794c4da048008cc3c04599682bae35caeafa5e947990515c9f35d5685bd97d58",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-walk-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "input_sha256": "794c4da048008cc3c04599682bae35caeafa5e947990515c9f35d5685bd97d58",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 74013800,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-walk-short",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+      "input_sha256": "794c4da048008cc3c04599682bae35caeafa5e947990515c9f35d5685bd97d58",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 100067707,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "27f3eab43f499ce3e43e35d23e76d3a530d31cab52e0af1cf82c6e3410dffaf1",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-rank-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "input_sha256": "fc2e8a0877282136025316904ff66ab4eae466bcbedeb8b3c5e7812d81d96165",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 124245700,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-rank-medium",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "input_sha256": "fc2e8a0877282136025316904ff66ab4eae466bcbedeb8b3c5e7812d81d96165",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-rank-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "input_sha256": "fc2e8a0877282136025316904ff66ab4eae466bcbedeb8b3c5e7812d81d96165",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 93312242,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-rank-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+      "input_sha256": "fc2e8a0877282136025316904ff66ab4eae466bcbedeb8b3c5e7812d81d96165",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 130714145,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "238d7af661193f189850a9888b596523496fd3c209f0dfbe07aa6d505cba862f",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-pairs-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "input_sha256": "9b728e5703c90f9dc7b0bdff109baa78f45fbb8e76b71526db1f6884a0376460",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 134372712,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-pairs-medium",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "input_sha256": "9b728e5703c90f9dc7b0bdff109baa78f45fbb8e76b71526db1f6884a0376460",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-pairs-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "input_sha256": "9b728e5703c90f9dc7b0bdff109baa78f45fbb8e76b71526db1f6884a0376460",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 101211354,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-pairs-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+      "input_sha256": "9b728e5703c90f9dc7b0bdff109baa78f45fbb8e76b71526db1f6884a0376460",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 129549468,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "a176f4ca2d3129e8825b0d8e32d7b6808df487081ae877ad309a34d21a47b759",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-bfs-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "input_sha256": "43c50e2040ac426dfe1e1a08216f91189e18e3922396755cda1e859191e29879",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 144047780,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-bfs-medium",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "input_sha256": "43c50e2040ac426dfe1e1a08216f91189e18e3922396755cda1e859191e29879",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199810,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-bfs-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "input_sha256": "43c50e2040ac426dfe1e1a08216f91189e18e3922396755cda1e859191e29879",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 155341210,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-bfs-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+      "input_sha256": "43c50e2040ac426dfe1e1a08216f91189e18e3922396755cda1e859191e29879",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 144744942,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04e0a7d4f120e82a04994a8a284c8303d4ddc9515c77571b053e5bfd7aad9bfb",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-intervals-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "input_sha256": "88fdd011a44d89cb124fcf0818750cc011a623880ba6c74089f3e5761cf8744e",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 136931905,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-intervals-medium",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "input_sha256": "88fdd011a44d89cb124fcf0818750cc011a623880ba6c74089f3e5761cf8744e",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199828,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-intervals-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "input_sha256": "88fdd011a44d89cb124fcf0818750cc011a623880ba6c74089f3e5761cf8744e",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 150932054,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-intervals-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+      "input_sha256": "88fdd011a44d89cb124fcf0818750cc011a623880ba6c74089f3e5761cf8744e",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 146716657,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "d1fde4f2fc9d89d03ecb999265680e982b7097d508bb2c1b125fd0a829b5e252",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-walk-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "input_sha256": "7cc7e6ddd576cd9ca0b7f4dd110827fae79390d3044f9be2960872ebdf3e606e",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 125000085,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-walk-medium",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "input_sha256": "7cc7e6ddd576cd9ca0b7f4dd110827fae79390d3044f9be2960872ebdf3e606e",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-walk-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "input_sha256": "7cc7e6ddd576cd9ca0b7f4dd110827fae79390d3044f9be2960872ebdf3e606e",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 154795747,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-walk-medium",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+      "input_sha256": "7cc7e6ddd576cd9ca0b7f4dd110827fae79390d3044f9be2960872ebdf3e606e",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 125939334,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "ecb1b163870a19060b20fefd8bb0673b7666e67b42aff8dfad9a90b93f240dbc",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-rank-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "input_sha256": "01814fc386404986286e3d2c01d39ad0755d8576a7c7712d1dd861ab423de67b",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 279765692,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-rank-long",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "input_sha256": "01814fc386404986286e3d2c01d39ad0755d8576a7c7712d1dd861ab423de67b",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199841,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-rank-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "input_sha256": "01814fc386404986286e3d2c01d39ad0755d8576a7c7712d1dd861ab423de67b",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 220857971,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-rank-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+      "input_sha256": "01814fc386404986286e3d2c01d39ad0755d8576a7c7712d1dd861ab423de67b",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 472432661,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "536a8de585ab1ca8ca1f9e1a67607a8e11a1797d91d421f748799d595e8dea79",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-pairs-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "input_sha256": "4c8d73e564b073c79a588d202f23cf473a90ea1d8e3cd3ee852f80da39e415d1",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 422343094,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-pairs-long",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "input_sha256": "4c8d73e564b073c79a588d202f23cf473a90ea1d8e3cd3ee852f80da39e415d1",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-pairs-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "input_sha256": "4c8d73e564b073c79a588d202f23cf473a90ea1d8e3cd3ee852f80da39e415d1",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 257141324,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-pairs-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+      "input_sha256": "4c8d73e564b073c79a588d202f23cf473a90ea1d8e3cd3ee852f80da39e415d1",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 337584810,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "de177bd13bb724bb9124c1fce6aa5d2de4a2c8e796200a3799608c692d546a1d",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-bfs-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "input_sha256": "86f3063de414e2e6559e5de920a6e1aa00a08c89be6fb3fda123c273daa256de",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 334295849,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-bfs-long",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "input_sha256": "86f3063de414e2e6559e5de920a6e1aa00a08c89be6fb3fda123c273daa256de",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199827,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-bfs-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "input_sha256": "86f3063de414e2e6559e5de920a6e1aa00a08c89be6fb3fda123c273daa256de",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 351322019,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-bfs-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+      "input_sha256": "86f3063de414e2e6559e5de920a6e1aa00a08c89be6fb3fda123c273daa256de",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 476955648,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "7f69158da926dabcfeb386d1355ef92be6f6f12e0d10dc997481784032388fac",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-intervals-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "input_sha256": "404d768d07b266e50fd251f2efebe2c0f9fb4b04d8faa2961b6c33ba61b6163d",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 311657946,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-intervals-long",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "input_sha256": "404d768d07b266e50fd251f2efebe2c0f9fb4b04d8faa2961b6c33ba61b6163d",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-intervals-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "input_sha256": "404d768d07b266e50fd251f2efebe2c0f9fb4b04d8faa2961b6c33ba61b6163d",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 355186399,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-intervals-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+      "input_sha256": "404d768d07b266e50fd251f2efebe2c0f9fb4b04d8faa2961b6c33ba61b6163d",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 593751178,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "f5dfa2292efc5586e2c7ee98e33189d115f0ecdebe6fc9c773b9ba3516776c58",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    },
+    {
+      "case": "jvm-walk-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "input_sha256": "121d62bfe97faf8903959b08ada58a988e44d756c76bc9a487fcbaf1dbe4dba8",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 203635657,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "jvm",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+        "watchdog_expired": false
+      },
+      "program_sha256": "5a63ad7fc310eede90e737ed55fe84a01fa1b102f130dfef0cc1e68aa4156817"
+    },
+    {
+      "case": "beam-walk-long",
+      "durante": {
+        "exit_code": -11,
+        "output_matches": false,
+        "stderr_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "input_sha256": "121d62bfe97faf8903959b08ada58a988e44d756c76bc9a487fcbaf1dbe4dba8",
+      "journal": {
+        "all_segments_have_valid_end": false,
+        "event_counts": {
+          "end": 2,
+          "exec_attempt": 2,
+          "spawn": 1,
+          "start": 4
+        },
+        "files": 2,
+        "instructions_from_valid_ends": 199838,
+        "malformed_lines": 0,
+        "segments": 4,
+        "valid_end_segments": 1
+      },
+      "language": "beam",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+        "watchdog_expired": false
+      },
+      "program_sha256": "4cbdd8c2b5c73bbb5fb21f607d8451eac65201e7511661b0dcb386ca41fbcf49"
+    },
+    {
+      "case": "pypy-walk-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "input_sha256": "121d62bfe97faf8903959b08ada58a988e44d756c76bc9a487fcbaf1dbe4dba8",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 339480488,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "pypy",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+        "watchdog_expired": false
+      },
+      "program_sha256": "226bad8197b30754388f03b93d344d1067c5da406e6fdd58a7fc90bcd1e7b86f"
+    },
+    {
+      "case": "js-walk-long",
+      "durante": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+        "watchdog_expired": false
+      },
+      "expected_stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+      "input_sha256": "121d62bfe97faf8903959b08ada58a988e44d756c76bc9a487fcbaf1dbe4dba8",
+      "journal": {
+        "all_segments_have_valid_end": true,
+        "event_counts": {
+          "end": 1,
+          "start": 1
+        },
+        "files": 1,
+        "instructions_from_valid_ends": 283577649,
+        "malformed_lines": 0,
+        "segments": 1,
+        "valid_end_segments": 1
+      },
+      "language": "js",
+      "native": {
+        "exit_code": 0,
+        "output_matches": true,
+        "stderr_bytes": 0,
+        "stdout_sha256": "466f7b86833d609dffb3023eddde3622eeb10a3d9fbca39bc398355fa8b94db6",
+        "watchdog_expired": false
+      },
+      "program_sha256": "aef9da44a29f280ea4b6f39021624c520dbe418ea29962c1655e0482aae97d59"
+    }
+  ],
+  "client_sha256": "a7098cd6b5fa0da85ca1ef5659a1a0af61191e3aefcad8b09b18ab6ad8933c99",
+  "cpu_model": "AMD EPYC 7B12",
+  "drrun_sha256": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b",
+  "dynamorio_sha256": "621b4ac63d0b2641574e42dba1cbd0bf71f4ec102d22fe1a2cc5305405ff6b0f",
+  "kernel": "6.1.0-57-cloud-amd64",
+  "panel_sha256": "1b18ed139ff99f9bcbef707ddec3b9792e2176e5189249c75c4972cbf944812a",
+  "payload_sha256": "7cc7ed7cd7a0b921f2c5972ba6d0badd9c559f0854db0a0f8a1b22a2b3daf825",
+  "scales": [
+    "short",
+    "medium",
+    "long"
+  ],
+  "timeout_seconds": 25,
+  "upstream_commit": "6b4d74f248235f8f616aa5b8e151ca0db5a029de",
+  "vm_versions": {
+    "beam": {
+      "executable_sha256": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+      "launcher_sha256": "e1a2c7f65e50a00f9abf21775115d406d7773c014e881fc5fff3ebfeebca34e5",
+      "version": "Erlang/OTP 25 [erts-13.1.5] [source] [64-bit] [smp:1:1] [ds:1:1:1] [async-threads:1] [jit:ns]"
+    },
+    "js": {
+      "executable_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+      "launcher_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+      "version": "v24.22.1"
+    },
+    "jvm": {
+      "executable_sha256": "e0364fdb05539c5d240e116b26b30d5eea846e7cced3355635037247c54a72fb",
+      "launcher_sha256": "e0364fdb05539c5d240e116b26b30d5eea846e7cced3355635037247c54a72fb",
+      "version": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-deb12u1-Debian, mixed mode, sharing)"
+    },
+    "pypy": {
+      "executable_sha256": "f0183e9359a7bf04e5bd6a85a1fe87401e6869657daa197644751dcbd677e6f9",
+      "launcher_sha256": "f0183e9359a7bf04e5bd6a85a1fe87401e6869657daa197644751dcbd677e6f9",
+      "version": "Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:36:23)\n[PyPy 7.3.11 with GCC 12.2.0]"
+    }
+  }
+}
