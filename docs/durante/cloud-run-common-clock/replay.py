@@ -23,17 +23,22 @@ def replay(payload=None):
     reg = json.loads(checked(HERE/"registration.json",REGISTRATION))
     if payload and register(payload) != reg:
         raise ValueError("rebuilt payload differs from registration")
+    evidence, hosts = read_evidence(HERE, PHASES, reg, FREEZE, REGISTRATION)
+    return dict(hosts=hosts,**score(reg,evidence))
+
+
+def read_evidence(folder_path, phases, reg, freeze, registration_digest):
     evidence = {}
     resources = {"service_uid":set(),"revision_uid":set()}
     guest = sha256((HERE/"guest.py").read_bytes()).hexdigest()
     bootstrap = sha256((HERE/"bootstrap.py").read_bytes()).hexdigest()
     hosts = {}
-    for phase in PHASES:
-        folder = HERE/"evidence"/phase
+    for phase in phases:
+        folder = folder_path/"evidence"/phase
         receipt = json.loads((folder/"cloud.json").read_bytes())
         config = receipt["settings"]
-        if (receipt["registration_sha256"] != REGISTRATION or receipt["archive_sha256"] != reg["payload_sha256"]
-                or receipt["phase"] != phase or receipt["region"] != reg["region"] or receipt["frozen_commit"] != FREEZE
+        if (receipt["registration_sha256"] != registration_digest or receipt["archive_sha256"] != reg["payload_sha256"]
+                or receipt["phase"] != phase or receipt["region"] != reg["region"] or receipt["frozen_commit"] != freeze
                 or receipt["image"] != reg["image"] or receipt["bootstrap_sha256"] != bootstrap
                 or receipt["deleted_http"] != 404 or receipt["unauthenticated_status"] not in (401,403)
                 or receipt["public_invoker"] is not False or config["cpu"] not in ("1","1000m") or
@@ -59,7 +64,7 @@ def replay(payload=None):
                 raise ValueError("unregistered executed artifact")
         hosts[phase]=dict(cpu_model=ident["cpu_model"],runtime_sha256=ident["runtime_sha256"],rows=len(rows))
         evidence[phase]=(ident,rows)
-    return dict(hosts=hosts,**score(reg,evidence))
+    return evidence, hosts
 
 
 if __name__ == "__main__":

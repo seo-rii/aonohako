@@ -6,14 +6,14 @@ from statistics import median
 from register import PHASES, order_for
 
 
-def checked_samples(reg, evidence):
+def checked_samples(reg, evidence, phases=PHASES):
     samples = defaultdict(dict)
     cases = {c["case"]:c for c in reg["cases"]}
     seen = {field:set() for field in ("instance_uuid","service","revision")}
     runtime_hashes = {}
-    if set(evidence) != set(PHASES):
+    if set(evidence) != set(phases):
         raise ValueError("missing or unexpected host")
-    for phase in PHASES:
+    for phase in phases:
         identity, rows = evidence[phase]
         for field, values in seen.items():
             value = identity[field]
