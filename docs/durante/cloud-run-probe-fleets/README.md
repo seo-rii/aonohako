@@ -68,3 +68,5 @@ Rebuild the registered payload using the sealed archive from the preceding study
 python3 -B assemble.py previous-panel.tar.gz rebuilt.tar.gz rebuilt-registration.json
 cmp registration.json rebuilt-registration.json
 ```
+
+The most overestimated replacement case exceeds even the slowest pinned GCE run by 39.75%. Across all replacements, no common multiplier brings the five-worker median within ±30% on every input. [Scale bound, native CPU spread and spare selection](replacement-bounds.md)
