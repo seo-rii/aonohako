@@ -1,6 +1,7 @@
 """Compile the JVM/OTP programs and check all 24 registered native outputs."""
 import argparse
 from pathlib import Path
+from shutil import which
 import subprocess
 import tempfile
 
@@ -8,6 +9,13 @@ from panel import HERE, registered
 
 
 def verify(java, javac, erl, pypy, node):
+    tools = []
+    for program in (java, javac, erl, pypy, node):
+        executable = which(program)
+        if executable is None:
+            raise FileNotFoundError(f"tool not found: {program}")
+        tools.append(Path(executable).absolute())
+    java, javac, erl, pypy, node = tools
     manifest, payloads = registered()
     data = {(p, s): (input_bytes, expected) for p, s, input_bytes, expected in payloads}
     implementation = subprocess.check_output([pypy, "-c", "import sys; print(sys.implementation.name)"], text=True)
