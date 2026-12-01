@@ -46,7 +46,8 @@ func (s *Server) workerInstanceDiscovery(w http.ResponseWriter, _ *http.Request)
 func (s *Server) writeWorkerInstance(w http.ResponseWriter, proc fs.FS) {
 	w.Header().Set(model.WorkerInstanceHeader, s.workerInstance)
 	if runtime.GOOS == "linux" && runtime.GOARCH == "amd64" &&
-		s.cfg.Execution.Platform.DeploymentTarget == platform.DeploymentTargetCloudRun && s.cfg.MaxActiveRuns == 1 &&
+		s.cfg.Execution.Platform.DeploymentTarget == platform.DeploymentTargetCloudRun &&
+		s.cfg.MaxActiveRuns == 1 && !s.cfg.Execution.CPUNormalization.Enabled &&
 		os.Getenv("K_SERVICE") != "" && os.Getenv("K_REVISION") != "" && os.Getenv("K_CONFIGURATION") != "" {
 		if profile := workerClockProfile(proc); profile != "" {
 			w.Header().Set(model.WorkerClockProfileHeader, profile)

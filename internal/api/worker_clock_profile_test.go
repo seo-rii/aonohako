@@ -85,6 +85,7 @@ func TestOptionalClockProfileOnWorkerDiscovery(t *testing.T) {
 	s := Server{cfg: configForTest(t), workerInstance: instance}
 	s.cfg.Execution.Platform.DeploymentTarget = platform.DeploymentTargetCloudRun
 	s.cfg.MaxActiveRuns = 1
+	s.cfg.Execution.CPUNormalization.Enabled = false
 	for _, key := range []string{"K_SERVICE", "K_REVISION", "K_CONFIGURATION"} {
 		t.Setenv(key, "test-worker")
 	}
@@ -103,6 +104,9 @@ func TestOptionalClockProfileOnWorkerDiscovery(t *testing.T) {
 		}
 	}
 	check(want)
+	s.cfg.Execution.CPUNormalization.Enabled = true
+	check("")
+	s.cfg.Execution.CPUNormalization.Enabled = false
 	s.cfg.Execution.Platform.DeploymentTarget = platform.DeploymentTargetSelfHosted
 	check("")
 	s.cfg.Execution.Platform.DeploymentTarget = platform.DeploymentTargetCloudRun
