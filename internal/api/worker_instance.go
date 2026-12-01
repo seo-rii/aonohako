@@ -3,7 +3,10 @@ package api
 import (
 	"crypto/rand"
 	"encoding/hex"
+	"io/fs"
 	"net/http"
+	"os"
+	"runtime"
 
 	"aonohako/internal/model"
 )
@@ -36,7 +39,16 @@ func (s *Server) authenticatedWorkerDiscovery(next http.HandlerFunc) http.Handle
 }
 
 func (s *Server) workerInstanceDiscovery(w http.ResponseWriter, _ *http.Request) {
-	w.Header().Set(model.WorkerInstanceHeader, s.workerInstance)
+	writeWorkerInstance(w, s.workerInstance, os.DirFS("/proc"))
+}
+
+func writeWorkerInstance(w http.ResponseWriter, instance string, proc fs.FS) {
+	w.Header().Set(model.WorkerInstanceHeader, instance)
+	if runtime.GOOS == "linux" && runtime.GOARCH == "amd64" {
+		if profile := workerClockProfile(proc); profile != "" {
+			w.Header().Set(model.WorkerClockProfileHeader, profile)
+		}
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
