@@ -15,6 +15,25 @@ Reusing the preceding study's **fixed Milan probe times** for all five workers w
 
 The first five were chosen by registration order. Four happened to report AMD EPYC 9B14. The same five overestimated the CPython case individually, at 145.54–168.36 ms after calibration. The seven fresh GCE measurements ranged from 116.84 to 131.73 ms. Across the 24 probes, the fresh GCE medians differed from the fixed medians by −3.94% to +2.56%. That change in calibration was enough to move two estimates across the ±30% boundary. The separately specified user/system prices moved both medium and long CPython minimum spanning trees outside the bound. [Probe journals](evidence/) · [User/system protocol](cpu_components.md) · [Component results](cpu-component-results.json)
 
+## Accuracy when one worker is replaced
+
+The original five workers passed all **84/84** cases across the two collections. Replacing one worker moved **4 distinct cases outside ±30%**, all overestimates. Only **49 of 70** replacement fleets passed every case in their collection. The worst estimate was **104.289 ms** for the long PyPy union-find submission whose pinned Milan time was **74.359 ms** (+40.25%, collection #247, slot 0 replaced by slot 6). [Per-fleet scores, missed case IDs and exact worst estimates](replacement-results.json)
+
+| Collection | Aggregation | Original fleet within ±30% | Replacement fleets passing every case | Replacement case estimates within ±30% | Signed range after replacement |
+| --- | --- | ---: | ---: | ---: | ---: |
+| #247 | Median of 5 | 36/36 | 23/35 | 1,245/1,260 | −24.87% to +40.25% |
+| #249 | Median of 5 | 48/48 | 26/35 | 1,671/1,680 | −24.38% to +33.07% |
+| #247 | Median of 7 | 36/36 | 23/35 | 1,248/1,260 | −24.87% to +39.58% |
+| #249 | Median of 7 | 48/48 | 30/35 | 1,672/1,680 | −24.81% to +33.07% |
+| #247 | Trimmed mean of 5 | 35/36 | 15/35 | 1,231/1,260 | −24.11% to +38.21% |
+| #249 | Trimmed mean of 5 | 48/48 | 19/35 | 1,664/1,680 | −24.47% to +35.66% |
+
+For five workers, #247 exceeded the bound on long PyPy union-find in 12 fleets and long PyPy LIS in 3. In #249, long JVM union-find exceeded the bound in 6 fleets and medium CPython minimum spanning tree in 3. A seven-worker median passed every case in **53 of 70** replacement fleets. It still overestimated long PyPy union-find in 12 fleets. It also overestimated long JVM union-find in 4 fleets and long C++ KMP in 4. Charging 21 target launches for seven workers, compared with 15 for five, therefore still leaves cases outside the requested tolerance.
+
+To test whether averaging reduces the jump between adjacent worker times, we also dropped the lowest and highest of the five scaled times and averaged the middle three. We chose this single trim level before computing its scores, after seeing the median results. It passed all cases on **34 of 70** replacement fleets and **83/84** original cases. All 45 replacement misses were overestimates. In #247 they occurred on long PyPy union-find (19) and long PyPy LIS (10). In #249 they occurred on long JVM union-find (12) and medium CPython minimum spanning tree (4). The trimmed mean requires numeric worker results. A majority of five binary cutoff votes can establish which side of a cutoff contains the median, but cannot recover the mean of the middle three.
+
+The replay uses the first five or first seven enrollment slots as the baseline. It replaces each member once with each remaining slot of its own twelve-worker collection, giving 5 × 7 or 7 × 5 replacements. Each incoming worker keeps its own scale computed from the same 24 public probes and original Milan reference. The three-run median for each target is multiplied by that worker’s scale before the fleet aggregation. Each collection uses its own seven-run pinned median for target truth. Both the selection and calibration are independent of target timings. These retrospective comparisons reuse the same target measurements across overlapping fleets. The passing fractions describe these two measured pools. Estimating how often independent replacements succeed requires fresh enrollments. [Replay implementation](replacements.py)
+
 ## Historical check on three additional algorithms
 
 We applied the fixed Milan probe times and first-five rule to an older pool of twelve workers whose scheduler ran both ordinary and pinned trials. On the first five workers, keeping only the pinned runs and omitting all 24 calibration probes from scoring, **36/36** held-out times were within ±30%. The median absolute error was **9.09%**, and the largest was **+28.61%** for a long Node.js weighted-interval submission (103.294 ms estimated versus 80.318 ms on GCE). JVM, Erlang, PyPy and Node each passed 9/9 cases across graph traversal, pair counting and weighted intervals. The old study used its separately collected, pinned GCE CPU reference for scoring. The runtime and probe artifact hashes matched. [Historical replay and per-case estimates](historical-results.json)
@@ -34,8 +53,9 @@ The twelve private one-vCPU Cloud Run services supplied 2,592 executions. A sepa
 From this directory, replay the raw deployment receipts, registered run order, hashes, exact numeric estimates and both scoring rules.
 
 ```sh
-python3 -B -m unittest test_new_cases test_fleet test_components test_reference
+python3 -B -m unittest test_new_cases test_fleet test_components test_reference test_replacements
 python3 -B fleet_score.py
+python3 -B replacements.py
 python3 -B cpu_components.py
 python3 -B export_reference.py > reference.json
 ```
@@ -48,3 +68,5 @@ Rebuild the registered payload using the sealed archive from the preceding study
 python3 -B assemble.py previous-panel.tar.gz rebuilt.tar.gz rebuilt-registration.json
 cmp registration.json rebuilt-registration.json
 ```
+
+The most overestimated replacement case exceeds even the slowest pinned GCE run by 39.75%. Across all replacements, no common multiplier brings the five-worker median within ±30% on every input. [Scale bound, native CPU spread and spare selection](replacement-bounds.md)
