@@ -29,3 +29,5 @@ python3 -B panel.py --export /tmp/aonohako-managed-algorithms
 The native checks establish the registered answers on all four runtimes. CPU accuracy comparisons require the same submissions on the candidate clock and a pinned reference CPU.
 
 The initial native run passed all 24 cases on OpenJDK 17.0.21.1, OTP 25, PyPy 7.3.11 (Python 3.9.16) and Node.js 24.22.1 on Linux x86-64.
+
+The long-input extension runs these same four programs on a wider subset-sum instance and a larger set of Euler-trail queries in one process per submission. [Extended inputs and local native measurements](../long-managed-algorithms/)

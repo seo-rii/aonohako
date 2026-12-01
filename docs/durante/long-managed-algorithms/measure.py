@@ -120,12 +120,14 @@ if __name__ == "__main__":
     for lang, default in (("java","java"), ("erl","erl"), ("pypy","pypy3"), ("node","node")):
         cli.add_argument("--" + lang, default=default)
     cli.add_argument("--cpu", type=int)
-    cli.add_argument("--out", type=Path, help="new file for a fresh collection; omit to verify local.json")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--out", type=Path, help="new file for a fresh collection")
+    mode.add_argument("--replay", type=Path, default=HERE / "local.json", help="native receipt file to verify")
     args = cli.parse_args()
     if args.out:
         collect(args)
     else:
         manifest = json.loads((HERE / "registration.json").read_bytes())
-        result = summarize(json.loads((HERE / "local.json").read_bytes()), manifest)
+        result = summarize(json.loads(args.replay.read_bytes()), manifest)
         for key, ns in result.items():
             print(f"{key}: {ns / 1e6:.3f} ms")
