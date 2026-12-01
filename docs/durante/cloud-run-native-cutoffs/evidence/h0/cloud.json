@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "2ca37b1440c97e39c6c8912b50268f311ae27bed93c1289142e306472069f41b",
+  "bootstrap_sha256": "cc77618e886bb32a0584edde835cdc9cfe7ab61532c02a82a353c5c96e9da969",
+  "deleted_http": 404,
+  "finished": "2026-12-01T07:39:41.624920+00:00",
+  "frozen_commit": "b8e0eb94c81ed188ca3549d87eb7ccf9eda82cae",
+  "identity_sha256": "4c31d3327df9c9332ba6f3250963fc17c8fe068491692fe605b9de8f092553ab",
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "journal_sha256": "51e7c4f33dd123d67ba5bd617d88a046100cf34165ef9c270d61b4f366ec3547",
+  "phase": "h0",
+  "project": "hancomac",
+  "public_invoker": false,
+  "region": "asia-northeast3",
+  "registration_sha256": "851b4029331ef6013df7104cfe0ad691166d0bbdae655c43a16c274fed797363",
+  "revision": "aono-live-h0-47582e1b96-00001-fn2",
+  "revision_uid": "e62c5884-0d4a-492c-9304-afa1fccb95a0",
+  "rows": 63,
+  "service": "aono-live-h0-47582e1b96",
+  "service_uid": "3fe8d968-ea6d-4ce1-aedc-0ae56674e154",
+  "settings": {
+    "concurrency": 1,
+    "cpu": "1",
+    "cpu_idle": true,
+    "gen2": true,
+    "max_instances": 1,
+    "memory": "2Gi",
+    "startup_cpu_boost": false
+  },
+  "unauthenticated_status": 403
+}

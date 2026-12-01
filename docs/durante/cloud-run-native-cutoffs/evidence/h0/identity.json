@@ -1,0 +1,20 @@
+{
+  "backend": "helper",
+  "cpu_model": "AMD EPYC 7B13",
+  "cpu_normalization": false,
+  "guest_sha256": "94e06019559569c11319120a040bdeffb6233e8fc048f52403061f62fb08af84",
+  "instance_uuid": "9628cea3-4145-4155-ada6-69a1208c516b",
+  "kernel": "6.18.60",
+  "panel_sha256": "92e570d87ce2be162c5af5f1af53d972af48843ac6d8d6dccdd776eaf9116738",
+  "revision": "aono-live-h0-47582e1b96-00001-fn2",
+  "runtime_sha256": {
+    "/usr/bin/pypy3": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+    "/usr/bin/python3": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+  },
+  "service": "aono-live-h0-47582e1b96",
+  "short_case_sampling": false,
+  "transport": "embedded",
+  "worker_endpoint": "/execute",
+  "worker_pid": 12,
+  "worker_sha256": "83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437"
+}
