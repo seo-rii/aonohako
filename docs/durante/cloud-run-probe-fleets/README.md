@@ -40,6 +40,25 @@ We applied the fixed Milan probe times and first-five rule to an older pool of t
 
 This older study interleaved controls and targets, and each runtime used one executable for all five of its algorithms. Its data had already informed the exploratory work. The 36 cases therefore add evidence on different inputs, algorithm families and a third worker pool, with lower independence than the six-runtime follow-up. Reproduce them with `python3 -B historical.py`. [Original enrollment](../cloud-run-affinity-clock/)
 
+## Second versus third fastest of five workers
+
+Each worker supplies its median of three native CPU times multiplied by its fixed Milan probe scale. We compared returning the second-smallest of the five worker values with the current third-smallest (the median). The same rule applies to every submission. This retrospective analysis reuses the three measured twelve-worker cohorts and enumerates all 792 five-worker subsets of each. The original fleet and its 35 distinct single-slot replacements are subsets of those 792. [Results, extreme cases and signed errors](rank-transfer-results.json)
+
+| Pool | Rank | Original inputs within ±30% | Single replacements passing every input | All five-worker subsets passing every input | Signed error across all subsets |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| #246, historical | 2 | 36/36 | 31/35 | 658/792 | −33.60% to +33.17% |
+| #246, historical | 3 | 36/36 | 26/35 | 546/792 | −28.80% to +37.40% |
+| #247 | 2 | 36/36 | 35/35 | 696/792 | −27.77% to +39.58% |
+| #247 | 3 | 36/36 | 23/35 | 396/792 | −27.22% to +40.25% |
+| #249 | 2 | 48/48 | 35/35 | 687/792 | −28.98% to +35.97% |
+| #249 | 3 | 48/48 | 26/35 | 315/792 | −24.81% to +43.92% |
+
+On #247 and #249 the second rank placed all 2,940 single-replacement input comparisons within ±30%. Across the full 1,584 subsets it passed 66,312 of 66,528 comparisons. PyPy long union-find on #247 reached +39.58%. On historical #246 four single-slot replacements underestimated the two short Erlang BFS and pair-counting inputs; the lowest estimate was −33.60% for BFS. The historical study shares executable hashes between probes and held-out inputs. The many subsets reuse both machines and programs and describe the observed placements only.
+
+Applying the same rank retrospectively to the separate two-submission live trial gives 84.325 ms for radix (errors +7.35%/+7.04% on the two GCE boots) and 89.209 ms for radix-ties (+9.91%/+9.98%). Both estimates use the native receipts already collected for rank 3. Determining whether the change is suitable for general judging requires testing fresh workers and programs. [Live CPU times and receipts](https://github.com/seo-rii/aonohako/pull/259)
+
+Run `python3 -B rank_transfer.py` in this directory to reproduce the three archived cohorts.
+
 ## What the clock measures
 
 Each worker runs 24 fixed sorting and walk probes, three times per probe. Each gets a single scale, the median of the 24 reference-to-worker CPU ratios. For each submission, multiply its median of three child CPU times by the worker's scale, then take the median across five workers. Calibrating those five costs 360 launches once per enrollment. Reporting a numeric time costs 15 launches. The implementation needs no workload labels or CPU model for pricing. The study collected all twelve workers to allow the competing policies to be evaluated on the same pool.
