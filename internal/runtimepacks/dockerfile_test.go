@@ -21,13 +21,14 @@ func TestRuntimeDockerfileDeclaresRuntimeBaseBeforeFirstFrom(t *testing.T) {
 	goFromIndex := strings.Index(body, "FROM --platform=$BUILDPLATFORM ${GO_IMAGE} AS go-toolchain")
 	builderFromIndex := strings.Index(body, "FROM go-toolchain AS builder")
 	artifactsFromIndex := strings.Index(body, "FROM scratch AS ci-runtime-artifacts")
-	foundationFromIndex := strings.Index(body, "FROM ${RUNTIME_BASE} AS runtime-foundation")
+	packageFromIndex := strings.Index(body, "FROM ${RUNTIME_BASE} AS runtime-package-sources")
+	foundationFromIndex := strings.Index(body, "FROM runtime-package-sources AS runtime-foundation")
 	toolchainFromIndex := strings.Index(body, "FROM runtime-foundation AS runtime-toolchain")
 	runtimeFromIndex := strings.Index(body, "FROM runtime-toolchain AS runtime\n")
-	if argIndex == -1 || goFromIndex == -1 || builderFromIndex == -1 || artifactsFromIndex == -1 || foundationFromIndex == -1 || toolchainFromIndex == -1 || runtimeFromIndex == -1 {
+	if argIndex == -1 || goFromIndex == -1 || builderFromIndex == -1 || artifactsFromIndex == -1 || packageFromIndex == -1 || foundationFromIndex == -1 || toolchainFromIndex == -1 || runtimeFromIndex == -1 {
 		t.Fatalf("runtime.Dockerfile is missing expected markers")
 	}
-	if !(argIndex < goFromIndex && goFromIndex < builderFromIndex && builderFromIndex < artifactsFromIndex && artifactsFromIndex < foundationFromIndex && foundationFromIndex < toolchainFromIndex && toolchainFromIndex < runtimeFromIndex) {
+	if !(argIndex < goFromIndex && goFromIndex < builderFromIndex && builderFromIndex < artifactsFromIndex && artifactsFromIndex < packageFromIndex && packageFromIndex < foundationFromIndex && foundationFromIndex < toolchainFromIndex && toolchainFromIndex < runtimeFromIndex) {
 		t.Fatalf("ARG RUNTIME_BASE must be declared before the first FROM to be usable in a later FROM")
 	}
 	if !strings.Contains(body, "ARG RUNTIME_BASE=debian:trixie-slim@sha256:") {
@@ -265,7 +266,7 @@ func TestRuntimeDockerfileExportsReusableRuntimeArtifacts(t *testing.T) {
 	}
 	binariesMarker := "FROM scratch AS aonohako-runtime-binaries"
 	artifactsMarker := "FROM scratch AS ci-runtime-artifacts"
-	foundationMarker := "FROM ${RUNTIME_BASE} AS runtime-foundation"
+	foundationMarker := "FROM runtime-package-sources AS runtime-foundation"
 	runtimeMarker := "FROM runtime-toolchain AS runtime\n"
 	binariesIndex := strings.Index(body, binariesMarker)
 	artifactsIndex := strings.Index(body, artifactsMarker)
@@ -334,7 +335,7 @@ func TestRuntimeDockerfileSeparatesCommonAndRuntimeAptPackages(t *testing.T) {
 	}
 
 	body := string(data)
-	foundationMarker := "FROM ${RUNTIME_BASE} AS runtime-foundation"
+	foundationMarker := "FROM runtime-package-sources AS runtime-foundation"
 	toolchainMarker := "FROM runtime-foundation AS runtime-toolchain"
 	runtimeMarker := "FROM runtime-toolchain AS runtime\n"
 	foundationIndex := strings.Index(body, foundationMarker)
