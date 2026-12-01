@@ -1,0 +1,21 @@
+{
+  "batch_size": 3,
+  "cloud_repetitions": 3,
+  "cpu_model": "AMD EPYC 9B14",
+  "gce_journal_gzip_sha256": "2f5aa95c496aaa726d744eeddc0704c9dfec9542d0a0fce080b178fb69bf7777",
+  "gce_repetitions": 7,
+  "max_placements": 12,
+  "original_registration_sha256": "29d725b7894338e9bddb78c0b7d8162a96d9d852f7e993b128f63cd1edaa2826",
+  "panel_archive_sha256": "d1585ef6c03497984a24456593a9b6dc7315a741ed69defe30b3044a4dde2012",
+  "region": "asia-northeast3",
+  "scale": [
+    7360513367,
+    9524527494
+  ],
+  "source_commit": "2d95e28344a60a6d1463e92135cda09a73c97f05",
+  "target_count": 24,
+  "target_fraction": [
+    3,
+    10
+  ]
+}
