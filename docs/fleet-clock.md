@@ -48,6 +48,20 @@ The live two-submission trial returned 97.106 ms for an AC and 115.364 ms for a 
 
 For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. An empty eligible set returns an unavailable result.
 
+Use a private Gen2 embedded-helper service with one vCPU, startup CPU boost off, concurrency one and one active run. The operator supplies worker URLs and authentication. The image's existing entrypoint can launch the server on the first allowed logical CPU by receiving the following command and arguments. The mask also applies to subsequently launched helper processes.
+
+```sh
+sh -ec '
+  allowed=$(sed -n "s/^Cpus_allowed_list:[[:space:]]*//p" /proc/self/status)
+  first=${allowed%%,*}
+  first=${first%%-*}
+  test -n "$first"
+  exec taskset --cpu-list "$first" aonohako
+'
+```
+
+On the coordinator, run the same CLI for every registered problem.
+
 ```sh
 PYTHONPATH=python python3 -m aonohako.http_fleet --clock milan --report-time \
   --workers workers.json submission.json
