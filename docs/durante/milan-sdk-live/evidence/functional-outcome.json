@@ -1,0 +1,177 @@
+{
+  "cases": [
+    {
+      "case": "long-bundles-2000",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1746268828,
+      "limit": 2000,
+      "normalized_ns": [
+        14562072725876,
+        348755
+      ],
+      "slot": 9,
+      "status": "Accepted"
+    },
+    {
+      "case": "dense-paths-heap-2000",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1698087007,
+      "limit": 2000,
+      "normalized_ns": [
+        3281448841112,
+        95115
+      ],
+      "slot": 9,
+      "status": "Accepted"
+    },
+    {
+      "case": "broad-rmq-table-2000",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1495609475,
+      "limit": 2000,
+      "normalized_ns": [
+        9313372506464,
+        1046265
+      ],
+      "slot": 9,
+      "status": "Accepted"
+    },
+    {
+      "case": "historic-python3-2000",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1478513232,
+      "limit": 2000,
+      "normalized_ns": [
+        16898505484328,
+        348755
+      ],
+      "slot": 9,
+      "status": "Accepted"
+    },
+    {
+      "case": "historic-pypy3-2000",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1799125796,
+      "limit": 2000,
+      "normalized_ns": [
+        77028738921316,
+        1046265
+      ],
+      "slot": 9,
+      "status": "Accepted"
+    },
+    {
+      "case": "radix-2000",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1834610661,
+      "limit": 2000,
+      "normalized_ns": [
+        21881718695304,
+        348755
+      ],
+      "slot": 9,
+      "status": "Accepted"
+    },
+    {
+      "case": "radix-ties-2000",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1997187347,
+      "limit": 2000,
+      "normalized_ns": [
+        22495795293764,
+        348755
+      ],
+      "slot": 9,
+      "status": "Wrong Answer"
+    },
+    {
+      "case": "long-bundles-1",
+      "cpu_within_limit": false,
+      "elapsed_ns": 1600479622,
+      "limit": 1,
+      "normalized_ns": null,
+      "slot": 9,
+      "status": "Time Limit Exceeded"
+    },
+    {
+      "case": "dense-paths-heap-1",
+      "cpu_within_limit": false,
+      "elapsed_ns": 1614265527,
+      "limit": 1,
+      "normalized_ns": null,
+      "slot": 9,
+      "status": "Time Limit Exceeded"
+    },
+    {
+      "case": "broad-rmq-table-1",
+      "cpu_within_limit": false,
+      "elapsed_ns": 1480726769,
+      "limit": 1,
+      "normalized_ns": null,
+      "slot": 9,
+      "status": "Time Limit Exceeded"
+    },
+    {
+      "case": "historic-python3-1",
+      "cpu_within_limit": false,
+      "elapsed_ns": 1344906182,
+      "limit": 1,
+      "normalized_ns": null,
+      "slot": 9,
+      "status": "Time Limit Exceeded"
+    },
+    {
+      "case": "historic-pypy3-1",
+      "cpu_within_limit": false,
+      "elapsed_ns": 1398840360,
+      "limit": 1,
+      "normalized_ns": null,
+      "slot": 9,
+      "status": "Time Limit Exceeded"
+    },
+    {
+      "case": "radix-1",
+      "cpu_within_limit": false,
+      "elapsed_ns": 1787335516,
+      "limit": 1,
+      "normalized_ns": null,
+      "slot": 9,
+      "status": "Time Limit Exceeded"
+    },
+    {
+      "case": "radix-ties-1",
+      "cpu_within_limit": false,
+      "elapsed_ns": 1619660213,
+      "limit": 1,
+      "normalized_ns": null,
+      "slot": 9,
+      "status": "Time Limit Exceeded"
+    },
+    {
+      "case": "radix-80",
+      "cpu_within_limit": true,
+      "elapsed_ns": 1818207194,
+      "limit": 80,
+      "normalized_ns": [
+        65203168019236,
+        1046265
+      ],
+      "slot": 9,
+      "status": "Accepted"
+    },
+    {
+      "case": "radix-ties-80",
+      "cpu_within_limit": true,
+      "elapsed_ns": 2093950604,
+      "limit": 80,
+      "normalized_ns": [
+        14136263922872,
+        209253
+      ],
+      "slot": 9,
+      "status": "Wrong Answer"
+    }
+  ],
+  "eligible": true,
+  "slot": 9
+}
