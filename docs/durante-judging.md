@@ -20,7 +20,11 @@ ask for it explicitly, or the operator can select registered batch cases automat
 
 Ordinary requests use the native worker clock. For a single scale shared by every problem and runtime, an opt-in coordinator can run each submission three times on one authenticated Cloud Run worker pinned to an AMD EPYC 7B13 CPU. Its estimates met ±30% against pinned GCE for 24 new JVM, Erlang, PyPy and Node cases, and for seven ordinary submissions through the native judge. The first SDK enrollment found zero eligible workers in twelve. The coordinator returns unavailable if the configured pool has no match. Near a deadline, a time estimate inside ±30% can still produce a different verdict. [Run the matched worker and CLI](fleet-clock.md#judge-on-a-matched-milan-worker) · [Managed algorithm study](https://github.com/seo-rii/aonohako/pull/266) · [Live SDK decisions](durante/milan-sdk-live/)
 
-On unrestricted placements, a fresh five-worker test exceeded ±30% on JVM union-find even with the second-smallest worker estimate. An earlier hardware-balanced clock reached 28.90% maximum error on 20 inputs against another Cloud Run fleet of the same composition. The latter comparison uses a different reference from pinned GCE. [Five-worker GCE comparison](https://github.com/seo-rii/aonohako/pull/260) · [Hardware-balanced fleet study](durante/cloud-run-balanced-clock/)
+The managed results on the matched worker cover GCE medians of 24.652–241.707 ms. A new enrollment found zero matching CPUs in twelve placements for eight longer inputs. Their matched-clock accuracy remains unmeasured. [Long-input admission trial](https://github.com/seo-rii/aonohako/pull/275)
+
+On unrestricted placements, the five-worker clock missed the general ±30% criterion. For a longer Erlang subset-sum the second-smallest estimate was 658.217 ms against 348.799 ms on GCE (+88.71%). The median was 673.337 ms (+93.04%). An earlier enrollment also missed the bound on JVM union-find. The opt-in coordinator remains experimental for competitive time limits. [Long-input timings](https://github.com/seo-rii/aonohako/pull/273) · [Earlier worker enrollment](https://github.com/seo-rii/aonohako/pull/260)
+
+A hardware-balanced fleet reached 28.90% maximum error on 20 inputs against another Cloud Run fleet of the same composition. That study used a Cloud Run reference. [Hardware-balanced fleet study](durante/cloud-run-balanced-clock/)
 
 ## Restricting a dedicated judge to qualified cases
 

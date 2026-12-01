@@ -1,4 +1,4 @@
-"""Submit ordinary Aonohako execute requests to a calibrated five-worker fleet."""
+"""Run experimental native timing trials on a calibrated fleet or a matched Milan worker."""
 import argparse
 from hashlib import sha256
 from http import HTTPStatus
