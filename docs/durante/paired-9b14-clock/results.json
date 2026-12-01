@@ -1,0 +1,22 @@
+{
+  "available": false,
+  "candidate_slots": [
+    8
+  ],
+  "cutoff_agreement": null,
+  "deleted_revisions": 12,
+  "deleted_services": 12,
+  "managed_submissions": 0,
+  "models": {
+    "AMD EPYC 9B14": 1,
+    "Intel(R) Xeon(R) 6985P-C": 2,
+    "Intel(R) Xeon(R) CPU @ 2.00GHz": 2,
+    "Intel(R) Xeon(R) CPU @ 2.20GHz": 3,
+    "Intel(R) Xeon(R) CPU @ 2.80GHz": 1,
+    "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz": 3
+  },
+  "native_submissions": 0,
+  "numeric_accuracy": null,
+  "placement_limit": 12,
+  "placements": 12
+}
