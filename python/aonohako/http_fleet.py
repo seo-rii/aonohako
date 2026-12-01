@@ -44,6 +44,7 @@ class _NoRedirect(HTTPRedirectHandler):
 def _terminal(response):
     """Read one complete native SSE result, respecting Aonohako's wire limits."""
     event, parts, used, total, result = b"", [], 0, 0, None
+    stdout = []
     while True:
         line = response.readline(MAX_EVENT + 1)
         total += len(line)
@@ -60,6 +61,14 @@ def _terminal(response):
                     result = json.loads(b"\n".join(parts))
                     if not isinstance(result, dict) or not isinstance(result.get("status"), str):
                         raise ProtocolError("invalid native result")
+                elif event == b"log":
+                    log = json.loads(b"\n".join(parts))
+                    if not isinstance(log, dict):
+                        raise ProtocolError("invalid native log event")
+                    if log.get("stream") == "stdout":
+                        if not isinstance(log.get("chunk"), str):
+                            raise ProtocolError("invalid native stdout chunk")
+                        stdout.append(log["chunk"])
                 event, parts, used = b"", [], 0
             if not line:
                 break
@@ -75,6 +84,8 @@ def _terminal(response):
                 parts.append(data)
     if result is None:
         raise ProtocolError("execute stream ended without a result")
+    if stdout and "stdout" not in result:
+        result["stdout"] = "".join(stdout)
     return result
 
 

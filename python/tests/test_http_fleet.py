@@ -100,6 +100,16 @@ class WireTests(unittest.TestCase):
         self.assertIsNone(self.server.last)
         self.assertEqual(self.client.identity(), self.new)
 
+    def test_native_stdout_carried_only_by_sse_is_available_for_repeat_checks(self):
+        def event(name, value):
+            return b"event: " + name + b"\ndata: " + json.dumps(value).encode() + b"\n\n"
+        logs = (event(b"log", {"stream": "stdout", "chunk": "A"})
+                + event(b"log", {"stream": "stderr", "chunk": "diagnostic"})
+                + event(b"log", {"stream": "stdout", "chunk": "B\n"}))
+        for terminal in ({"status": "Wrong Answer"}, {"status": "Wrong Answer", "stdout": "AB\n"}):
+            observed = _terminal(BytesIO(logs + event(b"result", terminal)))
+            self.assertEqual(observed["stdout"], "AB\n")
+
     def test_truncated_malformed_or_nonterminal_stream_is_not_a_verdict(self):
         result = b'event: result\ndata: {"status":"Accepted"}\n'
         for raw in (result, b': heartbeat\n\n', result+b'\n'+result+b'\n',
