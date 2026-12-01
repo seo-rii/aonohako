@@ -1,0 +1,1751 @@
+{
+  "complete": true,
+  "hosts": {
+    "gce": {
+      "cpu_model": "AMD EPYC 7B13",
+      "inherited_thp_disable": 0,
+      "kernel": "6.1.0-56-cloud-amd64",
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "[always] madvise never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h0": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h1": {
+      "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h2": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 3.10GHz",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h3": {
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    },
+    "h4": {
+      "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+      "inherited_thp_disable": 0,
+      "kernel": "6.18.60",
+      "page_settings": {
+        "defrag": "always defer defer+madvise [madvise] never",
+        "enabled": "always [madvise] never",
+        "hpage_pmd_size": "2097152",
+        "proc_thp_enabled": "1"
+      },
+      "policy_error": null,
+      "policy_supported": true
+    }
+  },
+  "methods": {
+    "historical_default": {
+      "rows": {
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            156094911438260000,
+            76167803
+          ],
+          "reference_ns": 1601247000,
+          "signed_error": 0.2798497492177787,
+          "within_30": true
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            53618553660919375,
+            85756797
+          ],
+          "reference_ns": 321157000,
+          "signed_error": 0.9468350236957179,
+          "within_30": false
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            870531536970625,
+            1361219
+          ],
+          "reference_ns": 542203000,
+          "signed_error": 0.17949088883964984,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            17492752420387750,
+            45774453
+          ],
+          "reference_ns": 541636000,
+          "signed_error": -0.2944505394933154,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            14004873647985625,
+            28585599
+          ],
+          "reference_ns": 430519000,
+          "signed_error": 0.1379929590609347,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            8554802005867000,
+            15258151
+          ],
+          "reference_ns": 516736000,
+          "signed_error": 0.08502397608991623,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            340018379171858400,
+            560640641
+          ],
+          "reference_ns": 469162000,
+          "signed_error": 0.2926917797283039,
+          "within_30": true
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            2014784598402150,
+            4729699
+          ],
+          "reference_ns": 252685000,
+          "signed_error": 0.6858372957121841,
+          "within_30": false
+        }
+      },
+      "within_30": 6,
+      "worker_scales": [
+        [
+          78151949,
+          94593980
+        ],
+        [
+          196612397,
+          183097812
+        ],
+        [
+          2724449484,
+          2803203205
+        ],
+        [
+          549359159,
+          761678030
+        ],
+        [
+          757066235,
+          686054376
+        ]
+      ],
+      "worst_case": "beam-subset-sum-extended",
+      "worst_error": 0.9468350236957179
+    },
+    "off": {
+      "rows": {
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            402864315195488000,
+            190849869
+          ],
+          "reference_ns": 1885135000,
+          "signed_error": 0.11975878237825498,
+          "within_30": true
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            1095166979319400000,
+            1717648821
+          ],
+          "reference_ns": 726707000,
+          "signed_error": -0.12262223996564008,
+          "within_30": true
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            107022084845998750,
+            166799703
+          ],
+          "reference_ns": 581706000,
+          "signed_error": 0.1029976588835947,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            68007892299441250,
+            166799703
+          ],
+          "reference_ns": 538016000,
+          "signed_error": -0.24217513450378705,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            875586600818000000,
+            1717648821
+          ],
+          "reference_ns": 476733000,
+          "signed_error": 0.06927525348553462,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            100800149864048750,
+            166799703
+          ],
+          "reference_ns": 557584000,
+          "signed_error": 0.08381610889639424,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            266124361927266500,
+            433285709
+          ],
+          "reference_ns": 557749000,
+          "signed_error": 0.10121335040913682,
+          "within_30": true
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            109061101151190900,
+            246423079
+          ],
+          "reference_ns": 255706000,
+          "signed_error": 0.7308027636422938,
+          "within_30": false
+        }
+      },
+      "within_30": 7,
+      "worker_scales": [
+        [
+          2079862027,
+          2464230790
+        ],
+        [
+          1477894295,
+          1334397624
+        ],
+        [
+          1657523144,
+          1717648821
+        ],
+        [
+          2483279401,
+          3466285672
+        ],
+        [
+          523219045,
+          464557776
+        ]
+      ],
+      "worst_case": "pypy-subset-sum-extended",
+      "worst_error": 0.7308027636422938
+    },
+    "off_vs_ordinary": {
+      "rows": {
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            402864315195488000,
+            190849869
+          ],
+          "reference_ns": 1601247000,
+          "signed_error": 0.31828285843385296,
+          "within_30": false
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            1095166979319400000,
+            1717648821
+          ],
+          "reference_ns": 321157000,
+          "signed_error": 0.9853111090877347,
+          "within_30": false
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            107022084845998750,
+            166799703
+          ],
+          "reference_ns": 542203000,
+          "signed_error": 0.1833581816377636,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            68007892299441250,
+            166799703
+          ],
+          "reference_ns": 541636000,
+          "signed_error": -0.24724002312473597,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            875586600818000000,
+            1717648821
+          ],
+          "reference_ns": 430519000,
+          "signed_error": 0.1840564514456258,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            100800149864048750,
+            166799703
+          ],
+          "reference_ns": 516736000,
+          "signed_error": 0.16949181257525522,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            266124361927266500,
+            433285709
+          ],
+          "reference_ns": 469162000,
+          "signed_error": 0.30914405893347213,
+          "within_30": false
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            109061101151190900,
+            246423079
+          ],
+          "reference_ns": 252685000,
+          "signed_error": 0.7514955437794739,
+          "within_30": false
+        }
+      },
+      "within_30": 4,
+      "worker_scales": [
+        [
+          2079862027,
+          2464230790
+        ],
+        [
+          1477894295,
+          1334397624
+        ],
+        [
+          1657523144,
+          1717648821
+        ],
+        [
+          2483279401,
+          3466285672
+        ],
+        [
+          523219045,
+          464557776
+        ]
+      ],
+      "worst_case": "beam-subset-sum-extended",
+      "worst_error": 0.9853111090877347
+    },
+    "same_boot_default": {
+      "rows": {
+        "beam-euler-trail-extended": {
+          "estimate_ns": [
+            380796994171125000,
+            184766257
+          ],
+          "reference_ns": 1601247000,
+          "signed_error": 0.2871006854062045,
+          "within_30": true
+        },
+        "beam-subset-sum-extended": {
+          "estimate_ns": [
+            15357362112518875,
+            24501942
+          ],
+          "reference_ns": 321157000,
+          "signed_error": 0.9516355695561042,
+          "within_30": false
+        },
+        "js-euler-trail-extended": {
+          "estimate_ns": [
+            1745356223093875,
+            2722438
+          ],
+          "reference_ns": 542203000,
+          "signed_error": 0.18239930174308824,
+          "within_30": true
+        },
+        "js-subset-sum-extended": {
+          "estimate_ns": [
+            71069843997075000,
+            184766257
+          ],
+          "reference_ns": 541636000,
+          "signed_error": -0.2898416807139714,
+          "within_30": true
+        },
+        "jvm-euler-trail-extended": {
+          "estimate_ns": [
+            4011259186742125,
+            8167314
+          ],
+          "reference_ns": 430519000,
+          "signed_error": 0.14079904551524458,
+          "within_30": true
+        },
+        "jvm-subset-sum-extended": {
+          "estimate_ns": [
+            8020751804100000,
+            14212789
+          ],
+          "reference_ns": 516736000,
+          "signed_error": 0.09211167519241362,
+          "within_30": true
+        },
+        "pypy-euler-trail-extended": {
+          "estimate_ns": [
+            12557857857388350,
+            20768903
+          ],
+          "reference_ns": 469162000,
+          "signed_error": 0.2887811518592874,
+          "within_30": true
+        },
+        "pypy-subset-sum-extended": {
+          "estimate_ns": [
+            7362169677736625,
+            17192752
+          ],
+          "reference_ns": 252685000,
+          "signed_error": 0.6946536913726856,
+          "within_30": false
+        }
+      },
+      "within_30": 6,
+      "worker_scales": [
+        [
+          342687497,
+          412626048
+        ],
+        [
+          199700025,
+          184766257
+        ],
+        [
+          402487059,
+          415378060
+        ],
+        [
+          473298797,
+          665846704
+        ],
+        [
+          216838007,
+          196015536
+        ]
+      ],
+      "worst_case": "beam-subset-sum-extended",
+      "worst_error": 0.9516355695561042
+    }
+  },
+  "target_medians": {
+    "gce": {
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 1601247000,
+          "cpu_range_ns": [
+            1594628000,
+            1666807000
+          ],
+          "major_faults": 0,
+          "minor_faults": 15794,
+          "peak_rss_kib": 638976,
+          "system_ns": 143552000,
+          "user_ns": 1457135000
+        },
+        "off": {
+          "cpu_ns": 1885135000,
+          "cpu_range_ns": [
+            1870769000,
+            1932012000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161423,
+          "peak_rss_kib": 636256,
+          "system_ns": 323787000,
+          "user_ns": 1556148000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 321157000,
+          "cpu_range_ns": [
+            315144000,
+            328910000
+          ],
+          "major_faults": 0,
+          "minor_faults": 8169,
+          "peak_rss_kib": 1173912,
+          "system_ns": 134898000,
+          "user_ns": 186476000
+        },
+        "off": {
+          "cpu_ns": 726707000,
+          "cpu_range_ns": [
+            721291000,
+            759049000
+          ],
+          "major_faults": 0,
+          "minor_faults": 237365,
+          "peak_rss_kib": 958016,
+          "system_ns": 453690000,
+          "user_ns": 273017000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 542203000,
+          "cpu_range_ns": [
+            537817000,
+            546159000
+          ],
+          "major_faults": 0,
+          "minor_faults": 33085,
+          "peak_rss_kib": 238992,
+          "system_ns": 96325000,
+          "user_ns": 441492000
+        },
+        "off": {
+          "cpu_ns": 581706000,
+          "cpu_range_ns": [
+            578551000,
+            586326000
+          ],
+          "major_faults": 0,
+          "minor_faults": 55910,
+          "peak_rss_kib": 236880,
+          "system_ns": 123151000,
+          "user_ns": 460825000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 541636000,
+          "cpu_range_ns": [
+            537081000,
+            543034000
+          ],
+          "major_faults": 0,
+          "minor_faults": 180023,
+          "peak_rss_kib": 85476,
+          "system_ns": 367045000,
+          "user_ns": 175543000
+        },
+        "off": {
+          "cpu_ns": 538016000,
+          "cpu_range_ns": [
+            532734000,
+            550001000
+          ],
+          "major_faults": 0,
+          "minor_faults": 180024,
+          "peak_rss_kib": 85452,
+          "system_ns": 373709000,
+          "user_ns": 159025000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 430519000,
+          "cpu_range_ns": [
+            419163000,
+            452283000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7187,
+          "peak_rss_kib": 119376,
+          "system_ns": 43827000,
+          "user_ns": 398629000
+        },
+        "off": {
+          "cpu_ns": 476733000,
+          "cpu_range_ns": [
+            444459000,
+            487574000
+          ],
+          "major_faults": 0,
+          "minor_faults": 24619,
+          "peak_rss_kib": 114760,
+          "system_ns": 52384000,
+          "user_ns": 412635000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 516736000,
+          "cpu_range_ns": [
+            512300000,
+            523333000
+          ],
+          "major_faults": 0,
+          "minor_faults": 5463,
+          "peak_rss_kib": 122188,
+          "system_ns": 23969000,
+          "user_ns": 492887000
+        },
+        "off": {
+          "cpu_ns": 557584000,
+          "cpu_range_ns": [
+            548246000,
+            563712000
+          ],
+          "major_faults": 0,
+          "minor_faults": 23067,
+          "peak_rss_kib": 112888,
+          "system_ns": 52023000,
+          "user_ns": 497538000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 469162000,
+          "cpu_range_ns": [
+            463796000,
+            473306000
+          ],
+          "major_faults": 0,
+          "minor_faults": 38659,
+          "peak_rss_kib": 278380,
+          "system_ns": 92088000,
+          "user_ns": 375835000
+        },
+        "off": {
+          "cpu_ns": 557749000,
+          "cpu_range_ns": [
+            555500000,
+            565871000
+          ],
+          "major_faults": 0,
+          "minor_faults": 88228,
+          "peak_rss_kib": 278380,
+          "system_ns": 171845000,
+          "user_ns": 390531000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 252685000,
+          "cpu_range_ns": [
+            252008000,
+            258245000
+          ],
+          "major_faults": 0,
+          "minor_faults": 13971,
+          "peak_rss_kib": 94132,
+          "system_ns": 32022000,
+          "user_ns": 220347000
+        },
+        "off": {
+          "cpu_ns": 255706000,
+          "cpu_range_ns": [
+            254031000,
+            260226000
+          ],
+          "major_faults": 0,
+          "minor_faults": 14482,
+          "peak_rss_kib": 94128,
+          "system_ns": 35958000,
+          "user_ns": 219748000
+        }
+      }
+    },
+    "h0": {
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 2623590000,
+          "cpu_range_ns": [
+            2623024000,
+            2669586000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161471,
+          "peak_rss_kib": 652084,
+          "system_ns": 358648000,
+          "user_ns": 2264942000
+        },
+        "off": {
+          "cpu_ns": 2630811000,
+          "cpu_range_ns": [
+            2487816000,
+            2675416000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161471,
+          "peak_rss_kib": 652088,
+          "system_ns": 368134000,
+          "user_ns": 2243144000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 805220000,
+          "cpu_range_ns": [
+            780157000,
+            821632000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235773,
+          "peak_rss_kib": 951384,
+          "system_ns": 466180000,
+          "user_ns": 339040000
+        },
+        "off": {
+          "cpu_ns": 808617000,
+          "cpu_range_ns": [
+            780381000,
+            859413000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235775,
+          "peak_rss_kib": 951476,
+          "system_ns": 463593000,
+          "user_ns": 363297000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 850022000,
+          "cpu_range_ns": [
+            816806000,
+            859382000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51781,
+          "peak_rss_kib": 220908,
+          "system_ns": 123080000,
+          "user_ns": 726942000
+        },
+        "off": {
+          "cpu_ns": 839996000,
+          "cpu_range_ns": [
+            828170000,
+            844383000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51787,
+          "peak_rss_kib": 220960,
+          "system_ns": 127114000,
+          "user_ns": 701056000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 577420000,
+          "cpu_range_ns": [
+            572071000,
+            621233000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179900,
+          "peak_rss_kib": 89684,
+          "system_ns": 378142000,
+          "user_ns": 243091000
+        },
+        "off": {
+          "cpu_ns": 559749000,
+          "cpu_range_ns": [
+            557766000,
+            583982000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179897,
+          "peak_rss_kib": 89780,
+          "system_ns": 332068000,
+          "user_ns": 228469000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 643077000,
+          "cpu_range_ns": [
+            630509000,
+            647970000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9572,
+          "peak_rss_kib": 54056,
+          "system_ns": 38974000,
+          "user_ns": 604103000
+        },
+        "off": {
+          "cpu_ns": 649937000,
+          "cpu_range_ns": [
+            629165000,
+            673886000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9531,
+          "peak_rss_kib": 54028,
+          "system_ns": 39408000,
+          "user_ns": 602954000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 835762000,
+          "cpu_range_ns": [
+            790559000,
+            842282000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7814,
+          "peak_rss_kib": 51256,
+          "system_ns": 31243000,
+          "user_ns": 804519000
+        },
+        "off": {
+          "cpu_ns": 850044000,
+          "cpu_range_ns": [
+            830075000,
+            858319000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7829,
+          "peak_rss_kib": 51180,
+          "system_ns": 31070000,
+          "user_ns": 826649000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 752307000,
+          "cpu_range_ns": [
+            738592000,
+            763492000
+          ],
+          "major_faults": 0,
+          "minor_faults": 89727,
+          "peak_rss_kib": 296648,
+          "system_ns": 204369000,
+          "user_ns": 544426000
+        },
+        "off": {
+          "cpu_ns": 741794000,
+          "cpu_range_ns": [
+            697109000,
+            770060000
+          ],
+          "major_faults": 0,
+          "minor_faults": 89731,
+          "peak_rss_kib": 296684,
+          "system_ns": 179713000,
+          "user_ns": 562081000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 515607000,
+          "cpu_range_ns": [
+            486387000,
+            517154000
+          ],
+          "major_faults": 0,
+          "minor_faults": 48618,
+          "peak_rss_kib": 229684,
+          "system_ns": 111092000,
+          "user_ns": 406062000
+        },
+        "off": {
+          "cpu_ns": 524367000,
+          "cpu_range_ns": [
+            503246000,
+            531397000
+          ],
+          "major_faults": 0,
+          "minor_faults": 48612,
+          "peak_rss_kib": 229668,
+          "system_ns": 111405000,
+          "user_ns": 415876000
+        }
+      }
+    },
+    "h1": {
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 1906845000,
+          "cpu_range_ns": [
+            1875064000,
+            1926741000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161476,
+          "peak_rss_kib": 652100,
+          "system_ns": 299452000,
+          "user_ns": 1608319000
+        },
+        "off": {
+          "cpu_ns": 1937327000,
+          "cpu_range_ns": [
+            1891639000,
+            1999463000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161470,
+          "peak_rss_kib": 651964,
+          "system_ns": 283388000,
+          "user_ns": 1648820000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 571444000,
+          "cpu_range_ns": [
+            558484000,
+            575523000
+          ],
+          "major_faults": 0,
+          "minor_faults": 233565,
+          "peak_rss_kib": 942672,
+          "system_ns": 359572000,
+          "user_ns": 198912000
+        },
+        "off": {
+          "cpu_ns": 565417000,
+          "cpu_range_ns": [
+            555629000,
+            567834000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235334,
+          "peak_rss_kib": 949700,
+          "system_ns": 407716000,
+          "user_ns": 157701000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 572429000,
+          "cpu_range_ns": [
+            562787000,
+            576304000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51797,
+          "peak_rss_kib": 220916,
+          "system_ns": 93151000,
+          "user_ns": 471873000
+        },
+        "off": {
+          "cpu_ns": 579322000,
+          "cpu_range_ns": [
+            564276000,
+            585485000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51804,
+          "peak_rss_kib": 220932,
+          "system_ns": 107481000,
+          "user_ns": 464225000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 355883000,
+          "cpu_range_ns": [
+            345385000,
+            368544000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179899,
+          "peak_rss_kib": 89564,
+          "system_ns": 241770000,
+          "user_ns": 103615000
+        },
+        "off": {
+          "cpu_ns": 368134000,
+          "cpu_range_ns": [
+            337232000,
+            371251000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179902,
+          "peak_rss_kib": 89676,
+          "system_ns": 226099000,
+          "user_ns": 111133000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 490492000,
+          "cpu_range_ns": [
+            459144000,
+            499497000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9678,
+          "peak_rss_kib": 54140,
+          "system_ns": 31391000,
+          "user_ns": 455542000
+        },
+        "off": {
+          "cpu_ns": 479876000,
+          "cpu_range_ns": [
+            454830000,
+            483585000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9510,
+          "peak_rss_kib": 54000,
+          "system_ns": 31367000,
+          "user_ns": 449044000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 522132000,
+          "cpu_range_ns": [
+            510773000,
+            554147000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7979,
+          "peak_rss_kib": 51484,
+          "system_ns": 16062000,
+          "user_ns": 505816000
+        },
+        "off": {
+          "cpu_ns": 545642000,
+          "cpu_range_ns": [
+            522293000,
+            605709000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7987,
+          "peak_rss_kib": 51716,
+          "system_ns": 27677000,
+          "user_ns": 517965000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 586686000,
+          "cpu_range_ns": [
+            582164000,
+            607050000
+          ],
+          "major_faults": 0,
+          "minor_faults": 158048,
+          "peak_rss_kib": 667628,
+          "system_ns": 293980000,
+          "user_ns": 313070000
+        },
+        "off": {
+          "cpu_ns": 598043000,
+          "cpu_range_ns": [
+            579132000,
+            622620000
+          ],
+          "major_faults": 0,
+          "minor_faults": 158045,
+          "peak_rss_kib": 667488,
+          "system_ns": 281844000,
+          "user_ns": 302855000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 635798000,
+          "cpu_range_ns": [
+            633684000,
+            711451000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235311,
+          "peak_rss_kib": 976532,
+          "system_ns": 441659000,
+          "user_ns": 241297000
+        },
+        "off": {
+          "cpu_ns": 723818000,
+          "cpu_range_ns": [
+            628063000,
+            733437000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235307,
+          "peak_rss_kib": 976536,
+          "system_ns": 530978000,
+          "user_ns": 202459000
+        }
+      }
+    },
+    "h2": {
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 2180804000,
+          "cpu_range_ns": [
+            2159677000,
+            2180862000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161471,
+          "peak_rss_kib": 652152,
+          "system_ns": 296689000,
+          "user_ns": 1875099000
+        },
+        "off": {
+          "cpu_ns": 2187468000,
+          "cpu_range_ns": [
+            2111732000,
+            2200067000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161474,
+          "peak_rss_kib": 652036,
+          "system_ns": 292175000,
+          "user_ns": 1895293000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 650761000,
+          "cpu_range_ns": [
+            634805000,
+            654747000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235236,
+          "peak_rss_kib": 949292,
+          "system_ns": 393885000,
+          "user_ns": 240920000
+        },
+        "off": {
+          "cpu_ns": 660725000,
+          "cpu_range_ns": [
+            650607000,
+            685493000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235288,
+          "peak_rss_kib": 949564,
+          "system_ns": 431572000,
+          "user_ns": 229153000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 673761000,
+          "cpu_range_ns": [
+            669090000,
+            687833000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51788,
+          "peak_rss_kib": 221040,
+          "system_ns": 96133000,
+          "user_ns": 572957000
+        },
+        "off": {
+          "cpu_ns": 691728000,
+          "cpu_range_ns": [
+            688580000,
+            699643000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51796,
+          "peak_rss_kib": 220900,
+          "system_ns": 111481000,
+          "user_ns": 588162000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 484330000,
+          "cpu_range_ns": [
+            479949000,
+            498086000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179899,
+          "peak_rss_kib": 89676,
+          "system_ns": 290550000,
+          "user_ns": 192735000
+        },
+        "off": {
+          "cpu_ns": 509478000,
+          "cpu_range_ns": [
+            489795000,
+            525582000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179903,
+          "peak_rss_kib": 89696,
+          "system_ns": 330781000,
+          "user_ns": 190428000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 499735000,
+          "cpu_range_ns": [
+            486505000,
+            516623000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9280,
+          "peak_rss_kib": 53856,
+          "system_ns": 27329000,
+          "user_ns": 472406000
+        },
+        "off": {
+          "cpu_ns": 528250000,
+          "cpu_range_ns": [
+            511705000,
+            531828000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9563,
+          "peak_rss_kib": 53972,
+          "system_ns": 28204000,
+          "user_ns": 497404000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 730367000,
+          "cpu_range_ns": [
+            703274000,
+            739027000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7795,
+          "peak_rss_kib": 51216,
+          "system_ns": 31281000,
+          "user_ns": 694836000
+        },
+        "off": {
+          "cpu_ns": 726920000,
+          "cpu_range_ns": [
+            701832000,
+            733812000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7818,
+          "peak_rss_kib": 51192,
+          "system_ns": 19861000,
+          "user_ns": 707059000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 624013000,
+          "cpu_range_ns": [
+            621374000,
+            655683000
+          ],
+          "major_faults": 0,
+          "minor_faults": 93931,
+          "peak_rss_kib": 289652,
+          "system_ns": 167418000,
+          "user_ns": 456595000
+        },
+        "off": {
+          "cpu_ns": 631736000,
+          "cpu_range_ns": [
+            624094000,
+            637368000
+          ],
+          "major_faults": 0,
+          "minor_faults": 93933,
+          "peak_rss_kib": 289732,
+          "system_ns": 166425000,
+          "user_ns": 461806000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 389836000,
+          "cpu_range_ns": [
+            379539000,
+            393292000
+          ],
+          "major_faults": 0,
+          "minor_faults": 32922,
+          "peak_rss_kib": 167032,
+          "system_ns": 68317000,
+          "user_ns": 321042000
+        },
+        "off": {
+          "cpu_ns": 387666000,
+          "cpu_range_ns": [
+            379152000,
+            397393000
+          ],
+          "major_faults": 0,
+          "minor_faults": 32922,
+          "peak_rss_kib": 166996,
+          "system_ns": 60555000,
+          "user_ns": 330657000
+        }
+      }
+    },
+    "h3": {
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 2841400000,
+          "cpu_range_ns": [
+            2787922000,
+            3003786000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161473,
+          "peak_rss_kib": 652080,
+          "system_ns": 475966000,
+          "user_ns": 2389078000
+        },
+        "off": {
+          "cpu_ns": 2877157000,
+          "cpu_range_ns": [
+            2794645000,
+            2895130000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161468,
+          "peak_rss_kib": 652020,
+          "system_ns": 477717000,
+          "user_ns": 2369190000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 1023971000,
+          "cpu_range_ns": [
+            1002081000,
+            1076814000
+          ],
+          "major_faults": 0,
+          "minor_faults": 236620,
+          "peak_rss_kib": 954600,
+          "system_ns": 641649000,
+          "user_ns": 419641000
+        },
+        "off": {
+          "cpu_ns": 1016416000,
+          "cpu_range_ns": [
+            1009486000,
+            1032872000
+          ],
+          "major_faults": 0,
+          "minor_faults": 236490,
+          "peak_rss_kib": 954440,
+          "system_ns": 554031000,
+          "user_ns": 478841000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 1022116000,
+          "cpu_range_ns": [
+            980274000,
+            1055689000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51804,
+          "peak_rss_kib": 220996,
+          "system_ns": 131244000,
+          "user_ns": 890872000
+        },
+        "off": {
+          "cpu_ns": 992305000,
+          "cpu_range_ns": [
+            982002000,
+            1022643000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51793,
+          "peak_rss_kib": 220924,
+          "system_ns": 173950000,
+          "user_ns": 834901000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 748176000,
+          "cpu_range_ns": [
+            718439000,
+            750433000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179900,
+          "peak_rss_kib": 89748,
+          "system_ns": 468375000,
+          "user_ns": 276475000
+        },
+        "off": {
+          "cpu_ns": 723047000,
+          "cpu_range_ns": [
+            721501000,
+            747682000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179906,
+          "peak_rss_kib": 86792,
+          "system_ns": 463822000,
+          "user_ns": 257679000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 738720000,
+          "cpu_range_ns": [
+            688569000,
+            740664000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9517,
+          "peak_rss_kib": 53868,
+          "system_ns": 43781000,
+          "user_ns": 693135000
+        },
+        "off": {
+          "cpu_ns": 694598000,
+          "cpu_range_ns": [
+            686175000,
+            740330000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9491,
+          "peak_rss_kib": 53884,
+          "system_ns": 35519000,
+          "user_ns": 659079000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 1083675000,
+          "cpu_range_ns": [
+            1080559000,
+            1113025000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7780,
+          "peak_rss_kib": 51020,
+          "system_ns": 31872000,
+          "user_ns": 1052853000
+        },
+        "off": {
+          "cpu_ns": 1101354000,
+          "cpu_range_ns": [
+            1089157000,
+            1136147000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7786,
+          "peak_rss_kib": 50924,
+          "system_ns": 35784000,
+          "user_ns": 1069355000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 827356000,
+          "cpu_range_ns": [
+            823036000,
+            861580000
+          ],
+          "major_faults": 0,
+          "minor_faults": 89725,
+          "peak_rss_kib": 296748,
+          "system_ns": 216688000,
+          "user_ns": 629148000
+        },
+        "off": {
+          "cpu_ns": 857332000,
+          "cpu_range_ns": [
+            853086000,
+            920066000
+          ],
+          "major_faults": 0,
+          "minor_faults": 89724,
+          "peak_rss_kib": 296748,
+          "system_ns": 231945000,
+          "user_ns": 621141000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 635478000,
+          "cpu_range_ns": [
+            623907000,
+            687543000
+          ],
+          "major_faults": 0,
+          "minor_faults": 48613,
+          "peak_rss_kib": 229664,
+          "system_ns": 99348000,
+          "user_ns": 536802000
+        },
+        "off": {
+          "cpu_ns": 676174000,
+          "cpu_range_ns": [
+            638216000,
+            685952000
+          ],
+          "major_faults": 0,
+          "minor_faults": 48619,
+          "peak_rss_kib": 229924,
+          "system_ns": 138398000,
+          "user_ns": 537776000
+        }
+      }
+    },
+    "h4": {
+      "beam-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 1920598000,
+          "cpu_range_ns": [
+            1783687000,
+            1923906000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161472,
+          "peak_rss_kib": 652144,
+          "system_ns": 307178000,
+          "user_ns": 1603177000
+        },
+        "off": {
+          "cpu_ns": 1876644000,
+          "cpu_range_ns": [
+            1871686000,
+            1970012000
+          ],
+          "major_faults": 0,
+          "minor_faults": 161455,
+          "peak_rss_kib": 651924,
+          "system_ns": 302684000,
+          "user_ns": 1589320000
+        }
+      },
+      "beam-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 566593000,
+          "cpu_range_ns": [
+            564762000,
+            568259000
+          ],
+          "major_faults": 0,
+          "minor_faults": 234263,
+          "peak_rss_kib": 945488,
+          "system_ns": 390678000,
+          "user_ns": 176488000
+        },
+        "off": {
+          "cpu_ns": 568757000,
+          "cpu_range_ns": [
+            552996000,
+            585543000
+          ],
+          "major_faults": 0,
+          "minor_faults": 234622,
+          "peak_rss_kib": 946500,
+          "system_ns": 380479000,
+          "user_ns": 188278000
+        }
+      },
+      "js-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 579537000,
+          "cpu_range_ns": [
+            542919000,
+            616803000
+          ],
+          "major_faults": 0,
+          "minor_faults": 52091,
+          "peak_rss_kib": 222088,
+          "system_ns": 118026000,
+          "user_ns": 488240000
+        },
+        "off": {
+          "cpu_ns": 569283000,
+          "cpu_range_ns": [
+            552220000,
+            571374000
+          ],
+          "major_faults": 0,
+          "minor_faults": 51795,
+          "peak_rss_kib": 221048,
+          "system_ns": 102453000,
+          "user_ns": 468921000
+        }
+      },
+      "js-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 346275000,
+          "cpu_range_ns": [
+            334225000,
+            364789000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179900,
+          "peak_rss_kib": 89728,
+          "system_ns": 232503000,
+          "user_ns": 120476000
+        },
+        "off": {
+          "cpu_ns": 351823000,
+          "cpu_range_ns": [
+            351081000,
+            357957000
+          ],
+          "major_faults": 0,
+          "minor_faults": 179901,
+          "peak_rss_kib": 89652,
+          "system_ns": 232082000,
+          "user_ns": 125875000
+        }
+      },
+      "jvm-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 443973000,
+          "cpu_range_ns": [
+            439334000,
+            470427000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9311,
+          "peak_rss_kib": 53848,
+          "system_ns": 20180000,
+          "user_ns": 423793000
+        },
+        "off": {
+          "cpu_ns": 452976000,
+          "cpu_range_ns": [
+            438301000,
+            481784000
+          ],
+          "major_faults": 0,
+          "minor_faults": 9548,
+          "peak_rss_kib": 53900,
+          "system_ns": 28673000,
+          "user_ns": 432933000
+        }
+      },
+      "jvm-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 485105000,
+          "cpu_range_ns": [
+            474946000,
+            534269000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7961,
+          "peak_rss_kib": 51372,
+          "system_ns": 20471000,
+          "user_ns": 468799000
+        },
+        "off": {
+          "cpu_ns": 483770000,
+          "cpu_range_ns": [
+            476908000,
+            499014000
+          ],
+          "major_faults": 0,
+          "minor_faults": 7984,
+          "peak_rss_kib": 51472,
+          "system_ns": 16304000,
+          "user_ns": 460604000
+        }
+      },
+      "pypy-euler-trail-extended": {
+        "default": {
+          "cpu_ns": 586219000,
+          "cpu_range_ns": [
+            584692000,
+            660680000
+          ],
+          "major_faults": 0,
+          "minor_faults": 158043,
+          "peak_rss_kib": 667480,
+          "system_ns": 267188000,
+          "user_ns": 319031000
+        },
+        "off": {
+          "cpu_ns": 583192000,
+          "cpu_range_ns": [
+            577100000,
+            692306000
+          ],
+          "major_faults": 0,
+          "minor_faults": 158051,
+          "peak_rss_kib": 667464,
+          "system_ns": 286560000,
+          "user_ns": 313416000
+        }
+      },
+      "pypy-subset-sum-extended": {
+        "default": {
+          "cpu_ns": 664230000,
+          "cpu_range_ns": [
+            639718000,
+            679758000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235301,
+          "peak_rss_kib": 976440,
+          "system_ns": 458070000,
+          "user_ns": 181648000
+        },
+        "off": {
+          "cpu_ns": 656025000,
+          "cpu_range_ns": [
+            655908000,
+            752109000
+          ],
+          "major_faults": 0,
+          "minor_faults": 235299,
+          "peak_rss_kib": 976292,
+          "system_ns": 446571000,
+          "user_ns": 243511000
+        }
+      }
+    }
+  }
+}
