@@ -1,0 +1,386 @@
+{
+  "attempt1": {
+    "h0": {
+      "deleted_http": 404,
+      "rows": 63,
+      "setup_failures": 63
+    },
+    "h1": {
+      "deleted_http": 404,
+      "rows": 63,
+      "setup_failures": 63
+    }
+  },
+  "h0": {
+    "by_solver": {
+      "broad-rmq-table": {
+        "ample_native_cpu_ns": [
+          11357000,
+          11727000,
+          11252000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "dense-paths-heap": {
+        "ample_native_cpu_ns": [
+          43024000,
+          40241000,
+          38074000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "historic-pypy3": {
+        "ample_native_cpu_ns": [
+          72186000,
+          63616000,
+          63696000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 1,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 2,
+            "Time Limit Exceeded": 1
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "historic-python3": {
+        "ample_native_cpu_ns": [
+          43442000,
+          48896000,
+          45604000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "long-bundles": {
+        "ample_native_cpu_ns": [
+          56758000,
+          58749000,
+          47042000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "radix": {
+        "ample_native_cpu_ns": [
+          109323000,
+          102103000,
+          102621000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Time Limit Exceeded",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Time Limit Exceeded": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "radix-ties": {
+        "ample_native_cpu_ns": [
+          107304000,
+          109646000,
+          109952000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Time Limit Exceeded",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Time Limit Exceeded": 3
+          },
+          "2000": {
+            "Wrong Answer": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      }
+    },
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "criteria": {
+      "ample_completion": true,
+      "middle_stable_agreement": false,
+      "tight_cpu_tle": true
+    },
+    "rows": 63,
+    "same_repetition_80ms": {
+      "agreements": 20,
+      "compared": 21,
+      "disagreements": [
+        {
+          "ample_cpu_ns": 72186000,
+          "expected": "Accepted",
+          "observed": "Time Limit Exceeded",
+          "rep": 0,
+          "solver": "historic-pypy3"
+        }
+      ]
+    }
+  },
+  "h1": {
+    "by_solver": {
+      "broad-rmq-table": {
+        "ample_native_cpu_ns": [
+          14942000,
+          16047000,
+          12618000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "dense-paths-heap": {
+        "ample_native_cpu_ns": [
+          75354000,
+          56921000,
+          59935000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "historic-pypy3": {
+        "ample_native_cpu_ns": [
+          153168000,
+          97577000,
+          83714000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Time Limit Exceeded",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Time Limit Exceeded": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "historic-python3": {
+        "ample_native_cpu_ns": [
+          78958000,
+          79325000,
+          78323000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 2,
+        "middle_expected": "Accepted",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 1,
+            "Time Limit Exceeded": 2
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "long-bundles": {
+        "ample_native_cpu_ns": [
+          67156000,
+          83202000,
+          62788000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": null,
+        "middle_expected": null,
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Accepted": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "radix": {
+        "ample_native_cpu_ns": [
+          93619000,
+          92150000,
+          92396000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Time Limit Exceeded",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Time Limit Exceeded": 3
+          },
+          "2000": {
+            "Accepted": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      },
+      "radix-ties": {
+        "ample_native_cpu_ns": [
+          104064000,
+          102217000,
+          97314000
+        ],
+        "ample_valid": true,
+        "middle_disagreements": 0,
+        "middle_expected": "Time Limit Exceeded",
+        "outcomes": {
+          "1": {
+            "Time Limit Exceeded": 3
+          },
+          "80": {
+            "Time Limit Exceeded": 3
+          },
+          "2000": {
+            "Wrong Answer": 3
+          }
+        },
+        "tight_all_cpu_tle": true
+      }
+    },
+    "cpu_model": "AMD EPYC 7B13",
+    "criteria": {
+      "ample_completion": true,
+      "middle_stable_agreement": false,
+      "tight_cpu_tle": true
+    },
+    "rows": 63,
+    "same_repetition_80ms": {
+      "agreements": 18,
+      "compared": 21,
+      "disagreements": [
+        {
+          "ample_cpu_ns": 83202000,
+          "expected": "Time Limit Exceeded",
+          "observed": "Accepted",
+          "rep": 1,
+          "solver": "long-bundles"
+        },
+        {
+          "ample_cpu_ns": 78958000,
+          "expected": "Accepted",
+          "observed": "Time Limit Exceeded",
+          "rep": 0,
+          "solver": "historic-python3"
+        },
+        {
+          "ample_cpu_ns": 79325000,
+          "expected": "Accepted",
+          "observed": "Time Limit Exceeded",
+          "rep": 1,
+          "solver": "historic-python3"
+        }
+      ]
+    }
+  }
+}

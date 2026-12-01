@@ -16,6 +16,10 @@ a verdict *policy* layered on the existing envelope and time conversion. It is
 enabled only for families and runtimes the operator has qualified. A request can
 ask for it explicitly, or the operator can select registered batch cases automatically.
 
+## A common clock across problems on Cloud Run
+
+Ordinary requests use the native worker clock. Across eight fresh instances, the CPU model affected the time for identical submissions, even with repeated measurements. A separate experiment applied one rule to every submission on a fleet containing three specific CPU models. It took the median of three native runs per worker, then the median across workers. Its maximum error on 20 fresh inputs was 28.90% against an independent fleet of the same composition. The nine-run calculator currently operates on completed receipts. The native worker enforces each live request's own CPU limit. [Single-instance measurements](durante/cloud-run-common-clock/README.md) · [Balanced clock and reference](durante/cloud-run-balanced-clock/README.md) · [Actual decisions at three CPU limits](durante/cloud-run-native-cutoffs/README.md)
+
 ## Restricting a dedicated judge to qualified cases
 
 Set `AONOHAKO_DURANTE_JUDGE_CASES` on both the control plane and worker to
