@@ -1,0 +1,398 @@
+{
+  "by_runtime": {
+    "beam": {
+      "median_absolute_error": 0.2094001899123702,
+      "total": 9,
+      "within_30": 9,
+      "worst": {
+        "case": "beam-pairs-short",
+        "estimate_ns": [
+          1620132534970000,
+          12380129
+        ],
+        "reference_ns": 172117000,
+        "signed_error": -0.23967091189766243
+      }
+    },
+    "js": {
+      "median_absolute_error": 0.07348659955913428,
+      "total": 9,
+      "within_30": 9,
+      "worst": {
+        "case": "js-intervals-long",
+        "estimate_ns": [
+          347721893065453500,
+          3366331387
+        ],
+        "reference_ns": 80318000,
+        "signed_error": 0.28606311736045825
+      }
+    },
+    "jvm": {
+      "median_absolute_error": 0.08157256063382812,
+      "total": 9,
+      "within_30": 9,
+      "worst": {
+        "case": "jvm-intervals-long",
+        "estimate_ns": [
+          32106893507831100,
+          291237011
+        ],
+        "reference_ns": 89138000,
+        "signed_error": 0.23676970016069313
+      }
+    },
+    "pypy": {
+      "median_absolute_error": 0.09349932208188254,
+      "total": 9,
+      "within_30": 9,
+      "worst": {
+        "case": "pypy-bfs-long",
+        "estimate_ns": [
+          1335939884437400,
+          16687073
+        ],
+        "reference_ns": 69276000,
+        "signed_error": 0.15564367454409808
+      }
+    }
+  },
+  "cases": {
+    "beam-bfs-long": {
+      "estimate_ns": [
+        62228601002822500,
+        291237011
+      ],
+      "reference_ns": 244849000,
+      "relative_error": -0.1273398635167468
+    },
+    "beam-bfs-medium": {
+      "estimate_ns": [
+        3236267824583900,
+        22402847
+      ],
+      "reference_ns": 180527000,
+      "relative_error": -0.19979902269409006
+    },
+    "beam-bfs-short": {
+      "estimate_ns": [
+        11884591678686960,
+        86660903
+      ],
+      "reference_ns": 173462000,
+      "relative_error": -0.2094001899123702
+    },
+    "beam-intervals-long": {
+      "estimate_ns": [
+        39440764365455600,
+        183557803
+      ],
+      "reference_ns": 235018000,
+      "relative_error": -0.08573657562833999
+    },
+    "beam-intervals-medium": {
+      "estimate_ns": [
+        12139521722432780,
+        86660903
+      ],
+      "reference_ns": 178577000,
+      "relative_error": -0.2155724399206653
+    },
+    "beam-intervals-short": {
+      "estimate_ns": [
+        3005721048196200,
+        22402847
+      ],
+      "reference_ns": 175034000,
+      "relative_error": -0.2334807923627775
+    },
+    "beam-pairs-long": {
+      "estimate_ns": [
+        104627643675823500,
+        476477419
+      ],
+      "reference_ns": 240835000,
+      "relative_error": -0.08823163672334604
+    },
+    "beam-pairs-medium": {
+      "estimate_ns": [
+        12107031497001760,
+        86660903
+      ],
+      "reference_ns": 178926000,
+      "relative_error": -0.219197834598238
+    },
+    "beam-pairs-short": {
+      "estimate_ns": [
+        1620132534970000,
+        12380129
+      ],
+      "reference_ns": 172117000,
+      "relative_error": -0.23967091189766243
+    },
+    "js-bfs-long": {
+      "estimate_ns": [
+        294697553945443500,
+        3366331387
+      ],
+      "reference_ns": 74155000,
+      "relative_error": 0.18053597347668013
+    },
+    "js-bfs-medium": {
+      "estimate_ns": [
+        9589223607979800,
+        291237011
+      ],
+      "reference_ns": 31873000,
+      "relative_error": 0.033032388249296184
+    },
+    "js-bfs-short": {
+      "estimate_ns": [
+        1025461679819500,
+        43316129
+      ],
+      "reference_ns": 23956000,
+      "relative_error": -0.011775781102660029
+    },
+    "js-intervals-long": {
+      "estimate_ns": [
+        347721893065453500,
+        3366331387
+      ],
+      "reference_ns": 80318000,
+      "relative_error": 0.28606311736045825
+    },
+    "js-intervals-medium": {
+      "estimate_ns": [
+        18137510727288750,
+        476477419
+      ],
+      "reference_ns": 35460000,
+      "relative_error": 0.07348659955913428
+    },
+    "js-intervals-short": {
+      "estimate_ns": [
+        10493943416365250,
+        476477419
+      ],
+      "reference_ns": 24050000,
+      "relative_error": -0.08424075057569373
+    },
+    "js-pairs-long": {
+      "estimate_ns": [
+        2429693964828250,
+        43316129
+      ],
+      "reference_ns": 55194000,
+      "relative_error": 0.01627225055416523
+    },
+    "js-pairs-medium": {
+      "estimate_ns": [
+        86085961182460,
+        2988307
+      ],
+      "reference_ns": 29626000,
+      "relative_error": -0.027624288549233097
+    },
+    "js-pairs-short": {
+      "estimate_ns": [
+        8932622625240,
+        399359
+      ],
+      "reference_ns": 24448000,
+      "relative_error": -0.08510306274066626
+    },
+    "jvm-bfs-long": {
+      "estimate_ns": [
+        35442711069916900,
+        291237011
+      ],
+      "reference_ns": 98471000,
+      "relative_error": 0.23586781089931352
+    },
+    "jvm-bfs-medium": {
+      "estimate_ns": [
+        29840621525473250,
+        476477419
+      ],
+      "reference_ns": 68190000,
+      "relative_error": -0.08157256063382812
+    },
+    "jvm-bfs-short": {
+      "estimate_ns": [
+        7063527657508150,
+        183557803
+      ],
+      "reference_ns": 34098000,
+      "relative_error": 0.12854762874045045
+    },
+    "jvm-intervals-long": {
+      "estimate_ns": [
+        32106893507831100,
+        291237011
+      ],
+      "reference_ns": 89138000,
+      "relative_error": 0.23676970016069313
+    },
+    "jvm-intervals-medium": {
+      "estimate_ns": [
+        11445522801311750,
+        183557803
+      ],
+      "reference_ns": 65418000,
+      "relative_error": -0.04684063025370053
+    },
+    "jvm-intervals-short": {
+      "estimate_ns": [
+        10412662181159500,
+        291237011
+      ],
+      "reference_ns": 34565000,
+      "relative_error": 0.03437651694754764
+    },
+    "jvm-pairs-long": {
+      "estimate_ns": [
+        36063444745004200,
+        291237011
+      ],
+      "reference_ns": 110180000,
+      "relative_error": 0.12387464768158432
+    },
+    "jvm-pairs-medium": {
+      "estimate_ns": [
+        11207714269597000,
+        183557803
+      ],
+      "reference_ns": 65481000,
+      "relative_error": -0.06754282232520405
+    },
+    "jvm-pairs-short": {
+      "estimate_ns": [
+        10417068809378900,
+        291237011
+      ],
+      "reference_ns": 33995000,
+      "relative_error": 0.05216517243876195
+    },
+    "pypy-bfs-long": {
+      "estimate_ns": [
+        1335939884437400,
+        16687073
+      ],
+      "reference_ns": 69276000,
+      "relative_error": 0.15564367454409808
+    },
+    "pypy-bfs-medium": {
+      "estimate_ns": [
+        175455204425920500,
+        3366331387
+      ],
+      "reference_ns": 45967000,
+      "relative_error": 0.13386990324262898
+    },
+    "pypy-bfs-short": {
+      "estimate_ns": [
+        5828502832654500,
+        183557803
+      ],
+      "reference_ns": 31122000,
+      "relative_error": 0.02027363114378053
+    },
+    "pypy-intervals-long": {
+      "estimate_ns": [
+        256394660051946000,
+        3366331387
+      ],
+      "reference_ns": 69652000,
+      "relative_error": 0.09349932208188254
+    },
+    "pypy-intervals-medium": {
+      "estimate_ns": [
+        23150835417896000,
+        476477419
+      ],
+      "reference_ns": 44644000,
+      "relative_error": 0.08833161322521227
+    },
+    "pypy-intervals-short": {
+      "estimate_ns": [
+        5863252714041600,
+        183557803
+      ],
+      "reference_ns": 31074000,
+      "relative_error": 0.027941976087777615
+    },
+    "pypy-pairs-long": {
+      "estimate_ns": [
+        224528497601266500,
+        3366331387
+      ],
+      "reference_ns": 58179000,
+      "relative_error": 0.14643213702594707
+    },
+    "pypy-pairs-medium": {
+      "estimate_ns": [
+        3286066654577260,
+        86660903
+      ],
+      "reference_ns": 38203000,
+      "relative_error": -0.007442466706310877
+    },
+    "pypy-pairs-short": {
+      "estimate_ns": [
+        9998639429818600,
+        291237011
+      ],
+      "reference_ns": 30919000,
+      "relative_error": 0.11037302515928267
+    }
+  },
+  "common_control_cases": 24,
+  "mode": "single",
+  "overall": {
+    "median_absolute_error": 0.09091546765354741,
+    "total": 36,
+    "within_30": 36,
+    "worst": {
+      "case": "js-intervals-long",
+      "estimate_ns": [
+        347721893065453500,
+        3366331387
+      ],
+      "reference_ns": 80318000,
+      "signed_error": 0.28606311736045825
+    }
+  },
+  "reference_for_probes": "#247 GCE",
+  "reference_for_scoring": "#245 GCE as registered by #246",
+  "scales": [
+    [
+      5427260913,
+      6732662774
+    ],
+    [
+      1566786371,
+      1905909676
+    ],
+    [
+      3510089029,
+      3671156060
+    ],
+    [
+      4378736581,
+      4333045150
+    ],
+    [
+      2003012827,
+      2912370110
+    ]
+  ],
+  "selection": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "shared_program_hashes": 4
+}
