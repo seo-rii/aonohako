@@ -44,7 +44,21 @@ class TimingUnavailable(ValueError):
         self.response = response
 
 
-def _completed_cpu_ns(request: RunRequest, response: BoundResult, scale: Fraction) -> Fraction | None:
+def completed_output(receipt: BoundResult, previous: tuple[str, str] | None):
+    result = receipt.result
+    if not isinstance(result, Mapping) or result.get("status") not in ("Accepted", "Wrong Answer"):
+        return previous
+    # The native result omits an empty stdout.
+    output = result.get("stdout", "")
+    if not isinstance(output, str) or result.get("stdout_truncated") or result.get("stderr_truncated"):
+        raise TimingUnavailable("incomplete completed native output", receipt)
+    observed = result["status"], output
+    if previous is not None and observed != previous:
+        raise TimingUnavailable("inconsistent completed native outputs", receipt)
+    return observed
+
+
+def completed_cpu_ns(request: RunRequest, response: BoundResult, scale: Fraction) -> Fraction | None:
     if not isinstance(response, BoundResult) or response.request is not request:
         raise TimingUnavailable("response is not bound to this invocation", response)
     result = response.result
@@ -73,7 +87,7 @@ def _completed_cpu_ns(request: RunRequest, response: BoundResult, scale: Fractio
 
 def _receipt_vote(request: RunRequest, response: BoundResult, scale: Fraction,
                   limit_ns: Fraction) -> bool:
-    cpu = _completed_cpu_ns(request, response, scale)
+    cpu = completed_cpu_ns(request, response, scale)
     return cpu is not None and cpu <= limit_ns
 
 
@@ -108,7 +122,7 @@ def decide(calibrated: Sequence[Calibration], limit_ns: int | Fraction,
         request = RunRequest(worker.slot, rep, raw_ms)
         response = launch(request)
         launches += 1
-        cpu = _completed_cpu_ns(request, response, worker.scale)
+        cpu = completed_cpu_ns(request, response, worker.scale)
         # A verified native timeout crossed the rounded-up raw cutoff. Its
         # completion time is unknown but sorts after every within-limit sample.
         return cpu if cpu is not None else Fraction(limit_ns + 1)

@@ -43,3 +43,16 @@ Use `--report-time` on the CLI or `clock.judge(body, limit_ms, report_time=True)
 This option uses the same rounded-up native cutoffs, scale and process-bound receipts as the verdict-only path. A normal completion can lie beyond the common limit when the raw cutoff rounded upward. Each worker with two over-limit samples can skip its third run, and three such worker medians settle a TLE. A within-limit judgment uses up to 15 launches. The two archived first-five cohorts reproduce all 84 published CPU estimates from 1,260 recorded submission samples through this path. A reported time is an estimate of pinned Milan time. For the measured effect of worker substitutions see the [replacement analysis](durante/cloud-run-probe-fleets/replacement-bounds.md).
 
 The live two-submission trial returned 97.106 ms for an AC and 115.364 ms for a WA. The WA was 42.23% slower on the common clock than on the second pinned reference boot. [Live numeric comparison](durante/cloud-run-report-time/)
+
+## Judge on a matched Milan worker
+
+For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. An empty eligible set returns an unavailable result.
+
+```sh
+PYTHONPATH=python python3 -m aonohako.http_fleet --clock milan --report-time \
+  --workers workers.json submission.json
+```
+
+Every submission gets three native executions on the same worker with the same fixed scale of 183855269/261566250. The native CPU cutoff is rounded upward. The coordinator decides the common limit from the three native CPU receipts and preserves the stdout checker's AC or WA when within the limit. A completed estimate is represented as an exact rational number of nanoseconds. Two confirmed over-limit runs yield a time-limit verdict without a completed estimate. Partial measurements, other native outcomes and inconsistent completed outputs do not produce a CPU decision.
+
+The registered evaluation compares this clock with a pinned AMD Milan reference. CPU model availability depends on Cloud Run placement, and estimates near a cutoff can change a verdict. [Native measurement study](https://github.com/seo-rii/aonohako/pull/263)

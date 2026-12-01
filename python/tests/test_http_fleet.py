@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 
 PYTHON = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON))
-from aonohako.http_fleet import (HTTPWorker, INSTANCE, REFERENCE_RECEIPT, InstanceChanged,
+from aonohako.http_fleet import (CLOCK_PROFILE, HTTPWorker, INSTANCE, REFERENCE_RECEIPT, InstanceChanged,
                                  ProtocolError, _request_limit, _terminal, fixed_reference, main)
 
 
@@ -29,6 +29,8 @@ class WireTests(unittest.TestCase):
             def reply(self, status, raw, kind):
                 self.send_response(status)
                 self.send_header(INSTANCE, self.server.epoch)
+                for profile in getattr(self.server, "clock_profiles", []):
+                    self.send_header(CLOCK_PROFILE, profile)
                 self.send_header("Content-Type", kind)
                 self.send_header("Content-Length", str(len(raw)))
                 self.end_headers()
@@ -78,6 +80,18 @@ class WireTests(unittest.TestCase):
         self.assertEqual(self.server.last["limits"], {"time_ms":4,"wall_time_ms":5000,"memory_mb":256})
         self.assertEqual(req["limits"]["time_ms"], 2)
         self.assertEqual(self.server.last["stdin"], "abc")
+
+    def test_clock_discovery_rejects_ambiguous_profiles_and_supports_old_workers(self):
+        try:
+            for headers, expected in (([], None), (["milan-7b13-pinned-v1"], "milan-7b13-pinned-v1")):
+                self.server.clock_profiles = headers
+                self.assertEqual(self.client.clock_identity(), (self.server.epoch, expected))
+                self.assertEqual(self.client.identity(), self.server.epoch)
+            self.server.clock_profiles = ["milan-7b13-pinned-v1"] * 2
+            with self.assertRaises(ProtocolError):
+                self.client.clock_identity()
+        finally:
+            self.server.clock_profiles = []
 
     def test_changed_worker_does_not_return_a_native_receipt(self):
         self.server.epoch = self.new
