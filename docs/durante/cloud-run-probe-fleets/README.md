@@ -1,0 +1,44 @@
+# One calibration for six Cloud Run runtimes
+
+Using the first five enrolled Cloud Run workers and a fresh Milan boot for calibration, the common clock estimated **46 of 48** held-out CPU times within ±30%. Its median absolute error was 11.21%. The medium CPython minimum spanning tree took 121.627 ms on the reference and was estimated at 159.039 ms (+30.76%). The long OpenJDK union-find case took 113.423 ms and was estimated at 147.507 ms (+30.05%). All 3,096 executions returned their registered answers. [Protocol frozen before enrollment](protocol.md) · [Times, errors and exact prices](results.json)
+
+Reusing the preceding study's **fixed Milan probe times** for all five workers was a prespecified alternative. It placed 48/48 inside ±30% on this independent collection, with a maximum error of +29.67%. On the preceding collection, the same probe times and first-five policy placed 36/36 inside the bound. Taken together, the fixed-reference rule reached **84/84**, with a median absolute error of **10.66%**. Both collections have their own CPU-pinned GCE ground truth for evaluating the held-out submissions. The first collection motivated the choice of the first five workers. There have been two worker enrollments and one follow-up on six runtimes. [Preceding study](../cloud-run-global-probes/) · [Replay across both studies](fleet_score.py)
+
+| Worker selection and calibration | Within ±30% on the 48 new cases | Median absolute error | Worst signed error |
+| --- | ---: | ---: | ---: |
+| First five, fresh reference (primary) | 46/48 | 11.21% | +30.76% |
+| First five, fixed preceding reference | 48/48 | 10.85% | +29.67% |
+| Five ranked by individual probe fit, fresh | 47/48 | 9.23% | +34.96% |
+| Five minimizing worst fleet probe error, fresh | 47/48 | 11.13% | +30.05% |
+| All twelve, fresh | 48/48 | 9.65% | +29.95% |
+| First five, separate user and system CPU prices, fresh | 46/48 | 11.90% | +33.88% |
+
+The first five were chosen by registration order. Four happened to report AMD EPYC 9B14. The same five overestimated the CPython case individually, at 145.54–168.36 ms after calibration. The seven fresh GCE measurements ranged from 116.84 to 131.73 ms. Across the 24 probes, the fresh GCE medians differed from the fixed medians by −3.94% to +2.56%. That change in calibration was enough to move two estimates across the ±30% boundary. The separately specified user/system prices moved both medium and long CPython minimum spanning trees outside the bound. [Probe journals](evidence/) · [User/system protocol](cpu_components.md) · [Component results](cpu-component-results.json)
+
+## What the clock measures
+
+Each worker runs 24 fixed sorting and walk probes, three times per probe. Each gets a single scale, the median of the 24 reference-to-worker CPU ratios. For each submission, multiply its median of three child CPU times by the worker's scale, then take the median across five workers. Calibrating those five costs 360 launches once per enrollment. Reporting a numeric time costs 15 launches. The implementation needs no workload labels or CPU model for pricing. The study collected all twelve workers to allow the competing policies to be evaluated on the same pool.
+
+New inputs cover LIS, union-find and DAG shortest paths in OpenJDK, Erlang/OTP, PyPy and Node, plus KMP and minimum spanning tree in static C++ and CPython. Input sizes and seeds differ from the first study. The reference CPU times range from 2.216 to 689.943 ms, including fresh process or VM startup. The independent answers for the two new problems use direct substring checks and Prim's algorithm. The fresh-reference first-five policy reached 9/9 in OTP, PyPy and Node, 8/9 in OpenJDK, 6/6 in C++ and 5/6 in CPython.
+
+The twelve private one-vCPU Cloud Run services supplied 2,592 executions. A separate SMT-disabled AMD Milan GCE VM supplied 504 executions pinned to logical CPU 1. All used the same enrolled programs, inputs and runtime versions. All twelve services, the VM and its boot disk were verified deleted. The measurements cover ordinary completed submissions. Provisioning and retaining calibrated worker identities, cutoff behavior in a live fleet and end-to-end judging latency require separate verification. [Raw evidence and deployment receipts](evidence/)
+
+## Reproduce
+
+From this directory, replay the raw deployment receipts, registered run order, hashes, exact numeric estimates and both scoring rules.
+
+```sh
+python3 -B -m unittest test_new_cases test_fleet test_components test_reference
+python3 -B fleet_score.py
+python3 -B cpu_components.py
+python3 -B export_reference.py > reference.json
+```
+
+The last command exports the 24 pinned reference probes in registration order together with their original digests. To combine them with new probes, use `--workers workers.json`. The worker file is an enrollment-order array of five or twelve objects, each mapping the 24 registered probe IDs to three positive child CPU times in nanoseconds. See the [numeric calculator](../cloud-run-global-probes/clock_model.py) for calibration and inference. A reference or worker replacement can change an estimate near a limit.
+
+Rebuild the registered payload using the sealed archive from the preceding study and the same static C++ toolchain. The replay above requires only Python and a C++ compiler for the source/oracle tests. Measuring the payload also requires the sealed runtime bundle.
+
+```sh
+python3 -B assemble.py previous-panel.tar.gz rebuilt.tar.gz rebuilt-registration.json
+cmp registration.json rebuilt-registration.json
+```
