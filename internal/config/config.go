@@ -159,7 +159,10 @@ const (
 
 const maxCloudRunCommunicationWorkRootFiles = 1 << 22
 
+const ClockProbeImage = "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
+
 type Config struct {
+	ClockProbeDir                        string
 	Port                                 string
 	MaxActiveRuns                        int
 	MaxPendingQueue                      int
@@ -213,6 +216,13 @@ func Load() (Config, error) {
 	maxActive, err := parsePositiveIntEnv("AONOHAKO_MAX_ACTIVE_RUNS", os.Getenv("AONOHAKO_MAX_ACTIVE_RUNS"), defaultMaxActiveRuns(runtimePlatform))
 	if err != nil {
 		return Config{}, err
+	}
+	probeDir := os.Getenv("AONOHAKO_CLOCK_PROBE_DIR")
+	if probeDir != "" && (!filepath.IsAbs(probeDir) || maxActive != 1 ||
+		runtimePlatform.ExecutionTransport != platform.ExecutionTransportEmbedded ||
+		runtimePlatform.SandboxBackend != platform.SandboxBackendHelper ||
+		os.Getenv("AONOHAKO_CLOCK_PROBE_IMAGE") != ClockProbeImage) {
+		return Config{}, fmt.Errorf("AONOHAKO_CLOCK_PROBE_DIR requires an absolute directory, one active run, embedded helper execution and the registered AONOHAKO_CLOCK_PROBE_IMAGE")
 	}
 	maxPending, err := parseNonNegativeIntEnv("AONOHAKO_MAX_PENDING_QUEUE", os.Getenv("AONOHAKO_MAX_PENDING_QUEUE"), defaultMaxPendingQueue)
 	if err != nil {
@@ -769,6 +779,9 @@ func Load() (Config, error) {
 	if platform.CloudRunMarkersPresent() && execution.Platform.DeploymentTarget != platform.DeploymentTargetCloudRun {
 		return Config{}, fmt.Errorf("AONOHAKO_DEPLOYMENT_TARGET=cloudrun is required when Cloud Run markers are present")
 	}
+	if probeDir != "" && (cpuNormalization.Enabled || cpuNormalization.ShortCaseSampling || workMeasurement.Observe || workMeasurement.AutoJudge) {
+		return Config{}, fmt.Errorf("AONOHAKO_CLOCK_PROBE_DIR requires ordinary native execution without CPU normalization, short-case sampling or automatic Durante observation/judging")
+	}
 	if execution.CPUNormalization.Enabled && !supportsCPUNormalization(execution.Platform) {
 		return Config{}, fmt.Errorf("AONOHAKO_CPU_NORMALIZATION=true requires cloudrun embedded helper execution")
 	}
@@ -937,6 +950,7 @@ func Load() (Config, error) {
 	return Config{
 		Port:                                 port,
 		MaxActiveRuns:                        maxActive,
+		ClockProbeDir:                        probeDir,
 		MaxPendingQueue:                      maxPending,
 		MaxActiveStreams:                     maxActiveStreams,
 		MaxActiveUploads:                     maxActiveUploads,

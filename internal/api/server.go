@@ -89,6 +89,8 @@ type Server struct {
 		Run(context.Context, *model.CompileRequest) model.CompileResponse
 	}
 	execute            execute.Runner
+	clockProbe         clockProbeCache
+	workerInstance     string
 	queue              *queue.Manager
 	work               workLifecycle
 	seq                atomic.Uint64
@@ -138,8 +140,10 @@ func NewWithServices(cfg config.Config, compileService interface {
 	payloadURLFetchSlots = max(1, payloadURLFetchSlots)
 	return &Server{
 		cfg:                cfg,
+		clockProbe:         clockProbeCache{gate: make(chan struct{}, 1), measure: runClockProbes},
 		compile:            compileService,
 		execute:            executeRunner,
+		workerInstance:     newWorkerInstance(),
 		queue:              queue.New(cfg.MaxActiveRuns, cfg.MaxPendingQueue),
 		pipelineCapability: pipelineCapabilityCache{lock: make(chan struct{}, 1)},
 		requestBytes:       requestByteBudget{limit: cfg.MaxRetainedRequestBytes},
@@ -177,7 +181,11 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/readyz", s.readyz)
 	mux.HandleFunc("/healthz", s.readyz)
 	mux.HandleFunc("/capabilities", s.capabilities)
-	mux.HandleFunc(model.PipelineV1WorkerPath, s.pipelineWorkerCapability)
+	mux.Handle(model.PipelineV1WorkerPath, s.authenticatedWorkerDiscovery(s.pipelineWorkerCapability))
+	mux.Handle(model.WorkerInstancePath, s.authenticatedWorkerDiscovery(s.workerInstanceDiscovery))
+	if s.cfg.ClockProbeDir != "" {
+		mux.Handle("/internal/clock-probes", s.clockProbeHandler())
+	}
 	mux.Handle("/compile", s.withWorkLifecycle(s.withUploadAdmission(s.requireAuth(http.HandlerFunc(s.compileHandler)))))
 	mux.Handle("/execute", s.withWorkLifecycle(s.withUploadAdmission(s.requireAuth(http.HandlerFunc(s.executeHandler)))))
 	return mux
@@ -540,6 +548,9 @@ func (s *Server) executeHandler(w http.ResponseWriter, r *http.Request) {
 		writeJSONErrorMessage(w, http.StatusMethodNotAllowed, "method_not_allowed", "POST only")
 		return
 	}
+	if !s.checkWorkerInstance(w, r, false) {
+		return
+	}
 	principal := principalFromContext(r.Context())
 	if !s.allowPrincipalRequest(principal, time.Now()) {
 		writeJSONError(w, http.StatusTooManyRequests, "principal_rate_limited")
@@ -566,7 +577,7 @@ func (s *Server) executeHandler(w http.ResponseWriter, r *http.Request) {
 	workerProtocol := r.Header.Values(model.PipelineV1WorkerHeader)
 	budgetHeader := r.Header.Values(model.PipelineObservationBudgetHeader)
 	if len(workerProtocol) != 0 || len(budgetHeader) != 0 {
-		if len(workerProtocol) != 1 || workerProtocol[0] != model.PipelineV1WorkerProtocol || req.Pipeline == nil || !s.canAttestPipelineWorker() {
+		if len(workerProtocol) != 1 || workerProtocol[0] != model.PipelineV1WorkerProtocol || req.Pipeline == nil || !s.canAttestWorker() {
 			writeJSONError(w, http.StatusBadRequest, "unsupported_capability")
 			return
 		}
