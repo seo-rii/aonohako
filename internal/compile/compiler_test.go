@@ -543,8 +543,9 @@ func TestKokaCompilerNormalizesCanonicalSourceAndValidatesExecutable(t *testing.
 		"--output=" + filepath.Join(workDir, "Main"),
 		filepath.Join(workDir, "main.kk"),
 	}
-	if len(runner.commands) != 1 || runner.commands[0].bin != "koka" || !reflect.DeepEqual(runner.commands[0].args, wantArgs) || len(runner.commands[0].env) != 0 {
-		t.Fatalf("commands = %+v, want koka %#v", runner.commands, wantArgs)
+	wantEnv := []string{"GHCRTS=-N1"}
+	if len(runner.commands) != 1 || runner.commands[0].bin != "koka" || !reflect.DeepEqual(runner.commands[0].args, wantArgs) || !reflect.DeepEqual(runner.commands[0].env, wantEnv) {
+		t.Fatalf("commands = %+v, want koka %#v with env %#v", runner.commands, wantArgs, wantEnv)
 	}
 	if len(resp.Artifacts) != 1 || resp.Artifacts[0].Name != "Main" || resp.Artifacts[0].Mode != "exec" {
 		t.Fatalf("artifacts = %+v", resp.Artifacts)
