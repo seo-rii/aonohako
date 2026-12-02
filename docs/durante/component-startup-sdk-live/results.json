@@ -1,0 +1,78 @@
+{
+  "cases": {
+    "convolution-3": {
+      "estimate_ns": [
+        3954395155217875390606018173,
+        1280114078940646400000
+      ],
+      "individual_http_median_ns": 741780493,
+      "judge_elapsed_ns": 11790009566,
+      "language": "RUST2024",
+      "reference_ns": 3259000,
+      "signed_error_pct": -5.213381347090948,
+      "within_30": true
+    },
+    "deep-dfs-3": {
+      "estimate_ns": [
+        9974383373150998757817409784590451302210969369840697,
+        80481608550113607545052167467560008601600000
+      ],
+      "individual_http_median_ns": 710104406,
+      "judge_elapsed_ns": 6372003285,
+      "language": "JAVA21",
+      "reference_ns": 139196000,
+      "signed_error_pct": -10.964612448276249,
+      "within_30": true
+    },
+    "lcs-3": {
+      "estimate_ns": [
+        1948414897744056028717177778552983188303377531,
+        47522571067431023232203003464089600000
+      ],
+      "individual_http_median_ns": 520044641,
+      "judge_elapsed_ns": 9161777893,
+      "language": "JAVASCRIPT",
+      "reference_ns": 45811000,
+      "signed_error_pct": -10.50232757363413,
+      "within_30": true
+    },
+    "mst-3": {
+      "estimate_ns": [
+        873744802528006463453869080399996862093063339829699,
+        9225940624571716789055720734913319936000000
+      ],
+      "individual_http_median_ns": 631127368,
+      "judge_elapsed_ns": 7556061334,
+      "language": "PYPY3",
+      "reference_ns": 104044000,
+      "signed_error_pct": -8.97579182788118,
+      "within_30": true
+    },
+    "sieve-3": {
+      "estimate_ns": [
+        189807185927120394497104901196059436103670996389966376347,
+        1086702792273317770626023614593125244375640960000
+      ],
+      "individual_http_median_ns": 1733633000,
+      "judge_elapsed_ns": 9151274064,
+      "language": "ERLANG",
+      "reference_ns": 216902000,
+      "signed_error_pct": -19.473595024458753,
+      "within_30": true
+    },
+    "wall-3": {
+      "estimate_ns": [
+        107797321191653931921362186023351284240934084755547,
+        18869814502430492717853241864404100563200000
+      ],
+      "individual_http_median_ns": 933346455,
+      "judge_elapsed_ns": 56439141595,
+      "language": "CPP20",
+      "reference_ns": 6140000,
+      "signed_error_pct": -6.959514800405683,
+      "within_30": true
+    }
+  },
+  "passed": 6,
+  "total": 6
+}
