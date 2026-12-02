@@ -1,0 +1,11 @@
+{
+  "algorithms/enrollment.json": "ce7673aa25e93d85c897b429f8ef00c7339b5b5a1a059583221d32f3e177c965",
+  "algorithms/independent-deletion.json": "8e13688a0e5646816a0d49b836e50a3ad16f3aa3eb7653e7516be099b7ae2cc3",
+  "algorithms/protocol.json": "6b7f6de82db2a561371444cd006b3c5809c53f3c9de7d9a1e7598fae95a0ab2c",
+  "algorithms/trials.jsonl.gz": "30e5e56c2a154dd428e03b8119e002c3ca752be85c32d5b5eaa764eb32c506d2",
+  "named/enrollment.json": "5a0a4c28e58359e774d67960313806196232d2d20f57cccbba525fc5bc3f4e28",
+  "named/independent-deletion.json": "9acf0849de612342f7b90ef69a23b313d57e87f4deff5bdf79a855b4a4f7ba22",
+  "named/protocol.json": "f33983092692fe455193f1f22de43888d5b4b9d1b851ebbdb28add02805355f9",
+  "named/trials.jsonl.gz": "373214b7cc46f602af790ae6d120d9333f5ad0748ee77517cf99af6c35e8ae63",
+  "named/warmups.jsonl.gz": "f217d1eb9943e79da7e7b7e9352469ff308e31eaf7221e615a025a65012ef4fe"
+}

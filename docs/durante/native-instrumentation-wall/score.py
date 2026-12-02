@@ -51,6 +51,7 @@ def verify_meter(result, family, protocol):
     e = result["work_measurement_execution"]
     assert result["status"] == "Container Initialization Failed" and result["verdict_source"] == "durante_complete"
     assert m["authority"] == "diagnostic_only" and m["complete"] and m["quality"] == "uninterrupted"
+    assert m["integrity_verified"] is False
     assert m["family"] == family and m["images"] == m["processes"] == 1
     assert e["state"] == "complete" and e["termination_source"] == "stdout" and e["output_matches"]
     assert e["nominal_limits"] == protocol["nominal"] and e["raw_limits"] == protocol["hard"]
@@ -84,6 +85,7 @@ def read_samples(folder, file, schedule, q, instance):
         assert row["http"] == 200 and row["response_sha256"] == digest(body)
         assert row["request_sha256"] == case["arms"][arm]["sha256"]
         result = _terminal(BytesIO(body))
+        assert row["status"] == result["status"] and row["reason"] == result.get("reason")
         stdout = result["stdout"].encode()
         assert digest(stdout) == row["output_sha256"] == case["stdout_sha256"] and len(stdout) == case["stdout_bytes"]
         assert result["exit_code"] == 0 and not result.get("stdout_truncated") and not result.get("stderr_truncated")
@@ -109,6 +111,7 @@ def replay(cohort, pairs, freeze):
     q = read(folder / "protocol.json")
     meta = read(folder / "enrollment.json")
     assert digest((folder / "protocol.json").read_bytes()) == meta["freeze"] == freeze
+    assert q["dispatch"] == "default" and not q["latency_bound"] and not q["operand_bytes"]
     assert q["clock"] == "instructions_plus_movs_stos_bytes_v1" and q["budget"] == (1 << 63) - 1
     assert meta["absent_before"] and meta["unauthenticated_status"] in (401, 403)
     deleted, = read(folder / "independent-deletion.json")
@@ -117,6 +120,8 @@ def replay(cohort, pairs, freeze):
     install = meta["install"]
     settings = meta["settings"]
     assert settings["gen2"] and settings["cpu"] == "1" and settings["memory"] == "2Gi"
+    assert settings["operator_profile"] == "standard-v1" and settings["boost"] is False
+    assert install["revision"] == meta["revisions"][0]["name"].rsplit("/", 1)[-1]
     assert settings["concurrency"] == settings["max_instances"] == 1
     assert install["worker_affinity"] == [install["pinned_cpu"]] and install["worker_nonce"] == meta["instance"]
     assert install["server_sha256"] == install["executable_sha256"] == q["provided_v13"]["files"]["server"]
@@ -141,6 +146,10 @@ def replay(cohort, pairs, freeze):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("replay requires Python runtime assertions")
+    for name, expected in read(HERE / "evidence-sha256.json").items():
+        assert digest((HERE / name).read_bytes()) == expected
     print(json.dumps({name: replay(name, pairs, freeze) for name, pairs, freeze in (
         ("algorithms", 3, "6b7f6de82db2a561371444cd006b3c5809c53f3c9de7d9a1e7598fae95a0ab2c"), ("named", 6, "f33983092692fe455193f1f22de43888d5b4b9d1b851ebbdb28add02805355f9"),
     )}, indent=2, sort_keys=True, allow_nan=False))
