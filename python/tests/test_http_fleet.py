@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import Barrier, Lock, Thread
+from time import sleep
 import unittest
 from unittest.mock import Mock, patch
 
@@ -37,6 +38,8 @@ class WireTests(unittest.TestCase):
                 self.wfile.write(raw)
 
             def do_GET(self):
+                if hook := getattr(self.server, "on_discover", None):
+                    hook()
                 self.server.auth = self.headers.get("Authorization")
                 self.reply(204, b"", "text/plain")
 
@@ -46,6 +49,10 @@ class WireTests(unittest.TestCase):
                     return self.reply(412, b'{"error":"worker_instance_changed"}', "application/json")
                 self.server.last = body
                 if self.path == "/execute":
+                    if hook := getattr(self.server, "before_execute", None):
+                        hook()
+                        if self.headers.get(INSTANCE) != self.server.epoch:
+                            return self.reply(412, b'{"error":"worker_instance_changed"}', "application/json")
                     if hasattr(self.server, "execute_receipt"):
                         self.server.runs.append(body)
                         event = b'event: log\ndata: {"stream":"stdout","chunk":"321"}\n\n'
@@ -176,8 +183,38 @@ class WireTests(unittest.TestCase):
                         self.assertEqual(main(), 0)
                     out = json.loads(output.getvalue())
                     self.assertEqual((out["status"], out["launches"], out["reference_cpu_ns"]), ("Accepted", 15, [1000000, 1]))
+                    expected_requests = [{"limits": {"time_ms": 100}, "emit_logs": True}] * 3
                     for server, _ in servers:
-                        self.assertEqual(server.runs, [{"limits": {"time_ms": 100}, "emit_logs": True}] * 3)
+                        self.assertEqual(server.runs, expected_requests)
+                        server.runs.clear()
+                    expected = out
+                    rendezvous = Barrier(5, timeout=3)
+                    active = set()
+                    overlap = []
+                    lock = Lock()
+
+                    def simultaneous(slot):
+                        with lock:
+                            if slot in active:
+                                overlap.append(slot)
+                            active.add(slot)
+                        rendezvous.wait()
+                        with lock:
+                            active.remove(slot)
+
+                    for slot, (server, _) in enumerate(servers):
+                        server.before_execute = lambda slot=slot: simultaneous(slot)
+                    argv.append("--parallel-workers")
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    self.assertEqual(json.loads(output.getvalue()), expected)
+                    self.assertEqual(overlap, [])
+                    for server, _ in servers:
+                        self.assertEqual(server.runs, expected_requests)
+                        server.before_execute = None
+                        server.runs.clear()
+
                     servers[2][0].execute_receipt.update(status="Time Limit Exceeded", reason="wall time limit exceeded")
                     output = StringIO()
                     with redirect_stdout(output):
@@ -185,6 +222,56 @@ class WireTests(unittest.TestCase):
                     out = json.loads(output.getvalue())
                     self.assertEqual(out["status"], "Unavailable")
                     self.assertEqual(out["native_result"]["status"], "Time Limit Exceeded")
+                    servers[2][0].execute_receipt.update(status="Accepted")
+                    servers[2][0].execute_receipt.pop("reason")
+                    servers[3][0].execute_receipt["stdout"] = "inconsistent"
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 2)
+                    out = json.loads(output.getvalue())
+                    self.assertEqual(out["status"], "Unavailable")
+                    self.assertIn("inconsistent completed native outputs", out["reason"])
+                    servers[3][0].execute_receipt.pop("stdout")
+
+                    active.clear()
+                    entered = set()
+                    discovery_overlaps = []
+                    rendezvous = Barrier(5, timeout=3)
+                    changed = "f" * 32
+
+                    def first_attempt(slot, server):
+                        with lock:
+                            if slot in entered:
+                                return
+                            entered.add(slot)
+                            active.add(slot)
+                        rendezvous.wait()
+                        if slot == 2:
+                            server.epoch = changed
+                        else:
+                            # The old HTTP requests stay in flight while slot 2 reports replacement.
+                            sleep(0.08)
+                        with lock:
+                            active.remove(slot)
+
+                    def discover():
+                        with lock:
+                            if active:
+                                discovery_overlaps.append(set(active))
+
+                    for slot, (server, _) in enumerate(servers):
+                        server.runs.clear()
+                        server.before_execute = lambda slot=slot, server=server: first_attempt(slot, server)
+                        server.on_discover = discover
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    out = json.loads(output.getvalue())
+                    self.assertEqual((out["reference_cpu_ns"], out["status"]), ([1000000, 1], "Accepted"))
+                    self.assertEqual((out["restarts"], out["instances"][2]), (1, changed))
+                    self.assertEqual(out["launches"], sum(len(server.runs) for server, _ in servers))
+                    self.assertGreaterEqual(out["launches"], 19)
+                    self.assertEqual(discovery_overlaps, [])
         finally:
             for server, thread in servers:
                 server.shutdown()

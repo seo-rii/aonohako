@@ -94,6 +94,7 @@ class _BoundFleet:
                     instances = self._snapshot()
                     profile = [self._profile(i, instance) for i, instance in enumerate(instances)]
                     completed = None
+                    receipt_lock = Lock()
 
                     def launch(request: RunRequest) -> BoundResult:
                         nonlocal launches, completed
@@ -101,11 +102,13 @@ class _BoundFleet:
                         try:
                             result = self._workers[slot].execute(instances[slot], payload, request.raw_limit_ms)
                         except InstanceChanged:
-                            self._profiles.pop(slot, None)
+                            with receipt_lock:
+                                self._profiles.pop(slot, None)
                             raise
-                        launches += 1
                         receipt = BoundResult(request, result)
-                        completed = completed_output(receipt, completed)
+                        with receipt_lock:
+                            launches += 1
+                            completed = completed_output(receipt, completed)
                         return receipt
 
                     decision = self._decide(profile, limit_ms, launch, report_time)
