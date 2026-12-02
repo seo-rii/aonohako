@@ -2,3 +2,5 @@
 .cache
 toolchain-artifacts
 rust-crates/target
+/python/aonohako/
+/python/tests/

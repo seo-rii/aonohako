@@ -1,6 +1,9 @@
 package main
 
 import (
+	"os"
+	"slices"
+	"strings"
 	"testing"
 
 	"aonohako/internal/runtimepacks"
@@ -62,6 +65,35 @@ func TestFingerprintBucketAvoidsCIFeedbackLoop(t *testing.T) {
 	}
 }
 
+
+// The named context is copied wholesale into every runtime. Removing either
+// exclusion there would make an SDK edit a real image input again.
+func TestDefaultPythonContextExcludesTheSDK(t *testing.T) {
+	rules, err := os.ReadFile("../../python/.dockerignore")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Fields(string(rules)); !slices.Equal(got, []string{"/aonohako/", "/tests/", "/.dockerignore"}) {
+		t.Fatalf("review the client-only fingerprint paths after changing Python context rules: %v", got)
+	}
+}
+
+func TestClientOnlyPythonDoesNotInvalidateRuntimeImages(t *testing.T) {
+	for _, path := range []string{
+		"python/aonohako/http_fleet.py",
+		"python/aonohako/component_reference.json",
+		"python/tests/test_http_fleet.py",
+	} {
+		if got := fingerprintBucket(path); got != "" {
+			t.Errorf("fingerprintBucket(%q) = %q, want ignored", path, got)
+		}
+	}
+	for _, path := range []string{"python/sitecustomize.py", "python/helper.py", "python/aonohako_runtime/hooks.py"} {
+		if got := fingerprintBucket(path); got != "common" {
+			t.Errorf("fingerprintBucket(%q) = %q, want common", path, got)
+		}
+	}
+}
 
 func TestParseTreeEntriesPreservesModeAndPath(t *testing.T) {
 	entries, err := parseTreeEntries([]byte(

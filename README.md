@@ -301,7 +301,9 @@ as a named build context:
 The same path can be supplied with `AONOHAKO_PYTHON_PACKAGES_CONTEXT`.
 When neither is supplied and the repository `python/` directory exists, it is
 used by default. Contents are copied to `/usr/local/lib/aonohako/python`, which
-is exported as `PYTHONPATH` in runtime images. The fixed bundled
+is exported as `PYTHONPATH` in runtime images. The repository default context
+excludes the fleet client in `python/aonohako/` and its `python/tests/` directory.
+Custom contexts use their own ignore rules. The fixed bundled
 `sitecustomize.py` is copied after that context, so a custom package context
 cannot replace the trusted startup hook. The hook stays inactive unless an
 execution requests image sidecar output.

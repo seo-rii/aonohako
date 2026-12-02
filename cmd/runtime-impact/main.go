@@ -289,6 +289,9 @@ func fingerprintBucket(path string) string {
 		return ""
 	case strings.HasPrefix(path, "docs/"):
 		return ""
+	case strings.HasPrefix(path, "python/aonohako/"), strings.HasPrefix(path, "python/tests/"):
+		// The fleet SDK runs on the client. The runtime image copies python/sitecustomize.py.
+		return ""
 	case strings.HasPrefix(path, "cmd/runtime-impact/"):
 		return ""
 	case strings.HasPrefix(path, "cmd/runtime-matrix/"):
