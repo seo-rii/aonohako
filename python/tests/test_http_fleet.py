@@ -95,6 +95,22 @@ class WireTests(unittest.TestCase):
         self.assertEqual(req["limits"]["time_ms"], 2)
         self.assertEqual(self.server.last["stdin"], "abc")
 
+    def test_interrupted_chunked_calibration_is_a_protocol_failure(self):
+        def interrupted(handler):
+            handler.rfile.read(int(handler.headers["Content-Length"]))
+            handler.send_response(200)
+            handler.send_header(INSTANCE, handler.server.epoch)
+            handler.send_header("Content-Type", "application/json")
+            handler.send_header("Transfer-Encoding", "chunked")
+            handler.end_headers()
+            handler.wfile.write(b'100\r\n{"probes":')
+            handler.close_connection = True
+
+        standard = HTTPWorker(self.client.origin, lambda: {}, runtime_profile="standard-v1")
+        with patch.object(self.server.RequestHandlerClass, "do_POST", interrupted):
+            with self.assertRaisesRegex(ProtocolError, "incomplete or invalid HTTP response"):
+                standard.component_probes(self.old, 0)
+
     def test_standard_profile_requires_a_bound_receipt_and_exact_runtime_settings(self):
         standard = HTTPWorker(self.client.origin, lambda: {}, runtime_profile="standard-v1")
         with self.assertRaises(ProtocolError):
