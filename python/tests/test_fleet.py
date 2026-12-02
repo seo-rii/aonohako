@@ -9,6 +9,7 @@ from unittest.mock import Mock
 PYTHON = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON))
 from aonohako.fleet import FleetClock, FleetUnavailable, InstanceChanged, TimingUnavailable
+from aonohako.http_fleet import fixed_reference
 
 KEYS = tuple(f"probe-{i:02d}" for i in range(24))
 REFERENCE = {k: [100] * 7 for k in KEYS}
@@ -69,6 +70,58 @@ class FleetTest(unittest.TestCase):
         other = {"status": "Wrong Answer", "program": "second-independent-program"}
         self.assertEqual(self.clock.judge(other, 4).status, "Wrong Answer")
         self.assertEqual([len(w.batches) for w in self.workers], [1] * 5)
+
+    def test_report_time_uses_third_worker_median_with_censored_samples(self):
+        # The worker medians are 5/6, 1, 1.5 ms and two above the limit.
+        # A killed launch carries no observation of its completion time.
+        self.workers[0].sample = 120
+        for worker, samples in zip(self.workers, ([1, None, 1], [1, 1.5, 1], [1, 1.5, 2],
+                                                   [None, None], [None, None])):
+            values = iter(samples)
+            def result(body, raw, values=values):
+                value = next(values)
+                return timeout(raw) if value is None else completed(int(value * MS), status="Wrong Answer")
+            worker.result = result
+        decision = self.clock.judge(self.target, 2, report_time=True)
+        self.assertEqual((decision.status, decision.reference_cpu_ns, decision.launches),
+                         ("Wrong Answer", Fraction(3 * MS, 2), 13))
+
+    def test_time_mode_keeps_fractional_nanoseconds_and_equality(self):
+        for worker in self.workers:
+            worker.sample = 120
+            worker.result = lambda *_: completed(1_000_001)
+        value = self.clock.judge(self.target, 1, report_time=True)
+        self.assertEqual(value.reference_cpu_ns, Fraction(5_000_005, 6))
+        self.assertEqual(value.launches, 15)
+        self.assertIsNone(self.clock.judge(self.target, 1).reference_cpu_ns)
+        for worker in self.workers:
+            worker.result = lambda *_: completed(1_200_000)
+        self.assertEqual(self.clock.judge(self.target, 1, report_time=True).reference_cpu_ns, MS)
+
+    def test_time_mode_has_no_duration_for_verified_tle(self):
+        # A completed native execution inside its rounded-up raw cutoff can
+        # still exceed the common limit. Both it and a native TLE vote over.
+        for worker in self.workers:
+            worker.sample = 120
+            worker.result = lambda *_: completed(1_500_000)
+        self.workers[0].result = lambda _, raw: timeout(raw)
+        decision = self.clock.judge(self.target, 1, report_time=True)
+        self.assertEqual((decision.status, decision.reference_cpu_ns, decision.launches),
+                         ("Time Limit Exceeded", None, 6))
+
+    def test_new_epoch_discards_times_already_measured(self):
+        last = self.workers[-1]
+        def change(instance, body, raw):
+            if last.process == "original-4":
+                last.process = "replacement"
+                for worker in self.workers:
+                    worker.result = lambda *_: completed(11)
+                raise InstanceChanged()
+            return completed(11)
+        last.execute = change
+        decision = self.clock.judge(self.target, 2, report_time=True)
+        self.assertEqual((decision.reference_cpu_ns, decision.restarts, decision.launches), (11, 1, 27))
+        self.assertEqual([len(w.batches) for w in self.workers], [1, 1, 1, 1, 2])
 
     def test_changed_slot_between_submissions_only_recalibrates_that_slot(self):
         self.clock.judge(self.target, 2)
@@ -154,6 +207,40 @@ class FleetTest(unittest.TestCase):
         self.workers[1].result = lambda *_: completed(status="Wrong Answer", stdout="other")
         with self.assertRaisesRegex(TimingUnavailable, "inconsistent"):
             self.clock.judge(self.target, 8)
+
+    def test_reported_times_reproduce_both_archived_first_five_cohorts(self):
+        # The study journals contain uncensored wait4 samples. Wrap them as
+        # native receipts so the SDK can be compared to the published times.
+        root = PYTHON.parent / "docs/durante"
+        reference = fixed_reference()
+        for folder in ("cloud-run-global-probes", "cloud-run-probe-fleets"):
+            study = root / folder
+            expected = json.loads((study / "results.json").read_bytes())
+            if folder == "cloud-run-probe-fleets":
+                expected = expected["persistent"]
+            cases = expected["policies"]["first5"]["cases"]
+            workers = []
+            for slot in range(5):
+                samples = {}
+                with gzip.open(study / f"evidence/h{slot}/trials.jsonl.gz", "rt") as f:
+                    for row in map(json.loads, f):
+                        values = samples.setdefault(row["case"], [None] * 3)
+                        self.assertIsNone(values[row["rep"]])
+                        values[row["rep"]] = row["cpu_ns"]
+                probes = {k: samples[k] for k in reference}
+                pending = {k: iter(samples[k]) for k in cases}
+                def execute(instance, case, raw_ms, pending=pending):
+                    cpu = next(pending[case])
+                    self.assertLessEqual(cpu, raw_ms * MS)
+                    return completed(cpu)
+                workers.append(Mock(identity=Mock(return_value=str(slot)),
+                                    probes=Mock(return_value=probes), execute=execute))
+            clock = FleetClock(reference, workers)
+            for case, row in cases.items():
+                with self.subTest(study=folder, case=case):
+                    verdict = clock.judge(case, 60_000, report_time=True)
+                    self.assertEqual(verdict.reference_cpu_ns, Fraction(*row["exact_ns"]))
+                    self.assertEqual((verdict.status, verdict.launches), ("Accepted", 15))
 
     def test_archived_live_trials_match_all_21_decisions_through_sdk(self):
         docs = PYTHON.parent / "docs/durante"

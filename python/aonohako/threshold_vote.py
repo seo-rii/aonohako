@@ -3,6 +3,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from math import ceil
+from statistics import median
 
 from .clock_model import Calibration, selected_workers
 
@@ -32,6 +33,7 @@ class BoundResult:
 class TimingDecision:
     within_limit: bool
     launches: int
+    reference_cpu_ns: Fraction | None = None
 
 
 class TimingUnavailable(ValueError):
@@ -42,8 +44,7 @@ class TimingUnavailable(ValueError):
         self.response = response
 
 
-def _receipt_vote(request: RunRequest, response: BoundResult, scale: Fraction,
-                  limit_ns: Fraction) -> bool:
+def _completed_cpu_ns(request: RunRequest, response: BoundResult, scale: Fraction) -> Fraction | None:
     if not isinstance(response, BoundResult) or response.request is not request:
         raise TimingUnavailable("response is not bound to this invocation", response)
     result = response.result
@@ -60,14 +61,20 @@ def _receipt_vote(request: RunRequest, response: BoundResult, scale: Fraction,
     if status == "Time Limit Exceeded":
         if (result.get("verdict_source") == "cpu_time" and result.get("reason") == "cpu time limit exceeded"
                 and cpu_ns > request.raw_limit_ms * 1_000_000):
-            return False
+            return None
         raise TimingUnavailable("worker did not report crossing the requested native CPU cutoff", response)
     if (status in ("Accepted", "Wrong Answer") and result.get("verdict_source") == "stdout"
             and type(result.get("exit_code")) is int and result["exit_code"] == 0):
         if cpu_ns > request.raw_limit_ms * 1_000_000:
             raise TimingUnavailable("normal completion contradicts the requested raw CPU cutoff", response)
-        return scale * cpu_ns <= limit_ns
+        return scale * cpu_ns
     raise TimingUnavailable(f"no CPU vote for {status!r}", response)
+
+
+def _receipt_vote(request: RunRequest, response: BoundResult, scale: Fraction,
+                  limit_ns: Fraction) -> bool:
+    cpu = _completed_cpu_ns(request, response, scale)
+    return cpu is not None and cpu <= limit_ns
 
 
 def _majority(votes: Iterable[bool], needed: int) -> bool:
@@ -80,7 +87,8 @@ def _majority(votes: Iterable[bool], needed: int) -> bool:
 
 
 def decide(calibrated: Sequence[Calibration], limit_ns: int | Fraction,
-           launch: Callable[[RunRequest], BoundResult], *, selection: str = "ranked") -> TimingDecision:
+           launch: Callable[[RunRequest], BoundResult], *, selection: str = "ranked",
+           report_time: bool = False) -> TimingDecision:
     """Call launch serially with a fresh request until the threshold is decided.
 
     The caller checks the enrolled identity, exact request body and native CPU
@@ -95,15 +103,35 @@ def decide(calibrated: Sequence[Calibration], limit_ns: int | Fraction,
         raise ValueError("a selected worker's raw CPU cutoff exceeds the /execute limit")
     launches = 0
 
-    def worker_vote(worker: Calibration, raw_ms: int) -> bool:
-        def one_run(rep: int) -> bool:
-            nonlocal launches
-            request = RunRequest(worker.slot, rep, raw_ms)
-            response = launch(request)
-            launches += 1
-            return _receipt_vote(request, response, worker.scale, limit_ns)
+    def sample(worker: Calibration, raw_ms: int, rep: int) -> Fraction:
+        nonlocal launches
+        request = RunRequest(worker.slot, rep, raw_ms)
+        response = launch(request)
+        launches += 1
+        cpu = _completed_cpu_ns(request, response, worker.scale)
+        # A verified native timeout crossed the rounded-up raw cutoff. Its
+        # completion time is unknown but sorts after every within-limit sample.
+        return cpu if cpu is not None else Fraction(limit_ns + 1)
 
-        return _majority((one_run(rep) for rep in range(3)), 2)
+    if report_time:
+        worker_medians = []
+        over_limit = 0
+        for worker, raw_ms in zip(selected, limits):
+            first, second = (sample(worker, raw_ms, rep) for rep in range(2))
+            if min(first, second) <= limit_ns:
+                middle = median((first, second, sample(worker, raw_ms, 2)))
+                if middle <= limit_ns:
+                    worker_medians.append(middle)
+                    continue
+            over_limit += 1
+            if over_limit == 3:
+                return TimingDecision(False, launches)
+        # Every omitted worker is above the limit. The third order statistic
+        # of all five is therefore the third of the remaining exact medians.
+        return TimingDecision(True, launches, sorted(worker_medians)[2])
+
+    def worker_vote(worker: Calibration, raw_ms: int) -> bool:
+        return _majority((sample(worker, raw_ms, rep) <= limit_ns for rep in range(3)), 2)
 
     within_limit = _majority((worker_vote(w, raw_ms) for w, raw_ms in zip(selected, limits)), 3)
     return TimingDecision(within_limit, launches)

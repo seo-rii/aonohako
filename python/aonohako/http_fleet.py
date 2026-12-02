@@ -176,6 +176,8 @@ def _request_limit(body):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report-time", action="store_true",
+                        help="measure common CPU time for within-limit submissions (up to 15 launches)")
     parser.add_argument("--workers", required=True, type=Path, help="JSON array of five worker configurations")
     parser.add_argument("requests", nargs="+", type=Path, help="ordinary /execute request files, in judging order")
     args = parser.parse_args()
@@ -189,10 +191,13 @@ def main():
         clock = FleetClock(fixed_reference(), workers)
         for name in args.requests:
             body = json.loads(name.read_bytes())
-            verdict = clock.judge(body, _request_limit(body))
-            print(json.dumps(dict(request=str(name), status=verdict.status, within_limit=verdict.within_limit,
-                                  launches=verdict.launches, restarts=verdict.restarts,
-                                  instances=verdict.instances)), flush=True)
+            verdict = clock.judge(body, _request_limit(body), report_time=args.report_time)
+            row = dict(request=str(name), status=verdict.status, within_limit=verdict.within_limit,
+                       launches=verdict.launches, restarts=verdict.restarts, instances=verdict.instances)
+            if args.report_time:
+                time = verdict.reference_cpu_ns
+                row["reference_cpu_ns"] = None if time is None else time.as_integer_ratio()
+            print(json.dumps(row), flush=True)
     except TimingUnavailable as exc:
         native = exc.response.result
         print(json.dumps(dict(status="Unavailable", native_result=native, reason=str(exc))), flush=True)

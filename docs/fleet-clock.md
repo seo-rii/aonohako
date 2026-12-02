@@ -35,3 +35,11 @@ verdict = clock.judge(submission, submission["limits"]["time_ms"])
 ```
 
 A live worker replacement after the first vote exercised this path with four ordinary submissions. The replay includes the native outputs, stale-process rejection, calibration and end-to-end latency. [Cloud Run replacement trial](durante/cloud-run-clock-replacement/)
+
+## Report the common CPU time
+
+Use `--report-time` on the CLI or `clock.judge(body, limit_ms, report_time=True)` in Python when the verdict also needs a duration. It measures three times per worker and takes the third of the five scaled worker medians. An AC or WA gets `reference_cpu_ns` as an exact Python `Fraction`. The CLI encodes it as `[numerator, denominator]` in nanoseconds. A CPU TLE gets `null` because the cutoff can stop a program before completion. The default CLI returns the verdict as soon as the majority is known.
+
+This option uses the same rounded-up native cutoffs, scale and process-bound receipts as the verdict-only path. A normal completion can lie beyond the common limit when the raw cutoff rounded upward. Each worker with two over-limit samples can skip its third run, and three such worker medians settle a TLE. A within-limit judgment uses up to 15 launches. The two archived first-five cohorts reproduce all 84 published CPU estimates from 1,260 recorded submission samples through this path. A reported time is an estimate of pinned Milan time. For the measured effect of worker substitutions see the [replacement analysis](durante/cloud-run-probe-fleets/replacement-bounds.md).
+
+The live two-submission trial returned 97.106 ms for an AC and 115.364 ms for a WA. The WA was 42.23% slower on the common clock than on the second pinned reference boot. [Live numeric comparison](durante/cloud-run-report-time/)
