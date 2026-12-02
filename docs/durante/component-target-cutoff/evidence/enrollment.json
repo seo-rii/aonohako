@@ -1,0 +1,222 @@
+[
+  {
+    "absent_before": true,
+    "freeze": "49cdf1287f4ec24848fc35712d86d038c50bc105",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-cutoff-clock-029a3374febe-0-00001-g4f",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-cutoff-clock-029a3374febe-0",
+      "work_root_bytes": 268435456,
+      "work_root_files": 500981
+    },
+    "instance": "ca658ed8c2bd1aa6dfa1fa94a9f30baa",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-cutoff-clock-029a3374febe-0/revisions/aono-cutoff-clock-029a3374febe-0-00001-g4f",
+        "uid": "a355db10-6e36-4c7a-b0e6-71797ebab4bd"
+      }
+    ],
+    "service": "aono-cutoff-clock-029a3374febe-0",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 0,
+    "trial": "029a3374febe",
+    "uid": "012206cb-8aa8-4fe1-a3a6-c320e96fbb64",
+    "unauthenticated_status": 403,
+    "url": "https://aono-cutoff-clock-029a3374febe-0-rucjbkhl7a-du.a.run.app"
+  },
+  {
+    "absent_before": true,
+    "freeze": "49cdf1287f4ec24848fc35712d86d038c50bc105",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-cutoff-clock-029a3374febe-1-00001-jst",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-cutoff-clock-029a3374febe-1",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "405ecd4acb86904982665123b102e2a3",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-cutoff-clock-029a3374febe-1/revisions/aono-cutoff-clock-029a3374febe-1-00001-jst",
+        "uid": "fc02bd4a-aaa8-43fe-8643-ac550fcf3aca"
+      }
+    ],
+    "service": "aono-cutoff-clock-029a3374febe-1",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 1,
+    "trial": "029a3374febe",
+    "uid": "238e0cb3-389e-45aa-84bb-56f7b28cf43e",
+    "unauthenticated_status": 403,
+    "url": "https://aono-cutoff-clock-029a3374febe-1-rucjbkhl7a-du.a.run.app"
+  },
+  {
+    "absent_before": true,
+    "freeze": "49cdf1287f4ec24848fc35712d86d038c50bc105",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-cutoff-clock-029a3374febe-2-00001-fg4",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-cutoff-clock-029a3374febe-2",
+      "work_root_bytes": 268435456,
+      "work_root_files": 500981
+    },
+    "instance": "8277ef3bc78010729f9a5009c8d79ebd",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-cutoff-clock-029a3374febe-2/revisions/aono-cutoff-clock-029a3374febe-2-00001-fg4",
+        "uid": "a6ba9085-0839-48c7-afec-95355c655e85"
+      }
+    ],
+    "service": "aono-cutoff-clock-029a3374febe-2",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 2,
+    "trial": "029a3374febe",
+    "uid": "258e0cc9-b08a-4e3d-9f1d-e132071b70ca",
+    "unauthenticated_status": 403,
+    "url": "https://aono-cutoff-clock-029a3374febe-2-rucjbkhl7a-du.a.run.app"
+  },
+  {
+    "absent_before": true,
+    "freeze": "49cdf1287f4ec24848fc35712d86d038c50bc105",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-cutoff-clock-029a3374febe-3-00001-w4v",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-cutoff-clock-029a3374febe-3",
+      "work_root_bytes": 268435456,
+      "work_root_files": 500981
+    },
+    "instance": "fddc053c47f18dac17b277025eed9f6d",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-cutoff-clock-029a3374febe-3/revisions/aono-cutoff-clock-029a3374febe-3-00001-w4v",
+        "uid": "088cd044-c3a2-4a82-b277-79d7fa15541f"
+      }
+    ],
+    "service": "aono-cutoff-clock-029a3374febe-3",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 3,
+    "trial": "029a3374febe",
+    "uid": "ee81a846-fda4-4ec6-9579-e3c5ffaffd08",
+    "unauthenticated_status": 403,
+    "url": "https://aono-cutoff-clock-029a3374febe-3-rucjbkhl7a-du.a.run.app"
+  },
+  {
+    "absent_before": true,
+    "freeze": "49cdf1287f4ec24848fc35712d86d038c50bc105",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "AMD EPYC 9B14",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-cutoff-clock-029a3374febe-4-00001-wrz",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-cutoff-clock-029a3374febe-4",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "fc85ba2e368c500f192cd071e880e7d2",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-cutoff-clock-029a3374febe-4/revisions/aono-cutoff-clock-029a3374febe-4-00001-wrz",
+        "uid": "c76574e8-459a-4458-8917-2c7fa00aa6cf"
+      }
+    ],
+    "service": "aono-cutoff-clock-029a3374febe-4",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 4,
+    "trial": "029a3374febe",
+    "uid": "c51dfda4-822f-435c-8c25-7a1093b27d2c",
+    "unauthenticated_status": 403,
+    "url": "https://aono-cutoff-clock-029a3374febe-4-rucjbkhl7a-du.a.run.app"
+  }
+]

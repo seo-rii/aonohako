@@ -1,0 +1,48 @@
+[
+  {
+    "case": "jvm-contest-kmp",
+    "common_ms": 1,
+    "elapsed_ns": 47982681370,
+    "guard_ms": 50,
+    "instances": [
+      "ca658ed8c2bd1aa6dfa1fa94a9f30baa",
+      "405ecd4acb86904982665123b102e2a3",
+      "8277ef3bc78010729f9a5009c8d79ebd",
+      "fddc053c47f18dac17b277025eed9f6d",
+      "fc85ba2e368c500f192cd071e880e7d2"
+    ],
+    "launches": 15,
+    "phase": "A",
+    "reference_cpu_lower_bound_ns": [
+      258299093645818085270905964460978568389718912000000,
+      10540677697852123273840432984875421676972053
+    ],
+    "reference_cpu_ns": null,
+    "restarts": 0,
+    "status": "Time Limit Exceeded",
+    "within_limit": false
+  },
+  {
+    "case": "jvm-contest-kmp",
+    "common_ms": 6000,
+    "elapsed_ns": 4515691469,
+    "guard_ms": 12000,
+    "instances": [
+      "ca658ed8c2bd1aa6dfa1fa94a9f30baa",
+      "405ecd4acb86904982665123b102e2a3",
+      "8277ef3bc78010729f9a5009c8d79ebd",
+      "fddc053c47f18dac17b277025eed9f6d",
+      "fc85ba2e368c500f192cd071e880e7d2"
+    ],
+    "launches": 15,
+    "phase": "B",
+    "reference_cpu_lower_bound_ns": null,
+    "reference_cpu_ns": [
+      1619805471506919048233378681874848589774951860640671232000,
+      7659350427533651995313971238297612272790141398093
+    ],
+    "restarts": 0,
+    "status": "Accepted",
+    "within_limit": true
+  }
+]
