@@ -88,12 +88,15 @@ class Bootstrap(BaseHTTPRequestHandler):
             erlang = Path("/usr/lib/erlang")
             bundled_erlang = runtime_dir / "erlang"
             if not erlang.exists():
-                shutil.move(bundled_erlang, erlang)
-                bundled_erlang.symlink_to(erlang, target_is_directory=True)
-            if shutil.which("erlc") is None:
-                os.environ["PATH"] = str(erlang / "bin") + os.pathsep + os.environ["PATH"]
-            if shutil.which("erlc") is None or not list(erlang.glob("erts-*/bin/erlexec")):
-                raise ValueError("enrolled Erlang compiler and native launcher are unavailable")
+                shutil.copytree(bundled_erlang, erlang)
+            for executable in ("erl", "erlc"):
+                if shutil.which(executable) is None:
+                    source = erlang / "bin" / executable
+                    if not os.access(source, os.X_OK):
+                        raise ValueError("enrolled Erlang launcher is unavailable")
+                    (Path("/usr/local/bin") / executable).symlink_to(source)
+            if not list(erlang.glob("erts-*/bin/erlexec")):
+                raise ValueError("enrolled Erlang native launcher is unavailable")
             runtime.unlink()
             shutil.rmtree(parts)
             work = Path("/var/aono-clock-work")

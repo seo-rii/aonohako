@@ -1,7 +1,7 @@
 {
   "absolute_error_limit_percent": 30,
   "accepted_limit_ms": 6000,
-  "bootstrap_sha256": "ce878b7a110e189de3c9ab188e5f7c7212fb782b2b8618318f00077d1ed69efa",
+  "bootstrap_sha256": "97b3f2cc35d4edd4e6102c29d5f39552919a460817384eb4a45dee987bd33aec",
   "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
   "case_order": [
     "beam-contest-bfs_grid",
@@ -338,7 +338,7 @@
     "region": "asia-northeast3",
     "replace_workers": false
   },
-  "cloud_collect_py_sha256": "a29e418ba254402fae633b278346158731991b6e4bbb372fa0ef9c4495ec6672",
+  "cloud_collect_py_sha256": "612f22ddf3fbe247aa7e4ba945df474f7b08ff4ad970886995e3b8bcc709ff10",
   "cloud_repeats": 3,
   "control_count": 24,
   "diagnostics": [
@@ -360,6 +360,7 @@
     }
   ],
   "durante_panel_sha256": "7d8feac2a2d891d04d14ac5cfb0f5b81f548878f7c990ae0f25a066ec4d9dc5d",
+  "erlang_fallback": "The same registered bundle is copied into /usr/lib/erlang when absent; missing erl and erlc are linked into /usr/local/bin. The registered calibration tree remains intact.",
   "gce": {
     "cpu_model": "AMD EPYC 7B13",
     "machine": "n2d-standard-4",
@@ -369,7 +370,7 @@
     "zone": "asia-northeast3-a"
   },
   "gce_contract_py_sha256": "b16c44cdfbc612ba2a229592983a604856bd384046eb30c91e8168cfdeace7c3",
-  "gce_gce_guest_py_sha256": "20e002ad83261a1e2daf3f71aeaf8d5be6ac7517f49d82e3177f6325b829f860",
+  "gce_gce_guest_py_sha256": "a87047f384dc008d3cafd887ddfb141a2471b7cfef8eabc638246fe2dc263b93",
   "gce_guest_sh_sha256": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
   "gce_repeats": 7,
   "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
