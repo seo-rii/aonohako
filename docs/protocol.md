@@ -297,6 +297,22 @@ per million. A remote control plane passes these fields through and does not
 calibrate them again. `process_cpu_time_ms` remains raw helper-plus-target
 diagnostic usage and must not be used for contestant timing or verdicts.
 
+An embedded Linux worker can set `AONOHAKO_NATIVE_CPU_PROFILE=standard-v1` to run
+every submission with the same memory policy. At startup the worker disables
+transparent huge pages for its process and verifies the kernel setting before
+serving requests. Fork and exec propagate it to the target. The target environment
+supplies `PYPY_GC_NURSERY=4M`, including when the worker's parent exports a
+different value. This option applies across problem and language tuning profiles.
+Leaving it unset preserves the existing environment and inherited kernel policy.
+[Linux process THP controls](https://docs.kernel.org/admin-guide/mm/transhuge.html#process-thp-controls)
+
+The worker continues to serve authenticated boot-instance discovery. On this
+profile it omits the legacy Milan clock-profile header and returns 404 for the
+legacy `/internal/clock-probes` reference. Durante time estimates require schema
+2 bindings that match the standardized environment. This profile controls the
+execution environment. Its accuracy against a particular physical CPU requires
+a separate measurement.
+
 On a calibrated Cloud Run helper, the wall deadline is an outer supervision
 guardrail. It is never shorter than the public `limits.time_ms` and includes
 enough bounded slack for a CPU-bound target to consume the host CPU budget that

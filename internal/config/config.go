@@ -82,7 +82,27 @@ type CgroupConfig struct {
 	ParentDir string
 }
 
+const NativeCPUProfileStandardV1 = "standard-v1"
+
+// NativeCPUProfile is the worker-wide policy, including for named runtime settings.
+func (c ExecutionConfig) NativeCPUProfile() string { return c.RuntimeTuning.NativeCPUProfile }
+
+func parseNativeCPUProfile(value string, target platform.RuntimeOptions) (string, error) {
+	switch value {
+	case "":
+		return "", nil
+	case NativeCPUProfileStandardV1:
+		if target.ExecutionTransport != platform.ExecutionTransportEmbedded || target.SandboxBackend != platform.SandboxBackendHelper {
+			return "", fmt.Errorf("AONOHAKO_NATIVE_CPU_PROFILE requires an embedded helper worker")
+		}
+		return value, nil
+	default:
+		return "", fmt.Errorf("unknown AONOHAKO_NATIVE_CPU_PROFILE %q", value)
+	}
+}
+
 type RuntimeTuningConfig struct {
+	NativeCPUProfile           string
 	JVMHeapPercent             int
 	JavaStackSizeKB            int
 	Java21CDS                  bool
@@ -410,6 +430,10 @@ func Load() (Config, error) {
 		}
 	}
 	runtimeTuning := DefaultRuntimeTuningConfig()
+	runtimeTuning.NativeCPUProfile, err = parseNativeCPUProfile(os.Getenv("AONOHAKO_NATIVE_CPU_PROFILE"), runtimePlatform)
+	if err != nil {
+		return Config{}, err
+	}
 	runtimeTuning.JVMHeapPercent, err = parseBoundedIntEnv("AONOHAKO_JVM_HEAP_PERCENT", os.Getenv("AONOHAKO_JVM_HEAP_PERCENT"), runtimeTuning.JVMHeapPercent, minJVMHeapPercent, maxJVMHeapPercent)
 	if err != nil {
 		return Config{}, err
@@ -713,6 +737,10 @@ func Load() (Config, error) {
 	}
 	if workMeasurement.RuntimeDeterminism != "" && len(workMeasurement.Families) == 0 {
 		return Config{}, fmt.Errorf("AONOHAKO_DURANTE_RUNTIME_DETERMINISM requires an enabled measurement family")
+	}
+	// Legacy time models cannot bind the standardized process environment.
+	if runtimeTuning.NativeCPUProfile != "" && (workMeasurement.TimePolicy != nil || (workMeasurement.TimeModels != nil && workMeasurement.TimeModels.Schema != 2)) {
+		return Config{}, fmt.Errorf("AONOHAKO_NATIVE_CPU_PROFILE requires schema 2 runtime options for Durante time estimates")
 	}
 	if err := workMeasurement.ValidateTimeConfiguration(); err != nil {
 		return Config{}, fmt.Errorf("durante time configuration (AONOHAKO_DURANTE_TIME_POLICY, AONOHAKO_DURANTE_TIME_MODELS, AONOHAKO_DURANTE_RUNTIME_IMAGE, AONOHAKO_DURANTE_RUNTIME_DETERMINISM): %w", err)

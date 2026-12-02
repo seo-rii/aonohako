@@ -30,7 +30,7 @@ func (s *Server) clockProbeHandler() http.Handler {
 	handler := s.withWorkLifecycle(s.requireAuth(http.HandlerFunc(s.clockProbes)))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
-		if !s.canAttestWorker() || s.cfg.MaxActiveRuns != 1 {
+		if !s.canAttestWorker() || s.cfg.MaxActiveRuns != 1 || s.cfg.Execution.NativeCPUProfile() != "" {
 			writeJSONError(w, http.StatusNotFound, "unsupported_capability")
 			return
 		}
