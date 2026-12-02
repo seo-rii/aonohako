@@ -1,0 +1,37 @@
+[
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-longclk-af4132a069d3-0/revisions/aono-longclk-af4132a069d3-0-00001-kz2",
+    "revision_http": 404,
+    "service": "aono-longclk-af4132a069d3-0",
+    "service_http": 404,
+    "slot": 0
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-longclk-af4132a069d3-1/revisions/aono-longclk-af4132a069d3-1-00001-btd",
+    "revision_http": 404,
+    "service": "aono-longclk-af4132a069d3-1",
+    "service_http": 404,
+    "slot": 1
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-longclk-af4132a069d3-2/revisions/aono-longclk-af4132a069d3-2-00001-89h",
+    "revision_http": 404,
+    "service": "aono-longclk-af4132a069d3-2",
+    "service_http": 404,
+    "slot": 2
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-longclk-af4132a069d3-3/revisions/aono-longclk-af4132a069d3-3-00001-mq8",
+    "revision_http": 404,
+    "service": "aono-longclk-af4132a069d3-3",
+    "service_http": 404,
+    "slot": 3
+  },
+  {
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-longclk-af4132a069d3-4/revisions/aono-longclk-af4132a069d3-4-00001-sx5",
+    "revision_http": 404,
+    "service": "aono-longclk-af4132a069d3-4",
+    "service_http": 404,
+    "slot": 4
+  }
+]
