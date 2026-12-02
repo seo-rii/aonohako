@@ -1,0 +1,11 @@
+# Confirmation on 100 new input byte strings
+
+Run the unchanged 20 executables on five new inputs per problem. Both the five Cloud Run workers and the ordinary CPU1-pinned, SMT-disabled Milan GCE boot must be freshly enrolled. Use the same limits, 24 boot probes, three executions per Cloud worker and seven GCE repetitions as the earlier two cohorts. Compare each price against the median of all seven ordinary CPU times. All 100 comparisons must individually satisfy the inclusive ±30% interval. Missing observations, unavailable decisions or incorrect answers fail the corresponding comparison. Preserve the first measurements and all cleanup receipts.
+
+The previous prospective rank price passed 97 of 100 disjoint inputs, with three errors below −30%. A model including the measured anonymous memory share fit the 119 historical observations and both earlier 100-input cohorts with worst absolute error 29.15%. This 319-pair fit uses no problem or runtime identifier. The third suite uses a new generator seed and includes none of the previous 200 input byte strings. It repeats the same algorithms and size schedule.
+
+For each execution, compute A, the original target-fault-adjusted cost *before* v2's common multiplier, from measured user and system CPU and the worker's boot control rates. Compute M as the target wait4 CPU duration multiplied by sampled peak anonymous RSS divided by wait4 peak RSS, capped at one. An execution that ended before the sampler saw anonymous memory contributes zero to M. This is an empirical predictor and makes no claim that the resulting fraction of CPU time was spent on anonymous memory. For each worker take the median of its three A values and the median of its three M values. Let A2, A3 and M2 be the respective second, third and second smallest worker medians. In nanoseconds, the primary estimate is
+
+    (278387 * A2 + 488822 * A3 + 232424 * M2) / 1000000 + 581027
+
+Prior calibration included all 319 earlier paired results. Family and fleet leave-out checks produced misses on that history. The coefficients above and the 100 case identifiers and input hashes are fixed before enrollment. This trial evaluates completed CPU times. It does not establish a rule for converting watchdog-censored executions into final verdicts.

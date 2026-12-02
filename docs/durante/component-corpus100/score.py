@@ -90,7 +90,7 @@ def pinned(reg, cases, *, home=None, freeze=FREEZE, registration_sha=HASH):
     return out
 
 
-def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None):
+def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None, completed_launches=None):
     folder = folder if folder is not None else EVIDENCE / "cloud"
     enrolled = read(folder / "enrollment.json")
     identities = [w["instance"] for w in enrolled]
@@ -159,7 +159,9 @@ def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None):
             models["raw"].append(median(a["wait_target_ns"] for a in group))
         amounts = {key: Fraction(sorted(v)[1]) for key, v in models.items()}
         assert amounts["v2"] == Fraction(*d["reference_cpu_ns"])
-        if completed_price is None:
+        if completed_launches is not None:
+            amounts["primary"] = completed_launches(measurements[name], rates)
+        elif completed_price is None:
             amounts["primary"] = amounts["aligned"] + reg["offset_ns"]
         else:
             unscaled = [v / Fraction(*reg["factor"]) for v in models["aligned"]]
@@ -186,7 +188,7 @@ def summarize(rows, model):
                 worst_absolute_pct=float(100 * max(errors)[0]) if errors else None)
 
 
-def replay(root=HERE, *, freeze=FREEZE, registration_sha=HASH, completed_price=None):
+def replay(root=HERE, *, freeze=FREEZE, registration_sha=HASH, completed_price=None, completed_launches=None):
     reg = read(root / "registration.json")
     assert digest((root / "registration.json").read_bytes()) == registration_sha
     assert digest((root / "request-manifest.json").read_bytes()) == reg["request_manifest_sha256"]
@@ -198,7 +200,8 @@ def replay(root=HERE, *, freeze=FREEZE, registration_sha=HASH, completed_price=N
     assert list(cases) == reg["case_order"] and len(cases) == len({c["input_sha256"] for c in cases.values()}) == 100
     assert sorted(Counter(c["problem"] for c in cases.values()).values()) == [5] * 20
     refs = pinned(reg, cases, home=evidence / "gce", freeze=freeze, registration_sha=registration_sha)
-    prices = cloud(reg, cases, folder=evidence / "cloud", freeze=freeze, completed_price=completed_price)
+    prices = cloud(reg, cases, folder=evidence / "cloud", freeze=freeze,
+                   completed_price=completed_price, completed_launches=completed_launches)
     results = {}
     for name, c in cases.items():
         samples = refs[name]

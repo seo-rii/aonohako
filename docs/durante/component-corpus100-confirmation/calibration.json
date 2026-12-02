@@ -1,0 +1,26 @@
+{
+  "combined": {
+    "count": 319,
+    "passed": 319,
+    "worst": "product/pypy-euler-trail-extended",
+    "worst_error_pct": 29.146132013207648
+  },
+  "earlier": {
+    "count": 119,
+    "passed": 119,
+    "worst": "product/pypy-euler-trail-extended",
+    "worst_error_pct": 29.146132013207648
+  },
+  "first100": {
+    "count": 100,
+    "passed": 100,
+    "worst": "component-corpus100/rice-1",
+    "worst_error_pct": 29.14605352988936
+  },
+  "second100": {
+    "count": 100,
+    "passed": 100,
+    "worst": "component-corpus100-validation/sieve-1",
+    "worst_error_pct": -29.145886014855332
+  }
+}
