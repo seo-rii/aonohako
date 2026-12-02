@@ -1,0 +1,245 @@
+"""Run experimental native timing trials on a calibrated fleet or a matched Milan worker."""
+import argparse
+from hashlib import sha256
+from http import HTTPStatus
+import json
+import os
+from pathlib import Path
+import re
+import sys
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from .fleet import FleetClock, FleetUnavailable, InstanceChanged, TimingUnavailable
+from .milan import judge_milan
+
+INSTANCE = "X-Aonohako-Worker-Instance"
+CLOCK_PROFILE = "X-Aonohako-Worker-Clock-Profile"
+REFERENCE_RECEIPT = "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
+REFERENCE_FILE = "e409d9fb87bf1acb06f57143e07be585c3f1ac12b69cc7afeb9c1e86abb70331"
+MAX_EVENT = 64 << 20
+MAX_STREAM = 128 << 20
+
+
+class ProtocolError(ValueError):
+    """The endpoint did not produce an eligible, bound worker response."""
+
+
+def fixed_reference():
+    raw = Path(__file__).with_name("milan_reference.json").read_bytes()
+    if sha256(raw).hexdigest() != REFERENCE_FILE:
+        raise ProtocolError("fixed Milan reference does not match its published export")
+    data = json.loads(raw)
+    if data["source"]["receipt_sha256"] != REFERENCE_RECEIPT:
+        raise ProtocolError("unexpected reference receipt")
+    return dict(zip(data["control_keys"], data["reference"], strict=True))
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _terminal(response):
+    """Read one complete native SSE result, respecting Aonohako's wire limits."""
+    event, parts, used, total, result = b"", [], 0, 0, None
+    stdout = []
+    while True:
+        line = response.readline(MAX_EVENT + 1)
+        total += len(line)
+        if len(line) > MAX_EVENT or total > MAX_STREAM:
+            raise ProtocolError("execute stream exceeds native bounds")
+        if not line and (event or parts):
+            raise ProtocolError("incomplete execute event at end of stream")
+        value = line.rstrip(b"\r\n")
+        if not value:
+            if event or parts:
+                if result is not None:
+                    raise ProtocolError("unexpected event after terminal result")
+                if event == b"result":
+                    result = json.loads(b"\n".join(parts))
+                    if not isinstance(result, dict) or not isinstance(result.get("status"), str):
+                        raise ProtocolError("invalid native result")
+                elif event == b"log":
+                    log = json.loads(b"\n".join(parts))
+                    if not isinstance(log, dict):
+                        raise ProtocolError("invalid native log event")
+                    if log.get("stream") == "stdout":
+                        if not isinstance(log.get("chunk"), str):
+                            raise ProtocolError("invalid native stdout chunk")
+                        stdout.append(log["chunk"])
+                event, parts, used = b"", [], 0
+            if not line:
+                break
+        elif not value.startswith(b":"):
+            field, _, data = value.partition(b":")
+            data = data.removeprefix(b" ")
+            if field == b"event":
+                event = data
+            elif field == b"data":
+                used += len(data) + 1
+                if used > MAX_EVENT:
+                    raise ProtocolError("execute event exceeds native bounds")
+                parts.append(data)
+    if result is None:
+        raise ProtocolError("execute stream ended without a result")
+    if stdout and "stdout" not in result:
+        result["stdout"] = "".join(stdout)
+    return result
+
+
+def _worker_id(headers):
+    values = headers.get_all(INSTANCE, [])
+    if len(values) != 1 or not re.fullmatch("[a-f0-9]{32}", values[0]):
+        raise ProtocolError("missing or invalid native worker identity")
+    return values[0]
+
+
+class HTTPWorker:
+    """A direct native endpoint. headers() may refresh credentials on each call."""
+    def __init__(self, origin, headers, *, timeout=180):
+        url = urlsplit(origin)
+        loopback = url.hostname in ("localhost", "127.0.0.1", "::1")
+        if (not url.hostname or url.username is not None or url.password is not None
+                or url.path not in ("", "/") or url.query or url.fragment
+                or (url.scheme != "https" and not (loopback and url.scheme == "http"))):
+            raise ValueError("expected a worker HTTPS origin or a loopback HTTP origin")
+        self.origin = origin.rstrip("/")
+        self.headers = headers
+        self.timeout = timeout
+        self.opener = build_opener(_NoRedirect())
+
+    def _request(self, path, expected=None, body=None, *, with_profile=False):
+        headers = dict(self.headers())
+        encoded = None
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+            encoded = json.dumps(body, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
+        if expected is not None:
+            headers[INSTANCE] = expected
+        request = Request(self.origin + path, data=encoded, headers=headers)
+        try:
+            response = self.opener.open(request, timeout=self.timeout)
+        except HTTPError as error:
+            with error:
+                if error.code == HTTPStatus.PRECONDITION_FAILED and expected is not None:
+                    current = _worker_id(error.headers)
+                    payload = json.loads(error.read(4096))
+                    if current != expected and payload.get("error") == "worker_instance_changed":
+                        raise InstanceChanged("worker changed during a bound request") from error
+                raise ProtocolError(f"{path} returned HTTP {error.code}") from error
+        with response:
+            current = _worker_id(response.headers)
+            if expected is not None and current != expected:
+                raise ProtocolError("successful response did not echo its request's instance")
+            if path == "/internal/worker-instance":
+                if response.status != 204:
+                    raise ProtocolError("unexpected worker discovery status")
+                if with_profile:
+                    profiles = response.headers.get_all(CLOCK_PROFILE, [])
+                    if len(profiles) > 1:
+                        raise ProtocolError("ambiguous worker clock profile")
+                    return current, profiles[0] if profiles else None
+                return current
+            if response.status != 200:
+                raise ProtocolError(f"unexpected status {response.status}")
+            kind = response.headers.get_content_type()
+            if path == "/execute" and kind == "text/event-stream":
+                return _terminal(response)
+            if path == "/internal/clock-probes" and kind == "application/json":
+                raw = response.read((1 << 20) + 1)
+                if len(raw) > 1 << 20:
+                    raise ProtocolError("oversized calibration result")
+                data = json.loads(raw)
+                if data.get("reference_sha256") != REFERENCE_RECEIPT or not isinstance(data.get("probes"), dict):
+                    raise ProtocolError("worker used a different calibration reference")
+                return data["probes"]
+            raise ProtocolError(f"unexpected content type for {path}")
+
+    def identity(self):
+        return self._request("/internal/worker-instance")
+
+    def clock_identity(self):
+        return self._request("/internal/worker-instance", with_profile=True)
+
+    def probes(self, expected_instance, slot):
+        return self._request("/internal/clock-probes", expected_instance, {"slot": slot})
+
+    def execute(self, expected_instance, submission, raw_limit_ms):
+        _request_limit(submission)
+        body = dict(submission, limits=dict(submission["limits"], time_ms=raw_limit_ms))
+        return self._request("/execute", expected_instance, body)
+
+
+def _headers(config):
+    names = {"Authorization": config.get("bearer_env", "AONOHAKO_API_BEARER_TOKEN"),
+             "X-Serverless-Authorization": config.get("identity_token_env")}
+    return {header: "Bearer " + os.environ[name] for header, name in names.items() if name}
+
+
+def _request_limit(body):
+    if not isinstance(body, dict) or not isinstance(body.get("limits"), dict):
+        raise ValueError("expected a native execute body with limits")
+    unsupported = ("spj", "interactor", "communication", "steps", "programs", "pipeline", "ignore_tle",
+                   "stdin_url", "expected_stdout_url")
+    if any(body.get(k) for k in unsupported) or any(
+            k.startswith("work_measurement") and v for k, v in body.items()):
+        raise ValueError("expected a self-contained ordinary native stdout request")
+    for binary in body.get("binaries") or ():
+        if binary.get("data_url") and not binary.get("sha256"):
+            raise ValueError("a remote binary requires a content digest for repeated execution")
+    limit = body["limits"].get("time_ms")
+    if type(limit) is not int or limit <= 0:
+        raise ValueError("limits.time_ms must be a positive integer")
+    return limit
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clock", choices=("fleet", "milan"), default="fleet",
+                        help="use the calibrated fleet or the first eligible pinned Milan worker")
+    parser.add_argument("--report-time", action="store_true",
+                        help="include common CPU time for within-limit submissions")
+    parser.add_argument("--workers", required=True, type=Path, help="JSON array of worker configurations in enrollment order")
+    parser.add_argument("requests", nargs="+", type=Path, help="ordinary /execute request files, in judging order")
+    args = parser.parse_args()
+    try:
+        configs = json.loads(args.workers.read_bytes())
+        if not isinstance(configs, list) or not configs:
+            raise ValueError("at least one worker configuration is required")
+        if args.clock == "fleet" and len(configs) != 5:
+            raise ValueError("five worker configurations are required")
+        workers = [HTTPWorker(c["url"], lambda c=c: _headers(c)) for c in configs]
+        if len({w.origin for w in workers}) != len(workers):
+            raise ValueError("expected distinct worker origins in enrollment order")
+        clock = FleetClock(fixed_reference(), workers) if args.clock == "fleet" else None
+        for name in args.requests:
+            body = json.loads(name.read_bytes())
+            limit_ms = _request_limit(body)
+            if clock is None:
+                try:
+                    verdict = judge_milan(workers, body, limit_ms)
+                except FleetUnavailable as exc:
+                    print(json.dumps(dict(request=str(name), status="Unavailable", reason=str(exc))), flush=True)
+                    return 2
+            else:
+                verdict = clock.judge(body, limit_ms, report_time=args.report_time)
+            row = dict(request=str(name), status=verdict.status, within_limit=verdict.within_limit,
+                       launches=verdict.launches, restarts=verdict.restarts, instances=verdict.instances)
+            if args.report_time:
+                time = verdict.reference_cpu_ns
+                row["reference_cpu_ns"] = None if time is None else time.as_integer_ratio()
+            print(json.dumps(row), flush=True)
+    except TimingUnavailable as exc:
+        native = exc.response.result
+        print(json.dumps(dict(status="Unavailable", native_result=native, reason=str(exc))), flush=True)
+        return 2
+    except (FleetUnavailable, KeyError, OSError, TypeError, ValueError) as exc:
+        print(f"fleet clock unavailable: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

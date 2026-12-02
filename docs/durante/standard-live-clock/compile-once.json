@@ -1,0 +1,40 @@
+{
+  "accepted_limit_ms": 5000,
+  "artifact_instance": "88a9dacb2d656d6274048b775f5f02fc",
+  "artifact_revision": "aono-prod-b6406d2934fd-0-00001-7kr",
+  "artifact_sha256": "6aedd30c79222ec9042b82c8ab5c9df36d24345d5cecb08a85d02b5d1224d7c8",
+  "artifact_slot": 0,
+  "cloud_repeats": 3,
+  "endpoint_cases": [
+    [
+      "pypy-subset-sum-extended",
+      "Accepted",
+      5000
+    ],
+    [
+      "pypy-dreaming-long-path",
+      "Accepted",
+      5000
+    ],
+    [
+      "pypy-subset-sum-extended",
+      "Wrong Answer",
+      5000
+    ],
+    [
+      "pypy-subset-sum-extended",
+      "Time Limit Exceeded",
+      1
+    ]
+  ],
+  "gce": "same pinned VM as original; use slot 0 bundle; reuse byte-identical request receipts where available; report unavailable otherwise",
+  "gce_repeats": 7,
+  "memory_mb": 1536,
+  "original_freeze": "0dfe574e1e8f3d654094897b1c091a08babae5fd",
+  "original_http_sha256": "2f711a4151dc599f9011b74f5b079fa23b8347bb9e1e8c763ab029ea96f04984",
+  "original_registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+  "selection": "first five arbitrary new Seoul placements, no replacement",
+  "software": "same frozen server, SDK, bootstrap, OCI image and bundles as original registration",
+  "wall_time_ms": 30000,
+  "workers": 5
+}

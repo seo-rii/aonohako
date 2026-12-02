@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "outputs": [
+    "identity.json",
+    "compiles.json",
+    "diagnostics.json",
+    "trials.jsonl"
+  ]
+}

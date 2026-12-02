@@ -1,0 +1,103 @@
+{
+  "commit": "f64dbb899f90eab07fa1cd0922a95020b02d63be",
+  "journal": "docs/durante/cloud-run-standard-clock/evidence/gce/trials.jsonl.gz",
+  "journal_sha256": "c86e1af64c71ed3408b5fa3c52ecddddd8dd088301301aab3e6bdeec00daae8f",
+  "medians": {
+    "beam-rank-long": {
+      "system_ns": 45595000,
+      "user_ns": 149222000
+    },
+    "beam-rank-medium": {
+      "system_ns": 44707000,
+      "user_ns": 130057000
+    },
+    "beam-rank-short": {
+      "system_ns": 32749000,
+      "user_ns": 135093000
+    },
+    "beam-walk-long": {
+      "system_ns": 55327000,
+      "user_ns": 146223000
+    },
+    "beam-walk-medium": {
+      "system_ns": 35856000,
+      "user_ns": 135651000
+    },
+    "beam-walk-short": {
+      "system_ns": 31340000,
+      "user_ns": 137116000
+    },
+    "js-rank-long": {
+      "system_ns": 11967000,
+      "user_ns": 52452000
+    },
+    "js-rank-medium": {
+      "system_ns": 9038000,
+      "user_ns": 18296000
+    },
+    "js-rank-short": {
+      "system_ns": 7578000,
+      "user_ns": 15792000
+    },
+    "js-walk-long": {
+      "system_ns": 16670000,
+      "user_ns": 25197000
+    },
+    "js-walk-medium": {
+      "system_ns": 11954000,
+      "user_ns": 16116000
+    },
+    "js-walk-short": {
+      "system_ns": 11429000,
+      "user_ns": 11755000
+    },
+    "jvm-rank-long": {
+      "system_ns": 19929000,
+      "user_ns": 71945000
+    },
+    "jvm-rank-medium": {
+      "system_ns": 12860000,
+      "user_ns": 34401000
+    },
+    "jvm-rank-short": {
+      "system_ns": 12399000,
+      "user_ns": 20079000
+    },
+    "jvm-walk-long": {
+      "system_ns": 19121000,
+      "user_ns": 54413000
+    },
+    "jvm-walk-medium": {
+      "system_ns": 15908000,
+      "user_ns": 40183000
+    },
+    "jvm-walk-short": {
+      "system_ns": 15826000,
+      "user_ns": 15826000
+    },
+    "pypy-rank-long": {
+      "system_ns": 15765000,
+      "user_ns": 39412000
+    },
+    "pypy-rank-medium": {
+      "system_ns": 16383000,
+      "user_ns": 20479000
+    },
+    "pypy-rank-short": {
+      "system_ns": 15864000,
+      "user_ns": 15864000
+    },
+    "pypy-walk-long": {
+      "system_ns": 20564000,
+      "user_ns": 44622000
+    },
+    "pypy-walk-medium": {
+      "system_ns": 16082000,
+      "user_ns": 28095000
+    },
+    "pypy-walk-short": {
+      "system_ns": 15871000,
+      "user_ns": 15871000
+    }
+  }
+}

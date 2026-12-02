@@ -1,0 +1,504 @@
+{
+  "compile_once": {
+    "actual_http": 143,
+    "actual_native": 88,
+    "fixed": {
+      "pypy-dreaming-long-path": {
+        "body_hashes": [
+          "c89f36df6b888bbe23246c7b35e89620f41dca658557be9f2ad25e859a501e76"
+        ],
+        "estimate_ns": [
+          322887153530317750,
+          1208222789
+        ],
+        "raw_worker_medians_ns": [
+          253518000,
+          320149000,
+          365105000,
+          265589000,
+          159999000
+        ],
+        "reference_comparison": {
+          "ordinary": {
+            "reference_ns": 229522000,
+            "signed_error": 0.1643389444860982,
+            "within_30": true
+          },
+          "standard": {
+            "reference_ns": 234374000,
+            "signed_error": 0.1402348520584119,
+            "within_30": true
+          }
+        },
+        "request_elapsed_medians_ns": [
+          496057113,
+          561773454,
+          634023136,
+          436101183,
+          324754412
+        ]
+      },
+      "pypy-subset-sum-extended": {
+        "body_hashes": [
+          "6bf9e72aadf2f4aeb0dcc6c72f07147a8d003aee9550e5efb3acb2e62a672a89"
+        ],
+        "estimate_ns": [
+          30842113549627500,
+          114218147
+        ],
+        "raw_worker_medians_ns": [
+          273466000,
+          309632000,
+          316115000,
+          337476000,
+          227325000
+        ],
+        "reference_comparison": {
+          "ordinary": {
+            "reference_ns": 289669000,
+            "signed_error": -0.06780450131958099,
+            "within_30": true
+          },
+          "standard": {
+            "reference_ns": 290313000,
+            "signed_error": -0.06987238633041479,
+            "within_30": true
+          }
+        },
+        "request_elapsed_medians_ns": [
+          456786374,
+          496453894,
+          491027374,
+          474950595,
+          374239953
+        ]
+      }
+    },
+    "instances": [
+      "faaa7cf101c3d9d2af362adbe9ec7fb3",
+      "e73f9bbb35eb610bb7656f90bec446dc",
+      "6d8d2bb531e38e64b9b31642ec14ab49",
+      "9ace49daa81df7175627bd2c42346d1d",
+      "cab2e6c912b5d2c7c51c8f0508eb0374"
+    ],
+    "models": [
+      "Intel(R) Xeon(R) 6985P-C",
+      "AMD EPYC 9B14",
+      "AMD EPYC 9B14",
+      "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "Intel(R) Xeon(R) 6985P-C"
+    ],
+    "prices": [
+      [
+        1362726896,
+        1264515135
+      ],
+      [
+        381609357,
+        439667390
+      ],
+      [
+        195132237,
+        228436294
+      ],
+      [
+        4862959739,
+        4832891156
+      ],
+      [
+        742989477,
+        570037528
+      ]
+    ],
+    "sdk": [
+      {
+        "body_sha256": "6bf9e72aadf2f4aeb0dcc6c72f07147a8d003aee9550e5efb3acb2e62a672a89",
+        "case": "pypy-subset-sum-extended",
+        "elapsed_ns": 48962279310,
+        "expected": "Accepted",
+        "instances": [
+          "faaa7cf101c3d9d2af362adbe9ec7fb3",
+          "e73f9bbb35eb610bb7656f90bec446dc",
+          "6d8d2bb531e38e64b9b31642ec14ab49",
+          "9ace49daa81df7175627bd2c42346d1d",
+          "cab2e6c912b5d2c7c51c8f0508eb0374"
+        ],
+        "launches": 15,
+        "limit_ms": 5000,
+        "reference_comparison": {
+          "ordinary": {
+            "reference_ns": 289669000,
+            "signed_error": -0.06038915641181477,
+            "within_30": true
+          },
+          "standard": {
+            "reference_ns": 290313000,
+            "signed_error": -0.062473490848339454,
+            "within_30": true
+          }
+        },
+        "reference_cpu_ns": [
+          11966697021484500,
+          43966739
+        ],
+        "restarts": 0,
+        "scales": [
+          [
+            1362726896,
+            1264515135
+          ],
+          [
+            381609357,
+            439667390
+          ],
+          [
+            195132237,
+            228436294
+          ],
+          [
+            4862959739,
+            4832891156
+          ],
+          [
+            742989477,
+            570037528
+          ]
+        ],
+        "status": "Accepted",
+        "within_limit": true
+      },
+      {
+        "body_sha256": "c89f36df6b888bbe23246c7b35e89620f41dca658557be9f2ad25e859a501e76",
+        "case": "pypy-dreaming-long-path",
+        "elapsed_ns": 8142616930,
+        "expected": "Accepted",
+        "instances": [
+          "faaa7cf101c3d9d2af362adbe9ec7fb3",
+          "e73f9bbb35eb610bb7656f90bec446dc",
+          "6d8d2bb531e38e64b9b31642ec14ab49",
+          "9ace49daa81df7175627bd2c42346d1d",
+          "cab2e6c912b5d2c7c51c8f0508eb0374"
+        ],
+        "launches": 15,
+        "limit_ms": 5000,
+        "reference_comparison": {
+          "ordinary": {
+            "reference_ns": 229522000,
+            "signed_error": -0.005438735703246259,
+            "within_30": true
+          },
+          "standard": {
+            "reference_ns": 234374000,
+            "signed_error": -0.026028098236495892,
+            "within_30": true
+          }
+        },
+        "reference_cpu_ns": [
+          4440854408684800,
+          19454079
+        ],
+        "restarts": 0,
+        "scales": [
+          [
+            1362726896,
+            1264515135
+          ],
+          [
+            381609357,
+            439667390
+          ],
+          [
+            195132237,
+            228436294
+          ],
+          [
+            4862959739,
+            4832891156
+          ],
+          [
+            742989477,
+            570037528
+          ]
+        ],
+        "status": "Accepted",
+        "within_limit": true
+      },
+      {
+        "body_sha256": "6b3ce193548f40146fa91bc2716cceaed84cefa8102b791e1414314a8522bec6",
+        "case": "pypy-subset-sum-extended",
+        "elapsed_ns": 7752675076,
+        "expected": "Wrong Answer",
+        "instances": [
+          "faaa7cf101c3d9d2af362adbe9ec7fb3",
+          "e73f9bbb35eb610bb7656f90bec446dc",
+          "6d8d2bb531e38e64b9b31642ec14ab49",
+          "9ace49daa81df7175627bd2c42346d1d",
+          "cab2e6c912b5d2c7c51c8f0508eb0374"
+        ],
+        "launches": 15,
+        "limit_ms": 5000,
+        "reference_cpu_ns": [
+          31388483813227500,
+          114218147
+        ],
+        "restarts": 0,
+        "scales": [
+          [
+            1362726896,
+            1264515135
+          ],
+          [
+            381609357,
+            439667390
+          ],
+          [
+            195132237,
+            228436294
+          ],
+          [
+            4862959739,
+            4832891156
+          ],
+          [
+            742989477,
+            570037528
+          ]
+        ],
+        "status": "Wrong Answer",
+        "within_limit": true
+      },
+      {
+        "body_sha256": "f4e42e9198ed0a7c51b4b56f57be69345fa5db2a6d71697c7e272cd01af733d6",
+        "case": "pypy-subset-sum-extended",
+        "elapsed_ns": 1616165531,
+        "expected": "Time Limit Exceeded",
+        "instances": [
+          "faaa7cf101c3d9d2af362adbe9ec7fb3",
+          "e73f9bbb35eb610bb7656f90bec446dc",
+          "6d8d2bb531e38e64b9b31642ec14ab49",
+          "9ace49daa81df7175627bd2c42346d1d",
+          "cab2e6c912b5d2c7c51c8f0508eb0374"
+        ],
+        "launches": 8,
+        "limit_ms": 1,
+        "reference_cpu_ns": null,
+        "restarts": 0,
+        "scales": [
+          [
+            1362726896,
+            1264515135
+          ],
+          [
+            381609357,
+            439667390
+          ],
+          [
+            195132237,
+            228436294
+          ],
+          [
+            4862959739,
+            4832891156
+          ],
+          [
+            742989477,
+            570037528
+          ]
+        ],
+        "status": "Time Limit Exceeded",
+        "within_limit": false
+      }
+    ]
+  },
+  "original": {
+    "actual_http": 110,
+    "actual_native": 50,
+    "fixed": {
+      "pypy-dreaming-long-path": {
+        "body_hashes": [
+          "c89f36df6b888bbe23246c7b35e89620f41dca658557be9f2ad25e859a501e76"
+        ],
+        "estimate_ns": [
+          7201658520753750,
+          29562481
+        ],
+        "raw_worker_medians_ns": [
+          372907000,
+          239954000,
+          370426000,
+          329140000,
+          213930000
+        ],
+        "reference_comparison": {
+          "ordinary": {
+            "reference_ns": 236986000,
+            "signed_error": 0.027942814303398518,
+            "within_30": true
+          },
+          "standard": {
+            "reference_ns": 225658000,
+            "signed_error": 0.07954539963353925,
+            "within_30": true
+          }
+        },
+        "request_elapsed_medians_ns": [
+          636037438,
+          428617506,
+          586201278,
+          548235438,
+          435170175
+        ]
+      },
+      "pypy-subset-sum-extended": {
+        "body_hashes": [
+          "6bf9e72aadf2f4aeb0dcc6c72f07147a8d003aee9550e5efb3acb2e62a672a89",
+          "99978d26c625ae95c0fc13c62a88a299de5a10f0b27326a91de991ce6196e4f8",
+          "abaa7a10205c28188df08dbb26bfeeabec4cd58c4cb218f37e01e22cab62c765"
+        ],
+        "estimate_ns": [
+          8204295819786750,
+          29562481
+        ],
+        "raw_worker_medians_ns": [
+          325735000,
+          340113000,
+          442420000,
+          307232000,
+          243714000
+        ],
+        "reference_comparison": {
+          "ordinary": {
+            "reference_ns": 279565000,
+            "unavailable": "canonical request bodies differ"
+          },
+          "standard": {
+            "reference_ns": 282982000,
+            "unavailable": "canonical request bodies differ"
+          }
+        },
+        "request_elapsed_medians_ns": [
+          516066517,
+          494710056,
+          614767868,
+          483340186,
+          426892705
+        ]
+      }
+    },
+    "instances": [
+      "88a9dacb2d656d6274048b775f5f02fc",
+      "28b5c73bf0c7f07d5d9ce2e1f66be370",
+      "9aed3dc2a535f52ebafce545355cd775",
+      "d0a82b210858eaebe23253a2a17b4fd6",
+      "fd8368d5a5798625bc2eea73509c97c7"
+    ],
+    "models": [
+      "AMD EPYC 9B14",
+      "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "AMD EPYC 9B14",
+      "Intel(R) Xeon(R) 6985P-C"
+    ],
+    "prices": [
+      [
+        714253219,
+        790219860
+      ],
+      [
+        12573427,
+        12667200
+      ],
+      [
+        5935431415,
+        7462973136
+      ],
+      [
+        132400722,
+        155393225
+      ],
+      [
+        269308971,
+        236499848
+      ]
+    ],
+    "sdk": [
+      {
+        "case": "pypy-subset-sum-extended",
+        "elapsed_ns": 770040,
+        "expected": "Accepted",
+        "limit_ms": 5000,
+        "status": "Unavailable"
+      },
+      {
+        "body_sha256": "c89f36df6b888bbe23246c7b35e89620f41dca658557be9f2ad25e859a501e76",
+        "case": "pypy-dreaming-long-path",
+        "elapsed_ns": 53748420956,
+        "expected": "Accepted",
+        "instances": [
+          "88a9dacb2d656d6274048b775f5f02fc",
+          "28b5c73bf0c7f07d5d9ce2e1f66be370",
+          "9aed3dc2a535f52ebafce545355cd775",
+          "d0a82b210858eaebe23253a2a17b4fd6",
+          "fd8368d5a5798625bc2eea73509c97c7"
+        ],
+        "launches": 15,
+        "limit_ms": 5000,
+        "reference_comparison": {
+          "ordinary": {
+            "reference_ns": 236986000,
+            "signed_error": 0.11941641480774011,
+            "within_30": true
+          },
+          "standard": {
+            "reference_ns": 225658000,
+            "signed_error": 0.17561096207370047,
+            "within_30": true
+          }
+        },
+        "reference_cpu_ns": [
+          7842512880869625,
+          29562481
+        ],
+        "restarts": 0,
+        "scales": [
+          [
+            714253219,
+            790219860
+          ],
+          [
+            12573427,
+            12667200
+          ],
+          [
+            5935431415,
+            7462973136
+          ],
+          [
+            132400722,
+            155393225
+          ],
+          [
+            269308971,
+            236499848
+          ]
+        ],
+        "status": "Accepted",
+        "within_limit": true
+      },
+      {
+        "case": "pypy-subset-sum-extended",
+        "elapsed_ns": 711510,
+        "expected": "Wrong Answer",
+        "limit_ms": 5000,
+        "status": "Unavailable"
+      },
+      {
+        "case": "pypy-subset-sum-extended",
+        "elapsed_ns": 564310,
+        "expected": "Time Limit Exceeded",
+        "limit_ms": 1,
+        "status": "Unavailable"
+      }
+    ]
+  }
+}

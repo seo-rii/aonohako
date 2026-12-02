@@ -1,0 +1,78 @@
+# Judge a submission on five calibrated workers
+
+This opt-in SDK returns experimental timing verdicts. The five-worker clock exceeded the general ±30% target against a pinned Compute Engine CPU. On eight longer managed submissions its median passed five. For Erlang subset-sum it estimated 673.337 ms against 348.799 ms (+93.04%). Using the second-smallest worker time still exceeded the reference by 88.71%. Both CPU time and verdict can differ from the reference judge. [Long-input comparisons](https://github.com/seo-rii/aonohako/pull/273)
+
+Each worker gets one scale from 24 fixed probes and an immutable Milan reference. The client sends an ordinary compiled submission through the native execute handler with an upward-rounded CPU cutoff. It stops when the five-worker majority is determined and preserves the native stdout checker's AC or WA for a completion within the common time limit.
+
+Supply five distinct authenticated, single-instance worker origins in enrollment order. Each must use the fixed probe provider and direct embedded helper. The probes and submissions share one pinned logical CPU. The client checks the reference receipt and binds each request to the enrolled worker process. On replacement it refreshes the affected slot, discards every vote already cast for the pending submission, and restarts. The default allows two restarts. [Worker installation](../scripts/clock-probes/README.md) · [Fixed-reference measurements](durante/cloud-run-probe-fleets/)
+
+Create a local JSON array with five items of the following form.
+
+```json
+{
+  "url": "https://worker-one.example.org",
+  "bearer_env": "AONOHAKO_API_BEARER_TOKEN",
+  "identity_token_env": "WORKER_ONE_ID_TOKEN"
+}
+```
+
+The optional `identity_token_env` supplies the Cloud Run ingress token in `X-Serverless-Authorization`. The application bearer travels in `Authorization` and defaults to `AONOHAKO_API_BEARER_TOKEN`. A long-running caller can pass each `HTTPWorker` a callable that supplies current authentication headers.
+
+Use an ordinary single-program stdout `POST /execute` body for each submission, with its binaries, input, expected output and limits. The client interprets `limits.time_ms` as the common CPU limit and preserves the configured wall watchdog. Inline input and expected output stay identical across launches. A binary fetched by URL requires a content digest.
+
+```sh
+PYTHONPATH=python python3 -B -m aonohako.http_fleet \
+  --workers workers.json submission-one.json submission-two.json
+```
+
+The CLI prints one JSON verdict per completed request. An ineligible native result produces `Unavailable`, includes the native receipt, and exits with code 2. A truncated stream or a fleet that keeps changing cannot yield a timing verdict. Keep one `FleetClock` alive across submissions to reuse the process-bound scales.
+
+```python
+from aonohako.fleet import FleetClock
+from aonohako.http_fleet import HTTPWorker, fixed_reference
+
+workers = [HTTPWorker(origin, header_provider) for origin, header_provider in endpoints]
+clock = FleetClock(fixed_reference(), workers)
+verdict = clock.judge(submission, submission["limits"]["time_ms"])
+```
+
+A live worker replacement after the first vote exercised this path with four ordinary submissions. The replay includes the native outputs, stale-process rejection, calibration and end-to-end latency. [Cloud Run replacement trial](durante/cloud-run-clock-replacement/)
+
+## Report the common CPU time
+
+Use `--report-time` on the CLI or `clock.judge(body, limit_ms, report_time=True)` in Python when the verdict also needs a duration. It measures three times per worker and takes the third of the five scaled worker medians. An AC or WA gets `reference_cpu_ns` as an exact Python `Fraction`. The CLI encodes it as `[numerator, denominator]` in nanoseconds. A CPU TLE gets `null` because the cutoff can stop a program before completion. The default CLI returns the verdict as soon as the majority is known.
+
+This option uses the same rounded-up native cutoffs, scale and process-bound receipts as the verdict-only path. A normal completion can lie beyond the common limit when the raw cutoff rounded upward. Each worker with two over-limit samples can skip its third run, and three such worker medians settle a TLE. A within-limit judgment uses up to 15 launches. The two archived first-five cohorts reproduce all 84 published CPU estimates from 1,260 recorded submission samples through this path. A reported time is an estimate of pinned Milan time. For the measured effect of worker substitutions see the [replacement analysis](durante/cloud-run-probe-fleets/replacement-bounds.md).
+
+The live two-submission trial returned 97.106 ms for an AC and 115.364 ms for a WA. The WA was 42.23% slower on the common clock than on the second pinned reference boot. [Live numeric comparison](durante/cloud-run-report-time/)
+
+## Judge on a matched Milan worker
+
+For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. If no worker qualifies, the CLI writes a JSON record with the request, status `Unavailable` and reason, then exits with code 2. Python callers can catch `FleetUnavailable`.
+
+Use a private Gen2 embedded-helper service with one vCPU, startup CPU boost off, concurrency one and one active run. The operator supplies worker URLs and authentication. The image's existing entrypoint can launch the server on the first allowed logical CPU by receiving the following command and arguments. The mask also applies to subsequently launched helper processes.
+
+```sh
+sh -ec '
+  allowed=$(sed -n "s/^Cpus_allowed_list:[[:space:]]*//p" /proc/self/status)
+  first=${allowed%%,*}
+  first=${first%%-*}
+  test -n "$first"
+  exec taskset --cpu-list "$first" aonohako
+'
+```
+
+On the coordinator, run the same CLI for every registered problem.
+
+```sh
+PYTHONPATH=python python3 -m aonohako.http_fleet --clock milan --report-time \
+  --workers workers.json submission.json
+```
+
+Every submission gets three native executions on the same worker with the same fixed scale of 183855269/261566250. The native CPU cutoff is rounded upward. The coordinator decides the common limit from the three native CPU receipts and preserves the stdout checker's AC or WA when within the limit. A completed estimate is represented as an exact rational number of nanoseconds. Two confirmed over-limit runs yield a time-limit verdict without a completed estimate. Partial measurements, other native outcomes and inconsistent completed outputs do not produce a CPU decision.
+
+The registered evaluation compares this clock with a pinned AMD Milan reference. CPU model availability depends on Cloud Run placement, and estimates near a cutoff can change a verdict. [Native measurement study](https://github.com/seo-rii/aonohako/pull/263)
+
+The end-to-end SDK trial observed zero eligible placements in its first twelve enrollments. A separate enrollment supplied a matching worker. Its estimates were within ±30% on seven ordinary submissions, with two near-limit decisions on the opposite side of the pinned GCE median. The coordinator requests stdout internally to compare repeated completions, including when display logs are disabled. [SDK trial and replay](durante/milan-sdk-live/)
+
+On the matched model, the 24 managed inputs behind the reported ±30% result had GCE medians between 24.652 and 241.707 ms. A separate trial sought a matching worker for eight longer inputs and found none among twelve placements. It produced no matched timing estimates for those inputs. An unavailable placement yields an unavailable result. [Short-input timings](https://github.com/seo-rii/aonohako/pull/266) · [Long-input admission trial](https://github.com/seo-rii/aonohako/pull/275)

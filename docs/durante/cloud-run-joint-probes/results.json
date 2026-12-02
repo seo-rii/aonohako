@@ -1,0 +1,2884 @@
+{
+  "247": {
+    "original": {
+      "joint": {
+        "misses": {
+          "pypy-components-long": {
+            "estimate_ns": [
+              97008707316049,
+              1000000
+            ],
+            "reference_ns": 74359000,
+            "signed_error": 0.3045994071470703
+          }
+        },
+        "within_30": 35,
+        "worst_case": "pypy-components-long",
+        "worst_error": 0.3045994071470703
+      },
+      "rank2": {
+        "misses": {},
+        "within_30": 36,
+        "worst_case": "beam-dag-short",
+        "worst_error": -0.24868293955973958
+      },
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "weights_billionths": [
+        0,
+        293977649,
+        0,
+        260537067,
+        166395620
+      ]
+    },
+    "replacements": [
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                48541967124063,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.30561107933304643
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.30561107933304643
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.27567726644781443
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          235101023,
+          0,
+          168376893,
+          2063613,
+          350091949
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                97008707316049,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3045994071470703
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3045994071470703
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          293977649,
+          0,
+          260537067,
+          166395620,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.2804259839258328
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-lis-short",
+          "worst_error": -0.23942955150639622
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          224872695,
+          0,
+          134946415,
+          129172789,
+          248280445
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                97008707316049,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3045994071470703
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3045994071470703
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-lis-short",
+          "worst_error": -0.24153860069875926
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          293977649,
+          0,
+          260537067,
+          166395620,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                98901563738689,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.33005505370821286
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.33005505370821286
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          266601710,
+          0,
+          41816441,
+          97717762,
+          308685294
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                9735609483329,
+                100000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3092711686990142
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3092711686990142
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          311018772,
+          0,
+          203078620,
+          121884462,
+          74764040
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                97008707316049,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3045994071470703
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3045994071470703
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          293977649,
+          0,
+          260537067,
+          166395620,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                48647719209047,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.30845544477593834
+            },
+            "pypy-lis-medium": {
+              "estimate_ns": [
+                25315658840691,
+                500000
+              ],
+              "reference_ns": 38920000,
+              "signed_error": 0.3009074429954265
+            }
+          },
+          "within_30": 34,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.30845544477593834
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-components-short",
+          "worst_error": -0.21499163854498402
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          0,
+          0,
+          310343037,
+          70107749,
+          399805757
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                1522090883184,
+                15625
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.31004742564822013
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.31004742564822013
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.2777278356335902
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          0,
+          0,
+          432334810,
+          286635910,
+          38005716
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-lis-long",
+          "worst_error": 0.28100841643493457
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-lis-long",
+          "worst_error": 0.2279230606569733
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          0,
+          0,
+          244419961,
+          203120852,
+          311917060
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                9726908020183,
+                100000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.30810097233461986
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.30810097233461986
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-components-short",
+          "worst_error": -0.25615691499672916
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          0,
+          0,
+          461569342,
+          284872820,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                9936520694863,
+                100000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.33629025334700574
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.33629025334700574
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-lis-long",
+          "worst_error": 0.2279230606569733
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          0,
+          0,
+          195217892,
+          195456706,
+          346269964
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                3898739740071,
+                40000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3107827364780995
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3107827364780995
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.2722304738957391
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          0,
+          0,
+          436370351,
+          264163910,
+          41130296
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                9726908020183,
+                100000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.30810097233461986
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.30810097233461986
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.23323085471868338
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          0,
+          0,
+          461569342,
+          284872820,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                48541967124063,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.30561107933304643
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.30561107933304643
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          0,
+          235101023,
+          168376893,
+          2063613,
+          350091949
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                97008707316049,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3045994071470703
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3045994071470703
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.2777278356335902
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          0,
+          293977649,
+          260537067,
+          166395620,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.2804259839258328
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          0,
+          224872695,
+          134946415,
+          129172789,
+          248280445
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                97008707316049,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3045994071470703
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3045994071470703
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-components-short",
+          "worst_error": -0.25615691499672916
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          0,
+          293977649,
+          260537067,
+          166395620,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                98901563738689,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.33005505370821286
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.33005505370821286
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          0,
+          266601710,
+          41816441,
+          97717762,
+          308685294
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                9735609483329,
+                100000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3092711686990142
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3092711686990142
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.2722304738957391
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          0,
+          311018772,
+          203078620,
+          121884462,
+          74764040
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                97008707316049,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3045994071470703
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3045994071470703
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          0,
+          293977649,
+          260537067,
+          166395620,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28276636824701784
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          0,
+          352297437,
+          0,
+          0,
+          410431452
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.2767138212295082
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.2777278356335902
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          0,
+          457409697,
+          0,
+          211322527,
+          75771430
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.2591517120641617
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          0,
+          291250453,
+          0,
+          132334513,
+          318404754
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.26676151139816295
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-components-short",
+          "worst_error": -0.25615691499672916
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          0,
+          518949931,
+          0,
+          202212080,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                98860843770573,
+                1000000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.32950744053272635
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.32950744053272635
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          0,
+          281829123,
+          0,
+          93931121,
+          338492969
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.29202493369074356
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.2722304738957391
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          0,
+          455727838,
+          0,
+          100490398,
+          145108080
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.26676151139816295
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          0,
+          518949931,
+          0,
+          202212080,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                19420756242453,
+                200000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3058779866897753
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3058779866897753
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.27567726644781443
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "weights_billionths": [
+          0,
+          235781730,
+          0,
+          168258425,
+          351480065
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                49656160169691,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3355790198816821
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3355790198816821
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          6
+        ],
+        "weights_billionths": [
+          0,
+          401702222,
+          0,
+          289637498,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                9669191112069,
+                100000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.30033904598891864
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.30033904598891864
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-dag-short",
+          "worst_error": -0.24868293955973958
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          7
+        ],
+        "weights_billionths": [
+          0,
+          296104354,
+          0,
+          139969342,
+          281298656
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                49656160169691,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3355790198816821
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3355790198816821
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "beam-components-short",
+          "worst_error": -0.25615691499672916
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          8
+        ],
+        "weights_billionths": [
+          0,
+          401702222,
+          0,
+          289637498,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                50203245924911,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.35029373512045614
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.35029373512045614
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          9
+        ],
+        "weights_billionths": [
+          0,
+          318265382,
+          0,
+          21652514,
+          358525070
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                49441910848621,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3298164539227531
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3298164539227531
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          10
+        ],
+        "weights_billionths": [
+          0,
+          382933172,
+          0,
+          185645682,
+          119167786
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "pypy-components-long": {
+              "estimate_ns": [
+                49656160169691,
+                500000
+              ],
+              "reference_ns": 74359000,
+              "signed_error": 0.3355790198816821
+            }
+          },
+          "within_30": 35,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.3355790198816821
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 36,
+          "worst_case": "pypy-components-long",
+          "worst_error": 0.28804750348771213
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          11
+        ],
+        "weights_billionths": [
+          0,
+          401702222,
+          0,
+          289637498,
+          0
+        ]
+      }
+    ],
+    "targets": 36
+  },
+  "249": {
+    "original": {
+      "joint": {
+        "misses": {
+          "fresh-jvm-components-long": {
+            "estimate_ns": [
+              150868295423019,
+              1000000
+            ],
+            "reference_ns": 113423000,
+            "signed_error": 0.33013846770953864
+          },
+          "fresh-pypy-components-long": {
+            "estimate_ns": [
+              105049112098509,
+              1000000
+            ],
+            "reference_ns": 80504000,
+            "signed_error": 0.3048930748597461
+          }
+        },
+        "within_30": 46,
+        "worst_case": "fresh-jvm-components-long",
+        "worst_error": 0.33013846770953864
+      },
+      "rank2": {
+        "misses": {},
+        "within_30": 48,
+        "worst_case": "fresh-cpython-mst-medium",
+        "worst_error": 0.26878690218186424
+      },
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "weights_billionths": [
+        333916263,
+        247945717,
+        233613238,
+        77208377,
+        0
+      ]
+    },
+    "replacements": [
+      {
+        "joint": {
+          "misses": {
+            "fresh-cpython-mst-medium": {
+              "estimate_ns": [
+                19800941424291,
+                125000
+              ],
+              "reference_ns": 121627000,
+              "signed_error": 0.30240432958412194
+            }
+          },
+          "within_30": 47,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.30240432958412194
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          325586800,
+          264837259,
+          0,
+          67135091,
+          170138944
+        ]
+      },
+      {
+        "joint": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.2990853075858732
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          329077295,
+          219177989,
+          0,
+          86189240,
+          228258870
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-cpython-mst-medium": {
+              "estimate_ns": [
+                158647661463279,
+                1000000
+              ],
+              "reference_ns": 121627000,
+              "signed_error": 0.30437864506465667
+            }
+          },
+          "within_30": 47,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.30437864506465667
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          327563871,
+          274583502,
+          0,
+          39657836,
+          176651431
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-cpython-mst-medium": {
+              "estimate_ns": [
+                80362216157189,
+                500000
+              ],
+              "reference_ns": 121627000,
+              "signed_error": 0.3214535614162809
+            }
+          },
+          "within_30": 47,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.3214535614162809
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          380136233,
+          296128318,
+          0,
+          142707220,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-cpython-mst-medium": {
+              "estimate_ns": [
+                160538585210547,
+                1000000
+              ],
+              "reference_ns": 121627000,
+              "signed_error": 0.3199255528011626
+            }
+          },
+          "within_30": 47,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.3199255528011626
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.2716949460838881
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          374775933,
+          295302455,
+          0,
+          124727642,
+          21751389
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-cpython-mst-medium": {
+              "estimate_ns": [
+                80362216157189,
+                500000
+              ],
+              "reference_ns": 121627000,
+              "signed_error": 0.3214535614162809
+            }
+          },
+          "within_30": 47,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.3214535614162809
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-components-short",
+          "worst_error": -0.2781368624026939
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          380136233,
+          296128318,
+          0,
+          142707220,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-cpython-mst-medium": {
+              "estimate_ns": [
+                40224659106783,
+                250000
+              ],
+              "reference_ns": 121627000,
+              "signed_error": 0.3228858430046947
+            }
+          },
+          "within_30": 47,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.3228858430046947
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.2966624369500077
+        },
+        "slots": [
+          1,
+          2,
+          3,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          365137032,
+          277072449,
+          0,
+          105791151,
+          67080774
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                37586930377203,
+                250000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3255487997038696
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                53249045123599,
+                500000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.32289190906287885
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3255487997038696
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-dag-short",
+          "worst_error": -0.24806056594164363
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          376038275,
+          295664162,
+          207381831,
+          10854008,
+          9094163
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150515297371157,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.32702624133691577
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                106547152119077,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3235013430273899
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.32702624133691577
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.25816213343719835
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          379728386,
+          297090271,
+          209109459,
+          13431014,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150515297371157,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.32702624133691577
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                106547152119077,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3235013430273899
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.32702624133691577
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-components-short",
+          "worst_error": -0.2437910901843768
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          379728386,
+          297090271,
+          209109459,
+          13431014,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150515297371157,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.32702624133691577
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                106547152119077,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3235013430273899
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.32702624133691577
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.25816213343719835
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          379728386,
+          297090271,
+          209109459,
+          13431014,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150515297371157,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.32702624133691577
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                106547152119077,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3235013430273899
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.32702624133691577
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          379728386,
+          297090271,
+          209109459,
+          13431014,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150515297371157,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.32702624133691577
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                106547152119077,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3235013430273899
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.32702624133691577
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-components-short",
+          "worst_error": -0.2781368624026939
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          379728386,
+          297090271,
+          209109459,
+          13431014,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150034452933843,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.32278685040814475
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                106700953218861,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.32541182076494335
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-pypy-components-long",
+          "worst_error": 0.32541182076494335
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          0,
+          2,
+          3,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          389734316,
+          232042413,
+          110011839,
+          0,
+          161280514
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                38271881847187,
+                250000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.349704446088959
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                21142011877861,
+                200000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.31310319225510536
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.349704446088959
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.25816213343719835
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          365194726,
+          430521530,
+          66777359,
+          9766071,
+          35874635
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                38452225745321,
+                250000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.35606449292721937
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105882549116787,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3152458153233007
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.35606449292721937
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.2949840682430088
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          379462091,
+          439827958,
+          70332424,
+          19938845,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                38452225745321,
+                250000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.35606449292721937
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105882549116787,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3152458153233007
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.35606449292721937
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.25816213343719835
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          379462091,
+          439827958,
+          70332424,
+          19938845,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                38452225745321,
+                250000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.35606449292721937
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105882549116787,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3152458153233007
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.35606449292721937
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.27940844371978013
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          379462091,
+          439827958,
+          70332424,
+          19938845,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                38452225745321,
+                250000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.35606449292721937
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105882549116787,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3152458153233007
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.35606449292721937
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.28586518538439437
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          379462091,
+          439827958,
+          70332424,
+          19938845,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                38452225745321,
+                250000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.35606449292721937
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105882549116787,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3152458153233007
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.35606449292721937
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.2949840682430088
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          379462091,
+          439827958,
+          70332424,
+          19938845,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                7608989779203,
+                50000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3417013796501591
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                106131713853249,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.31834087564902364
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3417013796501591
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.2966624369500077
+        },
+        "slots": [
+          0,
+          1,
+          3,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          387514297,
+          310621858,
+          0,
+          0,
+          199910574
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                15066625996911,
+                100000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3283572112279696
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                104704960642419,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3006181139125882
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3283572112279696
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-dag-short",
+          "worst_error": -0.24806056594164363
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "weights_billionths": [
+          320253415,
+          291687780,
+          232708447,
+          45349242,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                15066625996911,
+                100000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3283572112279696
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                104704960642419,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3006181139125882
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3283572112279696
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.25816213343719835
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "weights_billionths": [
+          320253415,
+          291687780,
+          232708447,
+          45349242,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                15066625996911,
+                100000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3283572112279696
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                104704960642419,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3006181139125882
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3283572112279696
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-components-short",
+          "worst_error": -0.2437910901843768
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "weights_billionths": [
+          320253415,
+          291687780,
+          232708447,
+          45349242,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                15066625996911,
+                100000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3283572112279696
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                104704960642419,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3006181139125882
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3283572112279696
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.25816213343719835
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "weights_billionths": [
+          320253415,
+          291687780,
+          232708447,
+          45349242,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                15066625996911,
+                100000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3283572112279696
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                104704960642419,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3006181139125882
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3283572112279696
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          9
+        ],
+        "weights_billionths": [
+          320253415,
+          291687780,
+          232708447,
+          45349242,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                15066625996911,
+                100000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.3283572112279696
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                104704960642419,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3006181139125882
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.3283572112279696
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-components-short",
+          "worst_error": -0.2781368624026939
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          10
+        ],
+        "weights_billionths": [
+          320253415,
+          291687780,
+          232708447,
+          45349242,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                75155503535151,
+                500000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.325225104875572
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105317309788617,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3082245576445518
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.325225104875572
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-cpython-mst-medium",
+          "worst_error": 0.26878690218186424
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          11
+        ],
+        "weights_billionths": [
+          346113929,
+          214321860,
+          182734319,
+          0,
+          144209016
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150868295423019,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.33013846770953864
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105049112098509,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3048930748597461
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.33013846770953864
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-dag-short",
+          "worst_error": -0.24806056594164363
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "weights_billionths": [
+          333916263,
+          247945717,
+          233613238,
+          77208377,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150868295423019,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.33013846770953864
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105049112098509,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3048930748597461
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.33013846770953864
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.2949840682430088
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          6
+        ],
+        "weights_billionths": [
+          333916263,
+          247945717,
+          233613238,
+          77208377,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150868295423019,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.33013846770953864
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105049112098509,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3048930748597461
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.33013846770953864
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-beam-components-short",
+          "worst_error": -0.2437910901843768
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          7
+        ],
+        "weights_billionths": [
+          333916263,
+          247945717,
+          233613238,
+          77208377,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150868295423019,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.33013846770953864
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105049112098509,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3048930748597461
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.33013846770953864
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.27940844371978013
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          8
+        ],
+        "weights_billionths": [
+          333916263,
+          247945717,
+          233613238,
+          77208377,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150868295423019,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.33013846770953864
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105049112098509,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3048930748597461
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.33013846770953864
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.28586518538439437
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          9
+        ],
+        "weights_billionths": [
+          333916263,
+          247945717,
+          233613238,
+          77208377,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                150868295423019,
+                1000000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.33013846770953864
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105049112098509,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3048930748597461
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.33013846770953864
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.2949840682430088
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          10
+        ],
+        "weights_billionths": [
+          333916263,
+          247945717,
+          233613238,
+          77208377,
+          0
+        ]
+      },
+      {
+        "joint": {
+          "misses": {
+            "fresh-jvm-components-long": {
+              "estimate_ns": [
+                75155503535151,
+                500000
+              ],
+              "reference_ns": 113423000,
+              "signed_error": 0.325225104875572
+            },
+            "fresh-pypy-components-long": {
+              "estimate_ns": [
+                105317309788617,
+                1000000
+              ],
+              "reference_ns": 80504000,
+              "signed_error": 0.3082245576445518
+            }
+          },
+          "within_30": 46,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.325225104875572
+        },
+        "rank2": {
+          "misses": {},
+          "within_30": 48,
+          "worst_case": "fresh-jvm-components-long",
+          "worst_error": 0.2706373127987403
+        },
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          11
+        ],
+        "weights_billionths": [
+          346113929,
+          214321860,
+          182734319,
+          0,
+          144209016
+        ]
+      }
+    ],
+    "targets": 48
+  },
+  "260": {
+    "original": {
+      "joint": {
+        "misses": {
+          "fresh-cpython-mst-medium": {
+            "estimate_ns": [
+              81577423761507,
+              500000
+            ],
+            "reference_ns": 121627000,
+            "signed_error": 0.34143609168206074
+          },
+          "fresh-jvm-components-long": {
+            "estimate_ns": [
+              1483256964281,
+              10000
+            ],
+            "reference_ns": 113423000,
+            "signed_error": 0.307721506467824
+          }
+        },
+        "within_30": 46,
+        "worst_case": "fresh-cpython-mst-medium",
+        "worst_error": 0.34143609168206074
+      },
+      "rank2": {
+        "misses": {
+          "fresh-jvm-components-long": {
+            "estimate_ns": [
+              38577366826546000,
+              252621907
+            ],
+            "reference_ns": 113423000,
+            "signed_error": 0.3463576471507392
+          }
+        },
+        "within_30": 47,
+        "worst_case": "fresh-jvm-components-long",
+        "worst_error": 0.3463576471507392
+      },
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "weights_billionths": [
+        0,
+        104409547,
+        296523627,
+        0,
+        497352904
+      ]
+    },
+    "replacements": [],
+    "targets": 48
+  }
+}

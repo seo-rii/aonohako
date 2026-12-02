@@ -1,0 +1,205 @@
+{
+  "cases": {
+    "beam-contest-fenwick": {
+      "parallel": {
+        "elapsed_ns": 6860771944,
+        "estimate_ns": [
+          493362062419804276254345397,
+          1486992289204368768
+        ],
+        "native_ns": 365120000,
+        "signed_error_percent": -9.129815111807822,
+        "within_tolerance": true
+      },
+      "serial": {
+        "elapsed_ns": 27868675780,
+        "estimate_ns": [
+          4446216050888588608050737873,
+          12669076204216586112
+        ],
+        "native_ns": 365120000,
+        "signed_error_percent": -3.880834643313477,
+        "within_tolerance": true
+      }
+    },
+    "beam-dreaming-many-trees": {
+      "parallel": {
+        "elapsed_ns": 8876372353,
+        "estimate_ns": [
+          26812182350392391943894089,
+          30979006025091016
+        ],
+        "native_ns": 710080000,
+        "signed_error_percent": 21.887004716459398,
+        "within_tolerance": true
+      },
+      "serial": {
+        "elapsed_ns": 35498850440,
+        "estimate_ns": [
+          35513896759559400702117640577,
+          42193666404993373056
+        ],
+        "native_ns": 710080000,
+        "signed_error_percent": 18.534229871112817,
+        "within_tolerance": true
+      }
+    },
+    "js-contest-fenwick": {
+      "parallel": {
+        "elapsed_ns": 2481316458,
+        "estimate_ns": [
+          31061839265177520248976827,
+          259046391769249984
+        ],
+        "native_ns": 100930000,
+        "signed_error_percent": 18.803530648337205,
+        "within_tolerance": true
+      },
+      "serial": {
+        "elapsed_ns": 7227886662,
+        "estimate_ns": [
+          169916756683921503698376299,
+          1486992289204368768
+        ],
+        "native_ns": 100930000,
+        "signed_error_percent": 13.215847018780277,
+        "within_tolerance": true
+      }
+    },
+    "js-dreaming-many-trees": {
+      "parallel": {
+        "elapsed_ns": 3207465652,
+        "estimate_ns": [
+          18936894604451041978469929,
+          51275596179460992
+        ],
+        "native_ns": 302683000,
+        "signed_error_percent": 22.014097998664386,
+        "within_tolerance": true
+      },
+      "serial": {
+        "elapsed_ns": 11185851797,
+        "estimate_ns": [
+          328872468178690802417497121,
+          879034716770695272
+        ],
+        "native_ns": 302683000,
+        "signed_error_percent": 23.604266121393458,
+        "within_tolerance": true
+      }
+    },
+    "jvm-contest-fenwick": {
+      "parallel": {
+        "elapsed_ns": 3446968051,
+        "estimate_ns": [
+          62329940358410509088046865,
+          259046391769249984
+        ],
+        "native_ns": 202875000,
+        "signed_error_percent": 18.601622703910625,
+        "within_tolerance": true
+      },
+      "serial": {
+        "elapsed_ns": 11522063118,
+        "estimate_ns": [
+          1042363217321965330884209,
+          4272966348288416
+        ],
+        "native_ns": 202875000,
+        "signed_error_percent": 20.24335139599381,
+        "within_tolerance": true
+      }
+    },
+    "jvm-dreaming-many-trees": {
+      "parallel": {
+        "elapsed_ns": 3066098618,
+        "estimate_ns": [
+          113231329753764804124711431,
+          518092783538499968
+        ],
+        "native_ns": 166246000,
+        "signed_error_percent": 31.464308028576333,
+        "within_tolerance": false
+      },
+      "serial": {
+        "elapsed_ns": 8604492004,
+        "estimate_ns": [
+          8981606514326099122326616571,
+          42193666404993373056
+        ],
+        "native_ns": 166246000,
+        "signed_error_percent": 28.042915714381717,
+        "within_tolerance": true
+      }
+    },
+    "pypy-contest-fenwick": {
+      "parallel": {
+        "elapsed_ns": 2841664494,
+        "estimate_ns": [
+          263214806213487087860274489,
+          1562728385370124928
+        ],
+        "native_ns": 154085000,
+        "signed_error_percent": 9.31165052563585,
+        "within_tolerance": true
+      },
+      "serial": {
+        "elapsed_ns": 8540374946,
+        "estimate_ns": [
+          69757831805574564970837,
+          424187946248352
+        ],
+        "native_ns": 154085000,
+        "signed_error_percent": 6.726996417182239,
+        "within_tolerance": true
+      }
+    },
+    "pypy-dreaming-many-trees": {
+      "parallel": {
+        "elapsed_ns": 2547637008,
+        "estimate_ns": [
+          55830379532934570773228811,
+          259046391769249984
+        ],
+        "native_ns": 203147000,
+        "signed_error_percent": 6.091995830270912,
+        "within_tolerance": true
+      },
+      "serial": {
+        "elapsed_ns": 7634838800,
+        "estimate_ns": [
+          117105621644825796231164743,
+          518092783538499968
+        ],
+        "native_ns": 203147000,
+        "signed_error_percent": 11.265311351816898,
+        "within_tolerance": true
+      }
+    }
+  },
+  "faster_cases": 8,
+  "median_paired_speedup": 3.174039448605162,
+  "modes": {
+    "parallel": {
+      "max_absolute_error_percent": 31.464308028576333,
+      "median_wall_ns": 3136782135.0,
+      "passing": 7
+    },
+    "serial": {
+      "max_absolute_error_percent": 28.042915714381717,
+      "median_wall_ns": 9895171900.5,
+      "passing": 8
+    }
+  },
+  "speedup": {
+    "beam-contest-fenwick": 4.062032087274406,
+    "beam-dreaming-many-trees": 3.999252062471472,
+    "js-contest-fenwick": 2.9129241611631627,
+    "js-dreaming-many-trees": 3.487442426710046,
+    "jvm-contest-fenwick": 3.342666061165648,
+    "jvm-dreaming-many-trees": 2.8063324361082245,
+    "pypy-contest-fenwick": 3.0054128360446764,
+    "pypy-dreaming-many-trees": 2.996831485814246
+  },
+  "worst_paired_speedup": 2.8063324361082245
+}

@@ -1,0 +1,229 @@
+{
+  "cases": [
+    {
+      "case": "radix-2000",
+      "elapsed_ns": 56841484027,
+      "pinned_median_ns": {
+        "primary": 78552000,
+        "repeat": 78776000
+      },
+      "reference_cpu_ns": [
+        268851912380850,
+        2768653
+      ],
+      "relative_error": {
+        "primary": 0.236196058965763,
+        "repeat": 0.23268092850460312
+      },
+      "status": "Accepted",
+      "within_30": {
+        "primary": true,
+        "repeat": true
+      },
+      "workers": [
+        {
+          "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+          "raw_cpu_ns": [
+            107261000,
+            117994000,
+            110157000
+          ],
+          "scale": [
+            511470247,
+            533064564
+          ],
+          "scaled_ns": [
+            4695168999898250,
+            44422047
+          ],
+          "slot": 0
+        },
+        {
+          "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+          "raw_cpu_ns": [
+            93351000,
+            88644000,
+            90609000
+          ],
+          "scale": [
+            59343313,
+            55373060
+          ],
+          "scaled_ns": [
+            268851912380850,
+            2768653
+          ],
+          "slot": 1
+        },
+        {
+          "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+          "raw_cpu_ns": [
+            108587000,
+            106989000,
+            119073000
+          ],
+          "scale": [
+            619857837,
+            798205888
+          ],
+          "scaled_ns": [
+            8413562868289875,
+            99775736
+          ],
+          "slot": 2
+        },
+        {
+          "cpu_model": "AMD EPYC 9B14",
+          "raw_cpu_ns": [
+            93068000,
+            88387000,
+            92762000
+          ],
+          "scale": [
+            5830895393,
+            6685563054
+          ],
+          "scaled_ns": [
+            270442759222733000,
+            3342781527
+          ],
+          "slot": 3
+        },
+        {
+          "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+          "raw_cpu_ns": [
+            132883000,
+            113357000,
+            133803000
+          ],
+          "scale": [
+            5351965117,
+            5220606534
+          ],
+          "scaled_ns": [
+            355592590321155500,
+            2610303267
+          ],
+          "slot": 4
+        }
+      ]
+    },
+    {
+      "case": "radix-ties-2000",
+      "elapsed_ns": 9580890134,
+      "pinned_median_ns": {
+        "primary": 81165000,
+        "repeat": 81113000
+      },
+      "reference_cpu_ns": [
+        15374156287011250,
+        133266141
+      ],
+      "relative_error": {
+        "primary": 0.4213553764669327,
+        "repeat": 0.422266580337783
+      },
+      "status": "Wrong Answer",
+      "within_30": {
+        "primary": false,
+        "repeat": false
+      },
+      "workers": [
+        {
+          "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+          "raw_cpu_ns": [
+            114706000,
+            125506000,
+            120235000
+          ],
+          "scale": [
+            511470247,
+            533064564
+          ],
+          "scaled_ns": [
+            15374156287011250,
+            133266141
+          ],
+          "slot": 0
+        },
+        {
+          "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+          "raw_cpu_ns": [
+            113924000,
+            108382000,
+            124956000
+          ],
+          "scale": [
+            59343313,
+            55373060
+          ],
+          "scaled_ns": [
+            225504589400,
+            1847
+          ],
+          "slot": 1
+        },
+        {
+          "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+          "raw_cpu_ns": [
+            120929000,
+            114585000,
+            114876000
+          ],
+          "scale": [
+            619857837,
+            798205888
+          ],
+          "scaled_ns": [
+            2225212152600375,
+            24943934
+          ],
+          "slot": 2
+        },
+        {
+          "cpu_model": "AMD EPYC 9B14",
+          "raw_cpu_ns": [
+            98570000,
+            90044000,
+            97074000
+          ],
+          "scale": [
+            5830895393,
+            6685563054
+          ],
+          "scaled_ns": [
+            94338056563347000,
+            1114260509
+          ],
+          "slot": 3
+        },
+        {
+          "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+          "raw_cpu_ns": [
+            119340000,
+            115930000,
+            112174000
+          ],
+          "scale": [
+            5351965117,
+            5220606534
+          ],
+          "scaled_ns": [
+            310226658006905000,
+            2610303267
+          ],
+          "slot": 4
+        }
+      ]
+    }
+  ],
+  "deleted_revisions": 5,
+  "deleted_services": 5,
+  "http_calls": {
+    "execute": 30,
+    "identity": 20,
+    "probes": 5
+  },
+  "native_executions": 30,
+  "probe_executions": 360
+}

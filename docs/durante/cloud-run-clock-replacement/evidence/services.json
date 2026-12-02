@@ -1,0 +1,247 @@
+[
+  {
+    "deleted_http": 404,
+    "name": "aono-swap-h0-0625586d05",
+    "origin": "https://aono-swap-h0-0625586d05-rucjbkhl7a-du.a.run.app",
+    "public_invoker": false,
+    "revisions": [
+      {
+        "available_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bootstrap_sha256": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+        "cpu_model": "AMD EPYC 9B14",
+        "deleted_http": 404,
+        "generation": 0,
+        "instance": "17326aaff0d322180a7e9466ecc41dcd",
+        "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+        "pinned_cpu": 0,
+        "revision": "aono-swap-h0-0625586d05-00001-bb4",
+        "revision_uid": "cafb87fb-a783-4117-8113-ee294fb58051",
+        "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+        "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+        "service": "aono-swap-h0-0625586d05",
+        "unauthenticated_status": 403,
+        "work_root_bytes": 268435456,
+        "work_root_files": 501108
+      },
+      {
+        "available_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bootstrap_sha256": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+        "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "deleted_http": 404,
+        "generation": 1,
+        "instance": "6e661890cdc92e16a652003cfb17df30",
+        "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+        "pinned_cpu": 0,
+        "revision": "aono-swap-h0-0625586d05-00002-w26",
+        "revision_uid": "f5a6ded3-9797-4c48-844b-812592a9a038",
+        "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+        "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+        "service": "aono-swap-h0-0625586d05",
+        "unauthenticated_status": 403,
+        "work_root_bytes": 268435456,
+        "work_root_files": 501108
+      }
+    ],
+    "service_uid": "02aad3f3-e592-4b30-9e53-a246d60a5c10",
+    "settings": {
+      "concurrency": 1,
+      "cpu": "1",
+      "cpu_idle": true,
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "region": "asia-northeast3",
+      "startup_cpu_boost": false
+    },
+    "slot": 0
+  },
+  {
+    "deleted_http": 404,
+    "name": "aono-swap-h1-3f04291172",
+    "origin": "https://aono-swap-h1-3f04291172-rucjbkhl7a-du.a.run.app",
+    "public_invoker": false,
+    "revisions": [
+      {
+        "available_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bootstrap_sha256": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+        "deleted_http": 404,
+        "generation": 0,
+        "instance": "685668831e9955ac615e43da4036b17c",
+        "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+        "pinned_cpu": 0,
+        "revision": "aono-swap-h1-3f04291172-00001-wsx",
+        "revision_uid": "55ea7c27-13ef-4fca-bb2c-c460c41ca5d1",
+        "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+        "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+        "service": "aono-swap-h1-3f04291172",
+        "unauthenticated_status": 403,
+        "work_root_bytes": 268435456,
+        "work_root_files": 500981
+      }
+    ],
+    "service_uid": "3c4cc751-eae5-4afb-854c-f070b904e140",
+    "settings": {
+      "concurrency": 1,
+      "cpu": "1",
+      "cpu_idle": true,
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "region": "asia-northeast3",
+      "startup_cpu_boost": false
+    },
+    "slot": 1
+  },
+  {
+    "deleted_http": 404,
+    "name": "aono-swap-h2-3315ccce70",
+    "origin": "https://aono-swap-h2-3315ccce70-rucjbkhl7a-du.a.run.app",
+    "public_invoker": false,
+    "revisions": [
+      {
+        "available_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bootstrap_sha256": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+        "cpu_model": "AMD EPYC 7B13",
+        "deleted_http": 404,
+        "generation": 0,
+        "instance": "757c29469449c4fe76bbaf53aa67eaad",
+        "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+        "pinned_cpu": 0,
+        "revision": "aono-swap-h2-3315ccce70-00001-zq8",
+        "revision_uid": "16746918-cad2-469c-bb85-9932ed3fd5b4",
+        "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+        "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+        "service": "aono-swap-h2-3315ccce70",
+        "unauthenticated_status": 403,
+        "work_root_bytes": 268435456,
+        "work_root_files": 501081
+      }
+    ],
+    "service_uid": "1b027f47-e958-461f-9dd0-27bb1b56be88",
+    "settings": {
+      "concurrency": 1,
+      "cpu": "1",
+      "cpu_idle": true,
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "region": "asia-northeast3",
+      "startup_cpu_boost": false
+    },
+    "slot": 2
+  },
+  {
+    "deleted_http": 404,
+    "name": "aono-swap-h3-7f50281762",
+    "origin": "https://aono-swap-h3-7f50281762-rucjbkhl7a-du.a.run.app",
+    "public_invoker": false,
+    "revisions": [
+      {
+        "available_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bootstrap_sha256": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+        "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "deleted_http": 404,
+        "generation": 0,
+        "instance": "b6b46a80dcc15583e5bb32bac9455a06",
+        "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+        "pinned_cpu": 0,
+        "revision": "aono-swap-h3-7f50281762-00001-srb",
+        "revision_uid": "c37868bd-341d-4c26-9fe5-2172bfe06b40",
+        "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+        "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+        "service": "aono-swap-h3-7f50281762",
+        "unauthenticated_status": 403,
+        "work_root_bytes": 268435456,
+        "work_root_files": 501108
+      }
+    ],
+    "service_uid": "1f6f9c18-688b-484b-8567-6584a4409cb7",
+    "settings": {
+      "concurrency": 1,
+      "cpu": "1",
+      "cpu_idle": true,
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "region": "asia-northeast3",
+      "startup_cpu_boost": false
+    },
+    "slot": 3
+  },
+  {
+    "deleted_http": 404,
+    "name": "aono-swap-h4-7be230b5ad",
+    "origin": "https://aono-swap-h4-7be230b5ad-rucjbkhl7a-du.a.run.app",
+    "public_invoker": false,
+    "revisions": [
+      {
+        "available_affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "bootstrap_sha256": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+        "deleted_http": 404,
+        "generation": 0,
+        "instance": "0f09d4623791a9868db6d9d12117440b",
+        "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+        "pinned_cpu": 0,
+        "revision": "aono-swap-h4-7be230b5ad-00001-9lj",
+        "revision_uid": "f58608a6-74a7-465f-905e-5e684ae565ee",
+        "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+        "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+        "service": "aono-swap-h4-7be230b5ad",
+        "unauthenticated_status": 403,
+        "work_root_bytes": 268435456,
+        "work_root_files": 500981
+      }
+    ],
+    "service_uid": "40ffab63-73cf-41fa-ae5c-ad2feb1c76c1",
+    "settings": {
+      "concurrency": 1,
+      "cpu": "1",
+      "cpu_idle": true,
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "region": "asia-northeast3",
+      "startup_cpu_boost": false
+    },
+    "slot": 4
+  }
+]

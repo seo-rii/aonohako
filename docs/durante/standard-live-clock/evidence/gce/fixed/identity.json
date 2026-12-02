@@ -1,0 +1,52 @@
+{
+  "boot_id": "59ca2fdd-ec32-4ac4-8fcf-07db608fa27c",
+  "builder_sha256": "a1833c45410c55397ac092a6f126f23a5c9ce28fef5695d75246acc5adee541d",
+  "guest_sha256": "13af0d6e08180966bfbd31b054226e77fa275b28700a20b3e0a5475e831779e8",
+  "kernel": {
+    "affinity": [
+      1
+    ],
+    "boot_id": "59ca2fdd-ec32-4ac4-8fcf-07db608fa27c",
+    "cpu_models": [
+      "AMD EPYC 7B13"
+    ],
+    "inherited_nursery_env": null,
+    "inherited_thp_disable": 0,
+    "thread_siblings": "1",
+    "uname": "6.1.0-56-cloud-amd64"
+  },
+  "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+  "targets_sha256": "77e177e80e30b3262395c844489314dc47027a60ecb79c42ea713f2d0409b251",
+  "worker_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
+  "worker_source": "f2fdd76e8e22320482652eb485a83c0396fec9e8",
+  "workers": {
+    "ordinary": {
+      "affinity": [
+        1
+      ],
+      "nonce": "cf8e4164c2961cf441fd603c77b4ea42",
+      "pid": 2149,
+      "thread_count": 7,
+      "unique_thread_masks": [
+        [
+          1
+        ]
+      ],
+      "wrong_nonce_http": 412
+    },
+    "standard": {
+      "affinity": [
+        1
+      ],
+      "nonce": "fc970cb0cf6d1a2244959f519abf7b5a",
+      "pid": 2162,
+      "thread_count": 7,
+      "unique_thread_masks": [
+        [
+          1
+        ]
+      ],
+      "wrong_nonce_http": 412
+    }
+  }
+}

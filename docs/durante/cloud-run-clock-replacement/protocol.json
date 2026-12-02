@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "slots": 5,
+  "replace_slot": 0,
+  "replace_scenario": "replace-after-first-vote-wa",
+  "replace_after_completed_votes": 1,
+  "reference_receipt_sha256": "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038",
+  "cases": [
+    {
+      "id": "warm-ac",
+      "expected_status": "Accepted",
+      "request": {
+        "lang": "PYTHON3",
+        "stdin": "7 8\n0 1 9\n0 2 2\n2 1 1\n1 3 3\n2 3 8\n3 4 4\n4 5 2\n0 5 21\n",
+        "expected_stdout": "0 3 2 6 10 12 -1\n",
+        "emit_logs": true,
+        "binaries": [
+          {
+            "name": "Main.py",
+            "mode": "text",
+            "data_b64": "aW1wb3J0IGhlYXBxCmltcG9ydCBzeXMKCnRva2VucyA9IGl0ZXIobWFwKGludCwgc3lzLnN0ZGluLmJ1ZmZlci5yZWFkKCkuc3BsaXQoKSkpCm4sIG0gPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKQplZGdlcyA9IFtbXSBmb3IgXyBpbiByYW5nZShuKV0KZm9yIF8gaW4gcmFuZ2UobSk6CiAgICBhLCBiLCB3ZWlnaHQgPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKSwgbmV4dCh0b2tlbnMpCiAgICBlZGdlc1thXS5hcHBlbmQoKGIsIHdlaWdodCkpCmRpc3QgPSBbTm9uZV0gKiBuCmRpc3RbMF0gPSAwCnBlbmRpbmcgPSBbKDAsIDApXQp3aGlsZSBwZW5kaW5nOgogICAgZCwgYSA9IGhlYXBxLmhlYXBwb3AocGVuZGluZykKICAgIGlmIGQgIT0gZGlzdFthXToKICAgICAgICBjb250aW51ZQogICAgZm9yIGIsIHdlaWdodCBpbiBlZGdlc1thXToKICAgICAgICBjb3N0ID0gZCArIHdlaWdodAogICAgICAgIGlmIGRpc3RbYl0gaXMgTm9uZSBvciBjb3N0IDwgZGlzdFtiXToKICAgICAgICAgICAgZGlzdFtiXSA9IGNvc3QKICAgICAgICAgICAgaGVhcHEuaGVhcHB1c2gocGVuZGluZywgKGNvc3QsIGIpKQpwcmludCgqKC0xIGlmIGQgaXMgTm9uZSBlbHNlIGQgZm9yIGQgaW4gZGlzdCkpCg=="
+          }
+        ],
+        "limits": {
+          "time_ms": 2500,
+          "wall_time_ms": 10000,
+          "memory_mb": 768
+        }
+      }
+    },
+    {
+      "id": "replace-after-first-vote-wa",
+      "expected_status": "Wrong Answer",
+      "request": {
+        "lang": "PYTHON3",
+        "stdin": "7 8\n0 1 9\n0 2 2\n2 1 1\n1 3 3\n2 3 8\n3 4 4\n4 5 2\n0 5 21\n",
+        "expected_stdout": "0 3 2 6 10 12 -1\n",
+        "emit_logs": true,
+        "binaries": [
+          {
+            "name": "Main.py",
+            "mode": "text",
+            "data_b64": "aW1wb3J0IGhlYXBxCmltcG9ydCBzeXMKCnRva2VucyA9IGl0ZXIobWFwKGludCwgc3lzLnN0ZGluLmJ1ZmZlci5yZWFkKCkuc3BsaXQoKSkpCm4sIG0gPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKQplZGdlcyA9IFtbXSBmb3IgXyBpbiByYW5nZShuKV0KZm9yIF8gaW4gcmFuZ2UobSk6CiAgICBhLCBiLCB3ZWlnaHQgPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKSwgbmV4dCh0b2tlbnMpCiAgICBlZGdlc1thXS5hcHBlbmQoKGIsIHdlaWdodCkpCmRpc3QgPSBbTm9uZV0gKiBuCmRpc3RbMF0gPSAwCnBlbmRpbmcgPSBbKDAsIDApXQp3aGlsZSBwZW5kaW5nOgogICAgZCwgYSA9IGhlYXBxLmhlYXBwb3AocGVuZGluZykKICAgIGlmIGQgIT0gZGlzdFthXToKICAgICAgICBjb250aW51ZQogICAgZm9yIGIsIHdlaWdodCBpbiBlZGdlc1thXToKICAgICAgICBjb3N0ID0gZCArIDEKICAgICAgICBpZiBkaXN0W2JdIGlzIE5vbmUgb3IgY29zdCA8IGRpc3RbYl06CiAgICAgICAgICAgIGRpc3RbYl0gPSBjb3N0CiAgICAgICAgICAgIGhlYXBxLmhlYXBwdXNoKHBlbmRpbmcsIChjb3N0LCBiKSkKcHJpbnQoKigtMSBpZiBkIGlzIE5vbmUgZWxzZSBkIGZvciBkIGluIGRpc3QpKQo="
+          }
+        ],
+        "limits": {
+          "time_ms": 2500,
+          "wall_time_ms": 10000,
+          "memory_mb": 768
+        }
+      }
+    },
+    {
+      "id": "warm-tight",
+      "expected_status": "Time Limit Exceeded",
+      "request": {
+        "lang": "PYTHON3",
+        "stdin": "7 8\n0 1 9\n0 2 2\n2 1 1\n1 3 3\n2 3 8\n3 4 4\n4 5 2\n0 5 21\n",
+        "expected_stdout": "0 3 2 6 10 12 -1\n",
+        "emit_logs": true,
+        "binaries": [
+          {
+            "name": "Main.py",
+            "mode": "text",
+            "data_b64": "aW1wb3J0IGhlYXBxCmltcG9ydCBzeXMKCnRva2VucyA9IGl0ZXIobWFwKGludCwgc3lzLnN0ZGluLmJ1ZmZlci5yZWFkKCkuc3BsaXQoKSkpCm4sIG0gPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKQplZGdlcyA9IFtbXSBmb3IgXyBpbiByYW5nZShuKV0KZm9yIF8gaW4gcmFuZ2UobSk6CiAgICBhLCBiLCB3ZWlnaHQgPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKSwgbmV4dCh0b2tlbnMpCiAgICBlZGdlc1thXS5hcHBlbmQoKGIsIHdlaWdodCkpCmRpc3QgPSBbTm9uZV0gKiBuCmRpc3RbMF0gPSAwCnBlbmRpbmcgPSBbKDAsIDApXQp3aGlsZSBwZW5kaW5nOgogICAgZCwgYSA9IGhlYXBxLmhlYXBwb3AocGVuZGluZykKICAgIGlmIGQgIT0gZGlzdFthXToKICAgICAgICBjb250aW51ZQogICAgZm9yIGIsIHdlaWdodCBpbiBlZGdlc1thXToKICAgICAgICBjb3N0ID0gZCArIHdlaWdodAogICAgICAgIGlmIGRpc3RbYl0gaXMgTm9uZSBvciBjb3N0IDwgZGlzdFtiXToKICAgICAgICAgICAgZGlzdFtiXSA9IGNvc3QKICAgICAgICAgICAgaGVhcHEuaGVhcHB1c2gocGVuZGluZywgKGNvc3QsIGIpKQpwcmludCgqKC0xIGlmIGQgaXMgTm9uZSBlbHNlIGQgZm9yIGQgaW4gZGlzdCkpCg=="
+          }
+        ],
+        "limits": {
+          "time_ms": 1,
+          "wall_time_ms": 10000,
+          "memory_mb": 768
+        }
+      }
+    },
+    {
+      "id": "warm-new-ac",
+      "expected_status": "Accepted",
+      "request": {
+        "lang": "PYPY3",
+        "stdin": "6 8\n0 3 2\n0 1 18\n3 1 4\n1 5 1\n3 4 1\n4 5 9\n0 2 15\n5 2 2\n",
+        "expected_stdout": "0 6 9 2 3 7\n",
+        "emit_logs": true,
+        "binaries": [
+          {
+            "name": "Main.py",
+            "mode": "text",
+            "data_b64": "aW1wb3J0IGhlYXBxCmltcG9ydCBzeXMKCnRva2VucyA9IGl0ZXIobWFwKGludCwgc3lzLnN0ZGluLmJ1ZmZlci5yZWFkKCkuc3BsaXQoKSkpCm4sIG0gPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKQplZGdlcyA9IFtbXSBmb3IgXyBpbiByYW5nZShuKV0KZm9yIF8gaW4gcmFuZ2UobSk6CiAgICBhLCBiLCB3ZWlnaHQgPSBuZXh0KHRva2VucyksIG5leHQodG9rZW5zKSwgbmV4dCh0b2tlbnMpCiAgICBlZGdlc1thXS5hcHBlbmQoKGIsIHdlaWdodCkpCmRpc3QgPSBbTm9uZV0gKiBuCmRpc3RbMF0gPSAwCnBlbmRpbmcgPSBbKDAsIDApXQp3aGlsZSBwZW5kaW5nOgogICAgZCwgYSA9IGhlYXBxLmhlYXBwb3AocGVuZGluZykKICAgIGlmIGQgIT0gZGlzdFthXToKICAgICAgICBjb250aW51ZQogICAgZm9yIGIsIHdlaWdodCBpbiBlZGdlc1thXToKICAgICAgICBjb3N0ID0gZCArIHdlaWdodAogICAgICAgIGlmIGRpc3RbYl0gaXMgTm9uZSBvciBjb3N0IDwgZGlzdFtiXToKICAgICAgICAgICAgZGlzdFtiXSA9IGNvc3QKICAgICAgICAgICAgaGVhcHEuaGVhcHB1c2gocGVuZGluZywgKGNvc3QsIGIpKQpwcmludCgqKC0xIGlmIGQgaXMgTm9uZSBlbHNlIGQgZm9yIGQgaW4gZGlzdCkpCg=="
+          }
+        ],
+        "limits": {
+          "time_ms": 2500,
+          "wall_time_ms": 10000,
+          "memory_mb": 768
+        }
+      }
+    }
+  ]
+}

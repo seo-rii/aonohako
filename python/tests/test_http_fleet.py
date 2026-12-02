@@ -1,0 +1,199 @@
+import gzip
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from contextlib import redirect_stdout
+from fractions import Fraction
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from threading import Thread
+import unittest
+from unittest.mock import Mock, patch
+
+PYTHON = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PYTHON))
+from aonohako.http_fleet import (CLOCK_PROFILE, HTTPWorker, INSTANCE, REFERENCE_RECEIPT, InstanceChanged,
+                                 ProtocolError, _request_limit, _terminal, fixed_reference, main)
+
+
+class WireTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.old, cls.new = "a" * 32, "b" * 32
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *_):
+                pass
+
+            def reply(self, status, raw, kind):
+                self.send_response(status)
+                self.send_header(INSTANCE, self.server.epoch)
+                for profile in getattr(self.server, "clock_profiles", []):
+                    self.send_header(CLOCK_PROFILE, profile)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+
+            def do_GET(self):
+                self.server.auth = self.headers.get("Authorization")
+                self.reply(204, b"", "text/plain")
+
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if self.headers.get(INSTANCE) != self.server.epoch:
+                    return self.reply(412, b'{"error":"worker_instance_changed"}', "application/json")
+                self.server.last = body
+                if self.path == "/execute":
+                    return self.reply(200, b': heartbeat\r\n\r\nevent: progress\r\ndata: {}\r\n\r\n'
+                                           b'event: result\r\ndata: {"status":"Accepted","stdout":"321"}\r\n\r\n',
+                                      "text/event-stream")
+                data = dict(reference_sha256=self.server.receipt, probes={"x":[3, 4, 5]})
+                self.reply(200, json.dumps(data).encode(), "application/json")
+
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        cls.thread = Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.client = HTTPWorker(f"http://127.0.0.1:{cls.server.server_port}",
+                                lambda: {"Authorization":"Bearer local-test"})
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.thread.join()
+        cls.server.server_close()
+
+    def setUp(self):
+        self.server.epoch = self.old
+        self.server.receipt = REFERENCE_RECEIPT
+        self.server.last = None
+
+    def test_guards_real_http_and_preserves_independent_watchdog(self):
+        self.assertEqual(self.client.identity(), self.old)
+        self.assertEqual(self.server.auth, "Bearer local-test")
+        self.assertEqual(self.client.probes(self.old, 3), {"x":[3,4,5]})
+        self.assertEqual(self.server.last, {"slot":3})
+        req = {"lang":"PYTHON3","stdin":"abc","limits":{"time_ms":2,"wall_time_ms":5000,"memory_mb":256}}
+        result = self.client.execute(self.old, req, 4)
+        self.assertEqual(result, {"status":"Accepted", "stdout":"321"})
+        self.assertEqual(self.server.last["limits"], {"time_ms":4,"wall_time_ms":5000,"memory_mb":256})
+        self.assertEqual(req["limits"]["time_ms"], 2)
+        self.assertEqual(self.server.last["stdin"], "abc")
+
+    def test_clock_discovery_rejects_ambiguous_profiles_and_supports_old_workers(self):
+        try:
+            for headers, expected in (([], None), (["milan-7b13-pinned-v1"], "milan-7b13-pinned-v1")):
+                self.server.clock_profiles = headers
+                self.assertEqual(self.client.clock_identity(), (self.server.epoch, expected))
+                self.assertEqual(self.client.identity(), self.server.epoch)
+            self.server.clock_profiles = ["milan-7b13-pinned-v1"] * 2
+            with self.assertRaises(ProtocolError):
+                self.client.clock_identity()
+        finally:
+            self.server.clock_profiles = []
+
+    def test_changed_worker_does_not_return_a_native_receipt(self):
+        self.server.epoch = self.new
+        with self.assertRaises(InstanceChanged):
+            self.client.execute(self.old, {"limits":{"time_ms":1}}, 2)
+        self.assertIsNone(self.server.last)
+        self.assertEqual(self.client.identity(), self.new)
+
+    def test_native_stdout_carried_only_by_sse_is_available_for_repeat_checks(self):
+        def event(name, value):
+            return b"event: " + name + b"\ndata: " + json.dumps(value).encode() + b"\n\n"
+        logs = (event(b"log", {"stream": "stdout", "chunk": "A"})
+                + event(b"log", {"stream": "stderr", "chunk": "diagnostic"})
+                + event(b"log", {"stream": "stdout", "chunk": "B\n"}))
+        for terminal in ({"status": "Wrong Answer"}, {"status": "Wrong Answer", "stdout": "AB\n"}):
+            observed = _terminal(BytesIO(logs + event(b"result", terminal)))
+            self.assertEqual(observed["stdout"], "AB\n")
+
+    def test_truncated_malformed_or_nonterminal_stream_is_not_a_verdict(self):
+        result = b'event: result\ndata: {"status":"Accepted"}\n'
+        for raw in (result, b': heartbeat\n\n', result+b'\n'+result+b'\n',
+                    result+b'\nevent: log\ndata: {}\n\n', b'event: result\ndata: null\n\n'):
+            with self.subTest(raw=raw), self.assertRaises(ProtocolError):
+                _terminal(BytesIO(raw))
+
+    def test_different_reference_and_unpinned_inputs_are_rejected(self):
+        self.server.receipt = self.new
+        with self.assertRaises(ProtocolError):
+            self.client.probes(self.old, 0)
+        with self.assertRaises(ValueError):
+            _request_limit({"stdin_url":"https://example.org/input","limits":{"time_ms":1}})
+        with self.assertRaises(ValueError):
+            HTTPWorker("https://user:pass@example.org", lambda: {})
+
+    def test_cli_reports_exact_fraction_and_null_only_when_requested(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text(json.dumps([{"url": f"https://slot{i}.example.org"} for i in range(5)]))
+            body = Path(directory) / "request.json"
+            body.write_text(json.dumps({"limits": {"time_ms": 8}}))
+            for report, duration in ((True, Fraction(17, 3)), (True, None), (False, None)):
+                expected = Mock(status="Time Limit Exceeded" if duration is None and report else "Accepted",
+                                within_limit=duration is not None or not report, launches=6, restarts=0,
+                                instances=("worker",), reference_cpu_ns=duration)
+                args = ["http_fleet", "--workers", str(workers), str(body)]
+                if report:
+                    args.insert(1, "--report-time")
+                out = StringIO()
+                with (self.subTest(report=report, duration=duration), patch.object(sys, "argv", args),
+                      patch("aonohako.http_fleet.FleetClock") as clock, redirect_stdout(out)):
+                    clock.return_value.judge.return_value = expected
+                    self.assertEqual(main(), 0)
+                    clock.return_value.judge.assert_called_once_with({"limits": {"time_ms": 8}}, 8,
+                                                                    report_time=report)
+                    result = json.loads(out.getvalue())
+                    if report:
+                        self.assertEqual(result["reference_cpu_ns"], [17, 3] if duration else None)
+                    else:
+                        self.assertNotIn("reference_cpu_ns", result)
+
+    def test_cli_selects_one_matched_worker_without_loading_probe_reference(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text('[{"url":"https://slot.example.org"}]')
+            request = Path(directory) / "request.json"
+            body = {"limits": {"time_ms": 12}}
+            request.write_text(json.dumps(body))
+            args = ["http_fleet", "--clock", "milan", "--report-time", "--workers", str(workers), str(request)]
+            output = StringIO()
+            with (patch.object(sys, "argv", args), patch("aonohako.http_fleet.fixed_reference") as reference,
+                  patch("aonohako.http_fleet.judge_milan") as judge, redirect_stdout(output)):
+                judge.return_value = Mock(status="Accepted", within_limit=True, launches=3, restarts=0,
+                                          instances=("worker",), reference_cpu_ns=Fraction(7, 2))
+                self.assertEqual(main(), 0)
+            supplied, submission, limit = judge.call_args.args
+            self.assertEqual(([w.origin for w in supplied], submission, limit), (["https://slot.example.org"], body, 12))
+            reference.assert_not_called()
+            self.assertEqual(json.loads(output.getvalue())["reference_cpu_ns"], [7, 2])
+
+    def test_cli_returns_machine_readable_unavailability_without_executing(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text(json.dumps([{"url": self.client.origin, "bearer_env": ""}]))
+            request = Path(directory) / "submission.json"
+            request.write_text('{"limits":{"time_ms":80}}')
+            args = ["http_fleet", "--clock", "milan", "--report-time", "--workers", str(workers), str(request)]
+            output = StringIO()
+            with patch.object(sys, "argv", args), redirect_stdout(output):
+                self.assertEqual(main(), 2)
+            row = json.loads(output.getvalue())
+            self.assertEqual((row["request"], row["status"]), (str(request), "Unavailable"))
+            self.assertIn("no enrolled worker", row["reason"])
+            self.assertNotIn("reference_cpu_ns", row)
+            self.assertIsNone(self.server.last)
+
+    def test_installed_reference_matches_all_168_original_pinned_runs(self):
+        study = PYTHON.parent / "docs/durante/cloud-run-global-probes"
+        keys = json.loads((study / "registration.json").read_bytes())["control_keys"]
+        samples = {k: [None]*7 for k in keys}
+        with gzip.open(study / "evidence/gce/trials.jsonl.gz", "rt") as raw:
+            for line in raw:
+                row = json.loads(line)
+                if row["case"] in samples:
+                    samples[row["case"]][row["rep"]] = row["cpu_ns"]
+        self.assertEqual(fixed_reference(), samples)
