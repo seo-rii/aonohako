@@ -1,0 +1,50 @@
+{
+  "absent_before": true,
+  "freeze": "462a84294d809e436b3621f38c285bd3ad3121b7a3158d8c9d27957f03d6967b",
+  "install": {
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "clock_budget": 9223372036854775807,
+    "config_sha256": "98de51c30f546ccf33aa59a53661c6e343e6c370ff072e9a6649d5589d79adfa",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "executable_sha256": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c",
+    "pid": 10,
+    "pinned_cpu": 0,
+    "revision": "aono-cost100-17aa7962b6a7-0-00001-dc2",
+    "runtime_sha256": "5b303665edb5f94bf6c05e71c0d98427d17543fdace4d64790b9453570272da8",
+    "server_sha256": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c",
+    "service": "aono-cost100-17aa7962b6a7-0",
+    "work_root_bytes": 268435456,
+    "worker_affinity": [
+      0
+    ],
+    "worker_nonce": "119f412c0989363fa77fd842300e3b07"
+  },
+  "instance": "119f412c0989363fa77fd842300e3b07",
+  "revisions": [
+    {
+      "name": "projects/hancomac/locations/asia-northeast3/services/aono-cost100-17aa7962b6a7-0/revisions/aono-cost100-17aa7962b6a7-0-00001-dc2",
+      "uid": "62f06d48-c534-4565-b1aa-9df828701905"
+    }
+  ],
+  "service": "aono-cost100-17aa7962b6a7-0",
+  "settings": {
+    "boost": false,
+    "concurrency": 1,
+    "cpu": "1",
+    "gen2": true,
+    "max_instances": 1,
+    "memory": "2Gi",
+    "operator_profile": "standard-v1"
+  },
+  "slot": 0,
+  "trial": "17aa7962b6a7",
+  "uid": "080ca6b1-7746-4d65-b056-506b36d24404",
+  "unauthenticated_status": 403,
+  "url": "https://aono-cost100-17aa7962b6a7-0-rucjbkhl7a-du.a.run.app"
+}

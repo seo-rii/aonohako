@@ -1,0 +1,7 @@
+{
+  "collector_exit": 1,
+  "independent_deletion_verified": true,
+  "measured_requests": 0,
+  "stage": "worker identity before enrollment",
+  "terminal_error": "urllib.error.HTTPError: HTTP Error 403: Forbidden"
+}
