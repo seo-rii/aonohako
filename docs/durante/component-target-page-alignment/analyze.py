@@ -1,14 +1,13 @@
 """Replay the frozen v2 price and a target-only minor-fault credit on identical receipts."""
 
 import argparse
+import gzip
+import json
 from collections import Counter, defaultdict
 from fractions import Fraction
-import gzip
 from hashlib import sha256
-import json
 from pathlib import Path
 from statistics import median
-
 
 V1 = Fraction(226406048977406677027924363695616000, 237182194276498343776826736987987937)
 POST = Fraction(39, 40)

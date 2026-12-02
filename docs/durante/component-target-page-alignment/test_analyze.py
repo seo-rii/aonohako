@@ -1,8 +1,8 @@
 import json
 import unittest
-from pathlib import Path
 from collections import Counter
 from fractions import Fraction
+from pathlib import Path
 
 from analyze import PAGE_PRICE, analyze, launch_prices, offset_sensitivity
 
