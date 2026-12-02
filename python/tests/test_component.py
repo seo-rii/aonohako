@@ -7,7 +7,7 @@ import unittest
 
 PYTHON = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON))
-from aonohako.component import ComponentFleetClock, PAGE_PRICE_NS
+from aonohako.component import ComponentFleetClock, PAGE_PRICE_NS, TARGET_MULTIPLIER
 from aonohako.fleet import FleetUnavailable, InstanceChanged
 from aonohako.threshold_vote import TimingUnavailable
 
@@ -65,6 +65,16 @@ class ComponentsTest(unittest.TestCase):
             self.assertEqual((verdict.status, verdict.reference_cpu_ns, verdict.launches), (status, estimate, 15))
         self.assertEqual(self.body, original)
         self.assertTrue(all(s.batches == 1 and s.runs == [200] * 6 for s in self.slots))
+
+    def test_target_clock_subtracts_each_helper_component_and_prices_before_judging(self):
+        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-target-v1")
+        expected = ((12_000_000 - 11_000) * Fraction(1, 2)
+                    + (18_000 - 1_000) * Fraction(1, 3) - PAGE_PRICE_NS) * TARGET_MULTIPLIER
+        for limit, status in [(6, "Wrong Answer"), (5, "Time Limit Exceeded")]:
+            verdict = clock.judge(self.body, limit)
+            self.assertEqual((verdict.status, verdict.reference_cpu_ns, verdict.launches), (status, expected, 15))
+        with self.assertRaisesRegex(ValueError, "unknown component clock"):
+            ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="target")
 
     def test_censored_inconsistent_or_incomplete_receipts_are_unavailable(self):
         for edit in (lambda r: r["cpu_accounting"].pop("wait_max_rss_kb"),

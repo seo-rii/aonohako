@@ -215,6 +215,15 @@ class WireTests(unittest.TestCase):
                         server.before_execute = None
                         server.runs.clear()
 
+                    argv[argv.index("component-v1")] = "component-target-v1"
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    scaled_target = Fraction(900000 * 226406048977406677027924363695616000,
+                                             237182194276498343776826736987987937)
+                    self.assertEqual(json.loads(output.getvalue())["reference_cpu_ns"],
+                                     list(scaled_target.as_integer_ratio()))
+
                     servers[2][0].execute_receipt.update(status="Time Limit Exceeded", reason="wall time limit exceeded")
                     output = StringIO()
                     with redirect_stdout(output):
@@ -233,6 +242,7 @@ class WireTests(unittest.TestCase):
                     self.assertIn("inconsistent completed native outputs", out["reason"])
                     servers[3][0].execute_receipt.pop("stdout")
 
+                    argv[argv.index("component-target-v1")] = "component-v1"
                     active.clear()
                     entered = set()
                     discovery_overlaps = []

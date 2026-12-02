@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .component import ComponentFleetClock
+from .component import COMPONENT_CLOCKS, ComponentFleetClock
 from .fleet import FleetClock, FleetUnavailable, InstanceChanged, TimingUnavailable
 from .milan import judge_milan
 
@@ -235,11 +235,11 @@ def _request_limit(body):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--clock", choices=("fleet", "milan", STANDARD_PROFILE, "component-v1"), default="fleet",
+    parser.add_argument("--clock", choices=("fleet", "milan", STANDARD_PROFILE, *COMPONENT_CLOCKS), default="fleet",
                         help="use the regular fleet, a matched Milan worker or an experimental standardized fleet")
-    parser.add_argument("--raw-watchdog-ms", type=int, help="explicit native CPU watchdog for component-v1, in milliseconds")
+    parser.add_argument("--raw-watchdog-ms", type=int, help="explicit native CPU watchdog for component clocks, in milliseconds")
     parser.add_argument("--parallel-workers", action="store_true",
-                        help="run component-v1 worker slots concurrently, with serial repetitions per worker")
+                        help="run component clock worker slots concurrently, with serial repetitions per worker")
     parser.add_argument("--report-time", action="store_true",
                         help="include common CPU time for within-limit submissions")
     parser.add_argument("--workers", required=True, type=Path, help="JSON array of worker configurations in enrollment order")
@@ -251,19 +251,19 @@ def main():
             raise ValueError("at least one worker configuration is required")
         if args.clock != "milan" and len(configs) != 5:
             raise ValueError("five worker configurations are required")
-        component = args.clock == "component-v1"
+        component = args.clock in COMPONENT_CLOCKS
         if component != (args.raw_watchdog_ms is not None):
-            raise ValueError("--raw-watchdog-ms is required with component-v1 and applies only to that clock")
+            raise ValueError("--raw-watchdog-ms is required for component clocks and applies only to them")
         if args.parallel_workers and not component:
-            raise ValueError("--parallel-workers applies only to component-v1")
-        profile = STANDARD_PROFILE if args.clock in (STANDARD_PROFILE, "component-v1") else None
+            raise ValueError("--parallel-workers applies only to component clocks")
+        profile = STANDARD_PROFILE if (component or args.clock == STANDARD_PROFILE) else None
         workers = [HTTPWorker(c["url"], lambda c=c: _headers(c), runtime_profile=profile) for c in configs]
         if len({w.origin for w in workers}) != len(workers):
             raise ValueError("expected distinct worker origins in enrollment order")
         clock = None
         if component:
             clock = ComponentFleetClock(workers, raw_watchdog_ms=args.raw_watchdog_ms,
-                                        parallel_workers=args.parallel_workers)
+                                        parallel_workers=args.parallel_workers, clock=args.clock)
         elif args.clock != "milan":
             clock = FleetClock(fixed_reference(profile), workers, worker_rank=2 if profile else 3)
         for name in args.requests:

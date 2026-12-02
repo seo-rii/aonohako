@@ -110,3 +110,10 @@ The registered evaluation compares this clock with a pinned AMD Milan reference.
 The end-to-end SDK trial observed zero eligible placements in its first twelve enrollments. A separate enrollment supplied a matching worker. Its estimates were within ±30% on seven ordinary submissions, with two near-limit decisions on the opposite side of the pinned GCE median. The coordinator requests stdout internally to compare repeated completions, including when display logs are disabled. [SDK trial and replay](durante/milan-sdk-live/)
 
 On the matched model, the 24 managed inputs behind the reported ±30% result had GCE medians between 24.652 and 241.707 ms. A separate trial sought a matching worker for eight longer inputs and found none among twelve placements. It produced no matched timing estimates for those inputs. An unavailable placement yields an unavailable result. [Short-input timings](https://github.com/seo-rii/aonohako/pull/266) · [Long-input admission trial](https://github.com/seo-rii/aonohako/pull/275)
+
+
+### Target-only component clock
+
+Select `--clock component-target-v1` or construct `ComponentFleetClock(workers, raw_watchdog_ms=30000, clock="component-target-v1")` to use the target-only CPU estimate. This experimental clock subtracts the measured pre-exec helper user and system times before pricing either component. It applies the same capped page credit and multiplies the final five-worker estimate by the fixed global factor 0.9545659600124567. The SDK uses the exact fraction for reporting and threshold comparisons. The explicit raw watchdog and optional parallel workers work with either component clock.
+
+On a preregistered fresh Cloud Run fleet this clock passed 32/32 cases within ±30% of CPU-pinned GCE time, with median absolute error 5.85%. One historical JVM KMP estimate remained +30.101% high across 56 historical comparisons. Each completed decision needs 15 native launches. The test used ordinary stdout submissions on four managed runtime families. [Raw evidence and study](https://github.com/seo-rii/aonohako/pull/297)
