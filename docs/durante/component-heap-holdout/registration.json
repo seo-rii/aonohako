@@ -1,0 +1,127 @@
+{
+  "absolute_error_limit_percent": 30,
+  "accepted_limit_ms": 6000,
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "case_order": [
+    "beam-dijkstra-heap-lite",
+    "jvm-dijkstra-heap-full",
+    "pypy-dijkstra-heap-lite",
+    "js-dijkstra-heap-full",
+    "jvm-dijkstra-heap-lite",
+    "beam-dijkstra-heap-full",
+    "js-dijkstra-heap-lite",
+    "pypy-dijkstra-heap-full"
+  ],
+  "cases": {
+    "beam-dijkstra-heap-full": {
+      "compile_body_sha256": "f9fffae2c116c88a15c9a0d10bec6b7052731c6e7533fb058c044c0964a7fe2e",
+      "entry_point": "sol:main",
+      "expected_sha256": "3384e9694e1ce84685ce496d743988f91bff8a2126f6af0d3d7b3238a621a606",
+      "input_sha256": "c489deef0174b12a1a36ebeaea70cd29febb22b963f89e79bc5f9b290ca193dd",
+      "language": "ERLANG",
+      "program_sha256": "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8",
+      "source_name": "sol.erl"
+    },
+    "beam-dijkstra-heap-lite": {
+      "compile_body_sha256": "f9fffae2c116c88a15c9a0d10bec6b7052731c6e7533fb058c044c0964a7fe2e",
+      "entry_point": "sol:main",
+      "expected_sha256": "52797731d053ff1d8b2e2a1be2ac6f77638ce1dc13599db28b40f92d7381012b",
+      "input_sha256": "4bcb51488c3d4f0ad5427cc9718ebf5b7ca4044a2a6dc322cedd1a437ada304e",
+      "language": "ERLANG",
+      "program_sha256": "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8",
+      "source_name": "sol.erl"
+    },
+    "js-dijkstra-heap-full": {
+      "compile_body_sha256": "de2901f0fecdf05bd926ee6649416ac40f597c37b8f81347c91574be09549244",
+      "entry_point": "Main.js",
+      "expected_sha256": "3384e9694e1ce84685ce496d743988f91bff8a2126f6af0d3d7b3238a621a606",
+      "input_sha256": "c489deef0174b12a1a36ebeaea70cd29febb22b963f89e79bc5f9b290ca193dd",
+      "language": "JAVASCRIPT",
+      "program_sha256": "4a1a523bec6433397a3f54dcc388f234bb19ccf102ee071ca6cf78fc781a8f3f",
+      "source_name": "Main.js"
+    },
+    "js-dijkstra-heap-lite": {
+      "compile_body_sha256": "de2901f0fecdf05bd926ee6649416ac40f597c37b8f81347c91574be09549244",
+      "entry_point": "Main.js",
+      "expected_sha256": "52797731d053ff1d8b2e2a1be2ac6f77638ce1dc13599db28b40f92d7381012b",
+      "input_sha256": "4bcb51488c3d4f0ad5427cc9718ebf5b7ca4044a2a6dc322cedd1a437ada304e",
+      "language": "JAVASCRIPT",
+      "program_sha256": "4a1a523bec6433397a3f54dcc388f234bb19ccf102ee071ca6cf78fc781a8f3f",
+      "source_name": "Main.js"
+    },
+    "jvm-dijkstra-heap-full": {
+      "compile_body_sha256": "ad0bd4b16198760a4fff4566e58e7b738fd274d5905024e215c0b414fff4178c",
+      "entry_point": "Main",
+      "expected_sha256": "3384e9694e1ce84685ce496d743988f91bff8a2126f6af0d3d7b3238a621a606",
+      "input_sha256": "c489deef0174b12a1a36ebeaea70cd29febb22b963f89e79bc5f9b290ca193dd",
+      "language": "JAVA21",
+      "program_sha256": "1b4f04f6bda32bf05da63bb31d80db8c8bf4b3b6eb773c4edc0e619fd1f436e8",
+      "source_name": "Main.java"
+    },
+    "jvm-dijkstra-heap-lite": {
+      "compile_body_sha256": "ad0bd4b16198760a4fff4566e58e7b738fd274d5905024e215c0b414fff4178c",
+      "entry_point": "Main",
+      "expected_sha256": "52797731d053ff1d8b2e2a1be2ac6f77638ce1dc13599db28b40f92d7381012b",
+      "input_sha256": "4bcb51488c3d4f0ad5427cc9718ebf5b7ca4044a2a6dc322cedd1a437ada304e",
+      "language": "JAVA21",
+      "program_sha256": "1b4f04f6bda32bf05da63bb31d80db8c8bf4b3b6eb773c4edc0e619fd1f436e8",
+      "source_name": "Main.java"
+    },
+    "pypy-dijkstra-heap-full": {
+      "compile_body_sha256": "560277b491c24879308c1dbaadb7e52e3c5d9e4b27735a7980f8bd61ce8636d0",
+      "entry_point": "Main.py",
+      "expected_sha256": "3384e9694e1ce84685ce496d743988f91bff8a2126f6af0d3d7b3238a621a606",
+      "input_sha256": "c489deef0174b12a1a36ebeaea70cd29febb22b963f89e79bc5f9b290ca193dd",
+      "language": "PYPY3",
+      "program_sha256": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91",
+      "source_name": "Main.py"
+    },
+    "pypy-dijkstra-heap-lite": {
+      "compile_body_sha256": "560277b491c24879308c1dbaadb7e52e3c5d9e4b27735a7980f8bd61ce8636d0",
+      "entry_point": "Main.py",
+      "expected_sha256": "52797731d053ff1d8b2e2a1be2ac6f77638ce1dc13599db28b40f92d7381012b",
+      "input_sha256": "4bcb51488c3d4f0ad5427cc9718ebf5b7ca4044a2a6dc322cedd1a437ada304e",
+      "language": "PYPY3",
+      "program_sha256": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91",
+      "source_name": "Main.py"
+    }
+  },
+  "clock": "component-target-v1",
+  "compiler": "One real Cloud Run /compile per language on the first worker, with its identity checked before and after. Reuse identical artifact bytes on both tiers and both platforms.",
+  "control_count": 24,
+  "corpus_commit": "6362c6ef6aada323044b6c6e91839e9e494ecc2f",
+  "factor": [
+    226406048977406677027924363695616000,
+    237182194276498343776826736987987937
+  ],
+  "gce": {
+    "cpu_model": "AMD EPYC 7B13",
+    "machine": "n2d-standard-4",
+    "pinned_cpu": 1,
+    "policy": "ordinary",
+    "threads_per_core": 1,
+    "zone": "asia-northeast3-a"
+  },
+  "gce_contract_py_sha256": "a1eba19c8bdbe4011b123cfdc64466e30309d727bcefec1b333edb2a60dd79ae",
+  "gce_gce_guest_py_sha256": "3133b36ed3ebf192d4b3cafeaa0047a1b5cc9aa4db9b8fc4d1f7638a6bd0c8ff",
+  "gce_guest_sh_sha256": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
+  "gce_repeats": 7,
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "launches_per_worker": 3,
+  "memory_mb": 1536,
+  "packet_sha256": "c25fc49719c0e442ed77c149cac832f6269ce0266f312089892e6de556076bb7",
+  "parallel_workers": true,
+  "profile": "standard-v1",
+  "qualification": "Every fresh SDK completed estimate among the eight held-out inputs must be within 30% of its seven-run ordinary GCE CPU median. A censored/unavailable case does not pass. Keep all failures. No refitting or replacements.",
+  "raw_watchdog_ms": 12000,
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "runtime_profile": "standard-v1",
+  "sdk_commit": "4280003d35f93d26e79de3004afc741cbc3a4e08",
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "stdout_capture_bytes": 2097152,
+  "stdout_execution_bytes": 2097152,
+  "targets_sha256": "d8ea2ccf25973126ab5bebceb6f2f3b9b034dd1adab291cdd083b36126dc61c2",
+  "wall_time_ms": 30000,
+  "workers": 5
+}
