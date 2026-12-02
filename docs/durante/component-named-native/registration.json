@@ -1,0 +1,101 @@
+{
+  "accepted_limit_ms": 6000,
+  "artifacts_sha256": "64513df1cc48960c4a4e55d2bd3a7b6a819c2ec4c6f63a668588f29ce075b543",
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "case_order": [
+    "cpp-rice-scattered-gaps",
+    "rust-money-dense-scrambled",
+    "rust-rice-scattered-gaps",
+    "cpp-money-dense-scrambled"
+  ],
+  "cases": {
+    "cpp-money-dense-scrambled": {
+      "binary_sha256": "cf323f0570bff64969254ad20f90fcaca929d52bb7edf8df0c37b6cd25058d00",
+      "entry_point": "Main",
+      "expected_sha256": "f7bd7eb4921d32a40e87e838c4c3773b3b749fbe4f2b0fdeee54c40e0bab0e49",
+      "input_sha256": "8b088af29a24f516cc504193bdeecf88732a283539b407b8e5971ba734021e9f",
+      "language": "CPP20",
+      "program_sha256": "892d2912f1bad9cdef3c49756ffa2bbfe6a0e0847fa56ce99dbafe7657008b9a",
+      "raw_request_sha256": "95dcf6e4e74cab7b9f5e6552d896226a7a78e61dc92115d4a4c7a90094b824e7",
+      "source_name": "Main.cpp"
+    },
+    "cpp-rice-scattered-gaps": {
+      "binary_sha256": "09ee94739944972a9eb66005f7b95a943d6fbe5a932bb1acfeca73c957cee036",
+      "entry_point": "Main",
+      "expected_sha256": "9c79abe04f020b049757b7c73b30ac90d4c487eb536c4bfeb8fddceb6ab1361b",
+      "input_sha256": "93bc7151395e694487d9805dd909fd16a15f3f9f016cd29926554721a46f2890",
+      "language": "CPP20",
+      "program_sha256": "965af7a066ddad919b438c5039f41a7c22d176e3723f86a7548cdcdbaba8a730",
+      "raw_request_sha256": "55975730918a68de160e94a9609ba00a8bc18dfa8727e765cf672afbc6158c98",
+      "source_name": "Main.cpp"
+    },
+    "rust-money-dense-scrambled": {
+      "binary_sha256": "2a4289ee0288657dc0fe50dd7e1def5690c7dbe95047cfb516085e06bd14d8b2",
+      "entry_point": "Main",
+      "expected_sha256": "f7bd7eb4921d32a40e87e838c4c3773b3b749fbe4f2b0fdeee54c40e0bab0e49",
+      "input_sha256": "8b088af29a24f516cc504193bdeecf88732a283539b407b8e5971ba734021e9f",
+      "language": "RUST2024",
+      "program_sha256": "1e450b0f0ad611567817bece0a91bd592a6810885e40c726c3b84fd40684651e",
+      "raw_request_sha256": "64ad6ea220313040a8440dd794f8cf88a98459977c746148a86a4eb44aff1b2a",
+      "source_name": "Main.rs"
+    },
+    "rust-rice-scattered-gaps": {
+      "binary_sha256": "a106287ee3647443bb61cd5f5ba211ed7e80af005a52556b7b67c0ee81c6e2f9",
+      "entry_point": "Main",
+      "expected_sha256": "9c79abe04f020b049757b7c73b30ac90d4c487eb536c4bfeb8fddceb6ab1361b",
+      "input_sha256": "93bc7151395e694487d9805dd909fd16a15f3f9f016cd29926554721a46f2890",
+      "language": "RUST2024",
+      "program_sha256": "1f760159c76306ae17464ee11445127c67abaabcd9e5d3fbb1582591b4b3fdf4",
+      "raw_request_sha256": "9a10e65dd32e0703de66668894959c7e843ca673706a726098bff1178bafd31b",
+      "source_name": "Main.rs"
+    }
+  },
+  "clock": "component-target-v2",
+  "compiler": "Both platforms receive the identical offline-built x86-64 ELF binaries. The C++ executables additionally match the published competition plan. Both Rust binaries and all input and answer bytes are frozen before enrollment.",
+  "control_count": 24,
+  "corpus_commit": "f37bba9c890f881f3dd3fd46617f15bed4c6a694",
+  "cpp_compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "factor": [
+    220745897752971510102226254603225600,
+    237182194276498343776826736987987937
+  ],
+  "gce": {
+    "cpu_model": "AMD EPYC 7B13",
+    "machine": "n2d-standard-4",
+    "pinned_cpu": 1,
+    "policy": "ordinary",
+    "threads_per_core": 1,
+    "zone": "asia-northeast3-a"
+  },
+  "gce_contract_py_sha256": "3699f152f8f028d04e33675641f279b51f3fc840d487aec99a45274f45e64df6",
+  "gce_gce_guest_py_sha256": "9cd50f19a1a5f490e059a8dee9b8e377028b39046bdf0dbc56f8fd2cc8bfe49e",
+  "gce_guest_sh_sha256": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
+  "gce_repeats": 7,
+  "global_price_ratio": [
+    39,
+    40
+  ],
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "launches_per_worker": 3,
+  "memory_mb": 1536,
+  "packet_sha256": "b5e8cb95bdf3d460015eb57394466d3dede769b9c477bd0df55f74afb09578aa",
+  "parallel_workers": true,
+  "prepare_sha256": "bdcf473275109fe6ae3e35f5e5f13b9d2575d623daaa2d77e5869d2f519b7eab",
+  "profile": "standard-v1",
+  "qualification": "First fleet, fixed prices. Each of the four SDK decisions must complete and have absolute relative error at most 30% of the median of seven ordinary GCE CPU observations. Preserve every unavailable or inaccurate observation and every cleanup receipt. No substitution.",
+  "raw_watchdog_ms": 12000,
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "runtime_profile": "standard-v1",
+  "rust_compiler": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+  "sdk_commit": "16cb5a59226cc2e107c2a083d7b2a5954498f781",
+  "secondary": "Compare raw target CPU using the same order statistics and record the spread of the seven ordinary reference samples. Across the previous 115 and new completed estimates, check whether a single post-multiplier could keep all observations within 30%. This is a diagnostic bound, with no change to prices.",
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "server_toolchain": "Go 1.26.11, CGO_ENABLED=0, -trimpath -buildvcs=false -ldflags=-s -w -buildid=",
+  "software_tree": "da46bc5244013858bbbb7b749b94805b7c0a09fd",
+  "stdout_capture_bytes": 2097152,
+  "stdout_execution_bytes": 2097152,
+  "targets_sha256": "928024e15d62a5b168dff76058eedb519492f6e00bd57958d62c9e7b035e8c96",
+  "wall_time_ms": 30000,
+  "workers": 5
+}
