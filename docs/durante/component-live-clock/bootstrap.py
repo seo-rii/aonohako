@@ -89,8 +89,13 @@ class Bootstrap(BaseHTTPRequestHandler):
             bundled_erlang = runtime_dir / "erlang"
             if not erlang.exists():
                 shutil.copytree(bundled_erlang, erlang)
+            compiler_path = "/usr/local/go/bin:/usr/local/cargo/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin"
+            if shutil.which("node", path=compiler_path) is None:
+                installed_node = Path("/usr/local/bin/node")
+                shutil.copy2(runtime_dir / "node/bin/node", installed_node)
+                installed_node.chmod(0o755)
             for executable in ("erl", "erlc"):
-                if shutil.which(executable) is None:
+                if shutil.which(executable, path=compiler_path) is None:
                     source = erlang / "bin" / executable
                     if not os.access(source, os.X_OK):
                         raise ValueError("enrolled Erlang launcher is unavailable")

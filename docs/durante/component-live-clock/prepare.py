@@ -23,6 +23,8 @@ def save(args):
         "server_sha256": packet.digest(args.server.read_bytes()), "sdk_commit": SDK_HEAD,
         "calibration_panel_sha256": packet.digest(args.calibration_panel.read_bytes()),
         "runtime_bundle_sha256": packet.digest(args.runtime.read_bytes()),
+        "erlang_fallback": 'The same registered bundle is copied into /usr/lib/erlang when absent; missing erl and erlc are linked into /usr/local/bin. The registered calibration tree remains intact.',
+        "node_fallback": 'If Node is absent from the compile sandbox PATH, copy the registered executable to /usr/local/bin/node on both environments.',
         "durante_panel_sha256": packet.DURANTE_KIT, "targets_sha256": packet.digest(targets.read_bytes()),
         "packet_sha256": fingerprints["packet.py_sha256"], "bootstrap_sha256": fingerprints["bootstrap.py_sha256"],
         **{name: packet.digest(path.read_bytes()) for name, path in zip(collectors, args.collectors, strict=True)},
@@ -31,7 +33,7 @@ def save(args):
         "accepted_limit_ms": 6000, "raw_watchdog_ms": 12000, "memory_mb": 1536, "wall_time_ms": 30000,
         "stdout_capture_bytes": 2 << 20, "stdout_execution_bytes": 2 << 20, "absolute_error_limit_percent": 30, "case_order": sorted(cases), "cases": packet.case_manifest(cases),
         "cloud": {"region": "asia-northeast3", "cpu": 1, "memory": "2Gi", "generation": 2, "max_instances": 1,
-                  "concurrency": 1, "boost": False, "replace_workers": False},
+                  "concurrency": 1, "boost": False, "replace_workers": False, "compile_before_other_workers": True},
         "gce": {"zone": "asia-northeast3-a", "machine": "n2d-standard-4", "cpu_model": "AMD EPYC 7B13",
                 "pinned_cpu": 1, "threads_per_core": 1, "policy": "ordinary"},
         "diagnostics": [
