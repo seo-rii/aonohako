@@ -1,0 +1,51 @@
+{
+  "absent_before": true,
+  "freeze": "6b7f6de82db2a561371444cd006b3c5809c53f3c9de7d9a1e7598fae95a0ab2c",
+  "install": {
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "clock_budget": 9223372036854775807,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "executable_sha256": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c",
+    "pid": 10,
+    "pinned_cpu": 0,
+    "revision": "aono-durante-cost-c0815dd9dfb9-0-00001-f5l",
+    "runtime_sha256": "3a019eebc557f22065c7ac3060497d966104d49898a0d43c413cae8324811d0a",
+    "scope": "one sealed Go worker",
+    "server_sha256": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c",
+    "service": "aono-durante-cost-c0815dd9dfb9-0",
+    "work_root_bytes": 268435456,
+    "work_root_files": 500981,
+    "worker_affinity": [
+      0
+    ],
+    "worker_nonce": "f13693203713280151fd8c5283a6a637"
+  },
+  "instance": "f13693203713280151fd8c5283a6a637",
+  "revisions": [
+    {
+      "name": "projects/hancomac/locations/asia-northeast3/services/aono-durante-cost-c0815dd9dfb9-0/revisions/aono-durante-cost-c0815dd9dfb9-0-00001-f5l",
+      "uid": "5ce148b7-8573-495b-aa40-fc6d58cefcf0"
+    }
+  ],
+  "service": "aono-durante-cost-c0815dd9dfb9-0",
+  "settings": {
+    "boost": false,
+    "concurrency": 1,
+    "cpu": "1",
+    "gen2": true,
+    "max_instances": 1,
+    "memory": "2Gi",
+    "operator_profile": "standard-v1"
+  },
+  "slot": 0,
+  "trial": "c0815dd9dfb9",
+  "uid": "aaf5cdb1-7568-40b8-a27a-b79a372cce60",
+  "unauthenticated_status": 403,
+  "url": "https://aono-durante-cost-c0815dd9dfb9-0-rucjbkhl7a-du.a.run.app"
+}
