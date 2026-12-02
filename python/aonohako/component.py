@@ -35,7 +35,8 @@ class ComponentVerdict:
     restarts: int
     instances: tuple[str, ...]
     scales: tuple[ComponentScales, ...]
-    reference_cpu_ns: Fraction
+    reference_cpu_ns: Fraction | None
+    reference_cpu_lower_bound_ns: Fraction | None = None
 
 
 def _scales(reference, totals, components):
@@ -67,7 +68,8 @@ def _scales(reference, totals, components):
 
 
 def _price(request, receipt, scale, *, target_only):
-    if completed_cpu_ns(request, receipt, Fraction(1)) is None:
+    censored = completed_cpu_ns(request, receipt, Fraction(1)) is None
+    if censored and not target_only:
         raise TimingUnavailable("the native watchdog censored the component observation", receipt)
     audit = receipt.result["cpu_accounting"]
     keys = ("wait_user_ns", "wait_system_ns", "wait_minor_faults", "wait_max_rss_kb",
@@ -83,8 +85,12 @@ def _price(request, receipt, scale, *, target_only):
     if target_only:
         user -= pre_user
         system -= pre_system
+    if censored:
+        # Target user CPU can only increase. The remaining system contribution
+        # is always nonnegative, even if later allocations consume more credit.
+        return scale.user * user, receipt
     pages = min(audit["wait_minor_faults"], Fraction(audit["wait_max_rss_kb"], 4))
-    return scale.user * user + max(0, scale.system * system - PAGE_PRICE_NS * pages)
+    return scale.user * user + max(0, scale.system * system - PAGE_PRICE_NS * pages), None
 
 
 class ComponentFleetClock(_BoundFleet):
@@ -123,16 +129,20 @@ class ComponentFleetClock(_BoundFleet):
 
         def measure(slot, scale):
             times = []
+            first_cutoff = None
             try:
                 for rep in range(3):
                     if stop.is_set():
                         return None
                     request = RunRequest(slot, rep, self._watchdog_ms)
-                    times.append(_price(request, launch(request), scale, target_only=self._target_only))
+                    value, cutoff = _price(request, launch(request), scale, target_only=self._target_only)
+                    times.append(value)
+                    if first_cutoff is None:
+                        first_cutoff = cutoff
             except Exception:
                 stop.set()
                 raise
-            return median(times)
+            return median(times), first_cutoff
 
         if self._parallel_workers:
             with ThreadPoolExecutor(max_workers=len(profile)) as pool:
@@ -143,14 +153,21 @@ class ComponentFleetClock(_BoundFleet):
             changed = next((error for error in errors if isinstance(error, InstanceChanged)), None)
             if changed is not None:
                 raise changed
-            medians = [future.result() for future in futures]
+            workers = [future.result() for future in futures]
         else:
-            medians = [measure(slot, scale) for slot, scale in enumerate(profile)]
-        estimate = sorted(medians)[1]
+            workers = [measure(slot, scale) for slot, scale in enumerate(profile)]
+        estimate = sorted(value for value, _ in workers)[1]
         if self._target_only:
             estimate *= TARGET_MULTIPLIER
-        return TimingDecision(estimate <= limit_ms * 1_000_000, 15, estimate)
+        within_limit = estimate <= limit_ms * 1_000_000
+        first_cutoff = next((receipt for _, receipt in workers if receipt is not None), None)
+        if first_cutoff is not None:
+            if within_limit:
+                raise TimingUnavailable("target CPU lower bound does not prove the common limit was exceeded",
+                                        first_cutoff)
+            return TimingDecision(False, 15, reference_cpu_lower_bound_ns=estimate)
+        return TimingDecision(within_limit, 15, estimate)
 
     def _verdict(self, status, decision, launches, attempt, instances, profile):
         return ComponentVerdict(status, decision.within_limit, launches, attempt, instances,
-                                tuple(profile), decision.reference_cpu_ns)
+                                tuple(profile), decision.reference_cpu_ns, decision.reference_cpu_lower_bound_ns)

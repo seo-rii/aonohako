@@ -33,6 +33,7 @@ class TimingDecision:
     within_limit: bool
     launches: int
     reference_cpu_ns: Fraction | None = None
+    reference_cpu_lower_bound_ns: Fraction | None = None
 
 
 class TimingUnavailable(ValueError):

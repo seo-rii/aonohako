@@ -291,6 +291,8 @@ def main():
             if args.report_time or component:
                 time = verdict.reference_cpu_ns
                 row["reference_cpu_ns"] = None if time is None else time.as_integer_ratio()
+            if component and verdict.reference_cpu_lower_bound_ns is not None:
+                row["reference_cpu_lower_bound_ns"] = verdict.reference_cpu_lower_bound_ns.as_integer_ratio()
             print(json.dumps(row), flush=True)
     except TimingUnavailable as exc:
         native = exc.response.result
