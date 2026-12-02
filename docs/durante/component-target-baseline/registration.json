@@ -1,0 +1,70 @@
+{
+  "accepted_limit_ms": 6000,
+  "capture": "First five new authorized services, same artifacts, image, boot controls and native references as parent. No target-dependent routing. One stock parallel SDK decision per case.",
+  "capture_sha256": "b2431270e731a69e32c81d14403be939701999a3fa6e7627325752820e963c74",
+  "case_order": [
+    "beam-contest-bfs_grid",
+    "js-contest-bfs_grid",
+    "jvm-contest-bfs_grid",
+    "pypy-contest-bfs_grid",
+    "js-contest-fenwick",
+    "jvm-contest-fenwick",
+    "pypy-contest-fenwick",
+    "beam-contest-fenwick",
+    "jvm-contest-kmp",
+    "pypy-contest-kmp",
+    "beam-contest-kmp",
+    "js-contest-kmp",
+    "pypy-contest-lcs",
+    "beam-contest-lcs",
+    "js-contest-lcs",
+    "jvm-contest-lcs",
+    "beam-dreaming-long-path",
+    "js-dreaming-long-path",
+    "jvm-dreaming-long-path",
+    "pypy-dreaming-long-path",
+    "js-dreaming-many-trees",
+    "jvm-dreaming-many-trees",
+    "pypy-dreaming-many-trees",
+    "beam-dreaming-many-trees",
+    "jvm-euler-trail-extended",
+    "pypy-euler-trail-extended",
+    "beam-euler-trail-extended",
+    "js-euler-trail-extended",
+    "pypy-subset-sum-extended",
+    "beam-subset-sum-extended",
+    "js-subset-sum-extended",
+    "jvm-subset-sum-extended"
+  ],
+  "comparators": [
+    "whole",
+    "target",
+    "whole_scaled"
+  ],
+  "factors": {
+    "target": [
+      226406048977406677027924363695616000,
+      237182194276498343776826736987987937
+    ],
+    "whole": [
+      226406048977406677027924363695616000,
+      238937640352098308746236643300379937
+    ]
+  },
+  "launches_per_worker_per_case": 3,
+  "parent_registration_sha256": "b499abca0eb4353941b419869cf04669017b646762fbb21c67929eb7ce193c9f",
+  "pass": "All 32 new fleet estimates, including all 16 cases from four held-out inputs, have absolute relative error <= 30% against seven ordinary CPU-pinned GCE runs. One group, no substitutions.",
+  "pinned_http_sha256": "bfd312f4438c31da920f7ef4e4aa2220e26f536b402668ac5d2ee3633dd797b1",
+  "primary": "target_scaled",
+  "raw_watchdog_ms": 12000,
+  "score_sha256": "8352adb6e2b01f6c7f5b9d34f262c77001d2c2df342cc7b8f1461c42cf4b317e",
+  "sdk_commit": "0558b386a5551b92d5b79bea9930f804f7eaa87f",
+  "status": "Only the new allocation is prospective. Archived repeat cohorts and their failures were known when designing this experiment.",
+  "training_algorithms": [
+    "contest-bfs_grid",
+    "contest-lcs",
+    "euler-trail-extended",
+    "subset-sum-extended"
+  ],
+  "workers": 5
+}
