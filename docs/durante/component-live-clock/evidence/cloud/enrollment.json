@@ -1,0 +1,218 @@
+[
+  {
+    "absent_before": true,
+    "freeze": "ddfe0a0112c3ed358111bb194ab2f21e1a6ba656",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "AMD EPYC 9B14",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-component-live-b5375f1358bc-0-00001-w9n",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-component-live-b5375f1358bc-0",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "2110b13ebac6b8d13b0ef5e8a14dc9cd",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-component-live-b5375f1358bc-0/revisions/aono-component-live-b5375f1358bc-0-00001-w9n",
+        "uid": "7ddf26b3-ce5c-4118-b9ae-3e2561440cd6"
+      }
+    ],
+    "service": "aono-component-live-b5375f1358bc-0",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 0,
+    "trial": "b5375f1358bc",
+    "uid": "2297f0e8-4034-4db0-a7ff-0c55fe255bcd",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "freeze": "ddfe0a0112c3ed358111bb194ab2f21e1a6ba656",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-component-live-b5375f1358bc-1-00001-5lq",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-component-live-b5375f1358bc-1",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "69f57954a10b27eb0f385ca4a6adddfa",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-component-live-b5375f1358bc-1/revisions/aono-component-live-b5375f1358bc-1-00001-5lq",
+        "uid": "a85bfc75-566c-4974-8e51-dffc2e3cd6ec"
+      }
+    ],
+    "service": "aono-component-live-b5375f1358bc-1",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 1,
+    "trial": "b5375f1358bc",
+    "uid": "3dd97020-5aa3-4f9a-b8a7-01fa19a5fcde",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "freeze": "ddfe0a0112c3ed358111bb194ab2f21e1a6ba656",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-component-live-b5375f1358bc-2-00001-s85",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-component-live-b5375f1358bc-2",
+      "work_root_bytes": 268435456,
+      "work_root_files": 500981
+    },
+    "instance": "0971dff49b2b317b6ec0c7b6f73e4f3a",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-component-live-b5375f1358bc-2/revisions/aono-component-live-b5375f1358bc-2-00001-s85",
+        "uid": "fae3e826-44b7-422e-9fea-f0535686ca3a"
+      }
+    ],
+    "service": "aono-component-live-b5375f1358bc-2",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 2,
+    "trial": "b5375f1358bc",
+    "uid": "a88752e6-0f55-4200-8f70-64e12edc6029",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "freeze": "ddfe0a0112c3ed358111bb194ab2f21e1a6ba656",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "AMD EPYC 9B14",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-component-live-b5375f1358bc-3-00001-frr",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-component-live-b5375f1358bc-3",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "02b67790bfd3fb4848e37349f9dd9bcb",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-component-live-b5375f1358bc-3/revisions/aono-component-live-b5375f1358bc-3-00001-frr",
+        "uid": "991ca7d8-4902-4d2c-b996-b86db1b2b50d"
+      }
+    ],
+    "service": "aono-component-live-b5375f1358bc-3",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 3,
+    "trial": "b5375f1358bc",
+    "uid": "402b9b13-9989-4507-a86e-085f7654925e",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "freeze": "ddfe0a0112c3ed358111bb194ab2f21e1a6ba656",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cpu_model": "AMD EPYC 7B13",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-component-live-b5375f1358bc-4-00001-6h7",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-component-live-b5375f1358bc-4",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501081
+    },
+    "instance": "ade9a833bf4bed57476f8221ba51a9b9",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-component-live-b5375f1358bc-4/revisions/aono-component-live-b5375f1358bc-4-00001-6h7",
+        "uid": "7b8bb484-4b62-4b8a-bfb1-c05311966e9b"
+      }
+    ],
+    "service": "aono-component-live-b5375f1358bc-4",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 4,
+    "trial": "b5375f1358bc",
+    "uid": "1373e604-6f13-4450-97b7-69d62f2b3e43",
+    "unauthenticated_status": 403
+  }
+]
