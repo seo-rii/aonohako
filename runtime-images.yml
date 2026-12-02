@@ -1982,7 +1982,8 @@ languages:
           }
           EOF
           lis build main.lis --go-flags "-trimpath -buildvcs=false -tags=online_judge,ONLINE_JUDGE" -o Main
-          test "$(./Main)" = 42
+          output="$(./Main)"
+          test "$output" = 42
           echo 'fn main() { let x: int = "oops" }' >broken.lis
           if lis build broken.lis -o Broken; then exit 1; fi
           test ! -e Broken
