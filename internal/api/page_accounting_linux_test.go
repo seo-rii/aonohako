@@ -97,13 +97,30 @@ print(pages[size - mmap.PAGESIZE])
 			Lang: "python", Binaries: []model.Binary{{Name: "Main.py", DataB64: base64.StdEncoding.EncodeToString([]byte(program))}},
 			Stdin: backing + "\n", ExpectedStdout: "42\n", Limits: limits,
 		})
-		for _, key := range []string{"sampled_anon_rss_peak_kb", "wait_minor_faults", "minor_faults_baseline", "wait_target_minor_faults"} {
+		for _, key := range []string{"sampled_anon_rss_peak_kb", "wait_minor_faults", "minor_faults_baseline", "wait_target_minor_faults",
+			"rusage_baseline_user_ns", "rusage_baseline_system_ns", "wait_max_rss_kb"} {
 			_, present := counters[key]
 			if present != (profile == config.NativeCPUProfileStandardV1) {
 				t.Fatalf("%s %s counter %s: %v", profile, backing, key, counters)
 			}
 		}
 		if profile == config.NativeCPUProfileStandardV1 {
+			user, system := counters["wait_user_ns"].(float64), counters["wait_system_ns"].(float64)
+			preUser, preSystem := counters["rusage_baseline_user_ns"].(float64), counters["rusage_baseline_system_ns"].(float64)
+			peak := counters["wait_max_rss_kb"].(float64)
+			if preUser+preSystem != counters["rusage_baseline_ns"] || user < preUser || system < preSystem {
+				t.Fatalf("%s inconsistent CPU components: %v", backing, counters)
+			}
+			// The no-cgroup path finalizes wait_target_ns even when the
+			// sampled process clock wins. A cgroup can leave it unset.
+			waitTarget := counters["wait_target_ns"].(float64)
+			if (waitTarget > 0 || counters["selected_source"] == "wait_rusage") && (user-preUser)+(system-preSystem) != waitTarget {
+				t.Fatalf("%s target CPU mismatch: %v", backing, counters)
+			}
+			if peak < 32*1024 {
+				t.Fatalf("%s wait peak %.0f KiB below touched mapping", backing, peak)
+			}
+			t.Logf("%s wait user/system %.0f/%.0f ns, pre-release %.0f/%.0f ns, wait peak %.0f KiB, selected %v", backing, user, system, preUser, preSystem, peak, counters["selected_source"])
 			anonPeak[backing] = counters["sampled_anon_rss_peak_kb"].(float64)
 			raw := counters["wait_minor_faults"].(float64)
 			baseline := counters["minor_faults_baseline"].(float64)
@@ -126,9 +143,33 @@ print(pages[size - mmap.PAGESIZE])
 		raw, rawOK := fast["wait_minor_faults"].(float64)
 		baseline, baselineOK := fast["minor_faults_baseline"].(float64)
 		target, targetOK := fast["wait_target_minor_faults"].(float64)
-		if !rawOK || !baselineOK || !targetOK || target != raw-baseline {
+		if !rawOK || !baselineOK || !targetOK || target != raw-baseline || fast["wait_max_rss_kb"] == nil {
 			t.Fatalf("short run fault counts: %v", fast)
 		}
 		t.Logf("short run anonymous RSS %v KiB (nil if unsampled), target faults %.0f", fast["sampled_anon_rss_peak_kb"], target)
+	}
+}
+
+func TestOptionalWaitFieldsPreserveMeasuredZeros(t *testing.T) {
+	zeroNs, zeroKB := uint64(0), int64(0)
+	with := model.CPUAccounting{RusageBaselineUserNs: &zeroNs, RusageBaselineSystemNs: &zeroNs, WaitMaxRSSKB: &zeroKB}
+	for _, tc := range []struct {
+		value   model.CPUAccounting
+		present bool
+	}{{model.CPUAccounting{}, false}, {with, true}} {
+		raw, err := json.Marshal(tc.value)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var fields map[string]json.RawMessage
+		if err := json.Unmarshal(raw, &fields); err != nil {
+			t.Fatal(err)
+		}
+		for _, key := range []string{"rusage_baseline_user_ns", "rusage_baseline_system_ns", "wait_max_rss_kb"} {
+			v, ok := fields[key]
+			if ok != tc.present || (ok && string(v) != "0") {
+				t.Fatalf("%s field %s = %s, present=%v", raw, key, v, ok)
+			}
+		}
 	}
 }

@@ -91,9 +91,9 @@ func TestHelperWaitsForParentBaselineBeforeTargetExec(t *testing.T) {
 	}
 	source := string(raw)
 	closeDescriptors := strings.Index(source, "markInheritedFDsCloseOnExec(openFileLimit")
-	signalReady := strings.Index(source, "targetReadyFile.Write")
+	signalReady := strings.Index(source, "writeTargetReady(targetReadyFile, usage.Utime.Nano(), usage.Stime.Nano(), req.ReportRusageComponents)")
 	rusageBaseline := strings.Index(source, "unix.Getrusage(unix.RUSAGE_SELF, &usage)")
-	if rusageBaseline < 0 || rusageBaseline >= signalReady || !strings.Contains(source[rusageBaseline:signalReady], "binary.LittleEndian.PutUint64") {
+	if rusageBaseline < 0 || rusageBaseline >= signalReady {
 		t.Fatal("helper must transmit a final-wait-compatible CPU baseline before release")
 	}
 	waitRelease := strings.Index(source, "io.ReadFull(targetReleaseFile")
