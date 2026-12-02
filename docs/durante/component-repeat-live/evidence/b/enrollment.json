@@ -1,0 +1,222 @@
+[
+  {
+    "absent_before": true,
+    "cohort": "b",
+    "freeze": "313d2461cb5d1235ade6592bae93b9c170f2b206",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 3.10GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-clock-repeat-b-637746506a67-0-00001-x4t",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-clock-repeat-b-637746506a67-0",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "1faf936dc3bcf21e8c1886051d21ce7a",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-clock-repeat-b-637746506a67-0/revisions/aono-clock-repeat-b-637746506a67-0-00001-x4t",
+        "uid": "adbd9381-8ac0-435e-9d1e-99df64c13050"
+      }
+    ],
+    "service": "aono-clock-repeat-b-637746506a67-0",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 0,
+    "trial": "637746506a67",
+    "uid": "aa3f7844-ee67-421c-90a0-122b13768050",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "cohort": "b",
+    "freeze": "313d2461cb5d1235ade6592bae93b9c170f2b206",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-clock-repeat-b-637746506a67-1-00001-4g6",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-clock-repeat-b-637746506a67-1",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "dd464f140f593476e5564ee907b45638",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-clock-repeat-b-637746506a67-1/revisions/aono-clock-repeat-b-637746506a67-1-00001-4g6",
+        "uid": "e2965d54-eee2-49a8-9520-f235948320a7"
+      }
+    ],
+    "service": "aono-clock-repeat-b-637746506a67-1",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 1,
+    "trial": "637746506a67",
+    "uid": "101835f0-9e6a-42e9-8d7f-29732fa4d4cf",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "cohort": "b",
+    "freeze": "313d2461cb5d1235ade6592bae93b9c170f2b206",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-clock-repeat-b-637746506a67-2-00001-d5x",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-clock-repeat-b-637746506a67-2",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501108
+    },
+    "instance": "d4f818a6a01f779f8b1f826fc0b55002",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-clock-repeat-b-637746506a67-2/revisions/aono-clock-repeat-b-637746506a67-2-00001-d5x",
+        "uid": "f7a526a5-140a-4b61-b509-d3da7b3f04a8"
+      }
+    ],
+    "service": "aono-clock-repeat-b-637746506a67-2",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 2,
+    "trial": "637746506a67",
+    "uid": "82428434-c01a-48bb-a821-a949385de341",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "cohort": "b",
+    "freeze": "313d2461cb5d1235ade6592bae93b9c170f2b206",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-clock-repeat-b-637746506a67-3-00001-95t",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-clock-repeat-b-637746506a67-3",
+      "work_root_bytes": 268435456,
+      "work_root_files": 500981
+    },
+    "instance": "34db1a722942cb4d2e145ca0732c17d8",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-clock-repeat-b-637746506a67-3/revisions/aono-clock-repeat-b-637746506a67-3-00001-95t",
+        "uid": "058440e0-a9bf-465c-a3ac-304bf4ba1f24"
+      }
+    ],
+    "service": "aono-clock-repeat-b-637746506a67-3",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 3,
+    "trial": "637746506a67",
+    "uid": "22c7aff2-593f-4ac7-897d-8c7dc2c4d890",
+    "unauthenticated_status": 403
+  },
+  {
+    "absent_before": true,
+    "cohort": "b",
+    "freeze": "313d2461cb5d1235ade6592bae93b9c170f2b206",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-clock-repeat-b-637746506a67-4-00001-s54",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+      "service": "aono-clock-repeat-b-637746506a67-4",
+      "work_root_bytes": 268435456,
+      "work_root_files": 500981
+    },
+    "instance": "0e5311d39d1da2741432e7873fdfc442",
+    "revisions": [
+      {
+        "name": "projects/hancomac/locations/asia-northeast3/services/aono-clock-repeat-b-637746506a67-4/revisions/aono-clock-repeat-b-637746506a67-4-00001-s54",
+        "uid": "3e69cf24-01d0-4a4b-a2b5-5466f39036da"
+      }
+    ],
+    "service": "aono-clock-repeat-b-637746506a67-4",
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen2": true,
+      "max_instances": 1,
+      "memory": "2Gi",
+      "operator_profile": "standard-v1"
+    },
+    "slot": 4,
+    "trial": "637746506a67",
+    "uid": "bbd45aca-b1ad-4847-b10a-b4fb57fad7b4",
+    "unauthenticated_status": 403
+  }
+]
