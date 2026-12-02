@@ -67,12 +67,15 @@ class ComponentsTest(unittest.TestCase):
         self.assertTrue(all(s.batches == 1 and s.runs == [200] * 6 for s in self.slots))
 
     def test_target_clock_subtracts_each_helper_component_and_prices_before_judging(self):
-        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-target-v1")
         expected = ((12_000_000 - 11_000) * Fraction(1, 2)
                     + (18_000 - 1_000) * Fraction(1, 3) - PAGE_PRICE_NS) * TARGET_MULTIPLIER
-        for limit, status in [(6, "Wrong Answer"), (5, "Time Limit Exceeded")]:
-            verdict = clock.judge(self.body, limit)
-            self.assertEqual((verdict.status, verdict.reference_cpu_ns, verdict.launches), (status, expected, 15))
+        for name, factor in [("component-target-v1", 1), ("component-target-v2", Fraction(39, 40))]:
+            clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock=name)
+            for limit, status in [(6, "Wrong Answer"), (5, "Time Limit Exceeded")]:
+                with self.subTest(clock=name, limit=limit):
+                    verdict = clock.judge(self.body, limit)
+                    self.assertEqual((verdict.status, verdict.reference_cpu_ns, verdict.launches),
+                                     (status, expected * factor, 15))
         with self.assertRaisesRegex(ValueError, "unknown component clock"):
             ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="target")
 
@@ -113,6 +116,15 @@ class ComponentsTest(unittest.TestCase):
             self.assertEqual((verdict.status, verdict.reference_cpu_ns, verdict.launches),
                              ("Time Limit Exceeded", None, 15))
             self.assertEqual(verdict.reference_cpu_lower_bound_ns, 100_000_000 * TARGET_MULTIPLIER)
+            adjusted = ComponentFleetClock(self.slots, raw_watchdog_ms=200, parallel_workers=parallel,
+                                          clock="component-target-v2")
+            adjusted_bound = adjusted.judge(self.body, 90)
+            self.assertEqual(adjusted_bound.reference_cpu_lower_bound_ns,
+                             verdict.reference_cpu_lower_bound_ns * Fraction(39, 40))
+            self.assertIsNone(adjusted_bound.reference_cpu_ns)
+            self.assertEqual(clock.judge(self.body, 94).status, "Time Limit Exceeded")
+            with self.assertRaisesRegex(TimingUnavailable, "lower bound"):
+                adjusted.judge(self.body, 94)
             self.slots[1].edit = lambda r: cutoff(r, 0)
             with self.assertRaisesRegex(TimingUnavailable, "lower bound"):
                 clock.judge(self.body, 90)

@@ -15,10 +15,14 @@ from .threshold_vote import MAX_RAW_LIMIT_MS, RunRequest, TimingDecision, Timing
 
 REFERENCE_SHA256 = "04f032c5bfc667b4a39354afc127634d036326e9aafa0e90167eaadcc793b218"
 PAGE_PRICE_NS = Fraction(13_852_773, 9_344)
-COMPONENT_CLOCKS = ("component-v1", "component-target-v1")
 # Exact target-only minimax fit registered in the component-target-baseline study.
 TARGET_MULTIPLIER = Fraction(226406048977406677027924363695616000,
                              237182194276498343776826736987987937)
+TARGET_MULTIPLIERS = {
+    "component-target-v1": TARGET_MULTIPLIER,
+    "component-target-v2": TARGET_MULTIPLIER * Fraction(39, 40),
+}
+COMPONENT_CLOCKS = ("component-v1", *TARGET_MULTIPLIERS)
 
 
 @dataclass(frozen=True)
@@ -104,7 +108,7 @@ class ComponentFleetClock(_BoundFleet):
             raise ValueError("parallel_workers must be a boolean")
         if clock not in COMPONENT_CLOCKS:
             raise ValueError(f"unknown component clock {clock!r}")
-        self._target_only = clock == "component-target-v1"
+        self._target_multiplier = TARGET_MULTIPLIERS.get(clock)
         self._watchdog_ms = raw_watchdog_ms
         self._parallel_workers = parallel_workers
         raw = Path(__file__).with_name("component_reference.json").read_bytes()
@@ -135,7 +139,7 @@ class ComponentFleetClock(_BoundFleet):
                     if stop.is_set():
                         return None
                     request = RunRequest(slot, rep, self._watchdog_ms)
-                    value, cutoff = _price(request, launch(request), scale, target_only=self._target_only)
+                    value, cutoff = _price(request, launch(request), scale, target_only=self._target_multiplier is not None)
                     times.append(value)
                     if first_cutoff is None:
                         first_cutoff = cutoff
@@ -157,8 +161,8 @@ class ComponentFleetClock(_BoundFleet):
         else:
             workers = [measure(slot, scale) for slot, scale in enumerate(profile)]
         estimate = sorted(value for value, _ in workers)[1]
-        if self._target_only:
-            estimate *= TARGET_MULTIPLIER
+        if self._target_multiplier is not None:
+            estimate *= self._target_multiplier
         within_limit = estimate <= limit_ms * 1_000_000
         first_cutoff = next((receipt for _, receipt in workers if receipt is not None), None)
         if first_cutoff is not None:
