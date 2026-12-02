@@ -86,6 +86,11 @@ System.print(fiber.call() + fiber.call())
 			expectedStdout: "42\n",
 		},
 	}
+	cases["lisette"] = []languageSemanticCase{{
+		name:                  "reject a type mismatch",
+		sources:               []model.Source{{Name: "main.lis", DataB64: encodeScript(`fn main() { let x: int = "wrong" }`)}},
+		expectedCompileStatus: model.CompileStatusCompileError,
+	}}
 	cases["nimony"] = []languageSemanticCase{{
 		name:           "JSON values and a procedure annotation macro",
 		expectedStdout: "42\n42\n",

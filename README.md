@@ -75,7 +75,7 @@ language-specific commands keep their declared order.
   `torch`, `torchvision`, `jax[cpu]`, and related dependencies), optional
   custom Python packages supplied at image build time, PyPy, Java/Kotlin/JVM languages,
   Scala 3, Node/Deno/Bun/QuickJS/TypeScript/CoffeeScript/Elm/ReScript/PureScript, AssemblyScript/WASI, .NET languages and PowerShell, Ruby, PHP, Lua/LuaJIT, Perl,
-  Elixir/Erlang/Gleam, Haskell, Idris2, Standard ML with MLton and SML/NJ, OCaml, SQLite/DuckDB, Go, Rust, Zig, Nim,
+  Elixir/Erlang/Gleam, Haskell, Idris2, Standard ML with MLton and SML/NJ, OCaml, SQLite/DuckDB, Go, Lisette, Rust, Zig, Nim,
   Nimony, Pascal, Delphi, Object Pascal, Ada, GNU assembly, NASM, Objective-C/C++, C3, Crystal, D, Hare, Vala,
   Mojo, MoonBit, Fennel, Factor, Chapel, ALGOL 68, Koka, Pony, Bash/POSIX/Zsh/Fish shell, Zerolang, Odin, V, FreeBASIC/QBasic, Julia, Swift, R, Racket/Chibi Scheme/Chez Scheme/GNU Guile/Chicken Scheme, Mercury, SWI Prolog/GNU Prolog, Picat,
   Lisp/PicoLisp/Smalltalk/GolfScript/Wren, APECode, Befunge, Brainfuck, Malbolge, LOLCODE, Whitespace, Shakespeare, Piet, Unlambda, Lazy K, INTERCAL, WASM, Coq/Rocq, Lean, Agda,
@@ -114,6 +114,9 @@ language-specific commands keep their declared order.
   evaluating them; syntax and import errors are reported during execution.
   Use `import "io" for Stdin` for input and relative imports such as
   `import "./addition" for Addition` for submitted helper modules.
+- `LISETTE` builds a single `.lis` script with Lisette 0.13.1 in `type-c`.
+  The compiler uses the installed Go toolchain, Go standard library and pinned
+  Lisette prelude offline. Execute the returned `Main` artifact as `go-binary`.
 - `NIMONY` compiles `.nim` sources with the C backend of
   [Nimony](https://github.com/nim-lang/nimony), pinned to source commit
   `d2e842d6d8eb8e79c0ad610004f5bbb6ddf3eeca` (0.6.3 development). Compile in

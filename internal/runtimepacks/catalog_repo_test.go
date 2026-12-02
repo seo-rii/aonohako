@@ -60,7 +60,7 @@ func TestRepositoryCatalogIncludesPlainRuntime(t *testing.T) {
 	if production[1].Name != "type-b" || !reflect.DeepEqual(production[1].Languages, []string{"assemblyscript", "bun", "clojure", "coffeescript", "deno", "elm", "entry", "graphql", "groovy", "haxe", "java", "java25", "javascript", "purescript", "quickjs", "rescript", "scala", "scala3", "typescript"}) {
 		t.Fatalf("type-b production image = %+v", production[1])
 	}
-	if production[2].Name != "type-c" || !reflect.DeepEqual(production[2].Languages, []string{"ada", "asm", "c3", "classic-basic", "cobol", "crystal", "cython", "d", "delphi", "fortran", "freebasic", "gnucobol", "go", "hare", "koka", "mojo", "moonbit", "nasm", "nim", "nimony", "objective-c", "objective-cpp", "objectpascal", "odin", "pascal", "qbasic", "rust", "vala", "vlang", "zerolang", "zig"}) {
+	if production[2].Name != "type-c" || !reflect.DeepEqual(production[2].Languages, []string{"ada", "asm", "c3", "classic-basic", "cobol", "crystal", "cython", "d", "delphi", "fortran", "freebasic", "gnucobol", "go", "hare", "koka", "lisette", "mojo", "moonbit", "nasm", "nim", "nimony", "objective-c", "objective-cpp", "objectpascal", "odin", "pascal", "qbasic", "rust", "vala", "vlang", "zerolang", "zig"}) {
 		t.Fatalf("type-c production image = %+v", production[2])
 	}
 	if production[3].Name != "type-d" || !reflect.DeepEqual(production[3].Languages, []string{"kotlin", "kotlin-jvm"}) {
@@ -218,6 +218,7 @@ func TestRepositoryCatalogIncludesPlainRuntime(t *testing.T) {
 		"ci-kotlin-jvm",
 		"ci-lazyk",
 		"ci-lean4",
+		"ci-lisette",
 		"ci-lisp",
 		"ci-lolcode",
 		"ci-lua",
@@ -442,6 +443,7 @@ func TestRepositoryCatalogStrengthensNewLanguageSmokeCoverage(t *testing.T) {
 		"koka":          {"KOKA_VERSION=3.2.3", "KOKA_SHA256=e82a4b497f1f8791ee171d06c45293ba16432e485d645ddd9688bafa6ccde5a5", "sha256sum -c -", "--no-autoinstall", "--cc=/usr/bin/gcc-16", "--ccopts=-march=x86-64 -mtune=generic", "--cclinkopts=-march=x86-64 -mtune=generic", "x86 ISA needed: x86-64-baseline", "evil/libevil.so", "test ! -e Broken"},
 		"kotlin-jvm":    {"KOTLIN_JVM_VERSION=2.3.21", "default-jdk-headless", "kotlinc -jvm-target 1.8 Main.kt Helper.java -include-runtime -d Main.jar", "javac --release 8 -cp Main.jar Helper.java", "jar uf Main.jar Helper.class", "java -Xms64m -Xmx128m -Xss1m -XX:+UseSerialGC -XX:MaxDirectMemorySize=16m -XX:MaxMetaspaceSize=64m -XX:CompressedClassSpaceSize=64m -XX:ReservedCodeCacheSize=32m -DONLINE_JUDGE=1 -jar Main.jar"},
 		"lean4":         {"LEAN_VERSION=4.29.1", "curl --retry 6", "wget --tries=6", "lean Main.lean"},
+		"lisette":       {"lisette-v0.13.1", "sha256sum -c -", "github.com/ivov/lisette/prelude v0.13.1 h1:", "GOPROXY=off", "lis build main.lis", "broken.lis"},
 		"lolcode":       {"LCI_VERSION=0.11.2", "cb1065936d3a7463928dcddfc345a8d7d8602678394efc0e54981f9dd98c27d2", "lci Main.lol", `VISIBLE "ok"`},
 		"shakespeare":   {"python3 -m venv /opt/shakespeare", "--no-deps shakespearelang==1.0.0 click==7.1.2 tatsu==5.6.1", "/opt/shakespeare/bin/pip uninstall -y pip", "shakespeare_run.py --check Main.spl", "'-4 17'", "= 13", "Broken.spl"},
 		"piet":          {"NPIET_VERSION=1.3f", "NPIET_SHA256=2ded856062abd73599e85e1e768ce6bc60ba2db22dc7d6a9b62763dca04b855a", "sha256sum -c -", "ac_cv_lib_gd_gdImageCreate=no", "make npiet CFLAGS='-O2 -std=gnu17 -DHAVE_CONFIG_H'", "with PNG support", "npiet -q Main.ppm", "= 42"},
