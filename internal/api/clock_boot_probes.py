@@ -114,16 +114,27 @@ def run(directory, slot, profile=""):
         cases = json.loads((root / "controls/panel.json").read_bytes())["cases"]
         groups = {c["case"]: [] for c in cases}
         require(len(groups) == 24, "expected 24 calibration probes")
+        components = {name: [] for name in groups} if profile else None
+        ordinal = 0
         for rep in range(3):
             def order(name):
                 prefix = "standard" if profile else "common-cpu-v1/live-quorum-v1/probes"
                 return hashlib.sha256(f"{prefix}/h{slot}/{rep}/{name}".encode()).digest()
             for name in sorted(groups, key=order):
+                require(os.sched_getaffinity(0) == mask, "probe CPU affinity changed")
                 row = panel.run(name, rep)
-                ns = row["cpu_ns"]
-                require(type(ns) is int and ns == row["user_ns"] + row["system_ns"] > 0, "invalid CPU timing")
+                ordinal += 1
+                require(row["case"] == name and row["rep"] == rep and row["ordinal"] == ordinal
+                        and row["affinity"] == sorted(mask), "unexpected probe identity or repetition")
+                ns, user, system = row["cpu_ns"], row["user_ns"], row["system_ns"]
+                require(type(user) is int and user >= 0 and type(system) is int and system >= 0
+                        and type(ns) is int and ns == user + system > 0, "invalid CPU timing")
+                if components is not None:
+                    components[name].append(dict(user_ns=user, system_ns=system))
                 groups[name].append(ns)
-        verify_worker_affinity()
+        require(verify_worker_affinity() == mask, "worker CPU affinity changed")
+        if components is not None:
+            receipt["component_probes"] = components
         return dict(receipt, probes=groups)
 
 
