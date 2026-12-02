@@ -15,6 +15,10 @@ from .threshold_vote import MAX_RAW_LIMIT_MS, RunRequest, TimingDecision, Timing
 
 REFERENCE_SHA256 = "04f032c5bfc667b4a39354afc127634d036326e9aafa0e90167eaadcc793b218"
 PAGE_PRICE_NS = Fraction(13_852_773, 9_344)
+COMPONENT_CLOCKS = ("component-v1", "component-target-v1")
+# Exact target-only minimax fit registered in the component-target-baseline study.
+TARGET_MULTIPLIER = Fraction(226406048977406677027924363695616000,
+                             237182194276498343776826736987987937)
 
 
 @dataclass(frozen=True)
@@ -62,7 +66,7 @@ def _scales(reference, totals, components):
     return ComponentScales(user, system)
 
 
-def _price(request, receipt, scale):
+def _price(request, receipt, scale, *, target_only):
     if completed_cpu_ns(request, receipt, Fraction(1)) is None:
         raise TimingUnavailable("the native watchdog censored the component observation", receipt)
     audit = receipt.result["cpu_accounting"]
@@ -76,6 +80,9 @@ def _price(request, receipt, scale):
     if (pre_user > user or pre_system > system or pre_user + pre_system != baseline
             or user + system - baseline != audit["wait_target_ns"]):
         raise TimingUnavailable("inconsistent helper baseline and target CPU accounting", receipt)
+    if target_only:
+        user -= pre_user
+        system -= pre_system
     pages = min(audit["wait_minor_faults"], Fraction(audit["wait_max_rss_kb"], 4))
     return scale.user * user + max(0, scale.system * system - PAGE_PRICE_NS * pages)
 
@@ -83,12 +90,15 @@ def _price(request, receipt, scale):
 class ComponentFleetClock(_BoundFleet):
     """Use all three completed stdout results on each of the five worker slots."""
 
-    def __init__(self, workers, *, raw_watchdog_ms, max_restarts=2, parallel_workers=False):
+    def __init__(self, workers, *, raw_watchdog_ms, max_restarts=2, parallel_workers=False, clock="component-v1"):
         super().__init__(workers, max_restarts)
         if type(raw_watchdog_ms) is not int or not 0 < raw_watchdog_ms <= MAX_RAW_LIMIT_MS:
             raise ValueError(f"raw_watchdog_ms must be an integer in 1..{MAX_RAW_LIMIT_MS}")
         if type(parallel_workers) is not bool:
             raise ValueError("parallel_workers must be a boolean")
+        if clock not in COMPONENT_CLOCKS:
+            raise ValueError(f"unknown component clock {clock!r}")
+        self._target_only = clock == "component-target-v1"
         self._watchdog_ms = raw_watchdog_ms
         self._parallel_workers = parallel_workers
         raw = Path(__file__).with_name("component_reference.json").read_bytes()
@@ -118,7 +128,7 @@ class ComponentFleetClock(_BoundFleet):
                     if stop.is_set():
                         return None
                     request = RunRequest(slot, rep, self._watchdog_ms)
-                    times.append(_price(request, launch(request), scale))
+                    times.append(_price(request, launch(request), scale, target_only=self._target_only))
             except Exception:
                 stop.set()
                 raise
@@ -137,6 +147,8 @@ class ComponentFleetClock(_BoundFleet):
         else:
             medians = [measure(slot, scale) for slot, scale in enumerate(profile)]
         estimate = sorted(medians)[1]
+        if self._target_only:
+            estimate *= TARGET_MULTIPLIER
         return TimingDecision(estimate <= limit_ms * 1_000_000, 15, estimate)
 
     def _verdict(self, status, decision, launches, attempt, instances, profile):
