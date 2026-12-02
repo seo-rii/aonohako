@@ -57,6 +57,10 @@ PYTHONPATH=python python3 -B -m aonohako.http_fleet --clock standard-v1 --report
 
 This mode uses the second-smallest of five scaled worker medians. Each scale comes from the same 24 standardized GCE controls. A passing threshold requires two workers with at least two of three runs within the limit. Four workers over the limit establish a CPU TLE. With `--report-time`, a completed verdict includes the exact second-smallest scaled median in nanoseconds.
 
+Compile each submission once with `POST /compile`. Put the complete returned artifact list in one ordinary `POST /execute` body and pass it to the SDK. All five workers must receive the same artifacts, including bytecode.
+
+In a live Cloud Run trial, the SDK reported PyPy subset sum 6.04% below ordinary pinned GCE CPU time and IOI Dreaming 0.54% below it. Reporting a completed time takes up to 15 launches per submission. The first accepted submission took 49 seconds including cold calibration, and the next took 8 seconds on the calibrated fleet. [Compile-once trial and native receipts](https://github.com/seo-rii/aonohako/pull/285)
+
 In one five-worker Cloud Run cohort, 16 of 16 JVM, Erlang/OTP, PyPy and Node.js cases fell within ±30% of pinned GCE time under the identical standardized runtime. Against ordinary GCE process settings, 14 of 16 did so. The largest ordinary-reference error was +89.42% on Erlang subset sum. The experiment covers these four runtimes and this cohort. [Measurements, executable identities and per-case results](https://github.com/seo-rii/aonohako/pull/280)
 
 ## Judge on a matched Milan worker
