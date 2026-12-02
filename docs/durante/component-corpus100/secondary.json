@@ -1,0 +1,8 @@
+{
+  "description": "Secondary only. Fixed after enrollment, trained on 119 earlier comparisons before reading any paired results for these 100 inputs. For each feature take the second-smallest of five worker medians. No price varies by problem or language.",
+  "formula": "0.8532305683527355 * target_fault_price_before_global_multiplier_ns + 0.06754924158210673 * raw_target_cpu_ns + 117451.82908177995",
+  "training_count": 119,
+  "training_max_error_pct": 27.69848489131918,
+  "training_artifact_sha256": "e28c4af20b6fc197e066df3c0d729f5d21386be15b0c089d572417149c876ac7",
+  "eligibility": "Exploratory only. The registered primary formula and its pass gate remain as specified in registration.json and protocol.md."
+}

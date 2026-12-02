@@ -1,0 +1,13 @@
+# Accuracy gate for 100 different algorithm inputs
+
+The unit of comparison is a problem and its input bytes. Five sizes or distributions for each of 20 different algorithms yield 100 observations. A change of runtime, worker, or repetition alone cannot create another case. Six language profiles are represented. The named IOI and ICPC tasks use original generated inputs with independent expected output. Freeze the 100 inputs, answers, ready-to-run artifacts, case order, limits, operator profile and pricing rule before enrolling workers. Every one of the 100 registered cases is in the denominator.
+
+## Primary clock
+
+Each of five fresh standard-v1 Cloud Run workers runs the existing 24 boot controls and executes the identical submission three times. Use the same reference panel, user and system scales, per-page price, global multiplier, and second-smallest of five worker medians as component-target-v2. Price target CPU only and apply the page credit to *target* minor faults, capped by peak RSS in pages and the calibrated target system cost. After the fleet aggregation, apply the fixed global v2 multiplier and add 500,000 ns to each completed estimate. Use the same function for every problem and language. Missing components, wrong output, a censored run or an unavailable decision cannot earn a passing comparison.
+
+The fault subtraction follows the helper's pre-exec accounting boundary. The additive offset is an empirical choice made from the previous 119 comparisons. A previously published sensitivity interval for the target-fault variant was about +0.100 to +1.363 ms. We fixed +0.500 ms inside that interval before measuring this suite. It is not an independently measured process startup constant. Report the unadjusted live SDK v2 and raw target CPU on the identical receipts as secondary comparisons. No prices are refitted for the primary result. [Earlier retrospective](../component-target-page-alignment/)
+
+## Reference and completion
+
+Run the same 100 submitted artifacts with the same arguments and stdin on ordinary Compute Engine, pinned to CPU 1 on one SMT-disabled AMD Milan VM. Use seven interleaved rounds. For each case the reference is the median of the seven target-only wait4 CPU observations. Correct output from every completed launch is verified against the precomputed oracle. Compare with exact rational arithmetic before displaying rounded numbers. The gate requires all 100 estimates to fall in the closed interval from 70% through 130% of their reference. Report all misses, unavailable decisions, uncertainty across repetitions, and the worst case separately. Retain the first fleet and boot, including any failure and cleanup receipts. Prospective results and later retrospective hypotheses must stay distinguishable.
