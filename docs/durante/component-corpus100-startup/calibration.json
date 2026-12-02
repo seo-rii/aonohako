@@ -1,0 +1,37 @@
+{
+  "archived119": {
+    "count": 119,
+    "misses": {},
+    "passed": 119,
+    "worst": "cutoff/jvm-contest-kmp",
+    "worst_error_pct": 22.83175291248694
+  },
+  "first100": {
+    "count": 100,
+    "misses": {},
+    "passed": 100,
+    "worst": "component-corpus100/dreaming-1",
+    "worst_error_pct": 22.831754878074605
+  },
+  "second100": {
+    "count": 100,
+    "misses": {},
+    "passed": 100,
+    "worst": "component-corpus100-validation/sieve-1",
+    "worst_error_pct": -21.790543058903832
+  },
+  "third100_outside_fit": {
+    "count": 100,
+    "misses": {},
+    "passed": 100,
+    "worst": "component-corpus100-confirmation/posterize-1",
+    "worst_error_pct": 26.842146469267536
+  },
+  "training319": {
+    "count": 319,
+    "misses": {},
+    "passed": 319,
+    "worst": "component-corpus100/dreaming-1",
+    "worst_error_pct": 22.831754878074605
+  }
+}
