@@ -1,0 +1,54 @@
+{
+  "accepted_limit_ms": 6000,
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "case_order": [
+    "wall-3",
+    "lcs-3",
+    "convolution-3",
+    "mst-3",
+    "sieve-3",
+    "deep-dfs-3"
+  ],
+  "clock": "component-startup-v1",
+  "collector_sources": {
+    "audit.py": "a3d499fe1d32d3af63fc0efd40542ee684f5b18361c88b83d68f575c02ad670b",
+    "capture.py": "340ac63cc8eb755a1856150f7282aa5aa6386d8ce5e8f39e0771bda65f34fa1f",
+    "common.py": "0924ec47864cba33ac2392a6bf98b215e647d931753808a58c6e6ea63577b10d",
+    "fixed_price.py": "cd8c86a19d1c56c95a71eeac8756efc5a5b508234992abfb774ca89fc8ae500b",
+    "run.py": "f2ffecbe627824e018b8c7bd2c3d5516c8a02ebf19c3ae08a45b2ad306086269"
+  },
+  "fourth_input_freeze": "62d7928c3aeff30a8baf00062472f68526f6678a",
+  "fourth_registration_sha256": "1ecea7d65f942c831304301d2f686db37a589157b2a7b50c7fadc6c33304b949",
+  "gce_trials_gzip_sha256": "5877bf73b3e4f766abe9c55022361ef7321ad870e6c397f3f32914b0e04cce3f",
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "launches_per_worker": 3,
+  "parallel_workers": true,
+  "pass_condition": "All six complete, expected stdout, and each absolute relative CPU error <= 3/10 inclusive.",
+  "profile": "standard-v1",
+  "raw_watchdog_ms": 12000,
+  "request_manifest_sha256": "df83f78c37e847a8fc25619f3ff5ad13422786c31ce40e8ca0ed1c1d97023f2a",
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "sdk_commit": "c223ab00bf8477adae280aded5abe09649199620",
+  "sdk_files_sha256": {
+    "python/aonohako/__init__.py": "60102868d98543fb73077cc2963b85047325dd569e646a72bf1335b2756d3abc",
+    "python/aonohako/clock_model.py": "091a2d00b110e8d1c97df8698bcfc8c37a9ee857b0e7ac9bfe085aa9f8ba75a5",
+    "python/aonohako/component.py": "bff7bb9789aebcc50bf998c8d85263b7dd2b80051ebb20679bf6bf0327dcf830",
+    "python/aonohako/component_reference.json": "04f032c5bfc667b4a39354afc127634d036326e9aafa0e90167eaadcc793b218",
+    "python/aonohako/fleet.py": "bcde5054a1b8d590d022941e57ac52747f8045a6cb15f93444692805cee4d9e9",
+    "python/aonohako/http_fleet.py": "bf84e073056d7f6bcddf1c02a01c381e328606ef81048e219e9c028e1104652e",
+    "python/aonohako/milan.py": "967ce8d81af058e4957c1b9e3bdd9150d9de09cd121b7c2e8a8d58652d81e07e",
+    "python/aonohako/milan_reference.json": "e409d9fb87bf1acb06f57143e07be585c3f1ac12b69cc7afeb9c1e86abb70331",
+    "python/aonohako/standard_reference.json": "458fd8a4c2852187b3d252f4e591c77cd67a0979db7a1246dbea4a976a4d07c5",
+    "python/aonohako/threshold_vote.py": "055a1bf4f5ab456489ebb5fc62f5ba03b7aea9fc1e10fbd0769d07dfc8ce8425"
+  },
+  "sdk_tree": "e096576e46f982ced1cdac509a6d3f82909dc57c",
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "source_sha256": {
+    "protocol.md": "f9a41aa76fd91d92d5aba0aa3a2496434d58ade52178136b7a0df71305880c87",
+    "replay.py": "64be251fc5b8e5f0486cf75d2aed55760c3e398e80e815ce6fea5fe900f27e22",
+    "selection.json": "a92e4c8862b5809cb48d68a66e7a26b818dc824e090f05210c6bf2e2943d91ee"
+  },
+  "wall_time_ms": 30000,
+  "workers": 5
+}
