@@ -238,6 +238,8 @@ def main():
     parser.add_argument("--clock", choices=("fleet", "milan", STANDARD_PROFILE, "component-v1"), default="fleet",
                         help="use the regular fleet, a matched Milan worker or an experimental standardized fleet")
     parser.add_argument("--raw-watchdog-ms", type=int, help="explicit native CPU watchdog for component-v1, in milliseconds")
+    parser.add_argument("--parallel-workers", action="store_true",
+                        help="run component-v1 worker slots concurrently, with serial repetitions per worker")
     parser.add_argument("--report-time", action="store_true",
                         help="include common CPU time for within-limit submissions")
     parser.add_argument("--workers", required=True, type=Path, help="JSON array of worker configurations in enrollment order")
@@ -252,13 +254,16 @@ def main():
         component = args.clock == "component-v1"
         if component != (args.raw_watchdog_ms is not None):
             raise ValueError("--raw-watchdog-ms is required with component-v1 and applies only to that clock")
+        if args.parallel_workers and not component:
+            raise ValueError("--parallel-workers applies only to component-v1")
         profile = STANDARD_PROFILE if args.clock in (STANDARD_PROFILE, "component-v1") else None
         workers = [HTTPWorker(c["url"], lambda c=c: _headers(c), runtime_profile=profile) for c in configs]
         if len({w.origin for w in workers}) != len(workers):
             raise ValueError("expected distinct worker origins in enrollment order")
         clock = None
         if component:
-            clock = ComponentFleetClock(workers, raw_watchdog_ms=args.raw_watchdog_ms)
+            clock = ComponentFleetClock(workers, raw_watchdog_ms=args.raw_watchdog_ms,
+                                        parallel_workers=args.parallel_workers)
         elif args.clock != "milan":
             clock = FleetClock(fixed_reference(profile), workers, worker_rank=2 if profile else 3)
         for name in args.requests:

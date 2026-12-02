@@ -1,13 +1,15 @@
 """Experimental completed-time clock for five standard-v1 worker processes."""
 from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median
+from threading import Event
 
-from .fleet import FleetUnavailable, _BoundFleet
+from .fleet import FleetUnavailable, InstanceChanged, _BoundFleet
 from .threshold_vote import MAX_RAW_LIMIT_MS, RunRequest, TimingDecision, TimingUnavailable, completed_cpu_ns
 
 
@@ -81,11 +83,14 @@ def _price(request, receipt, scale):
 class ComponentFleetClock(_BoundFleet):
     """Use all three completed stdout results on each of the five worker slots."""
 
-    def __init__(self, workers, *, raw_watchdog_ms, max_restarts=2):
+    def __init__(self, workers, *, raw_watchdog_ms, max_restarts=2, parallel_workers=False):
         super().__init__(workers, max_restarts)
         if type(raw_watchdog_ms) is not int or not 0 < raw_watchdog_ms <= MAX_RAW_LIMIT_MS:
             raise ValueError(f"raw_watchdog_ms must be an integer in 1..{MAX_RAW_LIMIT_MS}")
+        if type(parallel_workers) is not bool:
+            raise ValueError("parallel_workers must be a boolean")
         self._watchdog_ms = raw_watchdog_ms
+        self._parallel_workers = parallel_workers
         raw = Path(__file__).with_name("component_reference.json").read_bytes()
         if sha256(raw).hexdigest() != REFERENCE_SHA256:
             raise FleetUnavailable("component control export differs from the fixed Milan reference")
@@ -104,13 +109,33 @@ class ComponentFleetClock(_BoundFleet):
         return _scales(self._reference, totals, components)
 
     def _decide(self, profile, limit_ms, launch, report_time):
-        medians = []
-        for slot, scale in enumerate(profile):
+        stop = Event()
+
+        def measure(slot, scale):
             times = []
-            for rep in range(3):
-                request = RunRequest(slot, rep, self._watchdog_ms)
-                times.append(_price(request, launch(request), scale))
-            medians.append(median(times))
+            try:
+                for rep in range(3):
+                    if stop.is_set():
+                        return None
+                    request = RunRequest(slot, rep, self._watchdog_ms)
+                    times.append(_price(request, launch(request), scale))
+            except Exception:
+                stop.set()
+                raise
+            return median(times)
+
+        if self._parallel_workers:
+            with ThreadPoolExecutor(max_workers=len(profile)) as pool:
+                futures = [pool.submit(measure, slot, scale) for slot, scale in enumerate(profile)]
+            # All requests from the old attempt have finished before a retry.
+            # An instance change invalidates even an error from another slot.
+            errors = [future.exception() for future in futures]
+            changed = next((error for error in errors if isinstance(error, InstanceChanged)), None)
+            if changed is not None:
+                raise changed
+            medians = [future.result() for future in futures]
+        else:
+            medians = [measure(slot, scale) for slot, scale in enumerate(profile)]
         estimate = sorted(medians)[1]
         return TimingDecision(estimate <= limit_ms * 1_000_000, 15, estimate)
 

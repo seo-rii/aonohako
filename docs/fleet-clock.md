@@ -78,6 +78,8 @@ For each completed run, the estimate is scaled user CPU plus scaled system CPU w
 
 A completed decision requires 15 eligible observations with matching stdout and checker verdict. The estimate is the second-smallest of the five three-run medians. The CLI emits the exact rational nanoseconds as `reference_cpu_ns` for both within-limit and over-limit completions. Equality passes. A native CPU cutoff, wall timeout, inconsistent output, missing counters or an unstable fleet produces `Unavailable`. The public pilot compared four managed runtimes against one pinned GCE reference class. Single-worker accuracy and accuracy on other inputs or CPU classes can differ.
 
+Use `--parallel-workers` to send the five workers their measurements concurrently. Python clients can opt in with `parallel_workers=True` on `ComponentFleetClock`. Each worker runs its three repetitions in order. The coordinator joins in-flight requests before retrying after a worker replacement and uses the same agreement and timing rules for the complete attempt.
+
 ## Judge on a matched Milan worker
 
 For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. If no worker qualifies, the CLI writes a JSON record with the request, status `Unavailable` and reason, then exits with code 2. Python callers can catch `FleetUnavailable`.
