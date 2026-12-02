@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 
 PYTHON = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON))
-from aonohako.http_fleet import (CLOCK_PROFILE, HTTPWorker, INSTANCE, REFERENCE_RECEIPT, InstanceChanged,
+from aonohako.http_fleet import (CLOCK_PROFILE, HTTPWorker, INSTANCE, REFERENCE_RECEIPT, STANDARD_REFERENCE_RECEIPT, InstanceChanged,
                                  ProtocolError, _request_limit, _terminal, fixed_reference, main)
 
 
@@ -50,6 +50,7 @@ class WireTests(unittest.TestCase):
                                            b'event: result\r\ndata: {"status":"Accepted","stdout":"321"}\r\n\r\n',
                                       "text/event-stream")
                 data = dict(reference_sha256=self.server.receipt, probes={"x":[3, 4, 5]})
+                data.update(self.server.attestation)
                 self.reply(200, json.dumps(data).encode(), "application/json")
 
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -67,6 +68,7 @@ class WireTests(unittest.TestCase):
     def setUp(self):
         self.server.epoch = self.old
         self.server.receipt = REFERENCE_RECEIPT
+        self.server.attestation = {}
         self.server.last = None
 
     def test_guards_real_http_and_preserves_independent_watchdog(self):
@@ -80,6 +82,63 @@ class WireTests(unittest.TestCase):
         self.assertEqual(self.server.last["limits"], {"time_ms":4,"wall_time_ms":5000,"memory_mb":256})
         self.assertEqual(req["limits"]["time_ms"], 2)
         self.assertEqual(self.server.last["stdin"], "abc")
+
+    def test_standard_profile_requires_a_bound_receipt_and_exact_runtime_settings(self):
+        standard = HTTPWorker(self.client.origin, lambda: {}, runtime_profile="standard-v1")
+        with self.assertRaises(ProtocolError):
+            standard.probes(self.old, 2)
+        self.assertEqual(self.server.last, {"slot": 2, "runtime_profile": "standard-v1"})
+        expected = dict(runtime_profile="standard-v1", thp_disabled=1, pypy_nursery_bytes=4194304)
+        self.server.receipt = STANDARD_REFERENCE_RECEIPT
+        self.server.attestation = expected
+        self.assertEqual(standard.probes(self.old, 2), {"x": [3, 4, 5]})
+        with self.assertRaises(ProtocolError):
+            self.client.probes(self.old, 2)
+        for field, values in (("runtime_profile", (None, "other")),
+                              ("thp_disabled", (None, False, True, "1", 0)),
+                              ("pypy_nursery_bytes", (None, 4194304.0, 264241152))):
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    self.server.attestation = expected.copy()
+                    if value is None:
+                        del self.server.attestation[field]
+                    else:
+                        self.server.attestation[field] = value
+                    with self.assertRaises(ProtocolError):
+                        standard.probes(self.old, 2)
+        self.server.attestation = expected
+        self.server.receipt = REFERENCE_RECEIPT
+        with self.assertRaises(ProtocolError):
+            standard.probes(self.old, 2)
+        with self.assertRaises(ProtocolError):
+            self.client.probes(self.old, 2)
+        for field in ("thp_disabled", "pypy_nursery_bytes"):
+            self.server.attestation = {field: expected[field]}
+            with self.subTest(mixed=field), self.assertRaises(ProtocolError):
+                self.client.probes(self.old, 2)
+        self.server.epoch = self.new
+        with self.assertRaises(InstanceChanged):
+            standard.probes(self.old, 2)
+
+    def test_standard_cli_selects_its_reference_five_workers_and_second_rank(self):
+        with TemporaryDirectory() as tmp:
+            configs = Path(tmp) / "workers.json"
+            urls = [f"https://slot{i}.example.org" for i in range(5)]
+            configs.write_text(json.dumps([{"url": url} for url in urls]))
+            req = Path(tmp) / "request.json"
+            req.write_text('{"limits":{"time_ms":4}}')
+            args = ["http_fleet", "--clock", "standard-v1", "--workers", str(configs), str(req)]
+            with patch.object(sys, "argv", args), patch("aonohako.http_fleet.FleetClock") as clock:
+                clock.return_value.judge.return_value = Mock(status="Accepted", within_limit=True,
+                    launches=4, restarts=0, instances=("a", "b", "c", "d", "e"))
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(main(), 0)
+                reference, workers = clock.call_args.args
+                self.assertEqual(clock.call_args.kwargs, {"worker_rank": 2})
+                self.assertEqual(reference, fixed_reference("standard-v1"))
+                self.assertNotEqual(reference, fixed_reference())
+                self.assertEqual([w.origin for w in workers], urls)
+                self.assertTrue(all(w.runtime_profile == "standard-v1" for w in workers))
 
     def test_clock_discovery_rejects_ambiguous_profiles_and_supports_old_workers(self):
         try:

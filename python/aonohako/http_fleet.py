@@ -18,6 +18,10 @@ INSTANCE = "X-Aonohako-Worker-Instance"
 CLOCK_PROFILE = "X-Aonohako-Worker-Clock-Profile"
 REFERENCE_RECEIPT = "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
 REFERENCE_FILE = "e409d9fb87bf1acb06f57143e07be585c3f1ac12b69cc7afeb9c1e86abb70331"
+STANDARD_PROFILE = "standard-v1"
+STANDARD_REFERENCE_RECEIPT = "59509e48287d0eefed16f42d13f1fd24bac33166625876ae6d19d60cb369071b"
+STANDARD_REFERENCE_FILE = "458fd8a4c2852187b3d252f4e591c77cd67a0979db7a1246dbea4a976a4d07c5"
+STANDARD_NURSERY_BYTES = 4 * 1024 * 1024
 MAX_EVENT = 64 << 20
 MAX_STREAM = 128 << 20
 
@@ -26,12 +30,18 @@ class ProtocolError(ValueError):
     """The endpoint did not produce an eligible, bound worker response."""
 
 
-def fixed_reference():
-    raw = Path(__file__).with_name("milan_reference.json").read_bytes()
-    if sha256(raw).hexdigest() != REFERENCE_FILE:
+def fixed_reference(runtime_profile=None):
+    if runtime_profile == STANDARD_PROFILE:
+        name, file_hash, receipt = "standard_reference.json", STANDARD_REFERENCE_FILE, STANDARD_REFERENCE_RECEIPT
+    elif runtime_profile is None:
+        name, file_hash, receipt = "milan_reference.json", REFERENCE_FILE, REFERENCE_RECEIPT
+    else:
+        raise ValueError("unknown calibration profile")
+    raw = Path(__file__).with_name(name).read_bytes()
+    if sha256(raw).hexdigest() != file_hash:
         raise ProtocolError("fixed Milan reference does not match its published export")
     data = json.loads(raw)
-    if data["source"]["receipt_sha256"] != REFERENCE_RECEIPT:
+    if data["source"]["receipt_sha256"] != receipt:
         raise ProtocolError("unexpected reference receipt")
     return dict(zip(data["control_keys"], data["reference"], strict=True))
 
@@ -98,13 +108,16 @@ def _worker_id(headers):
 
 class HTTPWorker:
     """A direct native endpoint. headers() may refresh credentials on each call."""
-    def __init__(self, origin, headers, *, timeout=180):
+    def __init__(self, origin, headers, *, timeout=180, runtime_profile=None):
         url = urlsplit(origin)
         loopback = url.hostname in ("localhost", "127.0.0.1", "::1")
         if (not url.hostname or url.username is not None or url.password is not None
                 or url.path not in ("", "/") or url.query or url.fragment
                 or (url.scheme != "https" and not (loopback and url.scheme == "http"))):
             raise ValueError("expected a worker HTTPS origin or a loopback HTTP origin")
+        if runtime_profile not in (None, STANDARD_PROFILE):
+            raise ValueError("unknown worker calibration profile")
+        self.runtime_profile = runtime_profile
         self.origin = origin.rstrip("/")
         self.headers = headers
         self.timeout = timeout
@@ -152,7 +165,17 @@ class HTTPWorker:
                 if len(raw) > 1 << 20:
                     raise ProtocolError("oversized calibration result")
                 data = json.loads(raw)
-                if data.get("reference_sha256") != REFERENCE_RECEIPT or not isinstance(data.get("probes"), dict):
+                if not isinstance(data, dict) or not isinstance(data.get("probes"), dict):
+                    raise ProtocolError("malformed worker calibration result")
+                if self.runtime_profile == STANDARD_PROFILE:
+                    if (data.get("runtime_profile") != STANDARD_PROFILE
+                            or data.get("reference_sha256") != STANDARD_REFERENCE_RECEIPT
+                            or type(data.get("thp_disabled")) is not int or data["thp_disabled"] != 1
+                            or type(data.get("pypy_nursery_bytes")) is not int
+                            or data["pypy_nursery_bytes"] != STANDARD_NURSERY_BYTES):
+                        raise ProtocolError("worker did not attest the standard-v1 calibration and runtime")
+                elif (data.get("reference_sha256") != REFERENCE_RECEIPT or data.get("runtime_profile") is not None
+                      or data.get("thp_disabled") is not None or data.get("pypy_nursery_bytes") is not None):
                     raise ProtocolError("worker used a different calibration reference")
                 return data["probes"]
             raise ProtocolError(f"unexpected content type for {path}")
@@ -164,7 +187,10 @@ class HTTPWorker:
         return self._request("/internal/worker-instance", with_profile=True)
 
     def probes(self, expected_instance, slot):
-        return self._request("/internal/clock-probes", expected_instance, {"slot": slot})
+        body = {"slot": slot}
+        if self.runtime_profile is not None:
+            body["runtime_profile"] = self.runtime_profile
+        return self._request("/internal/clock-probes", expected_instance, body)
 
     def execute(self, expected_instance, submission, raw_limit_ms):
         _request_limit(submission)
@@ -197,8 +223,8 @@ def _request_limit(body):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--clock", choices=("fleet", "milan"), default="fleet",
-                        help="use the calibrated fleet or the first eligible pinned Milan worker")
+    parser.add_argument("--clock", choices=("fleet", "milan", STANDARD_PROFILE), default="fleet",
+                        help="use the regular fleet, a matched Milan worker or the experimental standardized fleet")
     parser.add_argument("--report-time", action="store_true",
                         help="include common CPU time for within-limit submissions")
     parser.add_argument("--workers", required=True, type=Path, help="JSON array of worker configurations in enrollment order")
@@ -208,12 +234,15 @@ def main():
         configs = json.loads(args.workers.read_bytes())
         if not isinstance(configs, list) or not configs:
             raise ValueError("at least one worker configuration is required")
-        if args.clock == "fleet" and len(configs) != 5:
+        if args.clock != "milan" and len(configs) != 5:
             raise ValueError("five worker configurations are required")
-        workers = [HTTPWorker(c["url"], lambda c=c: _headers(c)) for c in configs]
+        profile = STANDARD_PROFILE if args.clock == STANDARD_PROFILE else None
+        workers = [HTTPWorker(c["url"], lambda c=c: _headers(c), runtime_profile=profile) for c in configs]
         if len({w.origin for w in workers}) != len(workers):
             raise ValueError("expected distinct worker origins in enrollment order")
-        clock = FleetClock(fixed_reference(), workers) if args.clock == "fleet" else None
+        clock = None
+        if args.clock != "milan":
+            clock = FleetClock(fixed_reference(profile), workers, worker_rank=2 if profile else 3)
         for name in args.requests:
             body = json.loads(name.read_bytes())
             limit_ms = _request_limit(body)
