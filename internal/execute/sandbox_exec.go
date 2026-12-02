@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"bytes"
 	"context"
-	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -616,12 +615,14 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 		}
 		finalCommand = streams.workMeasurement.WrapWithWorkClock(finalCommand, clockPath, req.WorkMeasurementClock)
 	}
+	standardProfile := tuning.NativeCPUProfile == config.NativeCPUProfileStandardV1
 	helperReq := sandbox.ExecRequest{
 		Command:                  finalCommand,
 		Dir:                      ws.BoxDir,
 		Env:                      innerEnv,
 		Limits:                   req.Limits,
 		CPUTimeLimitMs:           helperCPUTimeLimitMs,
+		ReportRusageComponents:   standardProfile,
 		ThreadLimit:              threadLimit,
 		OpenFileLimit:            openFileLimit,
 		StackLimitBytes:          security.StackLimitForCommand(runtimeBase),
@@ -908,13 +909,11 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 		waitCh <- cmd.Wait()
 	}()
 	readyCh := make(chan error, 1)
-	var ready [sandbox.TargetReadyMessageSize]byte
+	var ready sandbox.TargetReady
 	go func() {
-		_, err := io.ReadFull(targetReadyRead, ready[:])
-		if err == nil && ready[0] != 1 {
-			err = fmt.Errorf("unsupported target synchronization version")
-		}
-		readyCh <- err
+		var readErr error
+		ready, readErr = sandbox.ReadTargetReady(targetReadyRead, standardProfile)
+		readyCh <- readErr
 	}()
 	select {
 	case err := <-readyCh:
@@ -958,8 +957,6 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 			Stderr: stderrBuf.Bytes(),
 		}
 	}
-	rusageBaselineNs := binary.LittleEndian.Uint64(ready[1:])
-	standardProfile := tuning.NativeCPUProfile == config.NativeCPUProfileStandardV1
 	var minorFaultsBaseline *uint64
 	if standardProfile {
 		// The helper has reported ready and cannot exec until we release it.
@@ -1293,7 +1290,9 @@ done:
 	result.CPUTimeNs = maxCPUTimeNs
 	result.CPUAccounting = &model.CPUAccounting{
 		ProcessClockBaselineNs: cpuBaselineNs,
-		RusageBaselineNs:       rusageBaselineNs,
+		RusageBaselineNs:       ready.TotalNs,
+		RusageBaselineUserNs:   ready.UserNs,
+		RusageBaselineSystemNs: ready.SystemNs,
 		ProcessClockPeakNs:     processClockPeakNs,
 		SelectedSource:         "process_clock",
 		SampledAnonRSSPeakKB:   anonRSSPeakKB,
@@ -1374,6 +1373,9 @@ done:
 		if standardProfile {
 			if usage, ok := ps.SysUsage().(*syscall.Rusage); ok && usage != nil {
 				recordWaitMinorFaults(result.CPUAccounting, int64(usage.Minflt))
+				if rss := int64(usage.Maxrss); rss >= 0 {
+					result.CPUAccounting.WaitMaxRSSKB = &rss
+				}
 			}
 		}
 		if ws, ok := ps.Sys().(syscall.WaitStatus); ok {

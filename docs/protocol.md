@@ -329,6 +329,21 @@ diagnostics under `cpu_accounting`:
   available and the count is monotonic.
   It includes release, exec and runtime startup work. Faults can include file
   mappings and copy-on-write and can recur on the same page.
+- `wait_max_rss_kb` is the kernel's raw Linux `wait4` peak resident set
+  (`ru_maxrss`) in KiB. It covers the helper and target lifetime, including
+  the largest qualifying waited descendant peak. It is a single-process
+  high-water mark and can include pages used before exec. The worker records
+  it even when a cgroup supplies the selected CPU or memory measurement.
+- `rusage_baseline_user_ns` and `rusage_baseline_system_ns` describe user and
+  system CPU from the helper's single pre-release `getrusage(RUSAGE_SELF)`
+  observation. Their sum equals `rusage_baseline_ns`. Older helpers may supply
+  only the total. The existing `wait_user_ns` and `wait_system_ns` cover the
+  helper's entire lifetime through target termination and include CPU of
+  waited descendants. When final wait usage and both baselines are available
+  and each final component is at least its baseline, subtract the matching
+  baseline from each final component. The resulting CPU includes release,
+  exec and runtime startup. The baseline covers only the helper itself.
+  A cgroup-selected verdict uses its own process-group accounting.
 
 A measured zero is reported as zero. Missing measurements are omitted.
 These counters do not participate in memory limits, time limits or verdicts.
