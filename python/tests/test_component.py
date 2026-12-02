@@ -121,6 +121,29 @@ class ComponentsTest(unittest.TestCase):
                 self.assertIsInstance(verdict.reference_cpu_ns, Fraction)
                 self.assertIsNone(verdict.reference_cpu_lower_bound_ns)
 
+    def test_startup_clock_preserves_checker_at_equality_and_times_out_strictly_above(self):
+        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-startup-v1")
+        times = [10_000_000, 21_231_336, 21_290_690, 25_000_000, 30_000_000]
+        # The fixed user scale is 1/2. These ranks have a common price of exactly 9 ms.
+        for slot in self.slots:
+            def sample(result, slot=slot):
+                cpu = times[slot.slot]
+                result.update(status=status, cpu_time_ns=cpu)
+                result["cpu_accounting"].update(wait_target_ns=cpu, wait_user_ns=cpu, wait_system_ns=0,
+                    rusage_baseline_ns=0, rusage_baseline_user_ns=0, rusage_baseline_system_ns=0,
+                    wait_minor_faults=0, minor_faults_baseline=0, wait_target_minor_faults=0)
+            slot.edit = sample
+        for status in ("Accepted", "Wrong Answer"):
+            result = clock.judge(dict(self.body, lang="CPP20"), 9)
+            self.assertEqual((result.status, result.within_limit, result.reference_cpu_ns), (status, True, 9_000_000))
+        # Add one raw nanosecond to the second-ranked worker; the price grows by less than one nanosecond.
+        times[1] += 1
+        result = clock.judge(dict(self.body, lang="CPP20"), 9)
+        self.assertFalse(result.within_limit)
+        self.assertEqual((result.status, result.reference_cpu_ns),
+                         ("Time Limit Exceeded", 9_000_000 + Fraction(470_385, 2_000_000)))
+        self.assertIsNone(result.reference_cpu_lower_bound_ns)
+
     def test_startup_clock_caps_samples_and_uses_each_worker_median(self):
         clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-startup-v1")
         def measure(rss, samples):
