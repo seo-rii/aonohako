@@ -123,7 +123,7 @@ func TestRuntimeOptionsPythonModeAndDispatchUseActualWrapperAndEnvironment(t *te
 	plain, _ := effectiveRuntimeOptions(req, durante.Config{DispatchProfile: durante.DispatchDefault}, config.DefaultRuntimeTuningConfig())
 	portableConfig := durante.Config{DispatchProfile: durante.DispatchGLIBC241}
 	portable, _ := effectiveRuntimeOptions(req, portableConfig, config.DefaultRuntimeTuningConfig())
-	want := portableConfig.RuntimeEnvironment(sandboxBaseEnvironment(Workspace{RootDir: runtimeOptionsWorkspace}, req))
+	want := portableConfig.RuntimeEnvironment(sandboxBaseEnvironment(Workspace{RootDir: runtimeOptionsWorkspace}, req, ""))
 	slices.Sort(want)
 	if !reflect.DeepEqual(portable.Env, want) || reflect.DeepEqual(portable.Env, plain.Env) {
 		t.Fatal("measurement dispatch environment diverged from execution")
@@ -265,6 +265,29 @@ func TestRuntimeOptionsSnapshotsAndUnsupportedLaunchers(t *testing.T) {
 		req.Lang, req.RuntimeProfile = source, ""
 		if _, err := DescribeWorkMeasurementRuntimeOptions(req, config.ExecutionConfig{}); err == nil {
 			t.Fatalf("unsupported source %s claimed an options descriptor", source)
+		}
+	}
+}
+
+func TestNativeCPUProfileBindsActualTargetEnvironment(t *testing.T) {
+	t.Setenv("PYPY_GC_NURSERY", "2M")
+	req := timeMeasurementRequest()
+	execution := config.ExecutionConfig{}
+	for _, lang := range []string{"PYPY3", "JAVASCRIPT", "CPP20"} {
+		req.Lang, req.RuntimeProfile = lang, ""
+		execution.RuntimeTuning.NativeCPUProfile = ""
+		ordinary, err := DescribeWorkMeasurementRuntimeOptions(req, execution)
+		if err != nil || len(ordinary) != 1 || slices.Contains(ordinary[0].RuntimeOptions.Env, "PYPY_GC_NURSERY=2M") {
+			t.Fatalf("%s inherited operator environment: %+v, %v", lang, ordinary, err)
+		}
+		execution.RuntimeTuning.NativeCPUProfile = config.NativeCPUProfileStandardV1
+		execution.RuntimeTuningProfiles = map[string]config.RuntimeTuningConfig{"named": {}}
+		req.RuntimeProfile = "named"
+		standard, err := DescribeWorkMeasurementRuntimeOptions(req, execution)
+		if err != nil || len(standard) != 1 || standard[0].RuntimeOptionsID == ordinary[0].RuntimeOptionsID ||
+			!slices.Contains(standard[0].RuntimeOptions.Env, "PYPY_GC_NURSERY=4M") ||
+			slices.Contains(standard[0].RuntimeOptions.Env, "PYPY_GC_NURSERY=2M") {
+			t.Fatalf("%s failed to bind the fixed worker environment: %+v, %v", lang, standard, err)
 		}
 	}
 }

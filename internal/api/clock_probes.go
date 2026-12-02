@@ -12,6 +12,8 @@ import (
 	"os/exec"
 	"strconv"
 	"time"
+
+	"aonohako/internal/config"
 )
 
 //go:embed clock_boot_probes.py
@@ -19,10 +21,17 @@ var clockProbeDriver string
 
 const clockReference = "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
 
+const standardClockReference = "59509e48287d0eefed16f42d13f1fd24bac33166625876ae6d19d60cb369071b"
+
+type clockProbeReceipt struct {
+	totals     []byte
+	components []byte
+}
+
 type clockProbeCache struct {
 	gate       chan struct{}
-	results    [5][]byte
-	measure    func(context.Context, string, int) ([]byte, error)
+	results    [5]clockProbeReceipt
+	measure    func(context.Context, string, int, string) ([]byte, error)
 	retryAfter time.Time
 }
 
@@ -53,7 +62,9 @@ func (s *Server) clockProbes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var request struct {
-		Slot *int `json:"slot"`
+		Slot              *int   `json:"slot"`
+		RuntimeProfile    string `json:"runtime_profile"`
+		IncludeComponents bool   `json:"include_component_probes"`
 	}
 	dec := json.NewDecoder(r.Body)
 	dec.DisallowUnknownFields()
@@ -69,6 +80,11 @@ func (s *Server) clockProbes(w http.ResponseWriter, r *http.Request) {
 		writeJSONError(w, http.StatusBadRequest, "invalid_clock_slot")
 		return
 	}
+	profile := string(s.cfg.Execution.NativeCPUProfile())
+	if request.RuntimeProfile != profile || (request.IncludeComponents && profile != config.NativeCPUProfileStandardV1) {
+		writeJSONError(w, http.StatusConflict, "clock_profile_mismatch")
+		return
+	}
 	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Minute)
 	defer cancel()
 	cache := &s.clockProbe
@@ -80,7 +96,7 @@ func (s *Server) clockProbes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	slot := *request.Slot
-	if cache.results[slot] == nil {
+	if cache.results[slot].totals == nil {
 		if time.Now().Before(cache.retryAfter) {
 			writeJSONError(w, http.StatusServiceUnavailable, "clock_probe_unavailable")
 			return
@@ -95,9 +111,9 @@ func (s *Server) clockProbes(w http.ResponseWriter, r *http.Request) {
 			writeJSONError(w, http.StatusServiceUnavailable, "clock_probe_unavailable")
 			return
 		}
-		output, err := cache.measure(ctx, s.cfg.ClockProbeDir, slot)
+		output, err := cache.measure(ctx, s.cfg.ClockProbeDir, slot, profile)
 		if err == nil {
-			err = validateClockBatch(output)
+			cache.results[slot], err = prepareClockBatch(output, profile)
 		}
 		if err != nil {
 			if ctx.Err() == nil {
@@ -107,18 +123,25 @@ func (s *Server) clockProbes(w http.ResponseWriter, r *http.Request) {
 			writeJSONError(w, http.StatusServiceUnavailable, "clock_probe_unavailable")
 			return
 		}
-		cache.results[slot] = output
 	}
 	w.Header().Set("Content-Type", "application/json")
-	_, _ = w.Write(cache.results[slot])
+	receipt := cache.results[slot]
+	if request.IncludeComponents {
+		_, _ = w.Write(receipt.components)
+		return
+	}
+	_, _ = w.Write(receipt.totals)
 }
 
-func runClockProbes(ctx context.Context, directory string, slot int) ([]byte, error) {
+func runClockProbes(ctx context.Context, directory string, slot int, profile string) ([]byte, error) {
 	// The driver and command line are service-owned. The only caller choice is
 	// one of the five registered ordering seeds. The frozen child runner reaps
 	// the active VM process group if interrupted during wait4.
-	cmd := exec.CommandContext(ctx, "/usr/bin/python3", "-I", "-B", "-c", clockProbeDriver, directory, strconv.Itoa(slot))
+	cmd := exec.CommandContext(ctx, "/usr/bin/python3", "-I", "-B", "-c", clockProbeDriver, directory, strconv.Itoa(slot), profile)
 	cmd.Env = []string{"PATH=/usr/bin:/bin", "LANG=C.UTF-8"}
+	if profile == config.NativeCPUProfileStandardV1 {
+		cmd.Env = append(cmd.Env, "PYPY_GC_NURSERY=4M")
+	}
 	cmd.Cancel = func() error { return cmd.Process.Signal(os.Interrupt) }
 	cmd.WaitDelay = 3 * time.Second
 	output, err := cmd.Output()
@@ -128,16 +151,42 @@ func runClockProbes(ctx context.Context, directory string, slot int) ([]byte, er
 	return output, err
 }
 
-func validateClockBatch(data []byte) error {
+type clockCPUComponents struct {
+	UserNS   *uint64 `json:"user_ns"`
+	SystemNS *uint64 `json:"system_ns"`
+}
+
+func prepareClockBatch(data []byte, profile string) (clockProbeReceipt, error) {
 	var value struct {
-		Reference string             `json:"reference_sha256"`
-		Probes    map[string][]int64 `json:"probes"`
+		Reference   string                          `json:"reference_sha256"`
+		Profile     string                          `json:"runtime_profile,omitempty"`
+		THPDisabled *int                            `json:"thp_disabled,omitempty"`
+		Nursery     *int                            `json:"pypy_nursery_bytes,omitempty"`
+		Probes      map[string][]int64              `json:"probes"`
+		Components  map[string][]clockCPUComponents `json:"component_probes,omitempty"`
 	}
 	if err := json.Unmarshal(data, &value); err != nil {
-		return err
+		return clockProbeReceipt{}, err
 	}
-	if value.Reference != clockReference || len(value.Probes) != 24 {
-		return fmt.Errorf("unexpected probe reference or count")
+	reference := clockReference
+	switch profile {
+	case "":
+		if value.THPDisabled != nil || value.Nursery != nil || value.Components != nil {
+			return clockProbeReceipt{}, fmt.Errorf("unexpected standardized data on ordinary probes")
+		}
+	case config.NativeCPUProfileStandardV1:
+		reference = standardClockReference
+		if value.THPDisabled == nil || *value.THPDisabled != 1 || value.Nursery == nil || *value.Nursery != 4<<20 {
+			return clockProbeReceipt{}, fmt.Errorf("standardized process settings missing from probes")
+		}
+		if len(value.Components) != 24 {
+			return clockProbeReceipt{}, fmt.Errorf("expected 24 CPU component groups")
+		}
+	default:
+		return clockProbeReceipt{}, fmt.Errorf("unknown clock profile")
+	}
+	if value.Profile != profile || value.Reference != reference || len(value.Probes) != 24 {
+		return clockProbeReceipt{}, fmt.Errorf("unexpected probe reference or count")
 	}
 	for _, language := range []string{"jvm", "beam", "pypy", "js"} {
 		for _, problem := range []string{"rank", "walk"} {
@@ -145,10 +194,27 @@ func validateClockBatch(data []byte) error {
 				name := language + "-" + problem + "-" + size
 				samples := value.Probes[name]
 				if len(samples) != 3 || samples[0] <= 0 || samples[1] <= 0 || samples[2] <= 0 {
-					return fmt.Errorf("missing CPU measurements for %s", name)
+					return clockProbeReceipt{}, fmt.Errorf("missing CPU measurements for %s", name)
+				}
+				if profile == config.NativeCPUProfileStandardV1 {
+					components := value.Components[name]
+					if len(components) != len(samples) {
+						return clockProbeReceipt{}, fmt.Errorf("missing CPU components for %s", name)
+					}
+					for i, pair := range components {
+						total := uint64(samples[i])
+						if pair.UserNS == nil || pair.SystemNS == nil || *pair.UserNS > total || *pair.SystemNS != total-*pair.UserNS {
+							return clockProbeReceipt{}, fmt.Errorf("invalid CPU components for %s repetition %d", name, i)
+						}
+					}
 				}
 			}
 		}
 	}
-	return nil
+	if profile == "" {
+		return clockProbeReceipt{totals: data}, nil
+	}
+	value.Components = nil
+	totals, err := json.Marshal(value)
+	return clockProbeReceipt{totals: totals, components: data}, err
 }

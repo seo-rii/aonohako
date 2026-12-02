@@ -95,6 +95,22 @@ class WireTests(unittest.TestCase):
         self.assertEqual(req["limits"]["time_ms"], 2)
         self.assertEqual(self.server.last["stdin"], "abc")
 
+    def test_interrupted_chunked_calibration_is_a_protocol_failure(self):
+        def interrupted(handler):
+            handler.rfile.read(int(handler.headers["Content-Length"]))
+            handler.send_response(200)
+            handler.send_header(INSTANCE, handler.server.epoch)
+            handler.send_header("Content-Type", "application/json")
+            handler.send_header("Transfer-Encoding", "chunked")
+            handler.end_headers()
+            handler.wfile.write(b'100\r\n{"probes":')
+            handler.close_connection = True
+
+        standard = HTTPWorker(self.client.origin, lambda: {}, runtime_profile="standard-v1")
+        with patch.object(self.server.RequestHandlerClass, "do_POST", interrupted):
+            with self.assertRaisesRegex(ProtocolError, "incomplete or invalid HTTP response"):
+                standard.component_probes(self.old, 0)
+
     def test_standard_profile_requires_a_bound_receipt_and_exact_runtime_settings(self):
         standard = HTTPWorker(self.client.origin, lambda: {}, runtime_profile="standard-v1")
         with self.assertRaises(ProtocolError):
@@ -243,6 +259,25 @@ class WireTests(unittest.TestCase):
                     self.assertEqual(out["status"], "Unavailable")
                     self.assertIn("inconsistent completed native outputs", out["reason"])
                     servers[3][0].execute_receipt.pop("stdout")
+
+                    normal = [server.execute_receipt for server, _ in servers]
+                    for server, _ in servers:
+                        old = server.execute_receipt
+                        audit = dict(old["cpu_accounting"], wait_target_ns=101_000_000,
+                                     wait_user_ns=101_000_000, wait_system_ns=100_000)
+                        server.execute_receipt = dict(old, status="Time Limit Exceeded", verdict_source="cpu_time",
+                                                      reason="cpu time limit exceeded", cpu_time_ns=101_000_000,
+                                                      cpu_accounting=audit)
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    cutoff = json.loads(output.getvalue())
+                    self.assertEqual((cutoff["status"], cutoff["reference_cpu_ns"], cutoff["launches"]),
+                                     ("Time Limit Exceeded", None, 15))
+                    self.assertEqual(Fraction(*cutoff["reference_cpu_lower_bound_ns"]),
+                                     scaled_target * Fraction(100_910_000, 900_000))
+                    for (server, _), original in zip(servers, normal):
+                        server.execute_receipt = original
 
                     argv[argv.index("component-target-v1")] = "component-v1"
                     active.clear()

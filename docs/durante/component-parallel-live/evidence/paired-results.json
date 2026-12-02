@@ -1,0 +1,274 @@
+{
+  "accuracy": {
+    "parallel": 7,
+    "serial": 8
+  },
+  "cases": {
+    "beam-contest-fenwick": {
+      "parallel": {
+        "accurate": true,
+        "error_percent": -9.129815111807822,
+        "estimate_ns": [
+          493362062419804276254345397,
+          1486992289204368768
+        ],
+        "ordinary_gce_cpu_ns": 365120000,
+        "wall_ns": 6860771944
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": -3.880834643313477,
+        "estimate_ns": [
+          4446216050888588608050737873,
+          12669076204216586112
+        ],
+        "ordinary_gce_cpu_ns": 365120000,
+        "wall_ns": 27868675780
+      },
+      "speedup": 4.062032087274406
+    },
+    "beam-dreaming-many-trees": {
+      "parallel": {
+        "accurate": true,
+        "error_percent": 21.887004716459398,
+        "estimate_ns": [
+          26812182350392391943894089,
+          30979006025091016
+        ],
+        "ordinary_gce_cpu_ns": 710080000,
+        "wall_ns": 8876372353
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": 18.534229871112817,
+        "estimate_ns": [
+          35513896759559400702117640577,
+          42193666404993373056
+        ],
+        "ordinary_gce_cpu_ns": 710080000,
+        "wall_ns": 35498850440
+      },
+      "speedup": 3.999252062471472
+    },
+    "js-contest-fenwick": {
+      "parallel": {
+        "accurate": true,
+        "error_percent": 18.803530648337205,
+        "estimate_ns": [
+          31061839265177520248976827,
+          259046391769249984
+        ],
+        "ordinary_gce_cpu_ns": 100930000,
+        "wall_ns": 2481316458
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": 13.215847018780277,
+        "estimate_ns": [
+          169916756683921503698376299,
+          1486992289204368768
+        ],
+        "ordinary_gce_cpu_ns": 100930000,
+        "wall_ns": 7227886662
+      },
+      "speedup": 2.9129241611631627
+    },
+    "js-dreaming-many-trees": {
+      "parallel": {
+        "accurate": true,
+        "error_percent": 22.014097998664386,
+        "estimate_ns": [
+          18936894604451041978469929,
+          51275596179460992
+        ],
+        "ordinary_gce_cpu_ns": 302683000,
+        "wall_ns": 3207465652
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": 23.604266121393458,
+        "estimate_ns": [
+          328872468178690802417497121,
+          879034716770695272
+        ],
+        "ordinary_gce_cpu_ns": 302683000,
+        "wall_ns": 11185851797
+      },
+      "speedup": 3.487442426710046
+    },
+    "jvm-contest-fenwick": {
+      "parallel": {
+        "accurate": true,
+        "error_percent": 18.601622703910625,
+        "estimate_ns": [
+          62329940358410509088046865,
+          259046391769249984
+        ],
+        "ordinary_gce_cpu_ns": 202875000,
+        "wall_ns": 3446968051
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": 20.24335139599381,
+        "estimate_ns": [
+          1042363217321965330884209,
+          4272966348288416
+        ],
+        "ordinary_gce_cpu_ns": 202875000,
+        "wall_ns": 11522063118
+      },
+      "speedup": 3.342666061165648
+    },
+    "jvm-dreaming-many-trees": {
+      "parallel": {
+        "accurate": false,
+        "error_percent": 31.464308028576333,
+        "estimate_ns": [
+          113231329753764804124711431,
+          518092783538499968
+        ],
+        "ordinary_gce_cpu_ns": 166246000,
+        "wall_ns": 3066098618
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": 28.042915714381717,
+        "estimate_ns": [
+          8981606514326099122326616571,
+          42193666404993373056
+        ],
+        "ordinary_gce_cpu_ns": 166246000,
+        "wall_ns": 8604492004
+      },
+      "speedup": 2.8063324361082245
+    },
+    "pypy-contest-fenwick": {
+      "parallel": {
+        "accurate": true,
+        "error_percent": 9.31165052563585,
+        "estimate_ns": [
+          263214806213487087860274489,
+          1562728385370124928
+        ],
+        "ordinary_gce_cpu_ns": 154085000,
+        "wall_ns": 2841664494
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": 6.726996417182239,
+        "estimate_ns": [
+          69757831805574564970837,
+          424187946248352
+        ],
+        "ordinary_gce_cpu_ns": 154085000,
+        "wall_ns": 8540374946
+      },
+      "speedup": 3.0054128360446764
+    },
+    "pypy-dreaming-many-trees": {
+      "parallel": {
+        "accurate": true,
+        "error_percent": 6.091995830270912,
+        "estimate_ns": [
+          55830379532934570773228811,
+          259046391769249984
+        ],
+        "ordinary_gce_cpu_ns": 203147000,
+        "wall_ns": 2547637008
+      },
+      "serial": {
+        "accurate": true,
+        "error_percent": 11.265311351816898,
+        "estimate_ns": [
+          117105621644825796231164743,
+          518092783538499968
+        ],
+        "ordinary_gce_cpu_ns": 203147000,
+        "wall_ns": 7634838800
+      },
+      "speedup": 2.996831485814246
+    }
+  },
+  "cloud_cleanup": [
+    {
+      "deleted_http": 404,
+      "name": "aono-comp-perf-119dd884a9ea-0",
+      "revisions": [
+        {
+          "deleted_http": 404,
+          "name": "projects/hancomac/locations/asia-northeast3/services/aono-comp-perf-119dd884a9ea-0/revisions/aono-comp-perf-119dd884a9ea-0-00001-2x6",
+          "uid": "3ac2cc68-f2ac-41e9-9295-c97675ce64e2"
+        }
+      ],
+      "slot": 0,
+      "uid": "a4778118-d291-4853-bbc5-95cd64e13e79"
+    },
+    {
+      "deleted_http": 404,
+      "name": "aono-comp-perf-119dd884a9ea-1",
+      "revisions": [
+        {
+          "deleted_http": 404,
+          "name": "projects/hancomac/locations/asia-northeast3/services/aono-comp-perf-119dd884a9ea-1/revisions/aono-comp-perf-119dd884a9ea-1-00001-jcd",
+          "uid": "6148fd7f-00b5-417b-93d6-31a436cee5ee"
+        }
+      ],
+      "slot": 1,
+      "uid": "e9fa84a1-8e5d-4203-bf14-e935b1178e7f"
+    },
+    {
+      "deleted_http": 404,
+      "name": "aono-comp-perf-119dd884a9ea-2",
+      "revisions": [
+        {
+          "deleted_http": 404,
+          "name": "projects/hancomac/locations/asia-northeast3/services/aono-comp-perf-119dd884a9ea-2/revisions/aono-comp-perf-119dd884a9ea-2-00001-96f",
+          "uid": "31522ef4-967a-4ec8-ab96-5afdf290341e"
+        }
+      ],
+      "slot": 2,
+      "uid": "5aa000df-65aa-4fb8-8f7b-34d804cc8472"
+    },
+    {
+      "deleted_http": 404,
+      "name": "aono-comp-perf-119dd884a9ea-3",
+      "revisions": [
+        {
+          "deleted_http": 404,
+          "name": "projects/hancomac/locations/asia-northeast3/services/aono-comp-perf-119dd884a9ea-3/revisions/aono-comp-perf-119dd884a9ea-3-00001-nl6",
+          "uid": "9d77e31e-4c4f-475b-b1e4-75a1818bccc4"
+        }
+      ],
+      "slot": 3,
+      "uid": "0ff94a45-bb47-4463-9ea8-56a6922ed9b8"
+    },
+    {
+      "deleted_http": 404,
+      "name": "aono-comp-perf-119dd884a9ea-4",
+      "revisions": [
+        {
+          "deleted_http": 404,
+          "name": "projects/hancomac/locations/asia-northeast3/services/aono-comp-perf-119dd884a9ea-4/revisions/aono-comp-perf-119dd884a9ea-4-00001-5df",
+          "uid": "29f878c4-1a33-445c-a13a-4f4c548ad6b0"
+        }
+      ],
+      "slot": 4,
+      "uid": "55227ae5-6264-4399-9589-a0185d5f61cc"
+    }
+  ],
+  "http_rows": 430,
+  "max_abs_error_percent": {
+    "parallel": 31.464308028576333,
+    "serial": 28.042915714381717
+  },
+  "median_paired_speedup": 3.174039448605162,
+  "runs": 240,
+  "wall_ns": {
+    "parallel": 33328294578,
+    "serial": 118083033547
+  },
+  "warmup_ns": {
+    "parallel": 1146823772,
+    "serial": 46714670910
+  }
+}

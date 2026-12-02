@@ -68,7 +68,9 @@ func (kokaCompiler) Compile(ctx context.Context, job CompileJob) model.CompileRe
 		"--output=" + outputPath(job),
 		rootPath,
 	}
-	result := runner.Run(ctx, job.WorkDir, "koka", args, nil)
+	// Build-job parallelism and GHC runtime capabilities are independent.
+	// Keep the compiler runtime within the existing sandbox address-space limit.
+	result := runner.Run(ctx, job.WorkDir, "koka", args, []string{"GHCRTS=-N1"})
 	if result.Status != model.CompileStatusOK {
 		return model.CompileResponse{Status: result.Status, Stdout: result.Stdout, Stderr: result.Stderr, Reason: result.Reason}
 	}

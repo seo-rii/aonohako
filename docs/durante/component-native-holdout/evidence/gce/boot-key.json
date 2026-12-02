@@ -1,0 +1,9 @@
+{
+  "boot_id": "362c5590-991b-48d6-8d08-5a815c983b21",
+  "cpu1_thread_siblings": "1",
+  "cpu_model": "AMD EPYC 7B13",
+  "instance_id": "8658450503218387010",
+  "kernel": "6.1.0-56-cloud-amd64",
+  "name": "aono-nativehold-ref-0960fdfc65",
+  "page_size_bytes": 4096
+}

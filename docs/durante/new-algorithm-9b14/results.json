@@ -1,0 +1,320 @@
+{
+  "available": true,
+  "by_runtime": {
+    "beam": {
+      "highest": "beam-euler-trail-long",
+      "lowest": "beam-euler-trail-short",
+      "median_absolute_error": 0.2956149509377488,
+      "total": 6,
+      "within_30": 3
+    },
+    "js": {
+      "highest": "js-euler-trail-long",
+      "lowest": "js-subset-sum-short",
+      "median_absolute_error": 0.1625968256528621,
+      "total": 6,
+      "within_30": 6
+    },
+    "jvm": {
+      "highest": "jvm-euler-trail-long",
+      "lowest": "jvm-subset-sum-long",
+      "median_absolute_error": 0.14036536868305408,
+      "total": 6,
+      "within_30": 6
+    },
+    "pypy": {
+      "highest": "pypy-subset-sum-short",
+      "lowest": "pypy-subset-sum-long",
+      "median_absolute_error": 0.02974916066663016,
+      "total": 6,
+      "within_30": 6
+    }
+  },
+  "cases": {
+    "beam-euler-trail-long": {
+      "cloud_ns": 237830000,
+      "estimate_ns": [
+        875275447036805000,
+        4762263747
+      ],
+      "gce_ns": 241707000,
+      "relative_error": -0.2396000603034583,
+      "runtime": "beam",
+      "within_30": true
+    },
+    "beam-euler-trail-medium": {
+      "cloud_ns": 169100000,
+      "estimate_ns": [
+        622331405179850000,
+        4762263747
+      ],
+      "gce_ns": 186748000,
+      "relative_error": -0.30023484293845293,
+      "runtime": "beam",
+      "within_30": false
+    },
+    "beam-euler-trail-short": {
+      "cloud_ns": 157042000,
+      "estimate_ns": [
+        577954870090207000,
+        4762263747
+      ],
+      "gce_ns": 178672000,
+      "relative_error": -0.32075885608912436,
+      "runtime": "beam",
+      "within_30": false
+    },
+    "beam-subset-sum-long": {
+      "cloud_ns": 172713000,
+      "estimate_ns": [
+        211876057525778500,
+        1587421249
+      ],
+      "gce_ns": 183400000,
+      "relative_error": -0.27223634560568144,
+      "runtime": "beam",
+      "within_30": true
+    },
+    "beam-subset-sum-medium": {
+      "cloud_ns": 161261000,
+      "estimate_ns": [
+        593481873037893500,
+        4762263747
+      ],
+      "gce_ns": 175770000,
+      "relative_error": -0.2909950589370447,
+      "runtime": "beam",
+      "within_30": true
+    },
+    "beam-subset-sum-short": {
+      "cloud_ns": 160268000,
+      "estimate_ns": [
+        589827378151178000,
+        4762263747
+      ],
+      "gce_ns": 178000000,
+      "relative_error": -0.3041886942962938,
+      "runtime": "beam",
+      "within_30": false
+    },
+    "js-euler-trail-long": {
+      "cloud_ns": 90328000,
+      "estimate_ns": [
+        332430225707188000,
+        4762263747
+      ],
+      "gce_ns": 74095000,
+      "relative_error": -0.05789749630015023,
+      "runtime": "js",
+      "within_30": true
+    },
+    "js-euler-trail-medium": {
+      "cloud_ns": 48904000,
+      "estimate_ns": [
+        179979272849884000,
+        4762263747
+      ],
+      "gce_ns": 44772000,
+      "relative_error": -0.15588318105714585,
+      "runtime": "js",
+      "within_30": true
+    },
+    "js-euler-trail-short": {
+      "cloud_ns": 27892000,
+      "estimate_ns": [
+        102649719416182000,
+        4762263747
+      ],
+      "gce_ns": 25064000,
+      "relative_error": -0.14000893204289183,
+      "runtime": "js",
+      "within_30": true
+    },
+    "js-subset-sum-long": {
+      "cloud_ns": 30304000,
+      "estimate_ns": [
+        111526498536784000,
+        4762263747
+      ],
+      "gce_ns": 28192000,
+      "relative_error": -0.16931047024857837,
+      "runtime": "js",
+      "within_30": true
+    },
+    "js-subset-sum-medium": {
+      "cloud_ns": 27006000,
+      "estimate_ns": [
+        33129670664867000,
+        1587421249
+      ],
+      "gce_ns": 26017000,
+      "relative_error": -0.19782760556927173,
+      "runtime": "js",
+      "within_30": true
+    },
+    "js-subset-sum-short": {
+      "cloud_ns": 24373000,
+      "estimate_ns": [
+        89698896146945500,
+        4762263747
+      ],
+      "gce_ns": 24652000,
+      "relative_error": -0.23595050085557326,
+      "runtime": "js",
+      "within_30": true
+    },
+    "jvm-euler-trail-long": {
+      "cloud_ns": 147876000,
+      "estimate_ns": [
+        181407212443082000,
+        1587421249
+      ],
+      "gce_ns": 119179000,
+      "relative_error": -0.04112361419561695,
+      "runtime": "jvm",
+      "within_30": true
+    },
+    "jvm-euler-trail-medium": {
+      "cloud_ns": 93731000,
+      "estimate_ns": [
+        344954139201138500,
+        4762263747
+      ],
+      "gce_ns": 82458000,
+      "relative_error": -0.1215538990613202,
+      "runtime": "jvm",
+      "within_30": true
+    },
+    "jvm-euler-trail-short": {
+      "cloud_ns": 55064000,
+      "estimate_ns": [
+        202649654020244000,
+        4762263747
+      ],
+      "gce_ns": 50609000,
+      "relative_error": -0.15917683830478793,
+      "runtime": "jvm",
+      "within_30": true
+    },
+    "jvm-subset-sum-long": {
+      "cloud_ns": 100712000,
+      "estimate_ns": [
+        370646011108652000,
+        4762263747
+      ],
+      "gce_ns": 94542000,
+      "relative_error": -0.17677016576569124,
+      "runtime": "jvm",
+      "within_30": true
+    },
+    "jvm-subset-sum-medium": {
+      "cloud_ns": 58595000,
+      "estimate_ns": [
+        215644640369682500,
+        4762263747
+      ],
+      "gce_ns": 54396000,
+      "relative_error": -0.16754980490587137,
+      "runtime": "jvm",
+      "within_30": true
+    },
+    "jvm-subset-sum-short": {
+      "cloud_ns": 43014000,
+      "estimate_ns": [
+        52767520328023000,
+        1587421249
+      ],
+      "gce_ns": 36763000,
+      "relative_error": -0.09580197836666506,
+      "runtime": "jvm",
+      "within_30": true
+    },
+    "pypy-euler-trail-long": {
+      "cloud_ns": 80022000,
+      "estimate_ns": [
+        98167166775679000,
+        1587421249
+      ],
+      "gce_ns": 62696000,
+      "relative_error": -0.01364276675701557,
+      "runtime": "pypy",
+      "within_30": true
+    },
+    "pypy-euler-trail-medium": {
+      "cloud_ns": 63440000,
+      "estimate_ns": [
+        233475484001240000,
+        4762263747
+      ],
+      "gce_ns": 49645000,
+      "relative_error": -0.01246539003256819,
+      "runtime": "pypy",
+      "within_30": true
+    },
+    "pypy-euler-trail-short": {
+      "cloud_ns": 39655000,
+      "estimate_ns": [
+        145940578784192500,
+        4762263747
+      ],
+      "gce_ns": 32118000,
+      "relative_error": -0.04585555457624475,
+      "runtime": "pypy",
+      "within_30": true
+    },
+    "pypy-subset-sum-long": {
+      "cloud_ns": 38410000,
+      "estimate_ns": [
+        141358659213235000,
+        4762263747
+      ],
+      "gce_ns": 32639000,
+      "relative_error": -0.0905640270770583,
+      "runtime": "pypy",
+      "within_30": true
+    },
+    "pypy-subset-sum-medium": {
+      "cloud_ns": 36631000,
+      "estimate_ns": [
+        134811482573288500,
+        4762263747
+      ],
+      "gce_ns": 29897000,
+      "relative_error": -0.05313987129236176,
+      "runtime": "pypy",
+      "within_30": true
+    },
+    "pypy-subset-sum-short": {
+      "cloud_ns": 38603000,
+      "estimate_ns": [
+        142068948753150500,
+        4762263747
+      ],
+      "gce_ns": 30064000,
+      "relative_error": -0.0077092110266198935,
+      "runtime": "pypy",
+      "within_30": true
+    }
+  },
+  "cloud_runs": 72,
+  "gce_runs": 168,
+  "misses": [
+    "beam-euler-trail-medium",
+    "beam-euler-trail-short",
+    "beam-subset-sum-short"
+  ],
+  "overall": {
+    "highest": "pypy-subset-sum-short",
+    "lowest": "beam-euler-trail-short",
+    "median_absolute_error": 0.1575300096809669,
+    "total": 24,
+    "within_30": 21
+  },
+  "placements": 6,
+  "qualifies": false,
+  "scale": [
+    7360513367,
+    9524527494
+  ],
+  "selected_slot": 4
+}

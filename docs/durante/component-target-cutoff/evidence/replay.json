@@ -1,0 +1,50 @@
+{
+  "deleted_revisions": 5,
+  "deleted_services": 5,
+  "http_paths": {
+    "A": {
+      "/execute": 15,
+      "/internal/clock-probes": 5,
+      "/internal/worker-instance": 10
+    },
+    "B": {
+      "/execute": 15,
+      "/internal/clock-probes": 5,
+      "/internal/worker-instance": 10
+    }
+  },
+  "scenarios": {
+    "A": {
+      "cpu_value_ns": [
+        258299093645818085270905964460978568389718912000000,
+        10540677697852123273840432984875421676972053
+      ],
+      "gce_error_pct": null,
+      "reference_cpu_lower_bound_ns": [
+        258299093645818085270905964460978568389718912000000,
+        10540677697852123273840432984875421676972053
+      ],
+      "reference_cpu_ns": null,
+      "status": "Time Limit Exceeded",
+      "terminal_counts": {
+        "Time Limit Exceeded": 15
+      }
+    },
+    "B": {
+      "cpu_value_ns": [
+        1619805471506919048233378681874848589774951860640671232000,
+        7659350427533651995313971238297612272790141398093
+      ],
+      "gce_error_pct": 31.125668232664864,
+      "reference_cpu_lower_bound_ns": null,
+      "reference_cpu_ns": [
+        1619805471506919048233378681874848589774951860640671232000,
+        7659350427533651995313971238297612272790141398093
+      ],
+      "status": "Accepted",
+      "terminal_counts": {
+        "Accepted": 15
+      }
+    }
+  }
+}

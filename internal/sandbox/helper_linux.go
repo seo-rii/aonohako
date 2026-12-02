@@ -4,7 +4,6 @@ package sandbox
 
 import (
 	"bytes"
-	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -621,14 +620,7 @@ func MaybeRunFromEnv() bool {
 		if err := unix.Getrusage(unix.RUSAGE_SELF, &usage); err != nil {
 			fail("read target rusage baseline: %v", err)
 		}
-		usageNs := usage.Utime.Nano() + usage.Stime.Nano()
-		if usageNs < 0 {
-			fail("negative target rusage baseline")
-		}
-		var ready [TargetReadyMessageSize]byte
-		ready[0] = 1
-		binary.LittleEndian.PutUint64(ready[1:], uint64(usageNs))
-		if n, err := targetReadyFile.Write(ready[:]); err != nil || n != len(ready) {
+		if err := writeTargetReady(targetReadyFile, usage.Utime.Nano(), usage.Stime.Nano(), req.ReportRusageComponents); err != nil {
 			fail("signal target ready: %v", err)
 		}
 		var release [1]byte

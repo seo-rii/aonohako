@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -11,6 +12,7 @@ import tempfile
 PANEL_SHA = "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6"
 RUNTIME_TREE_SHA = "54cd299ee625511db9b56047614b0087b6bf2a662cdd21a7e3b50ff6f778d755"
 REFERENCE = "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
+STANDARD_REFERENCE = "59509e48287d0eefed16f42d13f1fd24bac33166625876ae6d19d60cb369071b"
 RUNTIMES = {
     "beam": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
     "js": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d",
@@ -80,7 +82,21 @@ def install_panel(archive, destination):
                     out.write(members.extractfile(item).read())
 
 
-def run(directory, slot):
+def observed_profile(profile):
+    if not profile:
+        return {"reference_sha256": REFERENCE}
+    require(profile == "standard-v1" and os.environ.get("PYPY_GC_NURSERY") == "4M", "unexpected runtime profile")
+    # The trusted executable is the same binary whose SHA and version are checked by run().
+    probe = ("import ctypes,gc,json; f=ctypes.CDLL(None).prctl; "
+             "f.argtypes=[ctypes.c_int]+[ctypes.c_ulong]*4; "
+             "print(json.dumps([f(42,0,0,0,0),gc.get_stats()._s.nursery_size]))")
+    thp, nursery = json.loads(subprocess.check_output(["/usr/bin/pypy3", "-c", probe], text=True, timeout=10))
+    require(type(thp) is int and thp == 1 and type(nursery) is int and nursery == 4194304,
+            "PyPy did not inherit the standardized process settings")
+    return dict(reference_sha256=STANDARD_REFERENCE, runtime_profile=profile, thp_disabled=thp, pypy_nursery_bytes=nursery)
+
+
+def run(directory, slot, profile=""):
     require(0 <= slot < 5, "invalid enrollment slot")
     mask = verify_worker_affinity()
     verify_runtime(Path("/tmp/clock-runtime"))
@@ -94,20 +110,33 @@ def run(directory, slot):
         panel = CalibratedPanel(root)
         require(set(panel.identity["affinity"]) == mask and panel.identity["runtime_sha256"] == RUNTIMES
                 and panel.identity["runtime_versions"] == VERSIONS, "probe runtime or CPU differs")
+        receipt = observed_profile(profile)
         cases = json.loads((root / "controls/panel.json").read_bytes())["cases"]
         groups = {c["case"]: [] for c in cases}
         require(len(groups) == 24, "expected 24 calibration probes")
+        components = {name: [] for name in groups} if profile else None
+        ordinal = 0
         for rep in range(3):
             def order(name):
-                return hashlib.sha256(f"common-cpu-v1/live-quorum-v1/probes/h{slot}/{rep}/{name}".encode()).digest()
+                prefix = "standard" if profile else "common-cpu-v1/live-quorum-v1/probes"
+                return hashlib.sha256(f"{prefix}/h{slot}/{rep}/{name}".encode()).digest()
             for name in sorted(groups, key=order):
+                require(os.sched_getaffinity(0) == mask, "probe CPU affinity changed")
                 row = panel.run(name, rep)
-                ns = row["cpu_ns"]
-                require(type(ns) is int and ns == row["user_ns"] + row["system_ns"] > 0, "invalid CPU timing")
+                ordinal += 1
+                require(row["case"] == name and row["rep"] == rep and row["ordinal"] == ordinal
+                        and row["affinity"] == sorted(mask), "unexpected probe identity or repetition")
+                ns, user, system = row["cpu_ns"], row["user_ns"], row["system_ns"]
+                require(type(user) is int and user >= 0 and type(system) is int and system >= 0
+                        and type(ns) is int and ns == user + system > 0, "invalid CPU timing")
+                if components is not None:
+                    components[name].append(dict(user_ns=user, system_ns=system))
                 groups[name].append(ns)
-        verify_worker_affinity()
-        return {"reference_sha256": REFERENCE, "probes": groups}
+        require(verify_worker_affinity() == mask, "worker CPU affinity changed")
+        if components is not None:
+            receipt["component_probes"] = components
+        return dict(receipt, probes=groups)
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(Path(sys.argv[1]), int(sys.argv[2]))))
+    print(json.dumps(run(Path(sys.argv[1]), int(sys.argv[2]), *sys.argv[3:])))

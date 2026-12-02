@@ -22,9 +22,12 @@ const runtimeOptionsProgram = "/__aonohako_program__"
 // sandboxBaseEnvironment is shared with the real executor. Supported descriptor
 // launchers have no additional language-specific environment after this step;
 // do not extend the allowlist without incorporating such overrides here.
-func sandboxBaseEnvironment(ws Workspace, req *model.RunRequest) []string {
+func sandboxBaseEnvironment(ws Workspace, req *model.RunRequest, nativeCPUProfile string) []string {
 	innerEnv := append(util.BaseEnv(), security.ThreadLimitEnv()...)
 	innerEnv = append(innerEnv, security.WorkspaceScopedEnv(ws.RootDir)...)
+	if nativeCPUProfile == config.NativeCPUProfileStandardV1 {
+		innerEnv = append(innerEnv, "PYPY_GC_NURSERY=4M")
+	}
 	if !req.EnableNetwork {
 		innerEnv = append(innerEnv, "http_proxy=", "https_proxy=", "HTTP_PROXY=", "HTTPS_PROXY=", "NO_PROXY=*", "no_proxy=*")
 	}
@@ -45,6 +48,9 @@ func resolveRuntimeTuning(req *model.RunRequest, defaults config.RuntimeTuningCo
 	if !ok {
 		return config.RuntimeTuningConfig{}, fmt.Errorf("unknown runtime_profile: %s", req.RuntimeProfile)
 	}
+	// A problem can select language tuning, but the nursery and THP policy
+	// belong to the worker on which every submission actually runs.
+	tuning.NativeCPUProfile = defaults.NativeCPUProfile
 	return tuning.WithSafeDefaults(), nil
 }
 
@@ -72,7 +78,7 @@ func effectiveRuntimeOptions(req *model.RunRequest, cfg durante.Config, tuning c
 	// not runtime configuration, and are deliberately outside this identity.
 	runLang := profiles.NormalizeRunLang(req.Lang)
 	argv, env, err := cfg.MeasuredRuntime(runLang, buildCommandWithRuntimeTuning(runtimeOptionsProgram, runLang, req, tuning),
-		sandboxBaseEnvironment(Workspace{RootDir: runtimeOptionsWorkspace}, req))
+		sandboxBaseEnvironment(Workspace{RootDir: runtimeOptionsWorkspace}, req, tuning.NativeCPUProfile))
 	if err != nil {
 		return durante.RuntimeOptions{}, err
 	}

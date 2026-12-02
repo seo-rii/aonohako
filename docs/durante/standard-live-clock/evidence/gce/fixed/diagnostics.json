@@ -1,0 +1,182 @@
+[
+  {
+    "actual": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": null,
+      "thp_disabled": 0,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "boot_id": "59ca2fdd-ec32-4ac4-8fcf-07db608fa27c",
+    "case": "diagnostic",
+    "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "ordinary",
+    "native": {
+      "cpu_accounting": {
+        "process_clock_baseline_ns": 5093138,
+        "process_clock_peak_ns": 107409950,
+        "rusage_baseline_ns": 5088000,
+        "selected_source": "wait_rusage",
+        "wait_system_ns": 31044000,
+        "wait_target_ns": 107446000,
+        "wait_user_ns": 81490000
+      },
+      "cpu_time_ms": 108,
+      "cpu_time_ns": 107446000,
+      "exit_code": 0,
+      "memory_kb": 72820,
+      "process_cpu_time_ms": 112,
+      "status": "Accepted",
+      "stderr": "AONO_STANDARD_ID={\"executable\": \"/usr/bin/pypy3.11\", \"executable_sha256\": \"755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9\", \"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)\", \"nursery_bytes\": 4194304, \"nursery_env\": null, \"thp_disabled\": 0, \"version\": \"3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\\n[PyPy 7.3.19 with GCC 14.2.0]\"}\n",
+      "stdout": "42\n",
+      "time_ms": 114,
+      "verdict_source": "stdout",
+      "wall_time_ms": 114
+    },
+    "program_sha256": "efefc0afd0b29fb5e2e9b8c8e54f4fc428ff8f61b36f239041bb998acbe0fe7c",
+    "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+    "rep": "before",
+    "request_sha256": "6ed2c5c38c3bcfd985ba49109ed8189a72c6539f17fc559c1fe042c5b09554e9",
+    "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+    "worker_nonce": "cf8e4164c2961cf441fd603c77b4ea42",
+    "worker_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
+    "worker_source": "f2fdd76e8e22320482652eb485a83c0396fec9e8"
+  },
+  {
+    "actual": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": "4M",
+      "thp_disabled": 1,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "boot_id": "59ca2fdd-ec32-4ac4-8fcf-07db608fa27c",
+    "case": "diagnostic",
+    "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "standard",
+    "native": {
+      "cpu_accounting": {
+        "process_clock_baseline_ns": 5516949,
+        "process_clock_peak_ns": 110343768,
+        "rusage_baseline_ns": 5513000,
+        "selected_source": "wait_rusage",
+        "wait_system_ns": 20695000,
+        "wait_target_ns": 110380000,
+        "wait_user_ns": 95198000
+      },
+      "cpu_time_ms": 111,
+      "cpu_time_ns": 110380000,
+      "exit_code": 0,
+      "memory_kb": 72788,
+      "process_cpu_time_ms": 115,
+      "status": "Accepted",
+      "stderr": "AONO_STANDARD_ID={\"executable\": \"/usr/bin/pypy3.11\", \"executable_sha256\": \"755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9\", \"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)\", \"nursery_bytes\": 4194304, \"nursery_env\": \"4M\", \"thp_disabled\": 1, \"version\": \"3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\\n[PyPy 7.3.19 with GCC 14.2.0]\"}\n",
+      "stdout": "42\n",
+      "time_ms": 118,
+      "verdict_source": "stdout",
+      "wall_time_ms": 118
+    },
+    "program_sha256": "efefc0afd0b29fb5e2e9b8c8e54f4fc428ff8f61b36f239041bb998acbe0fe7c",
+    "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+    "rep": "before",
+    "request_sha256": "6ed2c5c38c3bcfd985ba49109ed8189a72c6539f17fc559c1fe042c5b09554e9",
+    "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+    "worker_nonce": "fc970cb0cf6d1a2244959f519abf7b5a",
+    "worker_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
+    "worker_source": "f2fdd76e8e22320482652eb485a83c0396fec9e8"
+  },
+  {
+    "actual": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": null,
+      "thp_disabled": 0,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "boot_id": "59ca2fdd-ec32-4ac4-8fcf-07db608fa27c",
+    "case": "diagnostic",
+    "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "ordinary",
+    "native": {
+      "cpu_accounting": {
+        "process_clock_baseline_ns": 4979957,
+        "process_clock_peak_ns": 104183068,
+        "rusage_baseline_ns": 4975000,
+        "selected_source": "wait_rusage",
+        "wait_system_ns": 22591000,
+        "wait_target_ns": 104217000,
+        "wait_user_ns": 86601000
+      },
+      "cpu_time_ms": 105,
+      "cpu_time_ns": 104217000,
+      "exit_code": 0,
+      "memory_kb": 72824,
+      "process_cpu_time_ms": 109,
+      "status": "Accepted",
+      "stderr": "AONO_STANDARD_ID={\"executable\": \"/usr/bin/pypy3.11\", \"executable_sha256\": \"755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9\", \"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)\", \"nursery_bytes\": 4194304, \"nursery_env\": null, \"thp_disabled\": 0, \"version\": \"3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\\n[PyPy 7.3.19 with GCC 14.2.0]\"}\n",
+      "stdout": "42\n",
+      "time_ms": 111,
+      "verdict_source": "stdout",
+      "wall_time_ms": 111
+    },
+    "program_sha256": "efefc0afd0b29fb5e2e9b8c8e54f4fc428ff8f61b36f239041bb998acbe0fe7c",
+    "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+    "rep": "after",
+    "request_sha256": "6ed2c5c38c3bcfd985ba49109ed8189a72c6539f17fc559c1fe042c5b09554e9",
+    "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+    "worker_nonce": "cf8e4164c2961cf441fd603c77b4ea42",
+    "worker_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
+    "worker_source": "f2fdd76e8e22320482652eb485a83c0396fec9e8"
+  },
+  {
+    "actual": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": "4M",
+      "thp_disabled": 1,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "boot_id": "59ca2fdd-ec32-4ac4-8fcf-07db608fa27c",
+    "case": "diagnostic",
+    "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "standard",
+    "native": {
+      "cpu_accounting": {
+        "process_clock_baseline_ns": 5483518,
+        "process_clock_peak_ns": 103672528,
+        "rusage_baseline_ns": 5479000,
+        "selected_source": "wait_rusage",
+        "wait_system_ns": 42339000,
+        "wait_target_ns": 104602000,
+        "wait_user_ns": 67742000
+      },
+      "cpu_time_ms": 105,
+      "cpu_time_ns": 104602000,
+      "exit_code": 0,
+      "memory_kb": 72844,
+      "process_cpu_time_ms": 110,
+      "status": "Accepted",
+      "stderr": "AONO_STANDARD_ID={\"executable\": \"/usr/bin/pypy3.11\", \"executable_sha256\": \"755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9\", \"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)\", \"nursery_bytes\": 4194304, \"nursery_env\": \"4M\", \"thp_disabled\": 1, \"version\": \"3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\\n[PyPy 7.3.19 with GCC 14.2.0]\"}\n",
+      "stdout": "42\n",
+      "time_ms": 111,
+      "verdict_source": "stdout",
+      "wall_time_ms": 111
+    },
+    "program_sha256": "efefc0afd0b29fb5e2e9b8c8e54f4fc428ff8f61b36f239041bb998acbe0fe7c",
+    "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+    "rep": "after",
+    "request_sha256": "6ed2c5c38c3bcfd985ba49109ed8189a72c6539f17fc559c1fe042c5b09554e9",
+    "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+    "worker_nonce": "fc970cb0cf6d1a2244959f519abf7b5a",
+    "worker_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
+    "worker_source": "f2fdd76e8e22320482652eb485a83c0396fec9e8"
+  }
+]

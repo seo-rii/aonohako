@@ -1,0 +1,61 @@
+{
+  "batch": 3,
+  "bootstrap_sha256": "e4d1a08437ad0a80dbfb6f3bc00d445419c275284ade81e2d62c22dab3a8d81c",
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "managed_gce_gzip_sha256": "2f5aa95c496aaa726d744eeddc0704c9dfec9542d0a0fce080b178fb69bf7777",
+  "managed_guest_sha256": "0377c538c35702e5b8e66ab1eb66d8c336309bec012e8194abf376a589c812d3",
+  "managed_panel_archive_sha256": "d1585ef6c03497984a24456593a9b6dc7315a741ed69defe30b3044a4dde2012",
+  "managed_registration_sha256": "29d725b7894338e9bddb78c0b7d8162a96d9d852f7e993b128f63cd1edaa2826",
+  "managed_repetitions": 3,
+  "managed_source": "2d95e28344a60a6d1463e92135cda09a73c97f05",
+  "maximum": 12,
+  "model": "AMD EPYC 9B14",
+  "native_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "native_source": "df2338c373a46a0dd7242b148be63738195ae8db",
+  "ordinary_cases": [
+    {
+      "body_sha256": "54a9d454d6df4ed213a82438f998ad9e488a9626a2d37e74fe273b74d90a7c0a",
+      "case": "long-bundles-2000"
+    },
+    {
+      "body_sha256": "dce66d92defa90c366362fb937cef3394f821bf9e48910281f7dd1122fc8da19",
+      "case": "dense-paths-heap-2000"
+    },
+    {
+      "body_sha256": "1119a2450bcd4e06dd57373c71c72748b65f6bcb7f30bdce048e7fc34d827278",
+      "case": "broad-rmq-table-2000"
+    },
+    {
+      "body_sha256": "0f6fab34e1f92d49c0740d4016b3e341478ae30551088c53adc19f28b87a6a37",
+      "case": "historic-python3-2000"
+    },
+    {
+      "body_sha256": "ded8bb64c8821739616b552bdcfe11c5c2d1b67a9e77d736cefc698aa2be5494",
+      "case": "historic-pypy3-2000"
+    },
+    {
+      "body_sha256": "e5f69a7f5cf5a540e13dda188847ef55b438d8e7b489378a12a5a20b07de51e7",
+      "case": "radix-2000"
+    },
+    {
+      "body_sha256": "f222d71528683b8cc5bef10645d7a28fdf4ea00bccdcd776f3dbc9daebd55849",
+      "case": "radix-ties-2000"
+    }
+  ],
+  "ordinary_gce_sha256": "39ef3005b14c8327431da214026469ccbde796b84271d9128bf609c4180ffaa4",
+  "ordinary_limits_ms": [
+    2000,
+    1,
+    80
+  ],
+  "ordinary_protocol_sha256": "4a529fe89d1229caef622a070f83d42f281e42653f10140a05320e03a6b95b6f",
+  "ordinary_source": "d916032624386e90593d520f1097153c83196028",
+  "profile": "study-9b14-pinned-v1",
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "scale": [
+    7360513367,
+    9524527494
+  ],
+  "select": 2,
+  "server_sha256": "40363e2d57d60bbf83ad0e7c580d10b3ec6d0c60d90030862f448a181c3a1ffe"
+}

@@ -1,0 +1,407 @@
+{
+  "absolute_error_limit_percent": 30,
+  "accepted_limit_ms": 6000,
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "case_order": [
+    "beam-contest-bfs_grid",
+    "beam-contest-fenwick",
+    "beam-contest-kmp",
+    "beam-contest-lcs",
+    "beam-dreaming-long-path",
+    "beam-dreaming-many-trees",
+    "beam-euler-trail-extended",
+    "beam-subset-sum-extended",
+    "js-contest-bfs_grid",
+    "js-contest-fenwick",
+    "js-contest-kmp",
+    "js-contest-lcs",
+    "js-dreaming-long-path",
+    "js-dreaming-many-trees",
+    "js-euler-trail-extended",
+    "js-subset-sum-extended",
+    "jvm-contest-bfs_grid",
+    "jvm-contest-fenwick",
+    "jvm-contest-kmp",
+    "jvm-contest-lcs",
+    "jvm-dreaming-long-path",
+    "jvm-dreaming-many-trees",
+    "jvm-euler-trail-extended",
+    "jvm-subset-sum-extended",
+    "pypy-contest-bfs_grid",
+    "pypy-contest-fenwick",
+    "pypy-contest-kmp",
+    "pypy-contest-lcs",
+    "pypy-dreaming-long-path",
+    "pypy-dreaming-many-trees",
+    "pypy-euler-trail-extended",
+    "pypy-subset-sum-extended"
+  ],
+  "cases": {
+    "beam-contest-bfs_grid": {
+      "compile_body_sha256": "a2c5f7f1d0ab7dbf1e7d0c5f96b107f5ecf6ee613d8ee21184e3ecb7ab59bd10",
+      "entry_point": "sol:main",
+      "expected_sha256": "c6fd7b28c591a979cae83f8f00cda536bb242fc687ffbb499fa220142c076e94",
+      "input_sha256": "e1cf12f7fcdcfd878d36dc5fab9c35be72c58551fc184e9450ee1b4300e90c53",
+      "language": "ERLANG",
+      "program_sha256": "d654540c92e89ae476f713c527cf58aa8c1b20e7c8a891fb3cadc3ada7da9e3c",
+      "source_name": "sol.erl"
+    },
+    "beam-contest-fenwick": {
+      "compile_body_sha256": "36b1ab6aebc0e89d9a8662c9243997483a2fb0d102d142cc085bbd3f7c47cf64",
+      "entry_point": "sol:main",
+      "expected_sha256": "683a48ad6f662c69fd165bf30d6fe1c5e7d2ad9f1882e080d643aad3ad311161",
+      "input_sha256": "2a3dc63796853f68b978e313d37266e720e30a331f9e12f6aae15330409d41de",
+      "language": "ERLANG",
+      "program_sha256": "8f62a9f165eaaac81db6ce9e52f6d33de20a69f09d6e337fee709c082ed093a0",
+      "source_name": "sol.erl"
+    },
+    "beam-contest-kmp": {
+      "compile_body_sha256": "5128e9ff33b3af88820b7262e3618d2b5939edb8bd1ec22ef931a78b0b2f6a9c",
+      "entry_point": "sol:main",
+      "expected_sha256": "40bc460aa9421ec0abbd656c939d99f7fe8940e1b08dd4ac625aa839afc08174",
+      "input_sha256": "0170a9ee24cd7566a9dda5822a7945e74011c17aa695f8c7acb529e9fce51c96",
+      "language": "ERLANG",
+      "program_sha256": "d107ecc9d5c0fd4c36e270ae5ba325ba772e7f6dd9944ab567509307408e7a52",
+      "source_name": "sol.erl"
+    },
+    "beam-contest-lcs": {
+      "compile_body_sha256": "c50b66a6d1bf3b662a912f2964dd239406ff86e7d6f6f4d9354eae2db996abfb",
+      "entry_point": "sol:main",
+      "expected_sha256": "02187afd4678cfd67f5493949413e69765ae7e1270e055248a1c0baea88e947c",
+      "input_sha256": "9e4cab3b396048df96840be8cf15c687e1eef42ee0048d78f5da5a21d679bd9e",
+      "language": "ERLANG",
+      "program_sha256": "728be78811a89ad4e23988882c6b704f5cb9b1d8195c496491ac7a3bb8deaef5",
+      "source_name": "sol.erl"
+    },
+    "beam-dreaming-long-path": {
+      "compile_body_sha256": "056a0e4709e04e57659c2abfe086766df753daf3dc27c0ffbc45e2c6a5f42ace",
+      "entry_point": "dreaming:main",
+      "expected_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "ERLANG",
+      "program_sha256": "fb5c17e3299f9280e4a86ccae2d26af69e0b0107527952ce5b65c3a16066c2cd",
+      "source_name": "dreaming.erl"
+    },
+    "beam-dreaming-many-trees": {
+      "compile_body_sha256": "056a0e4709e04e57659c2abfe086766df753daf3dc27c0ffbc45e2c6a5f42ace",
+      "entry_point": "dreaming:main",
+      "expected_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "ERLANG",
+      "program_sha256": "fb5c17e3299f9280e4a86ccae2d26af69e0b0107527952ce5b65c3a16066c2cd",
+      "source_name": "dreaming.erl"
+    },
+    "beam-euler-trail-extended": {
+      "compile_body_sha256": "c0adbe3b61966be5e26bd39c6a7a9ef6e308888ef577e054fa81fcc767ecac92",
+      "entry_point": "managed_panel:main",
+      "expected_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "language": "ERLANG",
+      "program_sha256": "895817df9a48c3800364ac211c193805bb315d9fab2d7ce4904be5d49fa310ca",
+      "source_name": "managed_panel.erl"
+    },
+    "beam-subset-sum-extended": {
+      "compile_body_sha256": "c0adbe3b61966be5e26bd39c6a7a9ef6e308888ef577e054fa81fcc767ecac92",
+      "entry_point": "managed_panel:main",
+      "expected_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8",
+      "input_sha256": "604c3a5d3db4618e80b1e782ea6df761bb60d6af6ca65a70e48cd0b7364fe115",
+      "language": "ERLANG",
+      "program_sha256": "895817df9a48c3800364ac211c193805bb315d9fab2d7ce4904be5d49fa310ca",
+      "source_name": "managed_panel.erl"
+    },
+    "js-contest-bfs_grid": {
+      "compile_body_sha256": "fb8355a33c79270eff43a47cad1a5f28bb630d21bc75092b3a7fecc666033a93",
+      "entry_point": "Main.js",
+      "expected_sha256": "c6fd7b28c591a979cae83f8f00cda536bb242fc687ffbb499fa220142c076e94",
+      "input_sha256": "e1cf12f7fcdcfd878d36dc5fab9c35be72c58551fc184e9450ee1b4300e90c53",
+      "language": "JAVASCRIPT",
+      "program_sha256": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d",
+      "source_name": "Main.js"
+    },
+    "js-contest-fenwick": {
+      "compile_body_sha256": "e2221c4a2f35f2a01836a5da25409fb0c38e6112de0274637d58cc6a4240c39b",
+      "entry_point": "Main.js",
+      "expected_sha256": "683a48ad6f662c69fd165bf30d6fe1c5e7d2ad9f1882e080d643aad3ad311161",
+      "input_sha256": "2a3dc63796853f68b978e313d37266e720e30a331f9e12f6aae15330409d41de",
+      "language": "JAVASCRIPT",
+      "program_sha256": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003",
+      "source_name": "Main.js"
+    },
+    "js-contest-kmp": {
+      "compile_body_sha256": "0189fabc4c4f22d7c9c0dd723e6e25897813746072760a1c0fc4358aca94f9f4",
+      "entry_point": "Main.js",
+      "expected_sha256": "40bc460aa9421ec0abbd656c939d99f7fe8940e1b08dd4ac625aa839afc08174",
+      "input_sha256": "0170a9ee24cd7566a9dda5822a7945e74011c17aa695f8c7acb529e9fce51c96",
+      "language": "JAVASCRIPT",
+      "program_sha256": "feb62a6083c8bcbf545158abf79f3984663143998162836aa240cc5e8502ce2a",
+      "source_name": "Main.js"
+    },
+    "js-contest-lcs": {
+      "compile_body_sha256": "d218efe43a10d757a340e0a971029b452672648a205fba2e712fbe3be3aa4352",
+      "entry_point": "Main.js",
+      "expected_sha256": "02187afd4678cfd67f5493949413e69765ae7e1270e055248a1c0baea88e947c",
+      "input_sha256": "9e4cab3b396048df96840be8cf15c687e1eef42ee0048d78f5da5a21d679bd9e",
+      "language": "JAVASCRIPT",
+      "program_sha256": "54ba36b8d22f933b642a1b06ef605a28f7e5d041509ee15c85fed15079bd758c",
+      "source_name": "Main.js"
+    },
+    "js-dreaming-long-path": {
+      "compile_body_sha256": "e1fd1527f2866e894ee6ddb3a76f910e9d0371d38432f69ccbdc30654ecf520f",
+      "entry_point": "Main.js",
+      "expected_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "JAVASCRIPT",
+      "program_sha256": "8cf9703fdd4fc7004979f4d42b612f06db48d003f3e969ca53e517ac58401a9a",
+      "source_name": "Main.js"
+    },
+    "js-dreaming-many-trees": {
+      "compile_body_sha256": "e1fd1527f2866e894ee6ddb3a76f910e9d0371d38432f69ccbdc30654ecf520f",
+      "entry_point": "Main.js",
+      "expected_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "JAVASCRIPT",
+      "program_sha256": "8cf9703fdd4fc7004979f4d42b612f06db48d003f3e969ca53e517ac58401a9a",
+      "source_name": "Main.js"
+    },
+    "js-euler-trail-extended": {
+      "compile_body_sha256": "f51ac76aeef7711b031afc0d7198e6a37ac0dfce9487e43e62c678de7de2deaf",
+      "entry_point": "Main.js",
+      "expected_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "language": "JAVASCRIPT",
+      "program_sha256": "1f22a9bccd5e710b9d7af8b73419e3816d54b6ffc5a4cd2199280624cb4074e1",
+      "source_name": "Main.js"
+    },
+    "js-subset-sum-extended": {
+      "compile_body_sha256": "f51ac76aeef7711b031afc0d7198e6a37ac0dfce9487e43e62c678de7de2deaf",
+      "entry_point": "Main.js",
+      "expected_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8",
+      "input_sha256": "604c3a5d3db4618e80b1e782ea6df761bb60d6af6ca65a70e48cd0b7364fe115",
+      "language": "JAVASCRIPT",
+      "program_sha256": "1f22a9bccd5e710b9d7af8b73419e3816d54b6ffc5a4cd2199280624cb4074e1",
+      "source_name": "Main.js"
+    },
+    "jvm-contest-bfs_grid": {
+      "compile_body_sha256": "bb02c70fc18d47f65dd661de0a918afc5a9149e2bfd174ead3ecdba4a07ae00e",
+      "entry_point": "Main",
+      "expected_sha256": "c6fd7b28c591a979cae83f8f00cda536bb242fc687ffbb499fa220142c076e94",
+      "input_sha256": "e1cf12f7fcdcfd878d36dc5fab9c35be72c58551fc184e9450ee1b4300e90c53",
+      "language": "JAVA21",
+      "program_sha256": "f758b594d28533f5df8bc2b5974df2bb52b320a5ecfa4c2c0c574555f026bae5",
+      "source_name": "Main.java"
+    },
+    "jvm-contest-fenwick": {
+      "compile_body_sha256": "9e05981d079ab8d7e2c9b137f0cbbe41bdf509ed1f31f18de97a82c1fe518492",
+      "entry_point": "Main",
+      "expected_sha256": "683a48ad6f662c69fd165bf30d6fe1c5e7d2ad9f1882e080d643aad3ad311161",
+      "input_sha256": "2a3dc63796853f68b978e313d37266e720e30a331f9e12f6aae15330409d41de",
+      "language": "JAVA21",
+      "program_sha256": "66f537c5f568534a881f26f945b76735dc164a595ac0ca373a4c4249b345b24c",
+      "source_name": "Main.java"
+    },
+    "jvm-contest-kmp": {
+      "compile_body_sha256": "37fc18cadabc22e91b35e4f3563e76bfed21959900037a6b526fa70d183f9fcd",
+      "entry_point": "Main",
+      "expected_sha256": "40bc460aa9421ec0abbd656c939d99f7fe8940e1b08dd4ac625aa839afc08174",
+      "input_sha256": "0170a9ee24cd7566a9dda5822a7945e74011c17aa695f8c7acb529e9fce51c96",
+      "language": "JAVA21",
+      "program_sha256": "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c",
+      "source_name": "Main.java"
+    },
+    "jvm-contest-lcs": {
+      "compile_body_sha256": "c303748ccdddb56323ad48129a9a89c9184931ac04aaee3e573e379d22b5408b",
+      "entry_point": "Main",
+      "expected_sha256": "02187afd4678cfd67f5493949413e69765ae7e1270e055248a1c0baea88e947c",
+      "input_sha256": "9e4cab3b396048df96840be8cf15c687e1eef42ee0048d78f5da5a21d679bd9e",
+      "language": "JAVA21",
+      "program_sha256": "36a7c5a11a842e3bbb3deaedb23437cb52b322389d3a7bf39145ab731979c55e",
+      "source_name": "Main.java"
+    },
+    "jvm-dreaming-long-path": {
+      "compile_body_sha256": "78d59014150905272fe39d548259081d4501f1cc769f4dd078f2a186bde9310e",
+      "entry_point": "Main",
+      "expected_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "JAVA21",
+      "program_sha256": "139a9e436b8c6a204c19dc053635cf355b6ec14ca9cb3c4dd5d02fc4249b1ad8",
+      "source_name": "Main.java"
+    },
+    "jvm-dreaming-many-trees": {
+      "compile_body_sha256": "78d59014150905272fe39d548259081d4501f1cc769f4dd078f2a186bde9310e",
+      "entry_point": "Main",
+      "expected_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "JAVA21",
+      "program_sha256": "139a9e436b8c6a204c19dc053635cf355b6ec14ca9cb3c4dd5d02fc4249b1ad8",
+      "source_name": "Main.java"
+    },
+    "jvm-euler-trail-extended": {
+      "compile_body_sha256": "c5f468835648e11af75ba85aa9d95a726e741ef130bce5ecfbeac32ce6700ed5",
+      "entry_point": "Main",
+      "expected_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "language": "JAVA21",
+      "program_sha256": "f48c7f50eecbe0e5732682c5e48b592da03310421dc7df7a8a8f070d1ed7e7d0",
+      "source_name": "Main.java"
+    },
+    "jvm-subset-sum-extended": {
+      "compile_body_sha256": "c5f468835648e11af75ba85aa9d95a726e741ef130bce5ecfbeac32ce6700ed5",
+      "entry_point": "Main",
+      "expected_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8",
+      "input_sha256": "604c3a5d3db4618e80b1e782ea6df761bb60d6af6ca65a70e48cd0b7364fe115",
+      "language": "JAVA21",
+      "program_sha256": "f48c7f50eecbe0e5732682c5e48b592da03310421dc7df7a8a8f070d1ed7e7d0",
+      "source_name": "Main.java"
+    },
+    "pypy-contest-bfs_grid": {
+      "compile_body_sha256": "2eb32f249f89bdc3b4c7f9c43e1eef8bff8bb6e2f2a672611bbfc58f3ecafed0",
+      "entry_point": "Main.py",
+      "expected_sha256": "c6fd7b28c591a979cae83f8f00cda536bb242fc687ffbb499fa220142c076e94",
+      "input_sha256": "e1cf12f7fcdcfd878d36dc5fab9c35be72c58551fc184e9450ee1b4300e90c53",
+      "language": "PYPY3",
+      "program_sha256": "6377feee9ecedfdd43b9d3a2725c1de6a2d4498660a85e20e9e6cda97a8506ae",
+      "source_name": "Main.py"
+    },
+    "pypy-contest-fenwick": {
+      "compile_body_sha256": "f02d16a440985e4be53bc4c242f83e3fbf3aa9673c8a907b6533493ab1147acb",
+      "entry_point": "Main.py",
+      "expected_sha256": "683a48ad6f662c69fd165bf30d6fe1c5e7d2ad9f1882e080d643aad3ad311161",
+      "input_sha256": "2a3dc63796853f68b978e313d37266e720e30a331f9e12f6aae15330409d41de",
+      "language": "PYPY3",
+      "program_sha256": "fbabdb4385a7f5606899f12800da56e865ccf1678c59d0819be0939d8eb2b451",
+      "source_name": "Main.py"
+    },
+    "pypy-contest-kmp": {
+      "compile_body_sha256": "c89b417fc6c8da78bccf3d65162123d92a213a2056e27bf27c8600bf967d7a97",
+      "entry_point": "Main.py",
+      "expected_sha256": "40bc460aa9421ec0abbd656c939d99f7fe8940e1b08dd4ac625aa839afc08174",
+      "input_sha256": "0170a9ee24cd7566a9dda5822a7945e74011c17aa695f8c7acb529e9fce51c96",
+      "language": "PYPY3",
+      "program_sha256": "b6b9e23712920e2e578ff0c5858d74dcedab00944647c8f27dd38e87e4ca2495",
+      "source_name": "Main.py"
+    },
+    "pypy-contest-lcs": {
+      "compile_body_sha256": "79cdc4ae523106e296d1850d01e359bcbe8c72c5c9bfe4563720e7edf5b61e9f",
+      "entry_point": "Main.py",
+      "expected_sha256": "02187afd4678cfd67f5493949413e69765ae7e1270e055248a1c0baea88e947c",
+      "input_sha256": "9e4cab3b396048df96840be8cf15c687e1eef42ee0048d78f5da5a21d679bd9e",
+      "language": "PYPY3",
+      "program_sha256": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358",
+      "source_name": "Main.py"
+    },
+    "pypy-dreaming-long-path": {
+      "compile_body_sha256": "a3cb1ef13b10ef977ffbfdaa724571246ff8a251b95871d19d7caa549a7ef300",
+      "entry_point": "Main.py",
+      "expected_sha256": "9276dcdd56a1fd972095a20c265b291084baceaaab2c172df4482a798f4712a7",
+      "input_sha256": "57c3884e7f8392edaf9176c06e9b4f38b7f0c54810a1993070468382124a6a45",
+      "language": "PYPY3",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958",
+      "source_name": "Main.py"
+    },
+    "pypy-dreaming-many-trees": {
+      "compile_body_sha256": "a3cb1ef13b10ef977ffbfdaa724571246ff8a251b95871d19d7caa549a7ef300",
+      "entry_point": "Main.py",
+      "expected_sha256": "1c1a07a993cd6d63466eecc55362d1b587a06c5cdcd4d03ddb0a6555b691a7f8",
+      "input_sha256": "f9232bc2a048a6a281449d2b55bbb632db1665ac5b75e37f8ebd8e7f82fcdb62",
+      "language": "PYPY3",
+      "program_sha256": "333759dbd9031c1ceaeeafb9960c1e98fb476b1270a2cdfa7446172769f1d958",
+      "source_name": "Main.py"
+    },
+    "pypy-euler-trail-extended": {
+      "compile_body_sha256": "db6cf625be432c4221f4970bfdf266e67f2f61237edec973e4314f9de96c34be",
+      "entry_point": "Main.py",
+      "expected_sha256": "17bb5724af97391dc7c4bf511438e7e16e54742835d20b6a4708cbe84a739fb7",
+      "input_sha256": "5c808f12c09e0b5ad7213eaf84d664d24f1415101a59091b7419b517fd9adf07",
+      "language": "PYPY3",
+      "program_sha256": "40865a0da310bea560b5a4d44eb85305f3bd82859944aef5ccc5c6d73080b6ca",
+      "source_name": "Main.py"
+    },
+    "pypy-subset-sum-extended": {
+      "compile_body_sha256": "db6cf625be432c4221f4970bfdf266e67f2f61237edec973e4314f9de96c34be",
+      "entry_point": "Main.py",
+      "expected_sha256": "c9781e024e454d20da3229dc16cc680263fcb67c0291135fe56fe42e71d8b5d8",
+      "input_sha256": "604c3a5d3db4618e80b1e782ea6df761bb60d6af6ca65a70e48cd0b7364fe115",
+      "language": "PYPY3",
+      "program_sha256": "40865a0da310bea560b5a4d44eb85305f3bd82859944aef5ccc5c6d73080b6ca",
+      "source_name": "Main.py"
+    }
+  },
+  "clock": "component-v1",
+  "cloud": {
+    "boost": false,
+    "compile_before_other_workers": false,
+    "concurrency": 1,
+    "cpu": 1,
+    "generation": 2,
+    "max_instances": 1,
+    "memory": "2Gi",
+    "region": "asia-northeast3",
+    "replace_workers": false,
+    "reuse_exact_artifacts": true
+  },
+  "cloud_collect_py_sha256": "acf307b6e7b213b64e0840678dc9daa77bc52ab6388800d1d60b97498af2ecb7",
+  "cloud_repeats": 3,
+  "cloud_replay_py_sha256": "ba4a5dd691b0a560ff06b4fb3d5f6cae68fa2043f52b24524427edda9484901e",
+  "compiler_artifacts_sha256": "8b2a7615230b2a55e853047ada1ac8ab9f2946bf7c8ee621209afb02e0ed434c",
+  "compiler_cleanup_sha256": "80996ee04cf7211f9538d93133241e82b28795d2c7cd1b04de506fc7ea1a2126",
+  "compiler_freeze": "de9a41e3ccd97391ff58de5ab69e3dc9aa07b9b1",
+  "compiler_http_sha256": "681ca83a21adf5f3a4306afbb48e15cee67e4dafbee39558a72f0b68de0aefe5",
+  "compiler_manifest_sha256": "61ac31cad2d9ee26dce4797be6431523e87140c7ed9fe7c76940b7f8ad64336e",
+  "compiler_registration_sha256": "b0ea17c5ca12b5bbd79c16cee0d5f7502e08d5c8e7cc79306153458b39edb44c",
+  "control_count": 24,
+  "diagnostics": [
+    {
+      "case": "pypy-contest-kmp",
+      "kind": "wrong-answer",
+      "threshold_ms": 6000
+    },
+    {
+      "case": "jvm-subset-sum-extended",
+      "kind": "completed-over-limit",
+      "threshold_ms": 1
+    },
+    {
+      "case": "pypy-subset-sum-extended",
+      "kind": "native-watchdog",
+      "raw_watchdog_ms": 5,
+      "threshold_ms": 1
+    }
+  ],
+  "durante_panel_sha256": "7d8feac2a2d891d04d14ac5cfb0f5b81f548878f7c990ae0f25a066ec4d9dc5d",
+  "erlang_fallback": "The same registered bundle is copied into /usr/lib/erlang when absent; missing erl and erlc are linked into /usr/local/bin. The registered calibration tree remains intact.",
+  "gce": {
+    "cpu_model": "AMD EPYC 7B13",
+    "machine": "n2d-standard-4",
+    "pinned_cpu": 1,
+    "policy": "ordinary",
+    "threads_per_core": 1,
+    "zone": "asia-northeast3-a"
+  },
+  "gce_contract_py_sha256": "b16c44cdfbc612ba2a229592983a604856bd384046eb30c91e8168cfdeace7c3",
+  "gce_gce_guest_py_sha256": "3133b36ed3ebf192d4b3cafeaa0047a1b5cc9aa4db9b8fc4d1f7638a6bd0c8ff",
+  "gce_guest_sh_sha256": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
+  "gce_repeats": 7,
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "memory_mb": 1536,
+  "node_fallback": "If Node is absent from the compile sandbox PATH, copy the registered executable to /usr/local/bin/node on both environments.",
+  "packet_sha256": "10fa514bb3838e12367ef24b4695b695c1855a4bb0bf222201e863f04a36f95b",
+  "profile": "standard-v1",
+  "raw_watchdog_ms": 12000,
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "runtime_profile": "standard-v1",
+  "sdk_commit": "ae127fab8462b91ececb38af0a21f843f45ff5f6",
+  "server_commit": "70b4c24c1c4892b232eec660de3dc32430deddb3",
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "server_sources": [
+    "70b4c24c1c4892b232eec660de3dc32430deddb3",
+    "4aab494ebe1fd3a89e50e74fce117100ce722459"
+  ],
+  "server_tree": "da46bc5244013858bbbb7b749b94805b7c0a09fd",
+  "stdout_capture_bytes": 2097152,
+  "stdout_execution_bytes": 2097152,
+  "targets_sha256": "c2c0f98dc716b84090b50b05e9ac9cc8c756bf9c7ff239dda4d9aa870438b190",
+  "wall_time_ms": 30000,
+  "workers": 5,
+  "zero_median_policy": "An observed zero denominator contributes a positive infinite ratio. Both central positions among 24 ratios must remain finite for each component. No submission observations influence calibration."
+}

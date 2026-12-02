@@ -20,7 +20,9 @@ When `aonohako` is configured with remote execution transport, the local server 
 
 An authenticated direct embedded helper exposes a bodyless `GET /internal/worker-instance`. It returns HTTP 204, `Cache-Control: no-store` and an opaque `X-Aonohako-Worker-Instance` response header containing 32 lowercase hexadecimal characters. The value lasts for one server lifetime. Discovery uses the same authenticated worker eligibility as the Pipeline V1 worker capability (bearer credentials or a signed or source-verified platform principal).
 
-Send that exact header on each `POST /execute` that needs the calibrated worker. Check the echoed header before using its CPU measurement. HTTP 412 with `worker_instance_changed` means a different worker received the request. It returns its own ID and stops before execution. Invalidate the old calibration, enroll the new worker and retry. A service URL can route consecutive requests to different processes. The header supplies a precondition for each request. Requests without the header use the ordinary execution path.
+On a configured Cloud Run Linux amd64 service with service, configuration and revision markers, one active execution slot and raw CPU accounting (the default, with CPU normalization disabled), discovery additionally returns `X-Aonohako-Worker-Clock-Profile: milan-7b13-pinned-v1` when every visible CPU reports the AMD EPYC 7B13 model and all server threads have the same single logical CPU in their actual affinity masks. The server checks the current placement on each discovery. Unknown models, mixed CPUs, unreadable metadata, differing masks and changes in thread membership during discovery leave the header absent. The instance ID and HTTP 204 remain available. A client requiring this placement must require the exact profile value. The operator must maintain the enrolled one-vCPU Gen2 settings, request concurrency one, startup CPU boost disabled and fixed affinity for the worker's lifetime. Clock error for that placement requires separate measurement against a reference CPU.
+
+Send that exact instance header on each `POST /execute` that needs the calibrated worker. Check the echoed header before using its CPU measurement. HTTP 412 with `worker_instance_changed` means a different worker received the request. It returns its own ID and stops before execution. Invalidate the old calibration, enroll the new worker and retry. A service URL can route consecutive requests to different processes. The header supplies a precondition for each request. Requests without the header use the ordinary execution path.
 
 The Python fleet client uses these endpoints to refresh a replaced worker and restart a pending judgment from its first vote. [Submit to five calibrated workers](fleet-clock.md)
 
@@ -294,6 +296,61 @@ per-instance scale. `scale_ppm` is normalized time per raw host time in parts
 per million. A remote control plane passes these fields through and does not
 calibrate them again. `process_cpu_time_ms` remains raw helper-plus-target
 diagnostic usage and must not be used for contestant timing or verdicts.
+
+An embedded Linux worker can set `AONOHAKO_NATIVE_CPU_PROFILE=standard-v1` to run
+every submission with the same memory policy. At startup the worker disables
+transparent huge pages for its process and verifies the kernel setting before
+serving requests. Fork and exec propagate it to the target. The target environment
+supplies `PYPY_GC_NURSERY=4M`, including when the worker's parent exports a
+different value. This option applies across problem and language tuning profiles.
+Leaving it unset preserves the existing environment and inherited kernel policy.
+[Linux process THP controls](https://docs.kernel.org/admin-guide/mm/transhuge.html#process-thp-controls)
+
+The worker continues to serve authenticated boot-instance discovery. On this
+profile it omits the legacy Milan clock-profile header. An authenticated POST to
+`/internal/clock-probes` must name `runtime_profile: "standard-v1"` to receive
+the standardized pinned reference and the observed process settings. A different
+profile returns HTTP 409 before using any cached calibrations. Durante time estimates require schema
+2 bindings that match the standardized environment. This profile controls the
+execution environment. Its accuracy against a particular physical CPU requires
+a separate measurement.
+
+On a `standard-v1` worker, a helper-backed result can include these optional
+diagnostics under `cpu_accounting`:
+
+- `sampled_anon_rss_peak_kb` is the largest observed anonymous resident set
+  in KiB for the executed PID, including its threads. The existing 1 ms watchdog
+  samples Linux `/proc/<pid>/statm` after exec and subtracts shared pages
+  (file and shared memory) from resident pages. Accounting is approximate.
+  Peaks between samples, mappings already released, and other processes can
+  be missed. A run that exits before any valid sample omits the field.
+- `minor_faults_baseline` adds `minflt` and `cminflt` from the helper's
+  `/proc/<pid>/stat` at the pre-exec release barrier. It includes any
+  descendants whose usage has already been collected by waiting.
+  `wait_minor_faults` is the raw kernel `wait4` count for the same PID at
+  exit, including helper startup and waited descendants.
+  `wait_target_minor_faults` is their difference when both observations are
+  available and the count is monotonic.
+  It includes release, exec and runtime startup work. Faults can include file
+  mappings and copy-on-write and can recur on the same page.
+- `wait_max_rss_kb` is the kernel's raw Linux `wait4` peak resident set
+  (`ru_maxrss`) in KiB. It covers the helper and target lifetime, including
+  the largest qualifying waited descendant peak. It is a single-process
+  high-water mark and can include pages used before exec. The worker records
+  it even when a cgroup supplies the selected CPU or memory measurement.
+- `rusage_baseline_user_ns` and `rusage_baseline_system_ns` describe user and
+  system CPU from the helper's single pre-release `getrusage(RUSAGE_SELF)`
+  observation. Their sum equals `rusage_baseline_ns`. Older helpers may supply
+  only the total. The existing `wait_user_ns` and `wait_system_ns` cover the
+  helper's entire lifetime through target termination and include CPU of
+  waited descendants. When final wait usage and both baselines are available
+  and each final component is at least its baseline, subtract the matching
+  baseline from each final component. The resulting CPU includes release,
+  exec and runtime startup. The baseline covers only the helper itself.
+  A cgroup-selected verdict uses its own process-group accounting.
+
+A measured zero is reported as zero. Missing measurements are omitted.
+These counters do not participate in memory limits, time limits or verdicts.
 
 On a calibrated Cloud Run helper, the wall deadline is an outer supervision
 guardrail. It is never shorter than the public `limits.time_ms` and includes

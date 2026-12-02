@@ -1,0 +1,8 @@
+{
+  "cleanup.json": "2433bd4817dda9df820ec1d1d30d41f02f9d0a48c9dfe1c8a49630201877efad",
+  "enrollment.json": "7a2b38c0faf7a24389b90ab1836d42e488c63784bb93849e301e8333479614f1",
+  "identity.json": "294fc3c3c148312795ed3ce86a5dcf262e6bad196bda829ecd41fbbe7994d37a",
+  "independent-deletion.json": "b38b3164fb0fa24d4cefc6fb022b4a3f416abbc1416be4209984f6805fcc1baf",
+  "outcome.json": "f89c28d1b4c54fd15759e399b1cd4a69b6c34deeec8927db78dbd8e667ec216c",
+  "trials.jsonl.gz": "1673fe13dbb254d69a445ae603224c0928ac8ff3ce1cd8cc275c5b872b5ced09"
+}

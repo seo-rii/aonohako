@@ -1,0 +1,122 @@
+{
+  "absolute_error_limit_percent": 30,
+  "accepted_limit_ms": 6000,
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "case_order": [
+    "rust-dijkstra-heap-lite",
+    "cpp-lcs-full",
+    "rust-dijkstra-heap-full",
+    "cpp-dijkstra-heap-lite",
+    "rust-lcs-full",
+    "cpp-dijkstra-heap-full"
+  ],
+  "cases": {
+    "cpp-dijkstra-heap-full": {
+      "compile_body_sha256": "9d904e3100b91663eb1fcb3781f670abe810e4d15d18af32be31d817b198850f",
+      "entry_point": "Main",
+      "expected_sha256": "3384e9694e1ce84685ce496d743988f91bff8a2126f6af0d3d7b3238a621a606",
+      "input_sha256": "c489deef0174b12a1a36ebeaea70cd29febb22b963f89e79bc5f9b290ca193dd",
+      "language": "CPP20",
+      "program_sha256": "87b51d74032df4f822436c96eeddaf8f58df1d7de5f0a14eb7f73eb348e94aa7",
+      "source_name": "Main.cpp"
+    },
+    "cpp-dijkstra-heap-lite": {
+      "compile_body_sha256": "9d904e3100b91663eb1fcb3781f670abe810e4d15d18af32be31d817b198850f",
+      "entry_point": "Main",
+      "expected_sha256": "52797731d053ff1d8b2e2a1be2ac6f77638ce1dc13599db28b40f92d7381012b",
+      "input_sha256": "4bcb51488c3d4f0ad5427cc9718ebf5b7ca4044a2a6dc322cedd1a437ada304e",
+      "language": "CPP20",
+      "program_sha256": "87b51d74032df4f822436c96eeddaf8f58df1d7de5f0a14eb7f73eb348e94aa7",
+      "source_name": "Main.cpp"
+    },
+    "cpp-lcs-full": {
+      "compile_body_sha256": "65d24fe2f2b57554ccb1a9e00ece3e9a2a8da21ae3a96136ea9cb6a2229747c6",
+      "entry_point": "Main",
+      "expected_sha256": "8af641ba1610036a2f6bd47d694065b620077aaa0585b0e7892ed62dc81e0ce9",
+      "input_sha256": "09b97a4941c309e6fb10376d9aa4f5c69cbb739184aee9666264d4cca222841c",
+      "language": "CPP20",
+      "program_sha256": "6cc6b58e2a70bd9396e8fc31d4614cf54e50275dcca65e9e06da3cd63ab0d4a5",
+      "source_name": "Main.cpp"
+    },
+    "rust-dijkstra-heap-full": {
+      "compile_body_sha256": "a86ebc92f7922dc51c0bf15327564de264df6ca84e6294169cea6d19d49f4b55",
+      "entry_point": "Main",
+      "expected_sha256": "3384e9694e1ce84685ce496d743988f91bff8a2126f6af0d3d7b3238a621a606",
+      "input_sha256": "c489deef0174b12a1a36ebeaea70cd29febb22b963f89e79bc5f9b290ca193dd",
+      "language": "RUST2024",
+      "program_sha256": "01a6d55f3951a32c616bbc80a78fd69af82af1cb83a30fbae1af9a10ccac7b6f",
+      "source_name": "Main.rs"
+    },
+    "rust-dijkstra-heap-lite": {
+      "compile_body_sha256": "a86ebc92f7922dc51c0bf15327564de264df6ca84e6294169cea6d19d49f4b55",
+      "entry_point": "Main",
+      "expected_sha256": "52797731d053ff1d8b2e2a1be2ac6f77638ce1dc13599db28b40f92d7381012b",
+      "input_sha256": "4bcb51488c3d4f0ad5427cc9718ebf5b7ca4044a2a6dc322cedd1a437ada304e",
+      "language": "RUST2024",
+      "program_sha256": "01a6d55f3951a32c616bbc80a78fd69af82af1cb83a30fbae1af9a10ccac7b6f",
+      "source_name": "Main.rs"
+    },
+    "rust-lcs-full": {
+      "compile_body_sha256": "3f1d7abefb6304b572650f0b5abac26e791e742d652ffa071197ddde8f2be1f6",
+      "entry_point": "Main",
+      "expected_sha256": "8af641ba1610036a2f6bd47d694065b620077aaa0585b0e7892ed62dc81e0ce9",
+      "input_sha256": "09b97a4941c309e6fb10376d9aa4f5c69cbb739184aee9666264d4cca222841c",
+      "language": "RUST2024",
+      "program_sha256": "77467a1bd2c77979311e951fadf076fb9bca48ef287c3819060d6a98e5d19908",
+      "source_name": "Main.rs"
+    }
+  },
+  "clock": "component-target-v1",
+  "compiler": "CPP20 uses the ordinary /compile API on the first measured type-i worker. Rust2024 uses a sixth private compiler-only type-c instance. For each language compile Dijkstra and LCS exactly once and reuse the same Dijkstra binary for both input tiers. Bind each compile to its actual worker identity before and after, plus image identity. Run every binary on the same five standard type-i workers and an ordinary CPU-pinned Milan reference. No per-language clock or price.",
+  "compiler_bootstrap_sha256": "624e2665cf4e83fbc02b10fbd938f243034517733a8a59a314f3e5dfe40ad522",
+  "compiler_images": {
+    "cpp": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+    "rust": "asia.gcr.io/hancomac/aonohako@sha256:c63568b1dd9cceed7947c4a8ee1fe5e9d7e8586ea312296881fc26efa9759e5f"
+  },
+  "control_count": 24,
+  "corpus_commit": "6362c6ef6aada323044b6c6e91839e9e494ecc2f",
+  "factor": [
+    226406048977406677027924363695616000,
+    237182194276498343776826736987987937
+  ],
+  "gce": {
+    "cpu_model": "AMD EPYC 7B13",
+    "machine": "n2d-standard-4",
+    "pinned_cpu": 1,
+    "policy": "ordinary",
+    "threads_per_core": 1,
+    "zone": "asia-northeast3-a"
+  },
+  "gce_contract_py_sha256": "6cf315a49b451c4a08ffba3306be7104ebfb4341b49b59fc25a9b858d2e29be1",
+  "gce_gce_guest_py_sha256": "672c030b6a08c1cf965ab41987d0897e2ea1354bb86ae81bbbebd3c047caea08",
+  "gce_guest_sh_sha256": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
+  "gce_repeats": 7,
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "launches_per_worker": 3,
+  "memory_mb": 1536,
+  "native_compiler_sponsors": {
+    "cpp": "first-measured-worker",
+    "rust": "one-compiler-only-service"
+  },
+  "packet_sha256": "8ee6f157441cc3343b8310dce6275cf6c071ff9e722cc7c529e54ca319b1cc45",
+  "parallel_workers": true,
+  "profile": "standard-v1",
+  "qualification": "All six first-fleet SDK estimates must complete and be within 30% of seven ordinary GCE CPU measurements each. Preserve and report all misses and unavailability. No fitting or replacements.",
+  "raw_watchdog_ms": 12000,
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "runtime_profile": "standard-v1",
+  "sdk_commit": "4280003d35f93d26e79de3004afc741cbc3a4e08",
+  "secondary": {
+    "global_scale_feasibility": "Intersect the exact permissible intervals [0.7/ratio,1.3/ratio] for a single multiplicative adjustment to the registered clock across the 96 prior managed comparisons and all six new native cases. This is a diagnostic bound, independent of the primary verdict.",
+    "raw_target": "Compare the same second-of-five median raw target wait4 CPU, without calibration, to each pinned reference. This never changes the SDK verdict."
+  },
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "shared_packet_path": "docs/durante/component-heap-holdout/packet.py",
+  "shared_packet_sha256": "c25fc49719c0e442ed77c149cac832f6269ce0266f312089892e6de556076bb7",
+  "stdout_capture_bytes": 2097152,
+  "stdout_execution_bytes": 2097152,
+  "targets_sha256": "2fb635305e402bfa67cf8f8f0b127be2ad0cf4e4fd5bc4c0c795277f67592cba",
+  "wall_time_ms": 30000,
+  "workers": 5
+}

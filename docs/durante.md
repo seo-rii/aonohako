@@ -707,6 +707,8 @@ are rejected before local execution or remote upload, without fallback. See
 launchers, operator inspection and the boundary of this configuration identity.
 Neither format supplies qualification evidence or an enforceable live budget.
 
+On one pinned CPU, changing the PyPy nursery from 4 to 256 MiB increased the same subset-sum submission’s peak RSS by 10.28× and minor faults by 15.98×. [Local PyPy nursery study](durante/local-pypy-nursery/)
+
 Selection resolves to the existing `TimePolicy` and `time_estimate` response shape,
 including the selected canonical `SOURCE@image` runtime ID. The runner and remote
 control plane each hold independent immutable configuration snapshots. Neither
@@ -964,3 +966,5 @@ additional child-process or network permissions.
 All envelope responses retain diagnostic-only authority and never grant student
 AC/TLE or credited memory. Stable instruction counts cannot establish adversarial
 counter integrity, calibrated milliseconds, or an instrumentation-free RSS peak.
+
+The managed-runtime algorithm panel adds ordinary JVM, Erlang/OTP, PyPy and Node.js submissions for subset-sum bitsets and Euler trails, each at three sizes with independently generated answers. [Run or export the 24-target panel](durante/managed-algorithms/)

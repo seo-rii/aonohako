@@ -25,6 +25,11 @@ func Build(cfg config.Config) (Runner, error) {
 		if cfg.Execution.Platform.DeploymentTarget == platform.DeploymentTargetSelfHosted && strings.TrimSpace(cfg.Execution.Cgroup.ParentDir) == "" {
 			return nil, fmt.Errorf("selfhosted embedded helper execution requires a cgroup parent")
 		}
+		if cfg.Execution.NativeCPUProfile() == config.NativeCPUProfileStandardV1 {
+			if err := timing.DisableTransparentHugePages(); err != nil {
+				return nil, fmt.Errorf("initialize %s native CPU profile: %w", config.NativeCPUProfileStandardV1, err)
+			}
+		}
 		service := NewWithConfig(cfg)
 		if cfg.Execution.CPUNormalization.Enabled {
 			normalizer, err := timing.CalibrateCPU(cfg.Execution.CPUNormalization.ReferenceTimeNs)

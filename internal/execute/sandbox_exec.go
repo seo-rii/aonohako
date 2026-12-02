@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"bytes"
 	"context"
-	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -395,7 +394,7 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 	if prepared, ok := streams.stdin.(*sandboxPreparedStdin); ok && prepared.file != nil {
 		workspaceAvailableBytes -= prepared.outsideWorkspaceBytes
 	}
-	innerEnv := sandboxBaseEnvironment(ws, req)
+	innerEnv := sandboxBaseEnvironment(ws, req, tuning.NativeCPUProfile)
 	imgPath := firstImagePath(req.SidecarOutputs)
 
 	runLang := profiles.NormalizeRunLang(req.Lang)
@@ -616,12 +615,14 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 		}
 		finalCommand = streams.workMeasurement.WrapWithWorkClock(finalCommand, clockPath, req.WorkMeasurementClock)
 	}
+	standardProfile := tuning.NativeCPUProfile == config.NativeCPUProfileStandardV1
 	helperReq := sandbox.ExecRequest{
 		Command:                  finalCommand,
 		Dir:                      ws.BoxDir,
 		Env:                      innerEnv,
 		Limits:                   req.Limits,
 		CPUTimeLimitMs:           helperCPUTimeLimitMs,
+		ReportRusageComponents:   standardProfile,
 		ThreadLimit:              threadLimit,
 		OpenFileLimit:            openFileLimit,
 		StackLimitBytes:          security.StackLimitForCommand(runtimeBase),
@@ -908,13 +909,11 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 		waitCh <- cmd.Wait()
 	}()
 	readyCh := make(chan error, 1)
-	var ready [sandbox.TargetReadyMessageSize]byte
+	var ready sandbox.TargetReady
 	go func() {
-		_, err := io.ReadFull(targetReadyRead, ready[:])
-		if err == nil && ready[0] != 1 {
-			err = fmt.Errorf("unsupported target synchronization version")
-		}
-		readyCh <- err
+		var readErr error
+		ready, readErr = sandbox.ReadTargetReady(targetReadyRead, standardProfile)
+		readyCh <- readErr
 	}()
 	select {
 	case err := <-readyCh:
@@ -958,7 +957,13 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 			Stderr: stderrBuf.Bytes(),
 		}
 	}
-	rusageBaselineNs := binary.LittleEndian.Uint64(ready[1:])
+	var minorFaultsBaseline *uint64
+	if standardProfile {
+		// The helper has reported ready and cannot exec until we release it.
+		if raw, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", cmd.Process.Pid)); err == nil {
+			minorFaultsBaseline = procStatMinorFaults(raw)
+		}
+	}
 	if runGroup.Path != "" {
 		if stats, err := cgroup.ReadStats(runGroup.Path); err == nil {
 			cgroupLimitBaseline = stats
@@ -1063,6 +1068,7 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 	lastWorkspaceScan := time.Time{}
 	maxCPUTimeNs := uint64(0)
 	processClockPeakNs := uint64(0)
+	var anonRSSPeakKB *int64
 	maxRSSKB := int64(0)
 	maxVmSizeKB := int64(0)
 	var waitErr error
@@ -1095,14 +1101,18 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 					fields := strings.Fields(string(raw))
 					if len(fields) >= 2 {
 						pageKB := int64(os.Getpagesize() / 1024)
-						if v, err := strconv.ParseInt(fields[0], 10, 64); err == nil {
-							v *= pageKB
+						vmPages, vmErr := strconv.ParseInt(fields[0], 10, 64)
+						if vmErr == nil {
+							v := vmPages * pageKB
 							if v > maxVmSizeKB {
 								maxVmSizeKB = v
 							}
 						}
-						if v, err := strconv.ParseInt(fields[1], 10, 64); err == nil {
-							v *= pageKB
+						if residentPages, err := strconv.ParseInt(fields[1], 10, 64); err == nil {
+							if standardProfile && vmErr == nil && len(fields) >= 3 {
+								anonRSSPeakKB = updateAnonRSSPeak(anonRSSPeakKB, vmPages, residentPages, fields[2], pageKB)
+							}
+							v := residentPages * pageKB
 							if v > maxRSSKB {
 								maxRSSKB = v
 							}
@@ -1280,9 +1290,13 @@ done:
 	result.CPUTimeNs = maxCPUTimeNs
 	result.CPUAccounting = &model.CPUAccounting{
 		ProcessClockBaselineNs: cpuBaselineNs,
-		RusageBaselineNs:       rusageBaselineNs,
+		RusageBaselineNs:       ready.TotalNs,
+		RusageBaselineUserNs:   ready.UserNs,
+		RusageBaselineSystemNs: ready.SystemNs,
 		ProcessClockPeakNs:     processClockPeakNs,
 		SelectedSource:         "process_clock",
+		SampledAnonRSSPeakKB:   anonRSSPeakKB,
+		MinorFaultsBaseline:    minorFaultsBaseline,
 	}
 	result.Stdout = stdoutBuf.Bytes()
 	result.Stderr = stderrBuf.Bytes()
@@ -1356,6 +1370,14 @@ done:
 
 	clockKilledTarget := false
 	if ps := cmd.ProcessState; ps != nil {
+		if standardProfile {
+			if usage, ok := ps.SysUsage().(*syscall.Rusage); ok && usage != nil {
+				recordWaitMinorFaults(result.CPUAccounting, int64(usage.Minflt))
+				if rss := int64(usage.Maxrss); rss >= 0 {
+					result.CPUAccounting.WaitMaxRSSKB = &rss
+				}
+			}
+		}
 		if ws, ok := ps.Sys().(syscall.WaitStatus); ok {
 			if ws.Exited() {
 				c := ws.ExitStatus()

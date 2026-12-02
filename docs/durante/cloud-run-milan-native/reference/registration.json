@@ -1,0 +1,255 @@
+{
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "machine_type": "n2d-standard-4",
+  "zone": "asia-northeast3-a",
+  "threads_per_core": 1,
+  "cpu": 1,
+  "protocol": "Every registered 2,000 ms request on the native embedded helper; seven rounds rotated by one case; median wait_target_ns per case.",
+  "guest_sha256": "524deac4bfa9aece4fd311287b0d37e3ac64311694692a66db0cb28d38ee6342",
+  "native_guest_sha256": "230d18a3c25cacc0f916bcb42c1bd4f1c71333b956373c8d8917b43ac9117a2a",
+  "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+  "panel_archive_sha256": "f5e35af36c78512b3da3c980afee980f7c5af762d08c810c308c9d3c043ec676",
+  "source_protocol_sha256": "758ac5b1b588fd511c83ce453a13649698b47314676b18872fc938b11c329cf2",
+  "cases": {
+    "long-bundles-2000": {
+      "body_sha256": "54a9d454d6df4ed213a82438f998ad9e488a9626a2d37e74fe273b74d90a7c0a",
+      "input_sha256": "84e2fe98f974e581c38abb79dc60c1822e1ded952b445de5a3ffbb36bbe1d4be",
+      "program_sha256": "2cf1597ad21c7855d1c990f821b5e12e138e4edb5e2fed2544094b41b6555c20",
+      "solver_stdout_sha256": "2fcae9c346ff9530cd3b7303a6456e3a296ff1876b18b50c324343638ec2bdf3"
+    },
+    "dense-paths-heap-2000": {
+      "body_sha256": "dce66d92defa90c366362fb937cef3394f821bf9e48910281f7dd1122fc8da19",
+      "input_sha256": "fc4ef0bdc9e88aa5185a791508dd59ffb5f4a9ccf71f42ef761517473661fa70",
+      "program_sha256": "3329d2981760ac275e2ffd17ed4ddc22b409fb6046b7bd05703510602597a091",
+      "solver_stdout_sha256": "5f44fdae70035ffcbc69db1fb6f2b5b984a768c6999cf760cd78aa09fe890134"
+    },
+    "broad-rmq-table-2000": {
+      "body_sha256": "1119a2450bcd4e06dd57373c71c72748b65f6bcb7f30bdce048e7fc34d827278",
+      "input_sha256": "a0582710492545a1c07b5705d65e70a096aa4c5d5acf954a7ac2702aca3c9c1c",
+      "program_sha256": "e2a610213d9b6d5fee9be7063f0381fba062ddec34de8a7dfc8a7b0c023eaeb7",
+      "solver_stdout_sha256": "b986eb6a467c298dd5ecd21c449844fb414de684ee64e5783c54b058b1fca70c"
+    },
+    "historic-python3-2000": {
+      "body_sha256": "0f6fab34e1f92d49c0740d4016b3e341478ae30551088c53adc19f28b87a6a37",
+      "input_sha256": "0f3633c0ecb81f7639c3fe70873b438e74fb8960c68f7c39e6a8eac795e70a32",
+      "program_sha256": "1f51a18f888757ade1b0007d9dfbfe23a2f2bdc281c0fa04a2580e9e7f3cbfce",
+      "solver_stdout_sha256": "b2dc619c6e3fdb51113cecb0f4bd96c421bcd547a6903f42045b158b9c4261f7"
+    },
+    "historic-pypy3-2000": {
+      "body_sha256": "ded8bb64c8821739616b552bdcfe11c5c2d1b67a9e77d736cefc698aa2be5494",
+      "input_sha256": "0f3633c0ecb81f7639c3fe70873b438e74fb8960c68f7c39e6a8eac795e70a32",
+      "program_sha256": "1f51a18f888757ade1b0007d9dfbfe23a2f2bdc281c0fa04a2580e9e7f3cbfce",
+      "solver_stdout_sha256": "b2dc619c6e3fdb51113cecb0f4bd96c421bcd547a6903f42045b158b9c4261f7"
+    },
+    "radix-2000": {
+      "body_sha256": "e5f69a7f5cf5a540e13dda188847ef55b438d8e7b489378a12a5a20b07de51e7",
+      "input_sha256": "c5cf74a7d28c9e1610bacf9a6d6ca35fabbc9507bb9bf9161b3a6a672fc1d1e2",
+      "program_sha256": "125067b56a1887b552e2bb043b90c2ff0fac4f58c78741766aa69aa1dfbf7217",
+      "solver_stdout_sha256": "9a08f500e43abd4e90eaa34b24882c6a692f9d5ec4f57fc4cbd5f21d9962d2aa"
+    },
+    "radix-ties-2000": {
+      "body_sha256": "f222d71528683b8cc5bef10645d7a28fdf4ea00bccdcd776f3dbc9daebd55849",
+      "input_sha256": "c5cf74a7d28c9e1610bacf9a6d6ca35fabbc9507bb9bf9161b3a6a672fc1d1e2",
+      "program_sha256": "d944084057b48968881cde3caad43459f2acc819b78c68b65e3cf1a1a1abe657",
+      "solver_stdout_sha256": "e7be186957f25d178784f5d4b328c7f8188f4dbe1c6082905d2e768208cf3b19"
+    }
+  },
+  "schedule": [
+    [
+      "long-bundles-2000",
+      0
+    ],
+    [
+      "dense-paths-heap-2000",
+      0
+    ],
+    [
+      "broad-rmq-table-2000",
+      0
+    ],
+    [
+      "historic-python3-2000",
+      0
+    ],
+    [
+      "historic-pypy3-2000",
+      0
+    ],
+    [
+      "radix-2000",
+      0
+    ],
+    [
+      "radix-ties-2000",
+      0
+    ],
+    [
+      "dense-paths-heap-2000",
+      1
+    ],
+    [
+      "broad-rmq-table-2000",
+      1
+    ],
+    [
+      "historic-python3-2000",
+      1
+    ],
+    [
+      "historic-pypy3-2000",
+      1
+    ],
+    [
+      "radix-2000",
+      1
+    ],
+    [
+      "radix-ties-2000",
+      1
+    ],
+    [
+      "long-bundles-2000",
+      1
+    ],
+    [
+      "broad-rmq-table-2000",
+      2
+    ],
+    [
+      "historic-python3-2000",
+      2
+    ],
+    [
+      "historic-pypy3-2000",
+      2
+    ],
+    [
+      "radix-2000",
+      2
+    ],
+    [
+      "radix-ties-2000",
+      2
+    ],
+    [
+      "long-bundles-2000",
+      2
+    ],
+    [
+      "dense-paths-heap-2000",
+      2
+    ],
+    [
+      "historic-python3-2000",
+      3
+    ],
+    [
+      "historic-pypy3-2000",
+      3
+    ],
+    [
+      "radix-2000",
+      3
+    ],
+    [
+      "radix-ties-2000",
+      3
+    ],
+    [
+      "long-bundles-2000",
+      3
+    ],
+    [
+      "dense-paths-heap-2000",
+      3
+    ],
+    [
+      "broad-rmq-table-2000",
+      3
+    ],
+    [
+      "historic-pypy3-2000",
+      4
+    ],
+    [
+      "radix-2000",
+      4
+    ],
+    [
+      "radix-ties-2000",
+      4
+    ],
+    [
+      "long-bundles-2000",
+      4
+    ],
+    [
+      "dense-paths-heap-2000",
+      4
+    ],
+    [
+      "broad-rmq-table-2000",
+      4
+    ],
+    [
+      "historic-python3-2000",
+      4
+    ],
+    [
+      "radix-2000",
+      5
+    ],
+    [
+      "radix-ties-2000",
+      5
+    ],
+    [
+      "long-bundles-2000",
+      5
+    ],
+    [
+      "dense-paths-heap-2000",
+      5
+    ],
+    [
+      "broad-rmq-table-2000",
+      5
+    ],
+    [
+      "historic-python3-2000",
+      5
+    ],
+    [
+      "historic-pypy3-2000",
+      5
+    ],
+    [
+      "radix-ties-2000",
+      6
+    ],
+    [
+      "long-bundles-2000",
+      6
+    ],
+    [
+      "dense-paths-heap-2000",
+      6
+    ],
+    [
+      "broad-rmq-table-2000",
+      6
+    ],
+    [
+      "historic-python3-2000",
+      6
+    ],
+    [
+      "historic-pypy3-2000",
+      6
+    ],
+    [
+      "radix-2000",
+      6
+    ]
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "cohorts": {
+    "246": {
+      "all_cases": 120,
+      "holdout_cases": 72,
+      "holdout_passed": 72,
+      "misses": [
+        {
+          "case": "beam-walk-short",
+          "cloud_ns": 155862000,
+          "gce_ns": 173928000,
+          "held": false,
+          "passed": false,
+          "relative_error": -0.3074750770211032,
+          "slot": "h10"
+        }
+      ],
+      "passed": 119,
+      "worst": {
+        "case": "beam-walk-short",
+        "cloud_ns": 155862000,
+        "gce_ns": 173928000,
+        "held": false,
+        "passed": false,
+        "relative_error": -0.3074750770211032,
+        "slot": "h10"
+      }
+    },
+    "247": {
+      "all_cases": 60,
+      "holdout_cases": 36,
+      "holdout_passed": 36,
+      "misses": [],
+      "passed": 60,
+      "worst": {
+        "case": "beam-rank-medium",
+        "cloud_ns": 158529000,
+        "gce_ns": 171322000,
+        "held": false,
+        "passed": true,
+        "relative_error": -0.28491074824718554,
+        "slot": "h4"
+      }
+    },
+    "249": {
+      "all_cases": 288,
+      "holdout_cases": 192,
+      "holdout_passed": 192,
+      "misses": [],
+      "passed": 288,
+      "worst": {
+        "case": "fresh-beam-components-short",
+        "cloud_ns": 156373000,
+        "gce_ns": 170685000,
+        "held": true,
+        "passed": true,
+        "relative_error": -0.2920035540415828,
+        "slot": "h2"
+      }
+    },
+    "260": {
+      "all_cases": 72,
+      "holdout_cases": 48,
+      "holdout_passed": 48,
+      "misses": [],
+      "passed": 72,
+      "worst": {
+        "case": "fresh-beam-lis-short",
+        "cloud_ns": 156991000,
+        "gce_ns": 170997000,
+        "held": true,
+        "passed": true,
+        "relative_error": -0.29050240011839634,
+        "slot": "h4"
+      }
+    }
+  },
+  "scale": [
+    7360513367,
+    9524527494
+  ],
+  "training_workers": [
+    "h0",
+    "h11",
+    "h3"
+  ]
+}

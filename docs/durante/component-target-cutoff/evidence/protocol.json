@@ -1,0 +1,53 @@
+{
+  "artifact_map_sha256": "8b2a7615230b2a55e853047ada1ac8ab9f2946bf7c8ee621209afb02e0ed434c",
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "case": "jvm-contest-kmp",
+  "clock": "component-target-v1",
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "max_restarts": 0,
+  "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "reference_n": 7,
+  "reference_sha256": "04f032c5bfc667b4a39354afc127634d036326e9aafa0e90167eaadcc793b218",
+  "reps": 3,
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "scenarios": {
+    "A": {
+      "common_ms": 1,
+      "guard_ms": 50,
+      "wire_sha256": "7ab25cba9a5fb4e56aef2aff0da2ea52fb1f88ce0ce73f13f376f6f53a0bcfc4"
+    },
+    "B": {
+      "common_ms": 6000,
+      "guard_ms": 12000,
+      "wire_sha256": "467c97dfd1647af1ea881ffa9d27a02530c05d858e32e0b9db6033ddc75de3eb"
+    }
+  },
+  "sdk_commit": "49cdf1287f4ec24848fc35712d86d038c50bc105",
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "spec": {
+    "artifacts": {
+      "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+      "Main.class": "3587ccdabc1b2d2a475a7d91686201588e3875834db06114317e30920e591df3"
+    },
+    "compile_body_sha256": "37fc18cadabc22e91b35e4f3563e76bfed21959900037a6b526fa70d183f9fcd",
+    "entry_point": "Main",
+    "expected_sha256": "40bc460aa9421ec0abbd656c939d99f7fe8940e1b08dd4ac625aa839afc08174",
+    "gce_cpu_ns": [
+      160241000,
+      162279000,
+      161281000,
+      162839000,
+      160541000,
+      162165000,
+      159920000
+    ],
+    "gce_median_ns": 161281000,
+    "input_sha256": "0170a9ee24cd7566a9dda5822a7945e74011c17aa695f8c7acb529e9fce51c96",
+    "language": "JAVA21",
+    "original_request_sha256": "6479d16ee3eb1f588354aeb9d908801e292933aee41e8556eb1bf175e7922586",
+    "program_sha256": "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c",
+    "raw_http_request_sha256": "467c97dfd1647af1ea881ffa9d27a02530c05d858e32e0b9db6033ddc75de3eb",
+    "source_name": "Main.java"
+  },
+  "workers": 5
+}

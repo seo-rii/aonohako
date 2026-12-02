@@ -1,0 +1,72 @@
+{
+  "0": {
+    "identity": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": "4M",
+      "thp_disabled": 1,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "method": "native_sse_stderr",
+    "ordinal": 4,
+    "response_sha256": "966ab157331bc2bd10c664dc22b398b50f5b44c37f7a653ee3f5ea1422ef0f5f"
+  },
+  "1": {
+    "identity": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": "4M",
+      "thp_disabled": 1,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "method": "native_sse_stderr",
+    "ordinal": 14,
+    "response_sha256": "27cbc6688d41771078abe71a9fde17f87a466e4821b31996aa2d5a6507ae070a"
+  },
+  "2": {
+    "identity": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": "4M",
+      "thp_disabled": 1,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "method": "native_sse_stderr",
+    "ordinal": 24,
+    "response_sha256": "b42ff9a9c2733b302711a0a7294eb29fabe5678b29b33d38da3a8c3fa2115f88"
+  },
+  "3": {
+    "identity": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": "4M",
+      "thp_disabled": 1,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "method": "native_sse_stderr",
+    "ordinal": 34,
+    "response_sha256": "75000fd34e4069c43440fda49947f19e59eaabf4d9bd97e8ed3f9707d47f2ae4"
+  },
+  "4": {
+    "identity": {
+      "executable": "/usr/bin/pypy3.11",
+      "executable_sha256": "755160a356d823c0a133b54742890ddc0315ffffd4615166ccfaf4e70f7259d9",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=1, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=0, isolated=1, dev_mode=False, utf8_mode=1, warn_default_encoding=0, int_max_str_digits=-1, safe_path=False)",
+      "nursery_bytes": 4194304,
+      "nursery_env": "4M",
+      "thp_disabled": 1,
+      "version": "3.11.11 (7.3.19+dfsg-2, Apr 11 2025, 02:57:20)\n[PyPy 7.3.19 with GCC 14.2.0]"
+    },
+    "method": "native_sse_stderr",
+    "ordinal": 44,
+    "response_sha256": "e139a9aee2353cc7f7571dd336e7ce625521d2c093cb9d3e9e9950b194c02e9d"
+  }
+}

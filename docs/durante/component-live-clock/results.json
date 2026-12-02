@@ -1,0 +1,306 @@
+{
+  "cases": {
+    "beam-contest-bfs_grid": {
+      "error_pct": -10.211512078674723,
+      "estimate_ns": [
+        119800299915894298884286255,
+        252084428738206848
+      ],
+      "native_ns": 529287000,
+      "within_tolerance": true
+    },
+    "beam-contest-fenwick": {
+      "error_pct": -10.20110786644705,
+      "estimate_ns": [
+        1582541749388407248194151677,
+        4826680752956942976
+      ],
+      "native_ns": 365120000,
+      "within_tolerance": true
+    },
+    "beam-contest-kmp": {
+      "error_pct": -13.36699046487127,
+      "estimate_ns": [
+        1565251416027036219336608258209,
+        5763027487426508272768
+      ],
+      "native_ns": 313509000,
+      "within_tolerance": true
+    },
+    "beam-contest-lcs": {
+      "error_pct": -13.314929741314488,
+      "estimate_ns": [
+        180214320001670195845516118807,
+        720378435928313534096
+      ],
+      "native_ns": 288592000,
+      "within_tolerance": true
+    },
+    "beam-dreaming-long-path": {
+      "error_pct": 17.918579348461627,
+      "estimate_ns": [
+        48059079105455070408617285,
+        54652916029967024
+      ],
+      "native_ns": 745727000,
+      "within_tolerance": true
+    },
+    "beam-dreaming-many-trees": {
+      "error_pct": 13.81867932400943,
+      "estimate_ns": [
+        151442358023007398666850343,
+        187381426388458368
+      ],
+      "native_ns": 710080000,
+      "within_tolerance": true
+    },
+    "beam-euler-trail-extended": {
+      "error_pct": 12.259073024313548,
+      "estimate_ns": [
+        1534553142248403005253182405,
+        804446792159490496
+      ],
+      "native_ns": 1699273000,
+      "within_tolerance": true
+    },
+    "beam-subset-sum-extended": {
+      "error_pct": -7.379513798427068,
+      "estimate_ns": [
+        514720893795271124328003809,
+        1608893584318980992
+      ],
+      "native_ns": 345412000,
+      "within_tolerance": true
+    },
+    "js-contest-bfs_grid": {
+      "error_pct": 14.25832570436148,
+      "estimate_ns": [
+        18728656400790916241115275,
+        218611664119868096
+      ],
+      "native_ns": 74980000,
+      "within_tolerance": true
+    },
+    "js-contest-fenwick": {
+      "error_pct": 15.697489652439824,
+      "estimate_ns": [
+        76584131941086037994714255,
+        655834992359604288
+      ],
+      "native_ns": 100930000,
+      "within_tolerance": true
+    },
+    "js-contest-kmp": {
+      "error_pct": 12.38725448245795,
+      "estimate_ns": [
+        441841735061051181141705930769,
+        5763027487426508272768
+      ],
+      "native_ns": 68218000,
+      "within_tolerance": true
+    },
+    "js-contest-lcs": {
+      "error_pct": 4.585924769787572,
+      "estimate_ns": [
+        62493323655321424956569,
+        858422764868592
+      ],
+      "native_ns": 69608000,
+      "within_tolerance": true
+    },
+    "js-dreaming-long-path": {
+      "error_pct": 19.053400328060086,
+      "estimate_ns": [
+        517455514138872996755538665,
+        1311669984719208576
+      ],
+      "native_ns": 331365000,
+      "within_tolerance": true
+    },
+    "js-dreaming-many-trees": {
+      "error_pct": 13.856871246092586,
+      "estimate_ns": [
+        116828565655665220711603340817,
+        339001616907441663104
+      ],
+      "native_ns": 302683000,
+      "within_tolerance": true
+    },
+    "js-euler-trail-extended": {
+      "error_pct": 4.364362909271919,
+      "estimate_ns": [
+        87759026955514111999602865,
+        150833773529904468
+      ],
+      "native_ns": 557495000,
+      "within_tolerance": true
+    },
+    "js-subset-sum-extended": {
+      "error_pct": -12.439124913776746,
+      "estimate_ns": [
+        639675120413995037033723575,
+        1311669984719208576
+      ],
+      "native_ns": 556961000,
+      "within_tolerance": true
+    },
+    "jvm-contest-bfs_grid": {
+      "error_pct": 17.99189727576296,
+      "estimate_ns": [
+        9562872622146285966548177,
+        40989687022475268
+      ],
+      "native_ns": 197725000,
+      "within_tolerance": true
+    },
+    "jvm-contest-fenwick": {
+      "error_pct": 14.977909666352113,
+      "estimate_ns": [
+        50993670313234278618535171,
+        218611664119868096
+      ],
+      "native_ns": 202875000,
+      "within_tolerance": true
+    },
+    "jvm-contest-kmp": {
+      "error_pct": 7.444804264608095,
+      "estimate_ns": [
+        113648370073471992380535829,
+        655834992359604288
+      ],
+      "native_ns": 161281000,
+      "within_tolerance": true
+    },
+    "jvm-contest-lcs": {
+      "error_pct": 14.17909039596007,
+      "estimate_ns": [
+        281259711818590348004066281,
+        2413340376478471488
+      ],
+      "native_ns": 102071000,
+      "within_tolerance": true
+    },
+    "jvm-dreaming-long-path": {
+      "error_pct": 25.11106117297966,
+      "estimate_ns": [
+        349645422205198310625650743,
+        1608893584318980992
+      ],
+      "native_ns": 173702000,
+      "within_tolerance": true
+    },
+    "jvm-dreaming-many-trees": {
+      "error_pct": 29.096115330492264,
+      "estimate_ns": [
+        1236844407316029117275735286219,
+        5763027487426508272768
+      ],
+      "native_ns": 166246000,
+      "within_tolerance": true
+    },
+    "jvm-euler-trail-extended": {
+      "error_pct": 13.60414431892221,
+      "estimate_ns": [
+        3406620315817792009245363340797,
+        5763027487426508272768
+      ],
+      "native_ns": 520330000,
+      "within_tolerance": true
+    },
+    "jvm-subset-sum-extended": {
+      "error_pct": 19.5560728573854,
+      "estimate_ns": [
+        245744959176042662965968071,
+        327917496179802144
+      ],
+      "native_ns": 626828000,
+      "within_tolerance": true
+    },
+    "pypy-contest-bfs_grid": {
+      "error_pct": 3.6184578420539855,
+      "estimate_ns": [
+        39944143552521225538325983,
+        252084428738206848
+      ],
+      "native_ns": 152922000,
+      "within_tolerance": true
+    },
+    "pypy-contest-fenwick": {
+      "error_pct": 4.917365706921267,
+      "estimate_ns": [
+        780290491986406460691496913,
+        4826680752956942976
+      ],
+      "native_ns": 154085000,
+      "within_tolerance": true
+    },
+    "pypy-contest-kmp": {
+      "error_pct": 3.919820254088981,
+      "estimate_ns": [
+        29954817176391494337639973,
+        327917496179802144
+      ],
+      "native_ns": 87903000,
+      "within_tolerance": true
+    },
+    "pypy-contest-lcs": {
+      "error_pct": 9.863155725038164,
+      "estimate_ns": [
+        143532110102014313752315751,
+        1311669984719208576
+      ],
+      "native_ns": 99603000,
+      "within_tolerance": true
+    },
+    "pypy-dreaming-long-path": {
+      "error_pct": 18.75522900012111,
+      "estimate_ns": [
+        399693613964351128401779129,
+        1608893584318980992
+      ],
+      "native_ns": 209193000,
+      "within_tolerance": true
+    },
+    "pypy-dreaming-many-trees": {
+      "error_pct": 18.39590245531362,
+      "estimate_ns": [
+        17545699422783604332219015135,
+        72949715030715294592
+      ],
+      "native_ns": 203147000,
+      "within_tolerance": true
+    },
+    "pypy-euler-trail-extended": {
+      "error_pct": 24.384944373248793,
+      "estimate_ns": [
+        1648351575354920490185059397,
+        2433710932190248426
+      ],
+      "native_ns": 544519000,
+      "within_tolerance": true
+    },
+    "pypy-subset-sum-extended": {
+      "error_pct": -1.386811644738334,
+      "estimate_ns": [
+        777154456281364573452427,
+        2839112521037248
+      ],
+      "native_ns": 277581000,
+      "within_tolerance": true
+    }
+  },
+  "cloud_http_rows": 866,
+  "diagnostics": [
+    "Wrong Answer",
+    "Time Limit Exceeded",
+    "Unavailable"
+  ],
+  "freeze": "ddfe0a0112c3ed358111bb194ab2f21e1a6ba656",
+  "median_absolute_error_pct": 13.48556739189674,
+  "native_rows": 224,
+  "passed": 32,
+  "qualification": true,
+  "total": 32,
+  "worst_case": "jvm-dreaming-many-trees",
+  "worst_error_pct": 29.096115330492264
+}

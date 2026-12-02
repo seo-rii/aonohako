@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 from http import HTTPStatus
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -125,6 +126,12 @@ class HTTPWorker:
         self.opener = build_opener(_NoRedirect())
 
     def _request(self, path, expected=None, body=None, *, with_profile=False):
+        try:
+            return self._exchange(path, expected, body, with_profile)
+        except HTTPException as error:
+            raise ProtocolError(f"{path}: incomplete or invalid HTTP response") from error
+
+    def _exchange(self, path, expected, body, with_profile):
         headers = dict(self.headers())
         encoded = None
         if body is not None:

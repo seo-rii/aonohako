@@ -296,13 +296,20 @@ type CPUTimeNormalization struct {
 // CPUAccounting keeps the independent raw accounting inputs auditable. These
 // values describe only resource counters, never contestant input or output.
 type CPUAccounting struct {
-	ProcessClockBaselineNs uint64 `json:"process_clock_baseline_ns"`
-	RusageBaselineNs       uint64 `json:"rusage_baseline_ns"`
-	ProcessClockPeakNs     uint64 `json:"process_clock_peak_ns"`
-	WaitUserNs             uint64 `json:"wait_user_ns"`
-	WaitSystemNs           uint64 `json:"wait_system_ns"`
-	WaitTargetNs           uint64 `json:"wait_target_ns"`
-	SelectedSource         string `json:"selected_source"`
+	ProcessClockBaselineNs uint64  `json:"process_clock_baseline_ns"`
+	RusageBaselineNs       uint64  `json:"rusage_baseline_ns"`
+	RusageBaselineUserNs   *uint64 `json:"rusage_baseline_user_ns,omitempty"`
+	RusageBaselineSystemNs *uint64 `json:"rusage_baseline_system_ns,omitempty"`
+	ProcessClockPeakNs     uint64  `json:"process_clock_peak_ns"`
+	WaitUserNs             uint64  `json:"wait_user_ns"`
+	WaitSystemNs           uint64  `json:"wait_system_ns"`
+	WaitTargetNs           uint64  `json:"wait_target_ns"`
+	WaitMaxRSSKB           *int64  `json:"wait_max_rss_kb,omitempty"`
+	SelectedSource         string  `json:"selected_source"`
+	SampledAnonRSSPeakKB   *int64  `json:"sampled_anon_rss_peak_kb,omitempty"`
+	MinorFaultsBaseline    *uint64 `json:"minor_faults_baseline,omitempty"`
+	WaitMinorFaults        *uint64 `json:"wait_minor_faults,omitempty"`
+	WaitTargetMinorFaults  *uint64 `json:"wait_target_minor_faults,omitempty"`
 }
 
 type CPUTimeSample struct {

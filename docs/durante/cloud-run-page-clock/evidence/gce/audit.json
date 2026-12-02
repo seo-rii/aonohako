@@ -1,0 +1,602 @@
+{
+  "cases": 32,
+  "freeze": "d2fb64e5903a7e90583f0d34a48927c52969d17f",
+  "identity_sha256": "e60559e228e3850c8b5e21cf8251edc09b850b1ad1c3f72d9f347c64467b17b5",
+  "inherited_thp_disable": 0,
+  "median_ns": {
+    "beam-euler-trail-extended / default": 1601247000,
+    "beam-euler-trail-extended / off": 1885135000,
+    "beam-rank-long / default": 191769000,
+    "beam-rank-long / off": 199668000,
+    "beam-rank-medium / default": 171168000,
+    "beam-rank-medium / off": 173036000,
+    "beam-rank-short / default": 171667000,
+    "beam-rank-short / off": 171628000,
+    "beam-subset-sum-extended / default": 321157000,
+    "beam-subset-sum-extended / off": 726707000,
+    "beam-walk-long / default": 192296000,
+    "beam-walk-long / off": 202381000,
+    "beam-walk-medium / default": 172937000,
+    "beam-walk-medium / off": 173787000,
+    "beam-walk-short / default": 170266000,
+    "beam-walk-short / off": 171915000,
+    "js-euler-trail-extended / default": 542203000,
+    "js-euler-trail-extended / off": 581706000,
+    "js-rank-long / default": 65188000,
+    "js-rank-long / off": 64707000,
+    "js-rank-medium / default": 27116000,
+    "js-rank-medium / off": 27321000,
+    "js-rank-short / default": 23515000,
+    "js-rank-short / off": 23566000,
+    "js-subset-sum-extended / default": 541636000,
+    "js-subset-sum-extended / off": 538016000,
+    "js-walk-long / default": 42457000,
+    "js-walk-long / off": 42100000,
+    "js-walk-medium / default": 28763000,
+    "js-walk-medium / off": 28424000,
+    "js-walk-short / default": 23500000,
+    "js-walk-short / off": 23365000,
+    "jvm-euler-trail-extended / default": 430519000,
+    "jvm-euler-trail-extended / off": 476733000,
+    "jvm-rank-long / default": 96162000,
+    "jvm-rank-long / off": 93697000,
+    "jvm-rank-medium / default": 50184000,
+    "jvm-rank-medium / off": 51209000,
+    "jvm-rank-short / default": 33515000,
+    "jvm-rank-short / off": 32558000,
+    "jvm-subset-sum-extended / default": 516736000,
+    "jvm-subset-sum-extended / off": 557584000,
+    "jvm-walk-long / default": 70654000,
+    "jvm-walk-long / off": 73912000,
+    "jvm-walk-medium / default": 54911000,
+    "jvm-walk-medium / off": 53340000,
+    "jvm-walk-short / default": 32612000,
+    "jvm-walk-short / off": 31800000,
+    "pypy-euler-trail-extended / default": 469162000,
+    "pypy-euler-trail-extended / off": 557749000,
+    "pypy-rank-long / default": 53540000,
+    "pypy-rank-long / off": 55263000,
+    "pypy-rank-medium / default": 35823000,
+    "pypy-rank-medium / off": 37354000,
+    "pypy-rank-short / default": 30576000,
+    "pypy-rank-short / off": 32126000,
+    "pypy-subset-sum-extended / default": 252685000,
+    "pypy-subset-sum-extended / off": 255706000,
+    "pypy-walk-long / default": 64204000,
+    "pypy-walk-long / off": 65228000,
+    "pypy-walk-medium / default": 43178000,
+    "pypy-walk-medium / off": 44427000,
+    "pypy-walk-short / default": 30486000,
+    "pypy-walk-short / off": 31934000
+  },
+  "page_settings": {
+    "defrag": "always defer defer+madvise [madvise] never",
+    "enabled": "[always] madvise never",
+    "hpage_pmd_size": "2097152",
+    "proc_thp_enabled": "1"
+  },
+  "per_group": {
+    "beam-euler-trail-extended / default": {
+      "cpu_ns": 1601247000,
+      "major_faults": 0,
+      "minor_faults": 15794,
+      "peak_rss_kib": 638976,
+      "system_ns": 143552000,
+      "user_ns": 1457135000
+    },
+    "beam-euler-trail-extended / off": {
+      "cpu_ns": 1885135000,
+      "major_faults": 0,
+      "minor_faults": 161423,
+      "peak_rss_kib": 636256,
+      "system_ns": 323787000,
+      "user_ns": 1556148000
+    },
+    "beam-rank-long / default": {
+      "cpu_ns": 191769000,
+      "major_faults": 0,
+      "minor_faults": 8176,
+      "peak_rss_kib": 58292,
+      "system_ns": 47076000,
+      "user_ns": 146304000
+    },
+    "beam-rank-long / off": {
+      "cpu_ns": 199668000,
+      "major_faults": 0,
+      "minor_faults": 11765,
+      "peak_rss_kib": 55668,
+      "system_ns": 51007000,
+      "user_ns": 145174000
+    },
+    "beam-rank-medium / default": {
+      "cpu_ns": 171168000,
+      "major_faults": 0,
+      "minor_faults": 6281,
+      "peak_rss_kib": 38068,
+      "system_ns": 40804000,
+      "user_ns": 134109000
+    },
+    "beam-rank-medium / off": {
+      "cpu_ns": 173036000,
+      "major_faults": 0,
+      "minor_faults": 6799,
+      "peak_rss_kib": 38068,
+      "system_ns": 32192000,
+      "user_ns": 140584000
+    },
+    "beam-rank-short / default": {
+      "cpu_ns": 171667000,
+      "major_faults": 0,
+      "minor_faults": 5949,
+      "peak_rss_kib": 38068,
+      "system_ns": 39107000,
+      "user_ns": 129053000
+    },
+    "beam-rank-short / off": {
+      "cpu_ns": 171628000,
+      "major_faults": 0,
+      "minor_faults": 6466,
+      "peak_rss_kib": 38068,
+      "system_ns": 35387000,
+      "user_ns": 133685000
+    },
+    "beam-subset-sum-extended / default": {
+      "cpu_ns": 321157000,
+      "major_faults": 0,
+      "minor_faults": 8169,
+      "peak_rss_kib": 1173912,
+      "system_ns": 134898000,
+      "user_ns": 186476000
+    },
+    "beam-subset-sum-extended / off": {
+      "cpu_ns": 726707000,
+      "major_faults": 0,
+      "minor_faults": 237365,
+      "peak_rss_kib": 958016,
+      "system_ns": 453690000,
+      "user_ns": 273017000
+    },
+    "beam-walk-long / default": {
+      "cpu_ns": 192296000,
+      "major_faults": 0,
+      "minor_faults": 8982,
+      "peak_rss_kib": 66952,
+      "system_ns": 41553000,
+      "user_ns": 151382000
+    },
+    "beam-walk-long / off": {
+      "cpu_ns": 202381000,
+      "major_faults": 0,
+      "minor_faults": 14183,
+      "peak_rss_kib": 65276,
+      "system_ns": 51491000,
+      "user_ns": 150513000
+    },
+    "beam-walk-medium / default": {
+      "cpu_ns": 172937000,
+      "major_faults": 0,
+      "minor_faults": 6721,
+      "peak_rss_kib": 38068,
+      "system_ns": 40762000,
+      "user_ns": 131044000
+    },
+    "beam-walk-medium / off": {
+      "cpu_ns": 173787000,
+      "major_faults": 0,
+      "minor_faults": 7226,
+      "peak_rss_kib": 38068,
+      "system_ns": 36286000,
+      "user_ns": 137081000
+    },
+    "beam-walk-short / default": {
+      "cpu_ns": 170266000,
+      "major_faults": 0,
+      "minor_faults": 5953,
+      "peak_rss_kib": 38068,
+      "system_ns": 31677000,
+      "user_ns": 138589000
+    },
+    "beam-walk-short / off": {
+      "cpu_ns": 171915000,
+      "major_faults": 0,
+      "minor_faults": 6463,
+      "peak_rss_kib": 38068,
+      "system_ns": 32440000,
+      "user_ns": 137871000
+    },
+    "js-euler-trail-extended / default": {
+      "cpu_ns": 542203000,
+      "major_faults": 0,
+      "minor_faults": 33085,
+      "peak_rss_kib": 238992,
+      "system_ns": 96325000,
+      "user_ns": 441492000
+    },
+    "js-euler-trail-extended / off": {
+      "cpu_ns": 581706000,
+      "major_faults": 0,
+      "minor_faults": 55910,
+      "peak_rss_kib": 236880,
+      "system_ns": 123151000,
+      "user_ns": 460825000
+    },
+    "js-rank-long / default": {
+      "cpu_ns": 65188000,
+      "major_faults": 0,
+      "minor_faults": 5201,
+      "peak_rss_kib": 58928,
+      "system_ns": 16297000,
+      "user_ns": 48439000
+    },
+    "js-rank-long / off": {
+      "cpu_ns": 64707000,
+      "major_faults": 0,
+      "minor_faults": 5202,
+      "peak_rss_kib": 58860,
+      "system_ns": 15447000,
+      "user_ns": 50203000
+    },
+    "js-rank-medium / default": {
+      "cpu_ns": 27116000,
+      "major_faults": 0,
+      "minor_faults": 2655,
+      "peak_rss_kib": 48256,
+      "system_ns": 11775000,
+      "user_ns": 15453000
+    },
+    "js-rank-medium / off": {
+      "cpu_ns": 27321000,
+      "major_faults": 0,
+      "minor_faults": 2656,
+      "peak_rss_kib": 48288,
+      "system_ns": 7916000,
+      "user_ns": 19515000
+    },
+    "js-rank-short / default": {
+      "cpu_ns": 23515000,
+      "major_faults": 0,
+      "minor_faults": 2361,
+      "peak_rss_kib": 46228,
+      "system_ns": 11456000,
+      "user_ns": 11896000
+    },
+    "js-rank-short / off": {
+      "cpu_ns": 23566000,
+      "major_faults": 0,
+      "minor_faults": 2362,
+      "peak_rss_kib": 44248,
+      "system_ns": 4084000,
+      "user_ns": 19202000
+    },
+    "js-subset-sum-extended / default": {
+      "cpu_ns": 541636000,
+      "major_faults": 0,
+      "minor_faults": 180023,
+      "peak_rss_kib": 85476,
+      "system_ns": 367045000,
+      "user_ns": 175543000
+    },
+    "js-subset-sum-extended / off": {
+      "cpu_ns": 538016000,
+      "major_faults": 0,
+      "minor_faults": 180024,
+      "peak_rss_kib": 85452,
+      "system_ns": 373709000,
+      "user_ns": 159025000
+    },
+    "js-walk-long / default": {
+      "cpu_ns": 42457000,
+      "major_faults": 0,
+      "minor_faults": 4633,
+      "peak_rss_kib": 54836,
+      "system_ns": 18886000,
+      "user_ns": 22664000
+    },
+    "js-walk-long / off": {
+      "cpu_ns": 42100000,
+      "major_faults": 0,
+      "minor_faults": 4634,
+      "peak_rss_kib": 54908,
+      "system_ns": 8354000,
+      "user_ns": 33417000
+    },
+    "js-walk-medium / default": {
+      "cpu_ns": 28763000,
+      "major_faults": 0,
+      "minor_faults": 2760,
+      "peak_rss_kib": 50884,
+      "system_ns": 12552000,
+      "user_ns": 16230000
+    },
+    "js-walk-medium / off": {
+      "cpu_ns": 28424000,
+      "major_faults": 0,
+      "minor_faults": 2762,
+      "peak_rss_kib": 48768,
+      "system_ns": 10570000,
+      "user_ns": 18120000
+    },
+    "js-walk-short / default": {
+      "cpu_ns": 23500000,
+      "major_faults": 0,
+      "minor_faults": 2360,
+      "peak_rss_kib": 46220,
+      "system_ns": 7823000,
+      "user_ns": 15637000
+    },
+    "js-walk-short / off": {
+      "cpu_ns": 23365000,
+      "major_faults": 0,
+      "minor_faults": 2360,
+      "peak_rss_kib": 44240,
+      "system_ns": 7788000,
+      "user_ns": 15577000
+    },
+    "jvm-euler-trail-extended / default": {
+      "cpu_ns": 430519000,
+      "major_faults": 0,
+      "minor_faults": 7187,
+      "peak_rss_kib": 119376,
+      "system_ns": 43827000,
+      "user_ns": 398629000
+    },
+    "jvm-euler-trail-extended / off": {
+      "cpu_ns": 476733000,
+      "major_faults": 0,
+      "minor_faults": 24619,
+      "peak_rss_kib": 114760,
+      "system_ns": 52384000,
+      "user_ns": 412635000
+    },
+    "jvm-rank-long / default": {
+      "cpu_ns": 96162000,
+      "major_faults": 0,
+      "minor_faults": 6123,
+      "peak_rss_kib": 53224,
+      "system_ns": 23420000,
+      "user_ns": 69307000
+    },
+    "jvm-rank-long / off": {
+      "cpu_ns": 93697000,
+      "major_faults": 0,
+      "minor_faults": 6166,
+      "peak_rss_kib": 43196,
+      "system_ns": 20122000,
+      "user_ns": 72439000
+    },
+    "jvm-rank-medium / default": {
+      "cpu_ns": 50184000,
+      "major_faults": 0,
+      "minor_faults": 4875,
+      "peak_rss_kib": 50584,
+      "system_ns": 16467000,
+      "user_ns": 35046000
+    },
+    "jvm-rank-medium / off": {
+      "cpu_ns": 51209000,
+      "major_faults": 0,
+      "minor_faults": 5016,
+      "peak_rss_kib": 40904,
+      "system_ns": 15716000,
+      "user_ns": 35950000
+    },
+    "jvm-rank-short / default": {
+      "cpu_ns": 33515000,
+      "major_faults": 0,
+      "minor_faults": 4666,
+      "peak_rss_kib": 47244,
+      "system_ns": 18662000,
+      "user_ns": 15085000
+    },
+    "jvm-rank-short / off": {
+      "cpu_ns": 32558000,
+      "major_faults": 0,
+      "minor_faults": 4690,
+      "peak_rss_kib": 39180,
+      "system_ns": 12359000,
+      "user_ns": 20599000
+    },
+    "jvm-subset-sum-extended / default": {
+      "cpu_ns": 516736000,
+      "major_faults": 0,
+      "minor_faults": 5463,
+      "peak_rss_kib": 122188,
+      "system_ns": 23969000,
+      "user_ns": 492887000
+    },
+    "jvm-subset-sum-extended / off": {
+      "cpu_ns": 557584000,
+      "major_faults": 0,
+      "minor_faults": 23067,
+      "peak_rss_kib": 112888,
+      "system_ns": 52023000,
+      "user_ns": 497538000
+    },
+    "jvm-walk-long / default": {
+      "cpu_ns": 70654000,
+      "major_faults": 0,
+      "minor_faults": 5391,
+      "peak_rss_kib": 51728,
+      "system_ns": 12997000,
+      "user_ns": 57486000
+    },
+    "jvm-walk-long / off": {
+      "cpu_ns": 73912000,
+      "major_faults": 0,
+      "minor_faults": 5495,
+      "peak_rss_kib": 41904,
+      "system_ns": 15560000,
+      "user_ns": 58348000
+    },
+    "jvm-walk-medium / default": {
+      "cpu_ns": 54911000,
+      "major_faults": 0,
+      "minor_faults": 5186,
+      "peak_rss_kib": 51260,
+      "system_ns": 16445000,
+      "user_ns": 38418000
+    },
+    "jvm-walk-medium / off": {
+      "cpu_ns": 53340000,
+      "major_faults": 0,
+      "minor_faults": 5213,
+      "peak_rss_kib": 41088,
+      "system_ns": 15423000,
+      "user_ns": 38558000
+    },
+    "jvm-walk-short / default": {
+      "cpu_ns": 32612000,
+      "major_faults": 0,
+      "minor_faults": 4643,
+      "peak_rss_kib": 46872,
+      "system_ns": 12464000,
+      "user_ns": 19987000
+    },
+    "jvm-walk-short / off": {
+      "cpu_ns": 31800000,
+      "major_faults": 0,
+      "minor_faults": 4668,
+      "peak_rss_kib": 38820,
+      "system_ns": 11925000,
+      "user_ns": 19501000
+    },
+    "pypy-euler-trail-extended / default": {
+      "cpu_ns": 469162000,
+      "major_faults": 0,
+      "minor_faults": 38659,
+      "peak_rss_kib": 278380,
+      "system_ns": 92088000,
+      "user_ns": 375835000
+    },
+    "pypy-euler-trail-extended / off": {
+      "cpu_ns": 557749000,
+      "major_faults": 0,
+      "minor_faults": 88228,
+      "peak_rss_kib": 278380,
+      "system_ns": 171845000,
+      "user_ns": 390531000
+    },
+    "pypy-rank-long / default": {
+      "cpu_ns": 53540000,
+      "major_faults": 0,
+      "minor_faults": 8249,
+      "peak_rss_kib": 68040,
+      "system_ns": 22702000,
+      "user_ns": 30270000
+    },
+    "pypy-rank-long / off": {
+      "cpu_ns": 55263000,
+      "major_faults": 0,
+      "minor_faults": 8760,
+      "peak_rss_kib": 68036,
+      "system_ns": 23883000,
+      "user_ns": 31845000
+    },
+    "pypy-rank-medium / default": {
+      "cpu_ns": 35823000,
+      "major_faults": 0,
+      "minor_faults": 5253,
+      "peak_rss_kib": 59380,
+      "system_ns": 15523000,
+      "user_ns": 19902000
+    },
+    "pypy-rank-medium / off": {
+      "cpu_ns": 37354000,
+      "major_faults": 0,
+      "minor_faults": 5765,
+      "peak_rss_kib": 59352,
+      "system_ns": 14649000,
+      "user_ns": 22626000
+    },
+    "pypy-rank-short / default": {
+      "cpu_ns": 30576000,
+      "major_faults": 0,
+      "minor_faults": 4934,
+      "peak_rss_kib": 53592,
+      "system_ns": 11510000,
+      "user_ns": 19110000
+    },
+    "pypy-rank-short / off": {
+      "cpu_ns": 32126000,
+      "major_faults": 0,
+      "minor_faults": 5445,
+      "peak_rss_kib": 53604,
+      "system_ns": 15915000,
+      "user_ns": 16317000
+    },
+    "pypy-subset-sum-extended / default": {
+      "cpu_ns": 252685000,
+      "major_faults": 0,
+      "minor_faults": 13971,
+      "peak_rss_kib": 94132,
+      "system_ns": 32022000,
+      "user_ns": 220347000
+    },
+    "pypy-subset-sum-extended / off": {
+      "cpu_ns": 255706000,
+      "major_faults": 0,
+      "minor_faults": 14482,
+      "peak_rss_kib": 94128,
+      "system_ns": 35958000,
+      "user_ns": 219748000
+    },
+    "pypy-walk-long / default": {
+      "cpu_ns": 64204000,
+      "major_faults": 0,
+      "minor_faults": 10733,
+      "peak_rss_kib": 69632,
+      "system_ns": 23134000,
+      "user_ns": 42412000
+    },
+    "pypy-walk-long / off": {
+      "cpu_ns": 65228000,
+      "major_faults": 0,
+      "minor_faults": 11246,
+      "peak_rss_kib": 69620,
+      "system_ns": 28568000,
+      "user_ns": 36691000
+    },
+    "pypy-walk-medium / default": {
+      "cpu_ns": 43178000,
+      "major_faults": 0,
+      "minor_faults": 5638,
+      "peak_rss_kib": 61028,
+      "system_ns": 19403000,
+      "user_ns": 24005000
+    },
+    "pypy-walk-medium / off": {
+      "cpu_ns": 44427000,
+      "major_faults": 0,
+      "minor_faults": 6148,
+      "peak_rss_kib": 61008,
+      "system_ns": 19937000,
+      "user_ns": 24537000
+    },
+    "pypy-walk-short / default": {
+      "cpu_ns": 30486000,
+      "major_faults": 0,
+      "minor_faults": 4934,
+      "peak_rss_kib": 53600,
+      "system_ns": 13131000,
+      "user_ns": 17508000
+    },
+    "pypy-walk-short / off": {
+      "cpu_ns": 31934000,
+      "major_faults": 0,
+      "minor_faults": 5445,
+      "peak_rss_kib": 53604,
+      "system_ns": 13586000,
+      "user_ns": 18115000
+    }
+  },
+  "policy_supported": true,
+  "private_key_removed": true,
+  "registration_sha256": "298cc709ffe6f76ab3ed359719b026bb77665a8692b0bf07d46385ae3078f8a3",
+  "rows": 448,
+  "second_deletion_check": {
+    "disks": 404,
+    "instances": 404
+  },
+  "trials_sha256": "869e2c345239cab5fc5fb40a3eb418cf3aa20fd29e935f304f82755f64cd11e7",
+  "unique_inputs": 8
+}
