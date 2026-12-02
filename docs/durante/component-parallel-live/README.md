@@ -1,0 +1,7 @@
+# Parallel worker timing through Cloud Run
+
+Compare the opt-in parallel execution path with the validated serial SDK on the same five temporary worker processes. Each configuration executes every submission three times on each worker and computes the same two component scales and second-of-five aggregate. Both configurations bind the same original compiled bytes and outputs used by the 32-case product study. [SDK path](https://github.com/seo-rii/aonohako/pull/292) · [Original pinned and Cloud receipts](https://github.com/seo-rii/aonohako/pull/291)
+
+Two registered workloads run in each of JVM, Erlang/OTP, PyPy and Node. The order is fixed before provisioning, with one serial-first and one parallel-first pair per runtime. Boot profiles are cached before the timer starts. Record elapsed SDK wall time for each complete decision, including worker discovery and native HTTP requests. Preserve each exact CPU estimate and compare both modes with the original seven pinned ordinary medians for those artifacts. The ±30% threshold applies to all eight cases in each mode.
+
+Use five new enrolled private Cloud Run services. Each service runs one process at a time. Parallel SDK operation overlaps independent services while preserving the order of three runs on each one. The objective is to measure request latency under that configuration and retain complete CPU and output evidence. After collection independently verify deletion of the five services and five revisions.
