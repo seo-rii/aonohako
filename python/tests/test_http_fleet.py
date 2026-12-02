@@ -242,6 +242,22 @@ class WireTests(unittest.TestCase):
                             self.assertEqual(json.loads(output.getvalue())["reference_cpu_ns"],
                                              list((scaled_target * factor).as_integer_ratio()))
 
+                    argv[clock_arg] = "component-startup-v1"
+                    native_request = json.loads(req.read_bytes())
+                    native_request["lang"] = "CPP20"
+                    req.write_text(json.dumps(native_request))
+                    for server, _ in servers:
+                        server.execute_receipt["cpu_accounting"].update(minor_faults_baseline=0, wait_target_minor_faults=0)
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    exact = Fraction((470_385 + 337_356) * 900_000, 1_000_000) + 415_278
+                    measured = json.loads(output.getvalue())
+                    self.assertEqual((measured["status"], measured["reference_cpu_ns"]),
+                                     ("Time Limit Exceeded", list(exact.as_integer_ratio())))
+                    self.assertNotIn("reference_cpu_lower_bound_ns", measured)
+                    argv[clock_arg] = "component-target-v1"
+
                     servers[2][0].execute_receipt.update(status="Time Limit Exceeded", reason="wall time limit exceeded")
                     output = StringIO()
                     with redirect_stdout(output):

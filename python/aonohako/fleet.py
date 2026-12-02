@@ -111,7 +111,7 @@ class _BoundFleet:
                             completed = completed_output(receipt, completed)
                         return receipt
 
-                    decision = self._decide(profile, limit_ms, launch, report_time)
+                    decision = self._decide(profile, limit_ms, launch, report_time, payload)
                     # A threshold may have skipped a slot. Include it in the
                     # final snapshot so membership changes cannot mix epochs.
                     if self._snapshot() != instances:
@@ -151,7 +151,7 @@ class FleetClock(_BoundFleet):
             raise ValueError(f"incomplete or unexpected probe IDs at slot {slot}")
         return calibrate_slot(slot, self._reference, [batch[k] for k in self._keys])
 
-    def _decide(self, profile, limit_ms, launch, report_time):
+    def _decide(self, profile, limit_ms, launch, report_time, submission=None):
         return decide(profile, limit_ms * 1_000_000, launch, selection="enrolled",
                       report_time=report_time, worker_rank=self._worker_rank)
 
