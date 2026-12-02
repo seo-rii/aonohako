@@ -307,8 +307,10 @@ Leaving it unset preserves the existing environment and inherited kernel policy.
 [Linux process THP controls](https://docs.kernel.org/admin-guide/mm/transhuge.html#process-thp-controls)
 
 The worker continues to serve authenticated boot-instance discovery. On this
-profile it omits the legacy Milan clock-profile header and returns 404 for the
-legacy `/internal/clock-probes` reference. Durante time estimates require schema
+profile it omits the legacy Milan clock-profile header. An authenticated POST to
+`/internal/clock-probes` must name `runtime_profile: "standard-v1"` to receive
+the standardized pinned reference and the observed process settings. A different
+profile returns HTTP 409 before using any cached calibrations. Durante time estimates require schema
 2 bindings that match the standardized environment. This profile controls the
 execution environment. Its accuracy against a particular physical CPU requires
 a separate measurement.
