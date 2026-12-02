@@ -707,6 +707,8 @@ are rejected before local execution or remote upload, without fallback. See
 launchers, operator inspection and the boundary of this configuration identity.
 Neither format supplies qualification evidence or an enforceable live budget.
 
+On one pinned CPU, changing the PyPy nursery from 4 to 256 MiB increased the same subset-sum submission’s peak RSS by 10.28× and minor faults by 15.98×. [Local PyPy nursery study](durante/local-pypy-nursery/)
+
 Selection resolves to the existing `TimePolicy` and `time_estimate` response shape,
 including the selected canonical `SOURCE@image` runtime ID. The runner and remote
 control plane each hold independent immutable configuration snapshots. Neither
