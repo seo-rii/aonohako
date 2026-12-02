@@ -3,6 +3,7 @@
 import gzip
 import importlib.util
 import json
+import lzma
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -31,7 +32,13 @@ def read(path):
 
 
 def lines(path):
-    with gzip.open(path, "rb") as stream:
+    opener = gzip.open
+    compact = path.with_suffix(".xz")
+    if compact.exists():
+        if path.exists():
+            raise ValueError(f"ambiguous encodings for {path}")
+        path, opener = compact, lzma.open
+    with opener(path, "rb") as stream:
         for line in stream:
             yield json.loads(line)
 
@@ -90,7 +97,7 @@ def pinned(reg, cases, *, home=None, freeze=FREEZE, registration_sha=HASH):
     return out
 
 
-def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None, completed_launches=None):
+def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None, completed_launches=None, case_price=None):
     folder = folder if folder is not None else EVIDENCE / "cloud"
     enrolled = read(folder / "enrollment.json")
     identities = [w["instance"] for w in enrolled]
@@ -107,7 +114,7 @@ def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None, compl
         assert d["revisions"] == [dict(revision, deleted_http=404)]
     controls = read(HERE.parents[2] / "python/aonohako/component_reference.json")["medians"]
     paths = defaultdict(list)
-    rates, bad = {}, set()
+    rates, probes, bad = {}, {}, set()
     measurements = defaultdict(lambda: defaultdict(list))
     for i, row in enumerate(lines(folder / "http.jsonl.gz"), 1):
         phase, slot, route = row["phase"], row["slot"], row["path"]
@@ -128,6 +135,7 @@ def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None, compl
             assert phase == "warmup" and p["runtime_profile"] == reg["profile"] and slot not in rates
             sc = _scales(controls, p["probes"], p["component_probes"])
             rates[slot] = (sc.user, sc.system)
+            probes[slot] = p["probes"]
             continue
         c = cases[phase]
         assert row["request_sha256"] == c["request_sha256"] and row["stdin_sha256"] == c["input_sha256"]
@@ -159,7 +167,9 @@ def cloud(reg, cases, *, folder=None, freeze=FREEZE, completed_price=None, compl
             models["raw"].append(median(a["wait_target_ns"] for a in group))
         amounts = {key: Fraction(sorted(v)[1]) for key, v in models.items()}
         assert amounts["v2"] == Fraction(*d["reference_cpu_ns"])
-        if completed_launches is not None:
+        if case_price is not None:
+            amounts["primary"] = case_price(cases[name], measurements[name], rates, probes)
+        elif completed_launches is not None:
             amounts["primary"] = completed_launches(measurements[name], rates)
         elif completed_price is None:
             amounts["primary"] = amounts["aligned"] + reg["offset_ns"]
@@ -188,7 +198,7 @@ def summarize(rows, model):
                 worst_absolute_pct=float(100 * max(errors)[0]) if errors else None)
 
 
-def replay(root=HERE, *, freeze=FREEZE, registration_sha=HASH, completed_price=None, completed_launches=None):
+def replay(root=HERE, *, freeze=FREEZE, registration_sha=HASH, completed_price=None, completed_launches=None, case_price=None):
     reg = read(root / "registration.json")
     assert digest((root / "registration.json").read_bytes()) == registration_sha
     assert digest((root / "request-manifest.json").read_bytes()) == reg["request_manifest_sha256"]
@@ -201,7 +211,7 @@ def replay(root=HERE, *, freeze=FREEZE, registration_sha=HASH, completed_price=N
     assert sorted(Counter(c["problem"] for c in cases.values()).values()) == [5] * 20
     refs = pinned(reg, cases, home=evidence / "gce", freeze=freeze, registration_sha=registration_sha)
     prices = cloud(reg, cases, folder=evidence / "cloud", freeze=freeze,
-                   completed_price=completed_price, completed_launches=completed_launches)
+                   completed_price=completed_price, completed_launches=completed_launches, case_price=case_price)
     results = {}
     for name, c in cases.items():
         samples = refs[name]
