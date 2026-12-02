@@ -2,6 +2,8 @@
 
 import importlib.util
 import json
+import lzma
+from hashlib import sha256
 from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
@@ -55,7 +57,25 @@ def features(lang, slots, rates, probes):
     return sorted(raw)[1], a2, a3, sorted(memory_times)[1], lang, boot
 
 
+def check_journal_encodings():
+    evidence = HERE / "evidence"
+    files = common.read(evidence / "journal-encodings.json")
+    assert set(files) == {"cloud/http.jsonl.xz", "gce/raw-sse.jsonl.xz", "gce/trials.jsonl.xz"}
+    for name, record in files.items():
+        raw = sha256()
+        with lzma.open(evidence / name, "rb") as journal:
+            for chunk in iter(lambda: journal.read(1 << 20), b""):
+                raw.update(chunk)
+        assert raw.hexdigest() == record["uncompressed_sha256"]
+    collector = common.read(evidence / "cloud/audit.json")
+    reference = common.read(evidence / "gce/audit.json")["receipts_sha256"]
+    assert collector["journal_sha256"] == files["cloud/http.jsonl.xz"]["uncompressed_sha256"]
+    assert reference["trials.jsonl"] == files["gce/trials.jsonl.xz"]["uncompressed_sha256"]
+    assert reference["raw-sse.jsonl.gz"] == files["gce/raw-sse.jsonl.xz"]["input_gzip_sha256"]
+
+
 def replay():
+    check_journal_encodings()
     reg = common.read(HERE / "registration.json")
     for name, sha in reg["source_sha256"].items():
         assert common.digest((HERE / name).read_bytes()) == sha
