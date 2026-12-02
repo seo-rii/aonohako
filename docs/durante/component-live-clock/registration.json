@@ -330,17 +330,25 @@
   "clock": "component-v1",
   "cloud": {
     "boost": false,
-    "compile_before_other_workers": true,
+    "compile_before_other_workers": false,
     "concurrency": 1,
     "cpu": 1,
     "generation": 2,
     "max_instances": 1,
     "memory": "2Gi",
     "region": "asia-northeast3",
-    "replace_workers": false
+    "replace_workers": false,
+    "reuse_exact_artifacts": true
   },
-  "cloud_collect_py_sha256": "c1b096999fc8768e744d7a96181428ed8a3cc67e8c94178f604d45c73b55313a",
+  "cloud_collect_py_sha256": "acf307b6e7b213b64e0840678dc9daa77bc52ab6388800d1d60b97498af2ecb7",
   "cloud_repeats": 3,
+  "cloud_replay_py_sha256": "ba4a5dd691b0a560ff06b4fb3d5f6cae68fa2043f52b24524427edda9484901e",
+  "compiler_artifacts_sha256": "8b2a7615230b2a55e853047ada1ac8ab9f2946bf7c8ee621209afb02e0ed434c",
+  "compiler_cleanup_sha256": "80996ee04cf7211f9538d93133241e82b28795d2c7cd1b04de506fc7ea1a2126",
+  "compiler_freeze": "de9a41e3ccd97391ff58de5ab69e3dc9aa07b9b1",
+  "compiler_http_sha256": "681ca83a21adf5f3a4306afbb48e15cee67e4dafbee39558a72f0b68de0aefe5",
+  "compiler_manifest_sha256": "61ac31cad2d9ee26dce4797be6431523e87140c7ed9fe7c76940b7f8ad64336e",
+  "compiler_registration_sha256": "b0ea17c5ca12b5bbd79c16cee0d5f7502e08d5c8e7cc79306153458b39edb44c",
   "control_count": 24,
   "diagnostics": [
     {
@@ -382,7 +390,7 @@
   "raw_watchdog_ms": 12000,
   "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
   "runtime_profile": "standard-v1",
-  "sdk_commit": "f3d7c729b235cf6a9834ca47bf879e145dee62f5",
+  "sdk_commit": "ae127fab8462b91ececb38af0a21f843f45ff5f6",
   "server_commit": "70b4c24c1c4892b232eec660de3dc32430deddb3",
   "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
   "server_sources": [
@@ -394,5 +402,6 @@
   "stdout_execution_bytes": 2097152,
   "targets_sha256": "c2c0f98dc716b84090b50b05e9ac9cc8c756bf9c7ff239dda4d9aa870438b190",
   "wall_time_ms": 30000,
-  "workers": 5
+  "workers": 5,
+  "zero_median_policy": "An observed zero denominator contributes a positive infinite ratio. Both central positions among 24 ratios must remain finite for each component. No submission observations influence calibration."
 }
