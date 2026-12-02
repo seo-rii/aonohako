@@ -63,6 +63,21 @@ In a live Cloud Run trial, the SDK reported PyPy subset sum 6.04% below ordinary
 
 In one five-worker Cloud Run cohort, 16 of 16 JVM, Erlang/OTP, PyPy and Node.js cases fell within ±30% of pinned GCE time under the identical standardized runtime. Against ordinary GCE process settings, 14 of 16 did so. The largest ordinary-reference error was +89.42% on Erlang subset sum. The experiment covers these four runtimes and this cohort. [Measurements, executable identities and per-case results](https://github.com/seo-rii/aonohako/pull/280)
 
+## Measure completed runs with separate user and system CPU scales
+
+The opt-in `component-v1` clock requires five `standard-v1` workers with component boot probes and raw wait4 resource reporting. Supply one generous raw CPU watchdog in milliseconds, above the submission’s common threshold and at most 600,000 ms. The execute request retains its original wall watchdog. Compile once and provide the same ordinary stdout request to every worker.
+
+```sh
+PYTHONPATH=python python3 -B -m aonohako.http_fleet --clock component-v1 \
+  --raw-watchdog-ms 30000 --workers workers.json submission.json
+```
+
+Python callers can reuse `ComponentFleetClock(workers, raw_watchdog_ms=30000)` from `aonohako.component`. Construct each `HTTPWorker` with `runtime_profile="standard-v1"`. Each boot runs three repetitions of the 24 fixed controls. For user and system CPU separately, the SDK takes the median of the 24 ratios between the seven-run GCE reference median and that worker’s three-run control median. A measured zero denominator ranks above all finite ratios. Both middle ratios must be finite, which requires at least 13 finite ratios per component. All programs use those same scales. [Pinned GCE control journal](https://github.com/seo-rii/aonohako/blob/f64dbb899f90eab07fa1cd0922a95020b02d63be/docs/durante/cloud-run-standard-clock/evidence/gce/trials.jsonl.gz)
+
+For each completed run, the estimate is scaled user CPU plus scaled system CPU with a deduction for first-touch cost. The deduction is capped at the scaled system CPU. The price is 13,852,773 / 9,344 ns per page, with page count capped at both raw minor faults and raw peak RSS in KiB divided by four. The worker’s wait4 user and system counters include helper startup. The SDK checks their sum against the helper baseline and the native target CPU receipt. The fee and control prices were measured using wait4 process-lifetime observations. The additional helper cost in real HTTP execution can affect short submissions. [Registered measurement](https://github.com/seo-rii/durante/blob/cb1d0341996cafd44bc88532eb035d5345cb9acf/experiments/native_reference_clock/component_cpu/registration.json)
+
+A completed decision requires 15 eligible observations with matching stdout and checker verdict. The estimate is the second-smallest of the five three-run medians. The CLI emits the exact rational nanoseconds as `reference_cpu_ns` for both within-limit and over-limit completions. Equality passes. A native CPU cutoff, wall timeout, inconsistent output, missing counters or an unstable fleet produces `Unavailable`. The public pilot compared four managed runtimes against one pinned GCE reference class. Single-worker accuracy and accuracy on other inputs or CPU classes can differ.
+
 ## Judge on a matched Milan worker
 
 For an ordinary native submission, a coordinator can use the first authenticated worker in the configured list that advertises `milan-7b13-pinned-v1` on `GET /internal/worker-instance`. Workers must be launched pinned to one logical CPU and keep that affinity for their lifetime. The coordinator rechecks the worker process and profile around every execution. If either changes, it discards the interrupted decision and retries the complete submission. If no worker qualifies, the CLI writes a JSON record with the request, status `Unavailable` and reason, then exits with code 2. Python callers can catch `FleetUnavailable`.

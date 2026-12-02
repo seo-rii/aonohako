@@ -46,6 +46,11 @@ class WireTests(unittest.TestCase):
                     return self.reply(412, b'{"error":"worker_instance_changed"}', "application/json")
                 self.server.last = body
                 if self.path == "/execute":
+                    if hasattr(self.server, "execute_receipt"):
+                        self.server.runs.append(body)
+                        event = b'event: log\ndata: {"stream":"stdout","chunk":"321"}\n\n'
+                        event += b'event: result\ndata: ' + json.dumps(self.server.execute_receipt).encode() + b'\n\n'
+                        return self.reply(200, event, "text/event-stream")
                     return self.reply(200, b': heartbeat\r\n\r\nevent: progress\r\ndata: {}\r\n\r\n'
                                            b'event: result\r\ndata: {"status":"Accepted","stdout":"321"}\r\n\r\n',
                                       "text/event-stream")
@@ -139,6 +144,52 @@ class WireTests(unittest.TestCase):
                 self.assertNotEqual(reference, fixed_reference())
                 self.assertEqual([w.origin for w in workers], urls)
                 self.assertTrue(all(w.runtime_profile == "standard-v1" for w in workers))
+
+    def test_component_cli_full_bound_five_worker_receipts_and_censored_watchdog(self):
+        fixed = json.loads((PYTHON / "aonohako/component_reference.json").read_bytes())["medians"]
+        pairs = {k: [v, v, v] for k, v in fixed.items()}
+        totals = {k: [sum(v.values())] * 3 for k, v in fixed.items()}
+        servers = []
+        try:
+            for i in range(5):
+                server = ThreadingHTTPServer(("127.0.0.1", 0), self.server.RequestHandlerClass)
+                thread = Thread(target=server.serve_forever, daemon=True)
+                servers.append((server, thread))
+                server.epoch = f"{i:032x}"
+                server.receipt = STANDARD_REFERENCE_RECEIPT
+                server.attestation = dict(runtime_profile="standard-v1", thp_disabled=1, pypy_nursery_bytes=4194304,
+                                          component_probes=pairs, probes=totals)
+                server.runs = []
+                server.execute_receipt = dict(status="Accepted", verdict_source="stdout", exit_code=0, cpu_time_ns=900000,
+                    cpu_accounting=dict(selected_source="wait_rusage", wait_target_ns=900000, wait_user_ns=900000,
+                        wait_system_ns=100000, wait_max_rss_kb=40, wait_minor_faults=0, rusage_baseline_ns=100000,
+                        rusage_baseline_user_ns=90000, rusage_baseline_system_ns=10000))
+                thread.start()
+            with TemporaryDirectory() as directory:
+                cfg, req = Path(directory) / "workers.json", Path(directory) / "request.json"
+                cfg.write_text(json.dumps([{"url": f"http://127.0.0.1:{s.server_port}"} for s, _ in servers]))
+                req.write_text(json.dumps({"limits": {"time_ms": 1}, "emit_logs": False}))
+                argv = ["http_fleet", "--clock", "component-v1", "--raw-watchdog-ms", "100", "--workers", str(cfg), str(req)]
+                with patch.dict("os.environ", {"AONOHAKO_API_BEARER_TOKEN": "local-test"}), patch.object(sys, "argv", argv):
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    out = json.loads(output.getvalue())
+                    self.assertEqual((out["status"], out["launches"], out["reference_cpu_ns"]), ("Accepted", 15, [1000000, 1]))
+                    for server, _ in servers:
+                        self.assertEqual(server.runs, [{"limits": {"time_ms": 100}, "emit_logs": True}] * 3)
+                    servers[2][0].execute_receipt.update(status="Time Limit Exceeded", reason="wall time limit exceeded")
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 2)
+                    out = json.loads(output.getvalue())
+                    self.assertEqual(out["status"], "Unavailable")
+                    self.assertEqual(out["native_result"]["status"], "Time Limit Exceeded")
+        finally:
+            for server, thread in servers:
+                server.shutdown()
+                thread.join()
+                server.server_close()
 
     def test_clock_discovery_rejects_ambiguous_profiles_and_supports_old_workers(self):
         try:

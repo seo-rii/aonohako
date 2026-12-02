@@ -11,6 +11,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from .component import ComponentFleetClock
 from .fleet import FleetClock, FleetUnavailable, InstanceChanged, TimingUnavailable
 from .milan import judge_milan
 
@@ -177,6 +178,11 @@ class HTTPWorker:
                 elif (data.get("reference_sha256") != REFERENCE_RECEIPT or data.get("runtime_profile") is not None
                       or data.get("thp_disabled") is not None or data.get("pypy_nursery_bytes") is not None):
                     raise ProtocolError("worker used a different calibration reference")
+                if body.get("include_component_probes"):
+                    parts = data.get("component_probes")
+                    if not isinstance(parts, dict):
+                        raise ProtocolError("worker omitted the requested user/system calibration")
+                    return data["probes"], parts
                 return data["probes"]
             raise ProtocolError(f"unexpected content type for {path}")
 
@@ -191,6 +197,12 @@ class HTTPWorker:
         if self.runtime_profile is not None:
             body["runtime_profile"] = self.runtime_profile
         return self._request("/internal/clock-probes", expected_instance, body)
+
+    def component_probes(self, expected_instance, slot):
+        if self.runtime_profile != STANDARD_PROFILE:
+            raise ProtocolError("component probes require a standard-v1 worker")
+        return self._request("/internal/clock-probes", expected_instance,
+                             {"slot": slot, "runtime_profile": STANDARD_PROFILE, "include_component_probes": True})
 
     def execute(self, expected_instance, submission, raw_limit_ms):
         _request_limit(submission)
@@ -223,8 +235,9 @@ def _request_limit(body):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--clock", choices=("fleet", "milan", STANDARD_PROFILE), default="fleet",
-                        help="use the regular fleet, a matched Milan worker or the experimental standardized fleet")
+    parser.add_argument("--clock", choices=("fleet", "milan", STANDARD_PROFILE, "component-v1"), default="fleet",
+                        help="use the regular fleet, a matched Milan worker or an experimental standardized fleet")
+    parser.add_argument("--raw-watchdog-ms", type=int, help="explicit native CPU watchdog for component-v1, in milliseconds")
     parser.add_argument("--report-time", action="store_true",
                         help="include common CPU time for within-limit submissions")
     parser.add_argument("--workers", required=True, type=Path, help="JSON array of worker configurations in enrollment order")
@@ -236,17 +249,31 @@ def main():
             raise ValueError("at least one worker configuration is required")
         if args.clock != "milan" and len(configs) != 5:
             raise ValueError("five worker configurations are required")
-        profile = STANDARD_PROFILE if args.clock == STANDARD_PROFILE else None
+        component = args.clock == "component-v1"
+        if component != (args.raw_watchdog_ms is not None):
+            raise ValueError("--raw-watchdog-ms is required with component-v1 and applies only to that clock")
+        profile = STANDARD_PROFILE if args.clock in (STANDARD_PROFILE, "component-v1") else None
         workers = [HTTPWorker(c["url"], lambda c=c: _headers(c), runtime_profile=profile) for c in configs]
         if len({w.origin for w in workers}) != len(workers):
             raise ValueError("expected distinct worker origins in enrollment order")
         clock = None
-        if args.clock != "milan":
+        if component:
+            clock = ComponentFleetClock(workers, raw_watchdog_ms=args.raw_watchdog_ms)
+        elif args.clock != "milan":
             clock = FleetClock(fixed_reference(profile), workers, worker_rank=2 if profile else 3)
         for name in args.requests:
             body = json.loads(name.read_bytes())
             limit_ms = _request_limit(body)
-            if clock is None:
+            if component:
+                try:
+                    verdict = clock.judge(body, limit_ms)
+                except (FleetUnavailable, ProtocolError, OSError, ValueError) as exc:
+                    row = dict(request=str(name), status="Unavailable", reason=str(exc))
+                    if isinstance(exc, TimingUnavailable):
+                        row["native_result"] = exc.response.result
+                    print(json.dumps(row), flush=True)
+                    return 2
+            elif clock is None:
                 try:
                     verdict = judge_milan(workers, body, limit_ms)
                 except FleetUnavailable as exc:
@@ -256,7 +283,7 @@ def main():
                 verdict = clock.judge(body, limit_ms, report_time=args.report_time)
             row = dict(request=str(name), status=verdict.status, within_limit=verdict.within_limit,
                        launches=verdict.launches, restarts=verdict.restarts, instances=verdict.instances)
-            if args.report_time:
+            if args.report_time or component:
                 time = verdict.reference_cpu_ns
                 row["reference_cpu_ns"] = None if time is None else time.as_integer_ratio()
             print(json.dumps(row), flush=True)
