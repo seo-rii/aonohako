@@ -94,6 +94,56 @@ class ComponentsTest(unittest.TestCase):
             with self.subTest(edit=edit), self.assertRaises(TimingUnavailable):
                 self.clock.judge(self.body, 6)
 
+    def test_target_watchdog_requires_a_strict_fleet_lower_bound(self):
+        def cutoff(result, user):
+            audit = result["cpu_accounting"]
+            audit.update(wait_user_ns=user + audit["rusage_baseline_user_ns"],
+                         wait_system_ns=201_000_000 - user + audit["rusage_baseline_system_ns"],
+                         wait_target_ns=201_000_000)
+            result.update(status="Time Limit Exceeded", verdict_source="cpu_time",
+                          reason="cpu time limit exceeded", cpu_time_ns=201_000_000)
+
+        for parallel in (False, True):
+            clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, parallel_workers=parallel,
+                                        clock="component-target-v1")
+            for slot in self.slots:
+                slot.edit = lambda r: cutoff(r, 200_000_000)
+            self.slots[0].edit = lambda r: cutoff(r, 0)
+            verdict = clock.judge(self.body, 90)
+            self.assertEqual((verdict.status, verdict.reference_cpu_ns, verdict.launches),
+                             ("Time Limit Exceeded", None, 15))
+            self.assertEqual(verdict.reference_cpu_lower_bound_ns, 100_000_000 * TARGET_MULTIPLIER)
+            self.slots[1].edit = lambda r: cutoff(r, 0)
+            with self.assertRaisesRegex(TimingUnavailable, "lower bound"):
+                clock.judge(self.body, 90)
+            # A single cutoff can coexist with four exact medians. Below the
+            # common limit the unfinished run cannot establish an AC or WA.
+            for slot in self.slots[1:]:
+                slot.edit = lambda r: None
+            with self.assertRaisesRegex(TimingUnavailable, "lower bound"):
+                clock.judge(self.body, 90)
+            mixed = clock.judge(self.body, 1)
+            self.assertEqual((mixed.status, mixed.reference_cpu_ns), ("Time Limit Exceeded", None))
+            self.assertGreater(mixed.reference_cpu_lower_bound_ns, 1_000_000)
+
+    def test_target_watchdog_rejects_bound_equal_to_limit(self):
+        from aonohako.component import ComponentScales
+        from aonohako.threshold_vote import BoundResult
+        scale = ComponentScales(1 / TARGET_MULTIPLIER, Fraction(1))
+        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-target-v1")
+
+        def launch(request):
+            audit = dict(selected_source="wait_rusage", wait_target_ns=201_000_000,
+                         wait_user_ns=1_000_000, wait_system_ns=200_000_000, rusage_baseline_ns=0,
+                         rusage_baseline_user_ns=0, rusage_baseline_system_ns=0,
+                         wait_minor_faults=1, wait_max_rss_kb=4)
+            return BoundResult(request, dict(status="Time Limit Exceeded", verdict_source="cpu_time",
+                                             reason="cpu time limit exceeded", cpu_time_ns=201_000_000,
+                                             cpu_accounting=audit))
+
+        with self.assertRaisesRegex(TimingUnavailable, "lower bound"):
+            clock._decide([scale] * 5, 1, launch, True)
+
     def test_zero_fields_equality_and_positive_component_control_medians(self):
         def zero_sample(totals, parts):
             key = next(iter(parts))

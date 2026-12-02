@@ -258,6 +258,25 @@ class WireTests(unittest.TestCase):
                     self.assertIn("inconsistent completed native outputs", out["reason"])
                     servers[3][0].execute_receipt.pop("stdout")
 
+                    normal = [server.execute_receipt for server, _ in servers]
+                    for server, _ in servers:
+                        old = server.execute_receipt
+                        audit = dict(old["cpu_accounting"], wait_target_ns=101_000_000,
+                                     wait_user_ns=101_000_000, wait_system_ns=100_000)
+                        server.execute_receipt = dict(old, status="Time Limit Exceeded", verdict_source="cpu_time",
+                                                      reason="cpu time limit exceeded", cpu_time_ns=101_000_000,
+                                                      cpu_accounting=audit)
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    cutoff = json.loads(output.getvalue())
+                    self.assertEqual((cutoff["status"], cutoff["reference_cpu_ns"], cutoff["launches"]),
+                                     ("Time Limit Exceeded", None, 15))
+                    self.assertEqual(Fraction(*cutoff["reference_cpu_lower_bound_ns"]),
+                                     scaled_target * Fraction(100_910_000, 900_000))
+                    for (server, _), original in zip(servers, normal):
+                        server.execute_receipt = original
+
                     argv[argv.index("component-target-v1")] = "component-v1"
                     active.clear()
                     entered = set()
