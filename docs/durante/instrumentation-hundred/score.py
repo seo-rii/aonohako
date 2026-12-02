@@ -283,7 +283,7 @@ def check_wire(directory, protocol):
         metered = dict(
             request,
             work_measurement=True,
-            work_measurement_limits=protocol["hard"],
+            work_measurement_limits={k: protocol["hard"][k] for k in ("cpu_time_ms", "wall_time_ms", "memory_mb")},
             work_measurement_clock={"version": 1, "budget": protocol["budget"]},
         )
         encoded = json.dumps(metered, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
