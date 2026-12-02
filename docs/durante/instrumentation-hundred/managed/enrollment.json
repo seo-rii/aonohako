@@ -1,0 +1,57 @@
+{
+  "absent_before": true,
+  "freeze": "a47aa211d588de39ce4346969bde091d58dd53666888b5c841ff3dc4dba018ec",
+  "install": {
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "clock_budget": 9223372036854775807,
+    "config_sha256": "6e9fb0c503bebb7754da17f9387c8ee27c1cb4c1c3d4c0d06bf1a8afb24d742c",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "executable_sha256": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c",
+    "managed_executables_sha256": {
+      "erlang/bin/erl": "1d4b5d109dd3e8f975853f2dd8d2b361b90a8076de98f8b4327f5abcd4f217ad",
+      "erlang/erts-13.1.5/bin/beam.smp": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+      "erlang/erts-13.1.5/bin/erlexec": "e1a2c7f65e50a00f9abf21775115d406d7773c014e881fc5fff3ebfeebca34e5",
+      "node/bin/node": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d"
+    },
+    "managed_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+    "pid": 10,
+    "pinned_cpu": 0,
+    "revision": "aono-runtime30-9b4414300332-0-00001-gpx",
+    "runtime_sha256": "5b303665edb5f94bf6c05e71c0d98427d17543fdace4d64790b9453570272da8",
+    "server_sha256": "214c0b900499017297649a8ec4a3d8d5d6ce5cd1c6b32b1de89882e506ae7d3c",
+    "service": "aono-runtime30-9b4414300332-0",
+    "work_root_bytes": 268435456,
+    "worker_affinity": [
+      0
+    ],
+    "worker_nonce": "6e38594381bea14bd6ef53948f88405c"
+  },
+  "instance": "6e38594381bea14bd6ef53948f88405c",
+  "revisions": [
+    {
+      "name": "projects/hancomac/locations/asia-northeast3/services/aono-runtime30-9b4414300332-0/revisions/aono-runtime30-9b4414300332-0-00001-gpx",
+      "uid": "e80112e8-6324-4f71-88e0-f7d643e24e8c"
+    }
+  ],
+  "service": "aono-runtime30-9b4414300332-0",
+  "settings": {
+    "boost": false,
+    "concurrency": 1,
+    "cpu": "1",
+    "gen2": true,
+    "max_instances": 1,
+    "memory": "2Gi",
+    "operator_profile": "standard-v1"
+  },
+  "slot": 0,
+  "trial": "9b4414300332",
+  "uid": "d59d9768-7f15-414d-b356-296e2c34fe49",
+  "unauthenticated_status": 403,
+  "url": "https://aono-runtime30-9b4414300332-0-rucjbkhl7a-du.a.run.app"
+}

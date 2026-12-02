@@ -1,0 +1,14 @@
+{
+  "managed/enrollment.json": "4af203df6b18c4714f1b4922d3f8f3a23d13588aa29ff2394ac8f92bd85fbec6",
+  "managed/independent-deletion.json": "df578cc334c5a90b42e330a6d2cd04b115c6306a7207fb6c541dbb05e4933c86",
+  "managed/protocol.json": "a47aa211d588de39ce4346969bde091d58dd53666888b5c841ff3dc4dba018ec",
+  "managed/trials.jsonl.gz": "9592d07d3cd44b6fa5411dcd7bd2b0451643982aae5b6663ce5e93af91325bb5",
+  "original/enrollment.json": "1f641030fb64df45a206a00cde12174208ef982d7c79b82d1528dd9e506e6b89",
+  "original/independent-deletion.json": "180e2522593f85dd6733823f23fd331050378693f7d67da33ff261bb61234ab6",
+  "original/protocol.json": "462a84294d809e436b3621f38c285bd3ad3121b7a3158d8c9d27957f03d6967b",
+  "original/trials.jsonl.gz": "fd56ddde1fd4a3543199c490ca9aeee5491b38f44535deff331c51024bba6121",
+  "pre-enrollment/exception.json": "eb292a865ab1d87ff05386776ddc31c40d73fc312ca3231d539e6c6155f20c86",
+  "pre-enrollment/independent-deletion.json": "17ad411f2e0324767aec59d92f79abd1e363a660c9f1a55ff716672eefd9971b",
+  "pre-enrollment/protocol.json": "1a372e5044d6396961d511071098c4344f337cafd9dc2447b93fe9c6752e387b",
+  "pre-enrollment/slot-0.json": "e7060e5b4333b170245ed4077fd209a3181685c26014d79776d793b4edae0502"
+}
