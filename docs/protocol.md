@@ -315,6 +315,28 @@ profile returns HTTP 409 before using any cached calibrations. Durante time esti
 execution environment. Its accuracy against a particular physical CPU requires
 a separate measurement.
 
+On a `standard-v1` worker, a helper-backed result can include these optional
+diagnostics under `cpu_accounting`:
+
+- `sampled_anon_rss_peak_kb` is the largest observed anonymous resident set
+  in KiB for the executed PID, including its threads. The existing 1 ms watchdog
+  samples Linux `/proc/<pid>/statm` after exec and subtracts shared pages
+  (file and shared memory) from resident pages. Accounting is approximate.
+  Peaks between samples, mappings already released, and other processes can
+  be missed. A run that exits before any valid sample omits the field.
+- `minor_faults_baseline` adds `minflt` and `cminflt` from the helper's
+  `/proc/<pid>/stat` at the pre-exec release barrier. It includes any
+  descendants whose usage has already been collected by waiting.
+  `wait_minor_faults` is the raw kernel `wait4` count for the same PID at
+  exit, including helper startup and waited descendants.
+  `wait_target_minor_faults` is their difference when both observations are
+  available and the count is monotonic.
+  It includes release, exec and runtime startup work. Faults can include file
+  mappings and copy-on-write and can recur on the same page.
+
+A measured zero is reported as zero. Missing measurements are omitted.
+These counters do not participate in memory limits, time limits or verdicts.
+
 On a calibrated Cloud Run helper, the wall deadline is an outer supervision
 guardrail. It is never shorter than the public `limits.time_ms` and includes
 enough bounded slack for a CPU-bound target to consume the host CPU budget that
