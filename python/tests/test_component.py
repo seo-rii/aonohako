@@ -97,6 +97,136 @@ class ComponentsTest(unittest.TestCase):
             with self.subTest(edit=edit), self.assertRaises(TimingUnavailable):
                 self.clock.judge(self.body, 6)
 
+    def test_startup_clock_ranks_distinct_observations_and_keeps_exact_completed_verdicts(self):
+        # M2 belongs to slot 3, but A2 and A3 belong to slots 1 and 2.
+        # Slot 0 finishes before the first sample; slot 4's sample exceeds wait4 RSS.
+        def record(slot, result):
+            audit = result["cpu_accounting"]
+            audit.update(minor_faults_baseline=2, wait_target_minor_faults=1, wait_max_rss_kb=64)
+            if slot:
+                audit["sampled_anon_rss_peak_kb"] = (0, 64, 32, 16, 128)[slot]
+
+        for i, slot in enumerate(self.slots):
+            slot.edit = lambda result, i=i: record(i, result)
+        overhead = -Fraction(11_000, 2) + Fraction(17_000, 3) - PAGE_PRICE_NS
+        expected = (470_385 * (6_000_000 + overhead) + 337_356 * (7_000_000 + overhead)
+                    + 97_334 * Fraction(16_006_000, 4)) / 1_000_000 + 415_278
+        for parallel in (False, True):
+            clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-startup-v1",
+                                        parallel_workers=parallel)
+            for limit, status in ((8, "Wrong Answer"), (5, "Time Limit Exceeded")):
+                verdict = clock.judge(dict(self.body, lang="CPP20"), limit)
+                self.assertEqual((verdict.reference_cpu_ns, verdict.status, verdict.launches),
+                                 (expected, status, 15))
+                self.assertIsInstance(verdict.reference_cpu_ns, Fraction)
+                self.assertIsNone(verdict.reference_cpu_lower_bound_ns)
+
+    def test_startup_clock_preserves_checker_at_equality_and_times_out_strictly_above(self):
+        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-startup-v1")
+        times = [10_000_000, 21_231_336, 21_290_690, 25_000_000, 30_000_000]
+        # The fixed user scale is 1/2. These ranks have a common price of exactly 9 ms.
+        for slot in self.slots:
+            def sample(result, slot=slot):
+                cpu = times[slot.slot]
+                result.update(status=status, cpu_time_ns=cpu)
+                result["cpu_accounting"].update(wait_target_ns=cpu, wait_user_ns=cpu, wait_system_ns=0,
+                    rusage_baseline_ns=0, rusage_baseline_user_ns=0, rusage_baseline_system_ns=0,
+                    wait_minor_faults=0, minor_faults_baseline=0, wait_target_minor_faults=0)
+            slot.edit = sample
+        for status in ("Accepted", "Wrong Answer"):
+            result = clock.judge(dict(self.body, lang="CPP20"), 9)
+            self.assertEqual((result.status, result.within_limit, result.reference_cpu_ns), (status, True, 9_000_000))
+        # Add one raw nanosecond to the second-ranked worker; the price grows by less than one nanosecond.
+        times[1] += 1
+        result = clock.judge(dict(self.body, lang="CPP20"), 9)
+        self.assertFalse(result.within_limit)
+        self.assertEqual((result.status, result.reference_cpu_ns),
+                         ("Time Limit Exceeded", 9_000_000 + Fraction(470_385, 2_000_000)))
+        self.assertIsNone(result.reference_cpu_lower_bound_ns)
+
+    def test_startup_clock_caps_samples_and_uses_each_worker_median(self):
+        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-startup-v1")
+        def measure(rss, samples):
+            for slot in self.slots:
+                def edit(result, slot=slot):
+                    a = result["cpu_accounting"]
+                    a.update(wait_max_rss_kb=rss, minor_faults_baseline=3, wait_target_minor_faults=0)
+                    # Each slot executes three launches, with one outlier.
+                    a["sampled_anon_rss_peak_kb"] = samples[(len(slot.runs) - 1) % 3]
+                slot.edit = edit
+            return clock.judge(dict(self.body, lang="CPP20"), 100).reference_cpu_ns
+
+        zero = measure(0, (0, 0, 0))
+        full = measure(8, (8, 8, 8))
+        self.assertEqual(full - zero, Fraction(97_334 * 12_006_000, 1_000_000))
+        self.assertEqual(measure(8, (0, 80, 8)), full)
+        self.assertEqual(measure(8, (8, 0, 0)), zero)
+        with self.assertRaisesRegex(TimingUnavailable, "anonymous memory"):
+            measure(0, (1, 1, 1))
+
+    def test_startup_clock_measures_boot_by_runtime_and_ranks_slots_before_blending(self):
+        for slot in self.slots:
+            slot.edit = lambda r: r["cpu_accounting"].update(minor_faults_baseline=2, wait_target_minor_faults=1)
+        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-startup-v1")
+        for lang in (None, "", "PYTHON3", []):
+            with self.subTest(lang=lang), self.assertRaisesRegex(FleetUnavailable, "unsupported submission language"):
+                clock.judge(dict(self.body, lang=lang), 100)
+        with self.assertRaisesRegex(FleetUnavailable, "unsupported submission language"):
+            clock.judge(None, 100)
+        self.assertTrue(all(s.batches == 0 and not s.runs for s in self.slots))
+
+        raw = 12_006_000
+        profiles = (("JAVA21", "jvm", 32_903_500, raw // 2), ("ERLANG", "beam", 169_562_000, 2 * raw),
+                    ("PYPY3", "pypy", 30_568_000, raw), ("JAVASCRIPT", "js", 22_935_000, raw * 3))
+        for slot_index, slot in enumerate(self.slots):
+            def controls(totals, pairs, slot_index=slot_index):
+                for _, runtime, _, second in profiles:
+                    # The short walk and rank controls differ. Their mean belongs to a
+                    # different slot from the second-ranked raw CPU. One trial is an outlier.
+                    boot = second + (5000, 4000, 0, -2000, 8000)[slot_index]
+                    for task, shift in (("walk", -200), ("rank", 200)):
+                        name = f"{runtime}-{task}-short"
+                        totals[name] = [boot + shift, boot + shift, boot + shift + 3000]
+                        pairs[name] = [dict(user_ns=value // 2, system_ns=value - value // 2)
+                                       for value in totals[name]]
+            slot.boot_edit = controls
+        base = clock.judge(dict(self.body, lang="RUST2024"), 100).reference_cpu_ns
+        for lang, _, ordinary, boot in profiles:
+            expected = ((1 - min(1, Fraction(boot, raw)) * Fraction(1, 2)) * base
+                        + min(1, Fraction(raw, boot)) * Fraction(ordinary, 2))
+            with self.subTest(lang=lang):
+                result = clock.judge(dict(self.body, lang=lang), 100, report_time=True)
+                self.assertEqual(result.reference_cpu_ns, expected)
+        self.assertTrue(all(s.batches == 1 for s in self.slots))
+
+    def test_startup_clock_rejects_incomplete_or_inconsistent_observations(self):
+        clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-startup-v1")
+        for slot in self.slots:
+            slot.edit = lambda r: r["cpu_accounting"].update(minor_faults_baseline=2, wait_target_minor_faults=1)
+        for key, value in (("minor_faults_baseline", None), ("wait_target_minor_faults", False),
+                           ("wait_target_minor_faults", 0), ("sampled_anon_rss_peak_kb", -1)):
+            def invalid(result):
+                result["cpu_accounting"].update(minor_faults_baseline=2, wait_target_minor_faults=1)
+                result["cpu_accounting"][key] = value
+            self.slots[0].edit = invalid
+            with self.subTest(key=key, value=value), self.assertRaises(TimingUnavailable):
+                clock.judge(dict(self.body, lang="CPP20"), 8)
+
+        def cutoff(result):
+            audit = result["cpu_accounting"]
+            audit.update(wait_minor_faults=3, minor_faults_baseline=2, wait_target_minor_faults=1,
+                         wait_target_ns=201_000_000, wait_user_ns=200_994_000)
+            result.update(status="Time Limit Exceeded", verdict_source="cpu_time",
+                          reason="cpu time limit exceeded", cpu_time_ns=201_000_000)
+
+        self.slots[0].edit = self.slots[1].edit
+        self.slots[-1].edit = cutoff
+        # Even when completed samples on four slots already exceed the submitted limit,
+        # the unfinished measurement does not establish the registered completed-time price.
+        with self.assertRaisesRegex(TimingUnavailable, "watchdog") as failure:
+            clock.judge(dict(self.body, lang="CPP20"), 1)
+        self.assertEqual(failure.exception.response.result["status"], "Time Limit Exceeded")
+
     def test_target_watchdog_requires_a_strict_fleet_lower_bound(self):
         def cutoff(result, user):
             audit = result["cpu_accounting"]
