@@ -97,7 +97,7 @@ def execute_request(name, case, artifacts, *, verdict="Accepted", limit_ms=6000)
                 stdin=case["input"].decode(), binaries=artifacts, emit_logs=True,
                 capture_limits=dict(stdout_bytes=2 << 20),
                 expected_stdout="deliberately incorrect\n" if verdict == "Wrong Answer" else case["expected"].decode(),
-                limits=dict(time_ms=limit_ms, memory_mb=1536, wall_time_ms=30000))
+                limits=dict(time_ms=limit_ms, memory_mb=1536, wall_time_ms=30000, output_bytes=2 << 20))
 
 
 def fingerprint(body):

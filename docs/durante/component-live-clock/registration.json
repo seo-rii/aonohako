@@ -375,7 +375,7 @@
   "gce_repeats": 7,
   "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "memory_mb": 1536,
-  "packet_sha256": "b6787a57f49a0361e52e8b6110f9be531dcf3c18d583dc66f42fa0a9b09641cc",
+  "packet_sha256": "10fa514bb3838e12367ef24b4695b695c1855a4bb0bf222201e863f04a36f95b",
   "profile": "standard-v1",
   "raw_watchdog_ms": 12000,
   "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
@@ -389,6 +389,7 @@
   ],
   "server_tree": "da46bc5244013858bbbb7b749b94805b7c0a09fd",
   "stdout_capture_bytes": 2097152,
+  "stdout_execution_bytes": 2097152,
   "targets_sha256": "c2c0f98dc716b84090b50b05e9ac9cc8c756bf9c7ff239dda4d9aa870438b190",
   "wall_time_ms": 30000,
   "workers": 5

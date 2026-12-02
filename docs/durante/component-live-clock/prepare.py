@@ -29,7 +29,7 @@ def save(args):
         "runtime_profile": "standard-v1", "profile": "standard-v1", "clock": "component-v1",
         "workers": 5, "cloud_repeats": 3, "gce_repeats": 7, "control_count": 24,
         "accepted_limit_ms": 6000, "raw_watchdog_ms": 12000, "memory_mb": 1536, "wall_time_ms": 30000,
-        "stdout_capture_bytes": 2 << 20, "absolute_error_limit_percent": 30, "case_order": sorted(cases), "cases": packet.case_manifest(cases),
+        "stdout_capture_bytes": 2 << 20, "stdout_execution_bytes": 2 << 20, "absolute_error_limit_percent": 30, "case_order": sorted(cases), "cases": packet.case_manifest(cases),
         "cloud": {"region": "asia-northeast3", "cpu": 1, "memory": "2Gi", "generation": 2, "max_instances": 1,
                   "concurrency": 1, "boost": False, "replace_workers": False},
         "gce": {"zone": "asia-northeast3-a", "machine": "n2d-standard-4", "cpu_model": "AMD EPYC 7B13",
