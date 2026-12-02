@@ -1,0 +1,12 @@
+{
+  "bootstrap_sha256": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
+  "decisions_sha256": "8be35da7b6ab6fae7a07dbdf852da2b8a83ac4b0500abcc00d2558672b48952d",
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "protocol_sha256": "a42fc6797dd4e6a751e4c9b85f2dc1cd2b735a0dbe12821991fd721e627c0b66",
+  "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
+  "services_sha256": "0839ac9cd603117bf546aaaeba38aacb7aaf0ce595900ce268bad5374d8def1e",
+  "source_commit": "a106209a4e7df15e7dd1ad5ee5d877f8879fa977",
+  "streams_sha256": "8602c0908bb8b84668c27b539e5d7200ea3c8ad661acb569fdd0141e317466ce"
+}

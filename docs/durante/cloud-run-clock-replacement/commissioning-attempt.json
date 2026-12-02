@@ -1,0 +1,74 @@
+{
+  "source_commit": "a106209a4e7df15e7dd1ad5ee5d877f8879fa977",
+  "outcome": "worker refused dev mode with Cloud Run service markers",
+  "collector_exit": 1,
+  "trial_probes": 0,
+  "judgments": 0,
+  "services": [
+    {
+      "slot": 0,
+      "name": "aono-swap-h0-18c3be05fe",
+      "service_uid": "48c73978-4291-43ba-8396-b40b6f8d60ef",
+      "deleted_http": 404,
+      "revisions": [
+        {
+          "revision": "aono-swap-h0-18c3be05fe-00001-c7v",
+          "revision_uid": "034f9745-2366-4325-ae4d-8ec000768e4c",
+          "deleted_http": 404
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "name": "aono-swap-h1-7cd8bedb0b",
+      "service_uid": "dc2f00da-6261-4c04-b835-84fa91144071",
+      "deleted_http": 404,
+      "revisions": [
+        {
+          "revision": "aono-swap-h1-7cd8bedb0b-00001-mtf",
+          "revision_uid": "e54bafbd-5a13-4bdf-b5ec-3bb98374f03b",
+          "deleted_http": 404
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "name": "aono-swap-h2-575822b59c",
+      "service_uid": "4105f471-367f-4700-92ca-63bbe702db3a",
+      "deleted_http": 404,
+      "revisions": [
+        {
+          "revision": "aono-swap-h2-575822b59c-00001-lrm",
+          "revision_uid": "4ac484bf-1ce5-41c0-a196-90d997bf804b",
+          "deleted_http": 404
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "name": "aono-swap-h3-5961565008",
+      "service_uid": "c62464f0-81bd-4aac-add2-841c2b0fd115",
+      "deleted_http": 404,
+      "revisions": [
+        {
+          "revision": "aono-swap-h3-5961565008-00001-zlp",
+          "revision_uid": "2a8b82ef-2c48-4c67-8108-8bee495e9692",
+          "deleted_http": 404
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "name": "aono-swap-h4-9cc0c0829a",
+      "service_uid": "387b67a7-6a26-4cca-8aec-19be9ca4ba8e",
+      "deleted_http": 404,
+      "revisions": [
+        {
+          "revision": "aono-swap-h4-9cc0c0829a-00001-chr",
+          "revision_uid": "e928b5d8-9a60-4f22-84fd-ced35444f2fe",
+          "deleted_http": 404
+        }
+      ]
+    }
+  ]
+}
