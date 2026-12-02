@@ -1,0 +1,48 @@
+{
+  "cases": {
+    "cpp-money-dense-scrambled": {
+      "estimate_ms": 6.4034455720907975,
+      "estimate_ns": [
+        12019767651651275434005054843236185130170208919892636971600,
+        1877078131816881345550867809089815588309216236208273
+      ],
+      "launches": 15,
+      "raw_target_ns": 9148000
+    },
+    "cpp-rice-scattered-gaps": {
+      "estimate_ms": 3.410438671861029,
+      "estimate_ns": [
+        39039513782828490050800416189860490876099459840000,
+        11447065184000264717613388377393751794434687
+      ],
+      "launches": 15,
+      "raw_target_ns": 5921000
+    },
+    "rust-money-dense-scrambled": {
+      "estimate_ms": 3.536085447050947,
+      "estimate_ns": [
+        188921462812090483403284172714005113945519216000000,
+        53426724450238819027208416085129797124256787
+      ],
+      "launches": 15,
+      "raw_target_ns": 5383000
+    },
+    "rust-rice-scattered-gaps": {
+      "estimate_ms": 2.2086037912167438,
+      "estimate_ns": [
+        31266632513969218131067245309741433729502679428100,
+        14156741303402406221174556592776170581294337
+      ],
+      "launches": 15,
+      "raw_target_ns": 3765000
+    }
+  },
+  "completed": 60,
+  "controls": 5,
+  "identity": 50,
+  "journal_sha256": "e2b05d5d47d2acbcc56e5c309022d36c556e6abf332b6e82b0d7940be9be5bab",
+  "services_and_revisions_404": [
+    5,
+    5
+  ]
+}

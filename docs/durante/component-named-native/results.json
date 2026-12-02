@@ -1,0 +1,112 @@
+{
+  "cases": {
+    "cpp-money-dense-scrambled": {
+      "error_range_pct": [
+        -10.603859108044148,
+        -5.40041997206681
+      ],
+      "estimate_ns": [
+        12019767651651275434005054843236185130170208919892636971600,
+        1877078131816881345550867809089815588309216236208273
+      ],
+      "gce_ns": 6982000,
+      "gce_range_ns": [
+        6769000,
+        7163000
+      ],
+      "raw_error_pct": 31.02262961902034,
+      "raw_ns": 9148000,
+      "sdk_wall_ms": 3378.457765,
+      "signed_error_pct": -8.286371067161305,
+      "status": "Accepted",
+      "within_30": true,
+      "within_30_individual_references": 7
+    },
+    "cpp-rice-scattered-gaps": {
+      "error_range_pct": [
+        -38.76030397089192,
+        -31.995240840258642
+      ],
+      "estimate_ns": [
+        39039513782828490050800416189860490876099459840000,
+        11447065184000264717613388377393751794434687
+      ],
+      "gce_ns": 5241000,
+      "gce_range_ns": [
+        5015000,
+        5569000
+      ],
+      "raw_error_pct": 12.974623163518412,
+      "raw_ns": 5921000,
+      "sdk_wall_ms": 3040.058064,
+      "signed_error_pct": -34.927710897519,
+      "status": "Accepted",
+      "within_30": false,
+      "within_30_individual_references": 0
+    },
+    "rust-money-dense-scrambled": {
+      "error_range_pct": [
+        -25.88376761578397,
+        -20.483799256781047
+      ],
+      "estimate_ns": [
+        188921462812090483403284172714005113945519216000000,
+        53426724450238819027208416085129797124256787
+      ],
+      "gce_ns": 4709000,
+      "gce_range_ns": [
+        4447000,
+        4771000
+      ],
+      "raw_error_pct": 14.313017625822892,
+      "raw_ns": 5383000,
+      "sdk_wall_ms": 2778.139324,
+      "signed_error_pct": -24.907932744724,
+      "status": "Accepted",
+      "within_30": true,
+      "within_30_individual_references": 7
+    },
+    "rust-rice-scattered-gaps": {
+      "error_range_pct": [
+        -42.27381622538569,
+        -29.256765175632815
+      ],
+      "estimate_ns": [
+        31266632513969218131067245309741433729502679428100,
+        14156741303402406221174556592776170581294337
+      ],
+      "gce_ns": 3264000,
+      "gce_range_ns": [
+        3122000,
+        3826000
+      ],
+      "raw_error_pct": 15.349264705882353,
+      "raw_ns": 3765000,
+      "sdk_wall_ms": 2837.8171,
+      "signed_error_pct": -32.33444267105565,
+      "status": "Accepted",
+      "within_30": false,
+      "within_30_individual_references": 1
+    }
+  },
+  "combined_count": 119,
+  "combined_within_30": 117,
+  "global_post_multiplier": {
+    "best_possible_worst_absolute_pct": 32.53954873406153,
+    "count": 119,
+    "feasible": false,
+    "high_witness": "watchdog/completion",
+    "low_witness": "named/cpp-rice-scattered-gaps",
+    "maximum_allowed": [
+      1235307696303054927456232595283877204967866794825837133,
+      1214854103630189286175034011406136442331213895480503424
+    ],
+    "minimum_allowed": [
+      139986160135139237231694126467148190694141787323,
+      130131712609428300169334720632868302920331532800
+    ]
+  },
+  "median_absolute_pct": 28.621187707889824,
+  "within_30": 2,
+  "worst_absolute_pct": 34.927710897519
+}
