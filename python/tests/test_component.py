@@ -104,8 +104,9 @@ class ComponentsTest(unittest.TestCase):
             def invalid(totals, parts):
                 k = next(iter(parts))
                 if flip == "zero":
-                    for i in range(2):
-                        parts[k][i] = dict(user_ns=totals[k][i], system_ns=0)
+                    for name in list(parts)[:12]:
+                        for i in range(2):
+                            parts[name][i] = dict(user_ns=totals[name][i], system_ns=0)
                 elif flip == "total":
                     totals[k][0] += 1
                 elif flip == "short":
@@ -117,6 +118,22 @@ class ComponentsTest(unittest.TestCase):
             self.slots[0].epoch += 1
             with self.subTest(flip=flip), self.assertRaises(FleetUnavailable):
                 self.clock.judge(self.body, 6)
+
+    def test_zero_control_medians_keep_their_rank_in_the_24_ratios(self):
+        from aonohako.component import _scales
+
+        reference = {str(i): dict(user_ns=100, system_ns=100 * i) for i in range(1, 25)}
+        for zeros, expected in [(1, Fraction(27, 2)), (11, Fraction(47, 2)), (12, None)]:
+            parts = {k: [dict(user_ns=100, system_ns=0 if int(k) <= zeros else 100)] * 3
+                     for k in reference}
+            totals = {k: [p["user_ns"] + p["system_ns"] for p in values] for k, values in parts.items()}
+            with self.subTest(zeros=zeros):
+                if expected is None:
+                    with self.assertRaisesRegex(FleetUnavailable, "median component scale is unbounded"):
+                        _scales(reference, totals, parts)
+                else:
+                    scales = _scales(reference, totals, parts)
+                    self.assertEqual((scales.user, scales.system), (Fraction(1), expected))
 
     def test_replacement_discards_old_attempt_and_refreshes_only_changed_slot(self):
         def change(result):

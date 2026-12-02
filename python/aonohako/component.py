@@ -48,10 +48,16 @@ def _scales(reference, totals, components):
                 raise FleetUnavailable(f"invalid CPU components for {name}")
         for key in ratios:
             denominator = median([row[key] for row in pairs])
-            if denominator == 0:
-                raise FleetUnavailable(f"zero median {key} for {name}")
-            ratios[key].append(Fraction(expected[key], denominator))
-    return ComponentScales(median(ratios["user_ns"]), median(ratios["system_ns"]))
+            # A positive reference divided by a measured zero sorts after
+            # every finite ratio. Keep its position in the full control set.
+            if denominator > 0:
+                ratios[key].append(Fraction(expected[key], denominator))
+    tail = len(reference) // 2
+    head = (len(reference) - 1) // 2
+    if any(len(values) <= tail for values in ratios.values()):
+        raise FleetUnavailable("a median component scale is unbounded by the 24 controls")
+    user, system = (median(sorted(ratios[key])[head:tail + 1]) for key in ("user_ns", "system_ns"))
+    return ComponentScales(user, system)
 
 
 def _price(request, receipt, scale):
