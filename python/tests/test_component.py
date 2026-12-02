@@ -1,0 +1,142 @@
+from copy import deepcopy
+from fractions import Fraction
+import json
+from pathlib import Path
+import sys
+import unittest
+
+PYTHON = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PYTHON))
+from aonohako.component import ComponentFleetClock, PAGE_PRICE_NS
+from aonohako.fleet import FleetUnavailable, InstanceChanged
+from aonohako.threshold_vote import TimingUnavailable
+
+
+REFERENCE = json.loads((PYTHON / "aonohako/component_reference.json").read_bytes())["medians"]
+
+
+class Slot:
+    def __init__(self, slot):
+        self.slot = slot
+        self.epoch = 0
+        self.batches = 0
+        self.runs = []
+        self.edit = lambda result: None
+        self.boot_edit = lambda totals, pairs: None
+
+    def identity(self):
+        return f"{self.slot}/{self.epoch}"
+
+    def component_probes(self, instance, slot):
+        assert instance == self.identity() and slot == self.slot
+        self.batches += 1
+        # Per-component scale equals 1/2 for user and 1/3 for system.
+        parts = {k: [dict(user_ns=v["user_ns"] * 2, system_ns=v["system_ns"] * 3) for _ in range(3)]
+                 for k, v in REFERENCE.items()}
+        totals = {k: [p["user_ns"] + p["system_ns"] for p in rows] for k, rows in parts.items()}
+        self.boot_edit(totals, parts)
+        return totals, parts
+
+    def execute(self, instance, payload, raw_ms):
+        assert instance == self.identity() and payload["emit_logs"] is True
+        self.runs.append(raw_ms)
+        user = (5 + self.slot) * 2_000_000
+        system = 18_000
+        target = user + system - 12_000
+        result = dict(status="Wrong Answer", verdict_source="stdout", exit_code=0, stdout="constant",
+                      cpu_time_ns=target, cpu_accounting=dict(selected_source="wait_rusage", wait_target_ns=target,
+                          wait_user_ns=user, wait_system_ns=system, wait_minor_faults=3, wait_max_rss_kb=4,
+                          rusage_baseline_ns=12_000, rusage_baseline_user_ns=11_000, rusage_baseline_system_ns=1_000))
+        self.edit(result)
+        return result
+
+
+class ComponentsTest(unittest.TestCase):
+    def setUp(self):
+        self.slots = [Slot(i) for i in range(5)]
+        self.clock = ComponentFleetClock(self.slots, raw_watchdog_ms=200)
+        self.body = {"emit_logs": False}
+
+    def test_all_completions_include_exact_over_limit_time_and_keep_checker_result(self):
+        original = deepcopy(self.body)
+        estimate = Fraction(6_006_000) - PAGE_PRICE_NS
+        for limit, status in [(7, "Wrong Answer"), (6, "Time Limit Exceeded")]:
+            verdict = self.clock.judge(self.body, limit)
+            self.assertEqual((verdict.status, verdict.reference_cpu_ns, verdict.launches), (status, estimate, 15))
+        self.assertEqual(self.body, original)
+        self.assertTrue(all(s.batches == 1 and s.runs == [200] * 6 for s in self.slots))
+
+    def test_censored_inconsistent_or_incomplete_receipts_are_unavailable(self):
+        for edit in (lambda r: r["cpu_accounting"].pop("wait_max_rss_kb"),
+                     lambda r: r["cpu_accounting"].update(wait_minor_faults=False),
+                     lambda r: r["cpu_accounting"].update(rusage_baseline_system_ns=2_000),
+                     lambda r: r["cpu_accounting"].update(wait_user_ns=1_000,
+                         wait_system_ns=r["cpu_time_ns"] + 11_000),
+                     lambda r: r["cpu_accounting"].update(wait_user_ns=10),
+                     lambda r: r.update(status="Time Limit Exceeded", reason="wall time limit exceeded"),
+                     lambda r: r.update(status="Time Limit Exceeded", verdict_source="cpu_time",
+                             reason="cpu time limit exceeded", cpu_time_ns=201_000_000,
+                             cpu_accounting={"selected_source":"wait_rusage","wait_target_ns":201_000_000}),
+                     lambda r: r.update(stdout_truncated=True),
+                     lambda r: r.update(stdout="different"),
+                     lambda r: r.update(status="Runtime Error")):
+            self.slots[1].edit = edit
+            with self.subTest(edit=edit), self.assertRaises(TimingUnavailable):
+                self.clock.judge(self.body, 6)
+
+    def test_zero_fields_equality_and_positive_component_control_medians(self):
+        def zero_sample(totals, parts):
+            key = next(iter(parts))
+            parts[key][0] = dict(user_ns=totals[key][0], system_ns=0)
+
+        def no_pages(r):
+            a = r["cpu_accounting"]
+            r["cpu_time_ns"] = a["wait_target_ns"] = a["wait_user_ns"]
+            a.update(wait_system_ns=0, wait_minor_faults=0, wait_max_rss_kb=0, rusage_baseline_ns=0,
+                     rusage_baseline_system_ns=0, rusage_baseline_user_ns=0)
+
+        for slot in self.slots:
+            slot.boot_edit = zero_sample
+            slot.edit = no_pages
+        verdict = self.clock.judge(self.body, 6)
+        self.assertEqual((verdict.reference_cpu_ns, verdict.within_limit), (6_000_000, True))
+        for flip in ("zero", "total", "short", "missing"):
+            def invalid(totals, parts):
+                k = next(iter(parts))
+                if flip == "zero":
+                    for i in range(2):
+                        parts[k][i] = dict(user_ns=totals[k][i], system_ns=0)
+                elif flip == "total":
+                    totals[k][0] += 1
+                elif flip == "short":
+                    parts[k].pop()
+                else:
+                    del parts[k]
+
+            self.slots[0].boot_edit = invalid
+            self.slots[0].epoch += 1
+            with self.subTest(flip=flip), self.assertRaises(FleetUnavailable):
+                self.clock.judge(self.body, 6)
+
+    def test_replacement_discards_old_attempt_and_refreshes_only_changed_slot(self):
+        def change(result):
+            self.slots[1].edit = lambda _: None
+            self.slots[1].epoch += 1
+            raise InstanceChanged("new worker")
+
+        self.slots[1].edit = change
+        verdict = self.clock.judge(self.body, 6)
+        self.assertEqual((verdict.launches, verdict.restarts), (18, 1))
+        self.assertEqual([s.batches for s in self.slots], [1, 2, 1, 1, 1])
+
+    def test_requires_separate_supported_guard(self):
+        for duration in (0, True, 600_001):
+            with self.subTest(duration=duration), self.assertRaises(ValueError):
+                ComponentFleetClock(self.slots, raw_watchdog_ms=duration)
+        with self.assertRaises(ValueError):
+            self.clock.judge(self.body, 200)
+        self.assertTrue(all(s.batches == 0 for s in self.slots))
+
+
+if __name__ == "__main__":
+    unittest.main()
