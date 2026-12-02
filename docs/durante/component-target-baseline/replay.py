@@ -99,6 +99,10 @@ def fresh(plan, reference, reg):
     assert not original_nonces.intersection(nonces)
     for slot, (worker, cleanup) in enumerate(zip(workers, deleted, strict=True)):
         assert worker["slot"] == cleanup["slot"] == slot and worker["uid"] == cleanup["uid"]
+        assert worker["freeze"] == "0a2639ec2e43b625c905f430fd439512891f8f6c"
+        assert worker["settings"] == dict(cpu="1", memory="2Gi", boost=False, gen2=True,
+                                          concurrency=1, max_instances=1, operator_profile="standard-v1")
+        assert worker["install"]["pinned_cpu"] == min(worker["install"]["available_affinity"])
         assert worker["service"] == cleanup["name"] and cleanup["deleted_http"] == 404
         assert len(worker["revisions"]) == 1 and cleanup["revisions"] == [dict(worker["revisions"][0], deleted_http=404)]
         assert worker["install"]["server_sha256"] == plan["server_sha256"]
