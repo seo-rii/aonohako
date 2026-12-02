@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 
 PYTHON = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYTHON))
-from aonohako.http_fleet import (HTTPWorker, INSTANCE, REFERENCE_RECEIPT, InstanceChanged,
+from aonohako.http_fleet import (CLOCK_PROFILE, HTTPWorker, INSTANCE, REFERENCE_RECEIPT, InstanceChanged,
                                  ProtocolError, _request_limit, _terminal, fixed_reference, main)
 
 
@@ -29,6 +29,8 @@ class WireTests(unittest.TestCase):
             def reply(self, status, raw, kind):
                 self.send_response(status)
                 self.send_header(INSTANCE, self.server.epoch)
+                for profile in getattr(self.server, "clock_profiles", []):
+                    self.send_header(CLOCK_PROFILE, profile)
                 self.send_header("Content-Type", kind)
                 self.send_header("Content-Length", str(len(raw)))
                 self.end_headers()
@@ -79,12 +81,34 @@ class WireTests(unittest.TestCase):
         self.assertEqual(req["limits"]["time_ms"], 2)
         self.assertEqual(self.server.last["stdin"], "abc")
 
+    def test_clock_discovery_rejects_ambiguous_profiles_and_supports_old_workers(self):
+        try:
+            for headers, expected in (([], None), (["milan-7b13-pinned-v1"], "milan-7b13-pinned-v1")):
+                self.server.clock_profiles = headers
+                self.assertEqual(self.client.clock_identity(), (self.server.epoch, expected))
+                self.assertEqual(self.client.identity(), self.server.epoch)
+            self.server.clock_profiles = ["milan-7b13-pinned-v1"] * 2
+            with self.assertRaises(ProtocolError):
+                self.client.clock_identity()
+        finally:
+            self.server.clock_profiles = []
+
     def test_changed_worker_does_not_return_a_native_receipt(self):
         self.server.epoch = self.new
         with self.assertRaises(InstanceChanged):
             self.client.execute(self.old, {"limits":{"time_ms":1}}, 2)
         self.assertIsNone(self.server.last)
         self.assertEqual(self.client.identity(), self.new)
+
+    def test_native_stdout_carried_only_by_sse_is_available_for_repeat_checks(self):
+        def event(name, value):
+            return b"event: " + name + b"\ndata: " + json.dumps(value).encode() + b"\n\n"
+        logs = (event(b"log", {"stream": "stdout", "chunk": "A"})
+                + event(b"log", {"stream": "stderr", "chunk": "diagnostic"})
+                + event(b"log", {"stream": "stdout", "chunk": "B\n"}))
+        for terminal in ({"status": "Wrong Answer"}, {"status": "Wrong Answer", "stdout": "AB\n"}):
+            observed = _terminal(BytesIO(logs + event(b"result", terminal)))
+            self.assertEqual(observed["stdout"], "AB\n")
 
     def test_truncated_malformed_or_nonterminal_stream_is_not_a_verdict(self):
         result = b'event: result\ndata: {"status":"Accepted"}\n'
@@ -127,6 +151,41 @@ class WireTests(unittest.TestCase):
                         self.assertEqual(result["reference_cpu_ns"], [17, 3] if duration else None)
                     else:
                         self.assertNotIn("reference_cpu_ns", result)
+
+    def test_cli_selects_one_matched_worker_without_loading_probe_reference(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text('[{"url":"https://slot.example.org"}]')
+            request = Path(directory) / "request.json"
+            body = {"limits": {"time_ms": 12}}
+            request.write_text(json.dumps(body))
+            args = ["http_fleet", "--clock", "milan", "--report-time", "--workers", str(workers), str(request)]
+            output = StringIO()
+            with (patch.object(sys, "argv", args), patch("aonohako.http_fleet.fixed_reference") as reference,
+                  patch("aonohako.http_fleet.judge_milan") as judge, redirect_stdout(output)):
+                judge.return_value = Mock(status="Accepted", within_limit=True, launches=3, restarts=0,
+                                          instances=("worker",), reference_cpu_ns=Fraction(7, 2))
+                self.assertEqual(main(), 0)
+            supplied, submission, limit = judge.call_args.args
+            self.assertEqual(([w.origin for w in supplied], submission, limit), (["https://slot.example.org"], body, 12))
+            reference.assert_not_called()
+            self.assertEqual(json.loads(output.getvalue())["reference_cpu_ns"], [7, 2])
+
+    def test_cli_returns_machine_readable_unavailability_without_executing(self):
+        with TemporaryDirectory() as directory:
+            workers = Path(directory) / "workers.json"
+            workers.write_text(json.dumps([{"url": self.client.origin, "bearer_env": ""}]))
+            request = Path(directory) / "submission.json"
+            request.write_text('{"limits":{"time_ms":80}}')
+            args = ["http_fleet", "--clock", "milan", "--report-time", "--workers", str(workers), str(request)]
+            output = StringIO()
+            with patch.object(sys, "argv", args), redirect_stdout(output):
+                self.assertEqual(main(), 2)
+            row = json.loads(output.getvalue())
+            self.assertEqual((row["request"], row["status"]), (str(request), "Unavailable"))
+            self.assertIn("no enrolled worker", row["reason"])
+            self.assertNotIn("reference_cpu_ns", row)
+            self.assertIsNone(self.server.last)
 
     def test_installed_reference_matches_all_168_original_pinned_runs(self):
         study = PYTHON.parent / "docs/durante/cloud-run-global-probes"

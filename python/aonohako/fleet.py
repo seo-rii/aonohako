@@ -7,7 +7,7 @@ from threading import Lock
 from typing import Any, Protocol
 
 from .clock_model import Calibration, calibrate_slot, reference_medians
-from .threshold_vote import BoundResult, RunRequest, TimingUnavailable, decide
+from .threshold_vote import BoundResult, RunRequest, TimingUnavailable, completed_output, decide
 
 
 class InstanceChanged(RuntimeError):
@@ -116,16 +116,7 @@ class FleetClock:
                             raise
                         launches += 1
                         receipt = BoundResult(request, result)
-                        if isinstance(result, Mapping) and result.get("status") in ("Accepted", "Wrong Answer"):
-                            # The native result omits an empty stdout. Different
-                            # programs may have different checker comparison rules.
-                            output = result.get("stdout", "")
-                            if not isinstance(output, str) or result.get("stdout_truncated") or result.get("stderr_truncated"):
-                                raise TimingUnavailable("incomplete completed native output", receipt)
-                            observed = result["status"], output
-                            if completed is not None and observed != completed:
-                                raise TimingUnavailable("inconsistent completed native outputs", receipt)
-                            completed = observed
+                        completed = completed_output(receipt, completed)
                         return receipt
 
                     decision = decide(profile, limit_ms * 1_000_000, launch, selection="enrolled",

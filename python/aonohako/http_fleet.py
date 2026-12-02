@@ -1,4 +1,4 @@
-"""Submit ordinary Aonohako execute requests to a calibrated five-worker fleet."""
+"""Run experimental native timing trials on a calibrated fleet or a matched Milan worker."""
 import argparse
 from hashlib import sha256
 from http import HTTPStatus
@@ -12,8 +12,10 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .fleet import FleetClock, FleetUnavailable, InstanceChanged, TimingUnavailable
+from .milan import judge_milan
 
 INSTANCE = "X-Aonohako-Worker-Instance"
+CLOCK_PROFILE = "X-Aonohako-Worker-Clock-Profile"
 REFERENCE_RECEIPT = "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
 REFERENCE_FILE = "e409d9fb87bf1acb06f57143e07be585c3f1ac12b69cc7afeb9c1e86abb70331"
 MAX_EVENT = 64 << 20
@@ -42,6 +44,7 @@ class _NoRedirect(HTTPRedirectHandler):
 def _terminal(response):
     """Read one complete native SSE result, respecting Aonohako's wire limits."""
     event, parts, used, total, result = b"", [], 0, 0, None
+    stdout = []
     while True:
         line = response.readline(MAX_EVENT + 1)
         total += len(line)
@@ -58,6 +61,14 @@ def _terminal(response):
                     result = json.loads(b"\n".join(parts))
                     if not isinstance(result, dict) or not isinstance(result.get("status"), str):
                         raise ProtocolError("invalid native result")
+                elif event == b"log":
+                    log = json.loads(b"\n".join(parts))
+                    if not isinstance(log, dict):
+                        raise ProtocolError("invalid native log event")
+                    if log.get("stream") == "stdout":
+                        if not isinstance(log.get("chunk"), str):
+                            raise ProtocolError("invalid native stdout chunk")
+                        stdout.append(log["chunk"])
                 event, parts, used = b"", [], 0
             if not line:
                 break
@@ -73,6 +84,8 @@ def _terminal(response):
                 parts.append(data)
     if result is None:
         raise ProtocolError("execute stream ended without a result")
+    if stdout and "stdout" not in result:
+        result["stdout"] = "".join(stdout)
     return result
 
 
@@ -97,7 +110,7 @@ class HTTPWorker:
         self.timeout = timeout
         self.opener = build_opener(_NoRedirect())
 
-    def _request(self, path, expected=None, body=None):
+    def _request(self, path, expected=None, body=None, *, with_profile=False):
         headers = dict(self.headers())
         encoded = None
         if body is not None:
@@ -123,6 +136,11 @@ class HTTPWorker:
             if path == "/internal/worker-instance":
                 if response.status != 204:
                     raise ProtocolError("unexpected worker discovery status")
+                if with_profile:
+                    profiles = response.headers.get_all(CLOCK_PROFILE, [])
+                    if len(profiles) > 1:
+                        raise ProtocolError("ambiguous worker clock profile")
+                    return current, profiles[0] if profiles else None
                 return current
             if response.status != 200:
                 raise ProtocolError(f"unexpected status {response.status}")
@@ -141,6 +159,9 @@ class HTTPWorker:
 
     def identity(self):
         return self._request("/internal/worker-instance")
+
+    def clock_identity(self):
+        return self._request("/internal/worker-instance", with_profile=True)
 
     def probes(self, expected_instance, slot):
         return self._request("/internal/clock-probes", expected_instance, {"slot": slot})
@@ -176,22 +197,34 @@ def _request_limit(body):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clock", choices=("fleet", "milan"), default="fleet",
+                        help="use the calibrated fleet or the first eligible pinned Milan worker")
     parser.add_argument("--report-time", action="store_true",
-                        help="measure common CPU time for within-limit submissions (up to 15 launches)")
-    parser.add_argument("--workers", required=True, type=Path, help="JSON array of five worker configurations")
+                        help="include common CPU time for within-limit submissions")
+    parser.add_argument("--workers", required=True, type=Path, help="JSON array of worker configurations in enrollment order")
     parser.add_argument("requests", nargs="+", type=Path, help="ordinary /execute request files, in judging order")
     args = parser.parse_args()
     try:
         configs = json.loads(args.workers.read_bytes())
-        if not isinstance(configs, list) or len(configs) != 5:
+        if not isinstance(configs, list) or not configs:
+            raise ValueError("at least one worker configuration is required")
+        if args.clock == "fleet" and len(configs) != 5:
             raise ValueError("five worker configurations are required")
         workers = [HTTPWorker(c["url"], lambda c=c: _headers(c)) for c in configs]
         if len({w.origin for w in workers}) != len(workers):
-            raise ValueError("expected five distinct worker origins in enrollment order")
-        clock = FleetClock(fixed_reference(), workers)
+            raise ValueError("expected distinct worker origins in enrollment order")
+        clock = FleetClock(fixed_reference(), workers) if args.clock == "fleet" else None
         for name in args.requests:
             body = json.loads(name.read_bytes())
-            verdict = clock.judge(body, _request_limit(body), report_time=args.report_time)
+            limit_ms = _request_limit(body)
+            if clock is None:
+                try:
+                    verdict = judge_milan(workers, body, limit_ms)
+                except FleetUnavailable as exc:
+                    print(json.dumps(dict(request=str(name), status="Unavailable", reason=str(exc))), flush=True)
+                    return 2
+            else:
+                verdict = clock.judge(body, limit_ms, report_time=args.report_time)
             row = dict(request=str(name), status=verdict.status, within_limit=verdict.within_limit,
                        launches=verdict.launches, restarts=verdict.restarts, instances=verdict.instances)
             if args.report_time:

@@ -1,0 +1,283 @@
+[
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-pos-23bfcaee5325-0-00001-qz8",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "a08f26d453ba4215417eabece64324cf334b3b80280d75e4da6030c9f0bee2c2",
+      "service": "aono-pos-23bfcaee5325-0",
+      "work_root_bytes": 268435456,
+      "work_root_files": 500981
+    },
+    "instance": "22f5e059aa27c10979cc160500205502",
+    "profile": null,
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-0/revisions/aono-pos-23bfcaee5325-0-00001-qz8",
+    "revision_http": 404,
+    "revision_uid": "b8ba5059-66fd-4988-a470-57218a32df47",
+    "service": "aono-pos-23bfcaee5325-0",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 0,
+    "uid": "52c9abfa-9b39-4ed4-ab6f-23582697fa81"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-1/revisions/aono-pos-23bfcaee5325-1-00001-vqz",
+    "revision_http": 404,
+    "revision_uid": "2b1880e5-0e34-40ba-9852-ab3187499f6d",
+    "service": "aono-pos-23bfcaee5325-1",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 1,
+    "uid": "94d67920-d48a-491f-9572-6dac4c7af19e"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-10/revisions/aono-pos-23bfcaee5325-10-00001-cf9",
+    "revision_http": 404,
+    "revision_uid": "aedb2559-0237-425a-bbfe-5e847445e144",
+    "service": "aono-pos-23bfcaee5325-10",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 10,
+    "uid": "32eb2377-9c22-4db9-ba61-82f872792152"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-11/revisions/aono-pos-23bfcaee5325-11-00001-txv",
+    "revision_http": 404,
+    "revision_uid": "29c5d931-4d99-46de-8bdc-399ee260f0b2",
+    "service": "aono-pos-23bfcaee5325-11",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 11,
+    "uid": "e4abf0c4-6220-4618-8843-8b8a44207524"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-2/revisions/aono-pos-23bfcaee5325-2-00001-qtp",
+    "revision_http": 404,
+    "revision_uid": "1ac9c0aa-c895-489b-860b-6114512cb069",
+    "service": "aono-pos-23bfcaee5325-2",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 2,
+    "uid": "29447d66-14d7-4c12-a775-b95e64010273"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) 6985P-C",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-3/revisions/aono-pos-23bfcaee5325-3-00001-9tg",
+    "revision_http": 404,
+    "revision_uid": "f2414aa7-095d-4be9-9967-dfcf0bcbebc8",
+    "service": "aono-pos-23bfcaee5325-3",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 3,
+    "uid": "1a378084-6667-46d9-98da-e9dbb59c1967"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-4/revisions/aono-pos-23bfcaee5325-4-00001-f7v",
+    "revision_http": 404,
+    "revision_uid": "709005e7-fa25-4c8d-93dd-9e09fc418821",
+    "service": "aono-pos-23bfcaee5325-4",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 4,
+    "uid": "66efaf53-9036-4221-a58e-6f3f73c11172"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-5/revisions/aono-pos-23bfcaee5325-5-00001-rgv",
+    "revision_http": 404,
+    "revision_uid": "873ec1ea-da12-4ce3-a076-efa501766903",
+    "service": "aono-pos-23bfcaee5325-5",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 5,
+    "uid": "c0f824b9-3905-416b-a83f-e29c43c70c31"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-6/revisions/aono-pos-23bfcaee5325-6-00001-crv",
+    "revision_http": 404,
+    "revision_uid": "6290b139-c942-4471-b5d4-3349b103cb82",
+    "service": "aono-pos-23bfcaee5325-6",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 6,
+    "uid": "f2998115-f455-480d-a1dd-ded60a5f8761"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "AMD EPYC 9B14",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-7/revisions/aono-pos-23bfcaee5325-7-00001-g95",
+    "revision_http": 404,
+    "revision_uid": "2a9b19ff-a0a3-4a09-94e3-5b0db51899d1",
+    "service": "aono-pos-23bfcaee5325-7",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 7,
+    "uid": "7626f00d-1799-470c-9790-4c1896d7dd7b"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-8/revisions/aono-pos-23bfcaee5325-8-00001-qbf",
+    "revision_http": 404,
+    "revision_uid": "6db3a1c5-f2ef-4240-808a-b2dd201e0cd2",
+    "service": "aono-pos-23bfcaee5325-8",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 8,
+    "uid": "3470bc72-ce33-4110-8199-5e8b74ceb5e4"
+  },
+  {
+    "absent_before": true,
+    "anonymous_http": 403,
+    "cpu_model": "AMD EPYC 7B13",
+    "install": {
+      "available_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cpu_model": "AMD EPYC 7B13",
+      "panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+      "pinned_cpu": 0,
+      "revision": "aono-pos-23bfcaee5325-9-00001-hp4",
+      "runtime_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+      "server_sha256": "a08f26d453ba4215417eabece64324cf334b3b80280d75e4da6030c9f0bee2c2",
+      "service": "aono-pos-23bfcaee5325-9",
+      "work_root_bytes": 268435456,
+      "work_root_files": 501081
+    },
+    "instance": "893e7ab1c86b09e19d8252816cc58b9a",
+    "profile": "milan-7b13-pinned-v1",
+    "revision": "projects/hancomac/locations/asia-northeast3/services/aono-pos-23bfcaee5325-9/revisions/aono-pos-23bfcaee5325-9-00001-hp4",
+    "revision_http": 404,
+    "revision_uid": "fc62e34c-998f-418a-bfb9-a07704aa5354",
+    "service": "aono-pos-23bfcaee5325-9",
+    "service_http": 404,
+    "settings": {
+      "boost": false,
+      "concurrency": 1,
+      "cpu": "1",
+      "gen": "EXECUTION_ENVIRONMENT_GEN2",
+      "max_instances": 1,
+      "memory": "2Gi"
+    },
+    "slot": 9,
+    "uid": "48611cc7-9165-4403-8c68-c816e2831da3"
+  }
+]
