@@ -1,0 +1,250 @@
+{
+  "algorithms": {
+    "cases": {
+      "cpp-dijkstra-heap-full": {
+        "ms": {
+          "native": {
+            "cpu": 64.608,
+            "execute": 171.420269,
+            "https": 287.971421,
+            "wall": 68.0
+          },
+          "v13-live": {
+            "cpu": 159.426,
+            "execute": 302.870401,
+            "https": 426.268566,
+            "wall": 182.0
+          }
+        },
+        "ratio": {
+          "cpu": 2.467589153046062,
+          "execute": 1.766829574862002,
+          "https": 1.4802460762243486,
+          "wall": 2.676470588235294
+        }
+      },
+      "cpp-lcs-full": {
+        "ms": {
+          "native": {
+            "cpu": 171.6,
+            "execute": 270.908863,
+            "https": 385.860208,
+            "wall": 195.0
+          },
+          "v13-live": {
+            "cpu": 418.113,
+            "execute": 574.009286,
+            "https": 689.904948,
+            "wall": 499.0
+          }
+        },
+        "ratio": {
+          "cpu": 2.4365559440559443,
+          "execute": 2.1188280060073192,
+          "https": 1.7879660397632917,
+          "wall": 2.5589743589743588
+        }
+      },
+      "money": {
+        "ms": {
+          "native": {
+            "cpu": 7.252,
+            "execute": 79.748863,
+            "https": 171.594275,
+            "wall": 7.0
+          },
+          "v13-live": {
+            "cpu": 58.195,
+            "execute": 133.90711,
+            "https": 227.273192,
+            "wall": 62.0
+          }
+        },
+        "ratio": {
+          "cpu": 8.024682846111418,
+          "execute": 1.6791099579689304,
+          "https": 1.3244800387425513,
+          "wall": 8.857142857142858
+        }
+      },
+      "rice": {
+        "ms": {
+          "native": {
+            "cpu": 4.44,
+            "execute": 70.354803,
+            "https": 167.224395,
+            "wall": 4.0
+          },
+          "v13-live": {
+            "cpu": 47.234,
+            "execute": 122.265541,
+            "https": 216.067383,
+            "wall": 49.0
+          }
+        },
+        "ratio": {
+          "cpu": 10.638288288288289,
+          "execute": 1.7378421342463284,
+          "https": 1.2920805185152562,
+          "wall": 12.25
+        }
+      },
+      "rust-dijkstra-heap-full": {
+        "ms": {
+          "native": {
+            "cpu": 68.056,
+            "execute": 234.359196,
+            "https": 371.359019,
+            "wall": 71.0
+          },
+          "v13-live": {
+            "cpu": 146.671,
+            "execute": 328.559434,
+            "https": 453.589156,
+            "wall": 172.0
+          }
+        },
+        "ratio": {
+          "cpu": 2.1551516398260255,
+          "execute": 1.4019481189891094,
+          "https": 1.221430294655103,
+          "wall": 2.4225352112676055
+        }
+      },
+      "rust-lcs-full": {
+        "ms": {
+          "native": {
+            "cpu": 274.352,
+            "execute": 441.642276,
+            "https": 553.505153,
+            "wall": 312.0
+          },
+          "v13-live": {
+            "cpu": 976.047,
+            "execute": 1297.317012,
+            "https": 1425.257216,
+            "wall": 1156.0
+          }
+        },
+        "ratio": {
+          "cpu": 3.5576449233102005,
+          "execute": 2.9374837566501446,
+          "https": 2.574966480935364,
+          "wall": 3.7051282051282053
+        }
+      }
+    },
+    "measured": 36,
+    "median_case_ratio": {
+      "cpu": 3.0126170381781314,
+      "execute": 1.7523358545541652,
+      "https": 1.4023630574834498,
+      "wall": 3.19079939668175
+    },
+    "pairs_per_case": 3,
+    "warmups": 0,
+    "worker_cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz"
+  },
+  "named": {
+    "cases": {
+      "cpp-money-dense-scrambled": {
+        "ms": {
+          "native": {
+            "cpu": 7.4855,
+            "execute": 70.861847,
+            "https": 196.070339,
+            "wall": 7.5
+          },
+          "v13-live": {
+            "cpu": 62.7745,
+            "execute": 146.3647305,
+            "https": 290.144991,
+            "wall": 66.5
+          }
+        },
+        "ratio": {
+          "cpu": 8.38614654999666,
+          "execute": 2.0654941508933575,
+          "https": 1.479800527095534,
+          "wall": 8.866666666666667
+        }
+      },
+      "cpp-rice-scattered-gaps": {
+        "ms": {
+          "native": {
+            "cpu": 4.6915,
+            "execute": 72.035061,
+            "https": 197.1988305,
+            "wall": 5.0
+          },
+          "v13-live": {
+            "cpu": 54.568,
+            "execute": 141.972344,
+            "https": 285.861393,
+            "wall": 58.0
+          }
+        },
+        "ratio": {
+          "cpu": 11.631248001705211,
+          "execute": 1.9708783754621932,
+          "https": 1.4496099813330283,
+          "wall": 11.6
+        }
+      },
+      "rust-money-dense-scrambled": {
+        "ms": {
+          "native": {
+            "cpu": 4.8725,
+            "execute": 57.0110695,
+            "https": 199.6808745,
+            "wall": 5.0
+          },
+          "v13-live": {
+            "cpu": 41.9205,
+            "execute": 109.1433445,
+            "https": 255.812104,
+            "wall": 45.0
+          }
+        },
+        "ratio": {
+          "cpu": 8.603488968701898,
+          "execute": 1.9144237330962544,
+          "https": 1.2811046858671487,
+          "wall": 9.0
+        }
+      },
+      "rust-rice-scattered-gaps": {
+        "ms": {
+          "native": {
+            "cpu": 3.959,
+            "execute": 57.2451025,
+            "https": 176.012491,
+            "wall": 4.0
+          },
+          "v13-live": {
+            "cpu": 38.818,
+            "execute": 109.7574425,
+            "https": 226.186409,
+            "wall": 40.5
+          }
+        },
+        "ratio": {
+          "cpu": 9.805001262945188,
+          "execute": 1.9173245868500277,
+          "https": 1.2850588484654761,
+          "wall": 10.125
+        }
+      }
+    },
+    "measured": 48,
+    "median_case_ratio": {
+      "cpu": 9.204245115823543,
+      "execute": 1.9441014811561104,
+      "https": 1.3673344148992523,
+      "wall": 9.5625
+    },
+    "pairs_per_case": 6,
+    "warmups": 8,
+    "worker_cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz"
+  }
+}
