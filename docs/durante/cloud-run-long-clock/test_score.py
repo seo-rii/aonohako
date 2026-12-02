@@ -1,11 +1,12 @@
-"""Check two ways a target journal can stop representing the registered worker."""
+"""Check that a target journal still represents the registered worker and its measurements."""
 import gzip
 import json
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
 
-from replay import HERE, observations, read
+from replay import HERE, evaluate, observations, read
 
 
 class ReceiptTest(unittest.TestCase):
@@ -30,6 +31,23 @@ class ReceiptTest(unittest.TestCase):
     def test_missing_target(self):
         with self.assertRaises(ValueError):
             self.modified(lambda rows: rows.pop())
+
+
+    def test_gce_component_tampering_preserving_total(self):
+        with tempfile.TemporaryDirectory() as temp:
+            evidence = Path(temp) / "evidence"
+            shutil.copytree(HERE / "evidence", evidence)
+            journal = evidence / "gce/trials.jsonl.gz"
+            lines = gzip.decompress(journal.read_bytes()).splitlines(keepends=True)
+            row = json.loads(lines[0])
+            row["user_ns"] -= 1000
+            row["system_ns"] += 1000
+            self.assertGreaterEqual(row["user_ns"], 0)
+            self.assertEqual(row["user_ns"] + row["system_ns"], row["cpu_ns"])
+            lines[0] = json.dumps(row, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+            journal.write_bytes(gzip.compress(b"".join(lines)))
+            with self.assertRaisesRegex(ValueError, "GCE reference audit"):
+                evaluate(evidence)
 
 
 if __name__ == "__main__":
