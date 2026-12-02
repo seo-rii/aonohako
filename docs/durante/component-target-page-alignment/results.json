@@ -1,0 +1,5138 @@
+{
+  "baseline_minor_faults_min_median_max": [
+    470,
+    478,
+    506
+  ],
+  "cases": {
+    "cutoff/jvm-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        476,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 161281000,
+      "target_faults": {
+        "ns": [
+          121870747952160547570621707041026755105288335584394701800,
+          589180802117973230408767018330585559445395492161
+        ],
+        "signed_error": [
+          134235395028858534985326767788257927461877526065882304,
+          475118344731944202867781767416875848064564151856091205
+        ],
+        "signed_error_pct": 28.253044008349637,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          121485410363018928617503401140613644233121389548050342400,
+          589180802117973230408767018330585559445395492161
+        ],
+        "signed_error": [
+          132308707083150440219735238286192373101042795884160507,
+          475118344731944202867781767416875848064564151856091205
+        ],
+        "signed_error_pct": 27.84752652684824,
+        "within_30": true
+      }
+    },
+    "fresh/beam-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        477,
+        489
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 529287000,
+      "target_faults": {
+        "ns": [
+          3705138828926707137938297074460970886247224284083230854000,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -446070354836692599949462738189826919692575239175721309,
+          1681116631145594979262228429676817215108316667203464927
+        ],
+        "signed_error_pct": -26.534170596641975,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          3698709714165688163976342305577563301376229964899399619300,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -4482133930903655912701143278176294479829066789036650539,
+          16811166311455949792622284296768172151083166672034649270
+        ],
+        "signed_error_pct": -26.66164766836737,
+        "within_30": true
+      }
+    },
+    "fresh/beam-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        476,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 365120000,
+      "target_faults": {
+        "ns": [
+          372573498415869336559558916644314733727768099516626689000,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          -10159231778657532707856856919360675472691857274413193,
+          63384017266638866502079559297119923148087300062502720
+        ],
+        "signed_error_pct": -16.028065459973103,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          371775386898414412061840368346393465867763636898683835800,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          -51366238548612609609083247666747140120605331099168003,
+          316920086333194332510397796485599615740436500312513600
+        ],
+        "signed_error_pct": -16.20794666028478,
+        "within_30": true
+      }
+    },
+    "fresh/beam-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        477,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 313509000,
+      "target_faults": {
+        "ns": [
+          2168781531467999310197615755318959717417856662657265136400,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -1364186510328580581562241493408874054218960761196973051,
+          4978822396108579431891601085607140249915388532292414945
+        ],
+        "signed_error_pct": -27.39978255490337,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          2162536481342265133036207748734872595099406148112643793900,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -2749189854409608420329176342098038516166089904209350577,
+          9957644792217158863783202171214280499830777064584829890
+        ],
+        "signed_error_pct": -27.608836344095746,
+        "within_30": true
+      }
+    },
+    "fresh/beam-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 288592000,
+      "target_faults": {
+        "ns": [
+          297285990903025567937195163324427022896992528826710610700,
+          1372319003469876174248268908855016435087916889501
+        ],
+        "signed_error": [
+          -54750953565644473549626466496568098984254356128049,
+          219571040555180187879723025416802629614066702320160
+        ],
+        "signed_error_pct": -24.93541654090994,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          296386569674259859077649405878924111494669129887319613200,
+          1372319003469876174248268908855016435087916889501
+        ],
+        "signed_error": [
+          -13812401754049820618867746169729277532325633570931,
+          54892760138795046969930756354200657403516675580040
+        ],
+        "signed_error_pct": -25.162520010153415,
+        "within_30": true
+      }
+    },
+    "fresh/beam-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        477,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 745727000,
+      "target_faults": {
+        "ns": [
+          7392455319070356364557717912176885527659897218717048137800,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          1433705272204478740520826886448709265155624730554268184,
+          35528571323147303082267762674435718373143861363030972505
+        ],
+        "signed_error_pct": 4.035358639007255,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          7392455319070356364557717912176885527659897218717048137800,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          1433705272204478740520826886448709265155624730554268184,
+          35528571323147303082267762674435718373143861363030972505
+        ],
+        "signed_error_pct": 4.035358639007255,
+        "within_30": true
+      }
+    },
+    "fresh/beam-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        477,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 710080000,
+      "target_faults": {
+        "ns": [
+          198808666074365048023764799070004329427131613467338950000,
+          259103142092140420480439348144073621000303475301
+        ],
+        "signed_error": [
+          1482470693757797824901442673986053262723612172560487,
+          18398395913678706977475037233014379679989549174173408
+        ],
+        "signed_error_pct": 8.057608395390716,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          198808666074365048023764799070004329427131613467338950000,
+          259103142092140420480439348144073621000303475301
+        ],
+        "signed_error": [
+          1482470693757797824901442673986053262723612172560487,
+          18398395913678706977475037233014379679989549174173408
+        ],
+        "signed_error_pct": 8.057608395390716,
+        "within_30": true
+      }
+    },
+    "fresh/beam-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        471,
+        478,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 1,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 1,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 1699273000,
+      "target_faults": {
+        "ns": [
+          539662826197387091638884437734319659835224461946241271472500,
+          311118186471500365665245655148676526541160615354779
+        ],
+        "signed_error": [
+          21976184234802501547610915145725305100093679220959791611,
+          1057349468159971681730157960322914014570355244671522751334
+        ],
+        "signed_error_pct": 2.078422025694689,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          539460635694411632347839519809416132763396597917414689513600,
+          311118186471500365665245655148676526541160615354779
+        ],
+        "signed_error": [
+          53929508072128957413802698239795627391094877908266569233,
+          2643373670399929204325394900807285036425888111678806878335
+        ],
+        "signed_error_pct": 2.04017724304448,
+        "within_30": true
+      }
+    },
+    "fresh/beam-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 12,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 3,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 3,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 345412000,
+      "target_faults": {
+        "ns": [
+          82824267437951766548669565520148053604973152546279074200,
+          232404223013720433834743504182614911506351365443
+        ],
+        "signed_error": [
+          12745299791682820284715711267113358958706573529407791,
+          401376037398076012458632116333626909066159189201987580
+        ],
+        "signed_error_pct": 3.1754012706648727,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          82824267437951766548669565520148053604973152546279074200,
+          232404223013720433834743504182614911506351365443
+        ],
+        "signed_error": [
+          12745299791682820284715711267113358958706573529407791,
+          401376037398076012458632116333626909066159189201987580
+        ],
+        "signed_error_pct": 3.1754012706648727,
+        "within_30": true
+      }
+    },
+    "fresh/js-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        484,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 74980000,
+      "target_faults": {
+        "ns": [
+          98660985178287679190503888827569979807739431664450155900,
+          1361224734794648255317783381641030195965772283309
+        ],
+        "signed_error": [
+          -34036454366150469932235091278744642857741741380586641,
+          1020646306149027261837273979554444440935136058025088200
+        ],
+        "signed_error_pct": -3.334794253513001,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          97740662001863695187770077330967667045020408468400694900,
+          1361224734794648255317783381641030195965772283309
+        ],
+        "signed_error": [
+          -43239686130390309959573206244767770484931973341081251,
+          1020646306149027261837273979554444440935136058025088200
+        ],
+        "signed_error_pct": -4.236500526175105,
+        "within_30": true
+      }
+    },
+    "fresh/js-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        471,
+        476,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 100930000,
+      "target_faults": {
+        "ns": [
+          1262181206018678702665278162326860624770478525214402554900,
+          12350871031228885568234420179695147915791252005509
+        ],
+        "signed_error": [
+          156077928367472822633781335902293456296674602983791849,
+          12465734131819314204019000287366312791408110649160233700
+        ],
+        "signed_error_pct": 1.2520556488452397,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1254069373294400183182553899386788051196681807201031958500,
+          12350871031228885568234420179695147915791252005509
+        ],
+        "signed_error": [
+          14991920224937525561307741300313544111741484570017177,
+          2493146826363862840803800057473262558281622129832046740
+        ],
+        "signed_error_pct": 0.6013252034098022,
+        "within_30": true
+      }
+    },
+    "fresh/js-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 68218000,
+      "target_faults": {
+        "ns": [
+          647198945515663336126124831366800441683711755542709964300,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -28212571918858666427549957347141436750396198167035697,
+          6500202027075492027688798271015145853587513753594135340
+        ],
+        "signed_error_pct": -0.4340260779794839,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          640940747915980244907534913189904714897222397809573629500,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -18158909583137915722689827823219740923057955099679809,
+          1300040405415098405537759654203029170717502750718827068
+        ],
+        "signed_error_pct": -1.3967957847694616,
+        "within_30": true
+      }
+    },
+    "fresh/js-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        479,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 2,
+        "v2_zero_remaining_system": 2
+      },
+      "gce_ns": 69608000,
+      "target_faults": {
+        "ns": [
+          808959359405082553838240539564077105556283730655056630700,
+          12350871031228885568234420179695147915791252005509
+        ],
+        "signed_error": [
+          -507600713366977127954209803041427505661137389444138413,
+          8597194307417802666336615198682198561223974695994704720
+        ],
+        "signed_error_pct": -5.904260101798685,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          800625985030771217646954479526901709594967354376614988600,
+          12350871031228885568234420179695147915791252005509
+        ],
+        "signed_error": [
+          -295467228555045244933535201706590732637150576114277417,
+          4298597153708901333168307599341099280611987347997352360
+        ],
+        "signed_error_pct": -6.873573354044382,
+        "within_30": true
+      }
+    },
+    "fresh/js-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        476,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 331365000,
+      "target_faults": {
+        "ns": [
+          412744790255494610761035069118363194121025311204387763300,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          100752181397011291954370406197024706937640346474243083,
+          4026695721157934815655980284986607234272612765569634550
+        ],
+        "signed_error_pct": 2.502105656198888,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          411945002033171083480758288576118562252911595513718139400,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          46377149586888009575801300387289194128251594783773422,
+          2013347860578967407827990142493303617136306382784817275
+        ],
+        "signed_error_pct": 2.3034841864610316,
+        "within_30": true
+      }
+    },
+    "fresh/js-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        485,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 302683000,
+      "target_faults": {
+        "ns": [
+          7403906442644231076106687861021346651609325424188911100,
+          23554831099285492770949031649461238272754861391
+        ],
+        "signed_error": [
+          2742595010192002677175221142674706674970657137768581,
+          71296469416250308083891657467538759841122597104120530
+        ],
+        "signed_error_pct": 3.8467472970925183,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          7388468548774714942780506783149994146520698181600138600,
+          23554831099285492770949031649461238272754861391
+        ],
+        "signed_error": [
+          1294108035748420671956705181980590812042192355940428,
+          35648234708125154041945828733769379920561298552060265
+        ],
+        "signed_error_pct": 3.6302163244382477,
+        "within_30": true
+      }
+    },
+    "fresh/js-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        471,
+        476,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 557495000,
+      "target_faults": {
+        "ns": [
+          5191716762319256299512974188282661605360451684877886373700,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -28003516825846675389706822361186348450957174117574491,
+          1235379508062883024113654308008316954348736635717082950
+        ],
+        "signed_error_pct": -2.2667946686081217,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          5185313942506135153665383242584871229425535052071085123600,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -634089710821309250116651409254458371370162407561857807,
+          26560659423351985018443567622178814518497837667917283425
+        ],
+        "signed_error_pct": -2.3873266876191375,
+        "within_30": true
+      }
+    },
+    "fresh/js-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        477,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 556961000,
+      "target_faults": {
+        "ns": [
+          52083619265828304415833334334513790590982797528464715100,
+          110471307282903769001114680872002096953582159897
+        ],
+        "signed_error": [
+          -2552592029666232883999053902334424143346290764845487,
+          16629245885295504347737792911662475654422722529295410
+        ],
+        "signed_error_pct": -15.350016755259933,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          52083619265828304415833334334513790590982797528464715100,
+          110471307282903769001114680872002096953582159897
+        ],
+        "signed_error": [
+          -2552592029666232883999053902334424143346290764845487,
+          16629245885295504347737792911662475654422722529295410
+        ],
+        "signed_error_pct": -15.350016755259933,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        476,
+        489
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 197725000,
+      "target_faults": {
+        "ns": [
+          57977511971445564205895109865726095021891539737953471300,
+          259103142092140420480439348144073621000303475301
+        ],
+        "signed_error": [
+          67463432012770995664002397539391383096065350840632463,
+          512311687701684646394948701117869567122850046538902250
+        ],
+        "signed_error_pct": 13.168435082053888,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          57807695138880886739307118009141217465916640069476973800,
+          259103142092140420480439348144073621000303475301
+        ],
+        "signed_error": [
+          32882631843562110499061239486771303768158177077933744,
+          256155843850842323197474350558934783561425023269451125
+        ],
+        "signed_error_pct": 12.83696336934223,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        471,
+        476,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 202875000,
+      "target_faults": {
+        "ns": [
+          6452855603217245380467414970117002894649741761872025432000,
+          28283471497409124151385968649879684231014601395889
+        ],
+        "signed_error": [
+          238282107726789772751662193424220652094218167893681519,
+          1912669760012292020737476129948113646122362419396993625
+        ],
+        "signed_error_pct": 12.458089352824736,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          6434474648401294535826967886034864069938117759251427072100,
+          28283471497409124151385968649879684231014601395889
+        ],
+        "signed_error": [
+          2321551227881394912048464987301743771903435003534820657,
+          19126697600122920207374761299481136461223624193969936250
+        ],
+        "signed_error_pct": 12.13775256145878,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        480,
+        490
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 161281000,
+      "target_faults": {
+        "ns": [
+          61197353806074660668099405939697083563603935538382725114200,
+          311118186471500365665245655148676526541160615354779
+        ],
+        "signed_error": [
+          55099507868823050966214607158316923432595051666743066076,
+          250887261161550252374282422540168494385424626025170559495
+        ],
+        "signed_error_pct": 21.961859527552342,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          60987436277507782550645128094096606412597936578518184609100,
+          311118186471500365665245655148676526541160615354779
+        ],
+        "signed_error": [
+          108099840451977320757886435860629075355130113734840727101,
+          501774522323100504748564845080336988770849252050341118990
+        ],
+        "signed_error_pct": 21.543509214357865,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        479,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 102071000,
+      "target_faults": {
+        "ns": [
+          144341415356576536860988426621203592150635969578141815200,
+          1361224734794648255317783381641030195965772283309
+        ],
+        "signed_error": [
+          26999227256759973962234795368609995091068134242544381,
+          694707849526122710342707337737407965662111713648164695
+        ],
+        "signed_error_pct": 3.8864145950239095,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          143441752496357989233826190484729086409120842821187342100,
+          1361224734794648255317783381641030195965772283309
+        ],
+        "signed_error": [
+          45001825911334471652847229372474932766985000915544031,
+          1389415699052245420685414675474815931324223427296329390
+        ],
+        "signed_error_pct": 3.2389029389858863,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        476,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 173702000,
+      "target_faults": {
+        "ns": [
+          223084747142256239074673030556789090812045333118907545700,
+          1122806457384444142566765470881377083253750182319
+        ],
+        "signed_error": [
+          280510198816635226225407347337521286967024189497326077,
+          1950337272605927164521322958230369621153429141691749380
+        ],
+        "signed_error_pct": 14.382650773106224,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          222347307803685464576243552107691584123518358754055673300,
+          1122806457384444142566765470881377083253750182319
+        ],
+        "signed_error": [
+          273135805430927481241112562846546220081754445848807353,
+          1950337272605927164521322958230369621153429141691749380
+        ],
+        "signed_error_pct": 14.00454215111109,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        485,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 166246000,
+      "target_faults": {
+        "ns": [
+          223986018161358168115292971994856629334098995219625257100,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          219664757052683483203405483961411626225015779230219751,
+          2020195424560898197949524235987154667115974172966032820
+        ],
+        "signed_error_pct": 10.873440974178473,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          223161079366005599096642707787761537344346483438054072700,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          211415369099157793016902841890460706327490661414507907,
+          2020195424560898197949524235987154667115974172966032820
+        ],
+        "signed_error_pct": 10.465094937293514,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        477,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 520330000,
+      "target_faults": {
+        "ns": [
+          3341124396902223746084142390796221166642331864266676400,
+          6319588831515620011718032881562771243909840861
+        ],
+        "signed_error": [
+          132131850499252963467245853831661013246810922656366,
+          8220679141756306401743110123158891903359018738010325
+        ],
+        "signed_error_pct": 1.6073106396781673,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          136816283440426496122861846166060190276360706766457234900,
+          259103142092140420480439348144073621000303475301
+        ],
+        "signed_error": [
+          19971455156230711342748401462543630612727994630879049,
+          1348191379248034249885870060198058272150879073033693300
+        ],
+        "signed_error_pct": 1.4813516436642673,
+        "within_30": true
+      }
+    },
+    "fresh/jvm-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        476,
+        489
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 626828000,
+      "target_faults": {
+        "ns": [
+          926803967422103545424027419054032827023612376024161891800,
+          1361224734794648255317783381641030195965772283309
+        ],
+        "signed_error": [
+          367750946801218844198459487533745756733896336110740199,
+          4266268890309298882921677607736418378384165544010069260
+        ],
+        "signed_error_pct": 8.619966445072274,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          925911817404141520115254846684877523835262302517787414300,
+          1361224734794648255317783381641030195965772283309
+        ],
+        "signed_error": [
+          726580393422817435309193251375938481584291937157735623,
+          8532537780618597765843355215472836756768331088020138520
+        ],
+        "signed_error_pct": 8.515407866968054,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        481,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 152922000,
+      "target_faults": {
+        "ns": [
+          183114075386132824163135397162120861330791096394389619600,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          -2261958657787906359948045291058741702417921015891462,
+          154857021479565259829227542926159459478077168011216145
+        ],
+        "signed_error_pct": -1.4606755548933192,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          182290813295648857927043365199349133349147837685545205900,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          -11792041599431512893432287706807393415149213093047227,
+          619428085918261039316910171704637837912308672044864580
+        ],
+        "signed_error_pct": -1.9036982448011852,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        479,
+        499
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 154085000,
+      "target_faults": {
+        "ns": [
+          3378064080100792464813119711299292140175130650553882600,
+          23554831099285492770949031649461238272754861391
+        ],
+        "signed_error": [
+          -1256910349163063443992809152039713795411510834391762,
+          18147230749667025768058407708536174496287164087161175
+        ],
+        "signed_error_pct": -6.926182658398862,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          3362106172964092630153846218173325655967728595583172500,
+          23554831099285492770949031649461238272754861391
+        ],
+        "signed_error": [
+          -106935990787725009383134129413563697315881688739625,
+          1451778459973362061444672616682893959702973126972894
+        ],
+        "signed_error_pct": -7.365861509591975,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        476,
+        479,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 87903000,
+      "target_faults": {
+        "ns": [
+          783906337499224713927373422464818427594378850903107575800,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -89473045898921741971700609516536522695793527058116022,
+          1395983608397629598517322980291233902019758278563295315
+        ],
+        "signed_error_pct": -6.409319232739615,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          777621844951643794594419681102305491871811806792941256400,
+          9528573143562537787224483671487211371760405983163
+        ],
+        "signed_error": [
+          -99947200144889940859956845120724748900071933908393221,
+          1395983608397629598517322980291233902019758278563295315
+        ],
+        "signed_error_pct": -7.159625624803264,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        477,
+        482,
+        496
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 99603000,
+      "target_faults": {
+        "ns": [
+          2701697637458910359992744971021870366131279509900694600,
+          27385523350840101038213791972716514225701223959
+        ],
+        "signed_error": [
+          -7641954369063595210724514951944882438599852966936,
+          802258906562860759914473035840730284241917355878905
+        ],
+        "signed_error_pct": -0.9525546312479377,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          110004277435701957948307244749177844036314549535683048000,
+          1122806457384444142566765470881377083253750182319
+        ],
+        "signed_error": [
+          -107683184656519528457076261589409269824042933755077,
+          6578523033815458231298678893893988330783722318207021
+        ],
+        "signed_error_pct": -1.6368899843171132,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        476,
+        480,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 209193000,
+      "target_faults": {
+        "ns": [
+          56094812161701314954217679588817806815376695480423977700,
+          259103142092140420480439348144073621000303475301
+        ],
+        "signed_error": [
+          6307495193400613242177103441715379391534035239272949,
+          180675212012270436605215161854343976659721616362140310
+        ],
+        "signed_error_pct": 3.4910683779755267,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          55923565292651882308963683590282740816825165077897151800,
+          259103142092140420480439348144073621000303475301
+        ],
+        "signed_error": [
+          2868336148284585545665225056632579698181133615425098,
+          90337606006135218302607580927171988329860808181070155
+        ],
+        "signed_error_pct": 3.175129688614711,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        480,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 203147000,
+      "target_faults": {
+        "ns": [
+          5980426779554456992966232628208869053365800194661415000,
+          29638643417364425829567353404683489426570823387
+        ],
+        "signed_error": [
+          -40574714752874021032886513892367773173782863937474,
+          6021001494307331013999119142101236826539583058598889
+        ],
+        "signed_error_pct": -0.6738864753851357,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          244397709739409209431338757214318999319884092290448391100,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          -24633515271913621426251276118317105682388131121060579,
+          2468610612666005715739638848261507098881229054025544490
+        ],
+        "signed_error_pct": -0.9978696172463732,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        480,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 544519000,
+      "target_faults": {
+        "ns": [
+          7324791405206090657948262844142815457931478949278704087800,
+          12350871031228885568234420179695147915791252005509
+        ],
+        "signed_error": [
+          5504926936914681739469372072557552720591404510136,
+          61754355156144427841172100898475739578956260027545
+        ],
+        "signed_error_pct": 8.914232725765824,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          7324791405206090657948262844142815457931478949278704087800,
+          12350871031228885568234420179695147915791252005509
+        ],
+        "signed_error": [
+          5504926936914681739469372072557552720591404510136,
+          61754355156144427841172100898475739578956260027545
+        ],
+        "signed_error_pct": 8.914232725765824,
+        "within_30": true
+      }
+    },
+    "fresh/pypy-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        478,
+        480,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 277581000,
+      "target_faults": {
+        "ns": [
+          315844387031400765994082542282871028675935344705159861400,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          -107338541922260280700000071297861630716299200424504328,
+          1686560477079264110670412782712216774095975923950303635
+        ],
+        "signed_error_pct": -6.364345861356007,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          315032861874997019235898136030362848751056857505402842600,
+          1215184380111941459012261489592023066489403758867
+        ],
+        "signed_error": [
+          -111396167704279014490922102560402530340691636423289422,
+          1686560477079264110670412782712216774095975923950303635
+        ],
+        "signed_error_pct": -6.604931706759287,
+        "within_30": true
+      }
+    },
+    "heap/beam-dijkstra-heap-full": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        479,
+        496
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 1342771000,
+      "target_faults": {
+        "ns": [
+          251966945055547857296029251846545629825936486493390627892900,
+          170287886134792680128671092423968816358529695794809
+        ],
+        "signed_error": [
+          233093099024461554069734404013205983153772083412991521539,
+          2286576351531017018890558114452250315105592781520914757390
+        ],
+        "signed_error_pct": 10.193978384688096,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          251966945055547857296029251846545629825936486493390627892900,
+          170287886134792680128671092423968816358529695794809
+        ],
+        "signed_error": [
+          233093099024461554069734404013205983153772083412991521539,
+          2286576351531017018890558114452250315105592781520914757390
+        ],
+        "signed_error_pct": 10.193978384688096,
+        "within_30": true
+      }
+    },
+    "heap/beam-dijkstra-heap-lite": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        484,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 265716000,
+      "target_faults": {
+        "ns": [
+          174468379018149464134295355781814340743428043972613600,
+          912839510449067864172516186638974958487028403
+        ],
+        "signed_error": [
+          -28369868475139605192570398027978137219129664649556,
+          101065026399368548581860129603734112528891349638145
+        ],
+        "signed_error_pct": -28.070905916586057,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          173847430213259463901881331259070708438125365170437700,
+          912839510449067864172516186638974958487028403
+        ],
+        "signed_error": [
+          -229028777150750175648609932632970538770712913203701,
+          808520211194948388654881036829872900231130797105160
+        ],
+        "signed_error_pct": -28.326908094512348,
+        "within_30": true
+      }
+    },
+    "heap/js-dijkstra-heap-full": {
+      "baseline_minor_faults_min_median_max": [
+        476,
+        479,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 140288000,
+      "target_faults": {
+        "ns": [
+          678950470032071311227896086483611005823774129293450603100,
+          5367239964133866708926596036285550085798930239951
+        ],
+        "signed_error": [
+          -740088900563405816339982182548162446127861962087952849,
+          7529593600884118928618943047384272504365603255022458880
+        ],
+        "signed_error_pct": -9.829068337453235,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          675425362153442235057705053647692693770935207170887383500,
+          5367239964133866708926596036285550085798930239951
+        ],
+        "signed_error": [
+          -155067995869939315608378502181469113331250236662717009,
+          1505918720176823785723788609476854500873120651004491776
+        ],
+        "signed_error_pct": -10.29723542129361,
+        "within_30": true
+      }
+    },
+    "heap/js-dijkstra-heap-lite": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        480,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 54930000,
+      "target_faults": {
+        "ns": [
+          96161662841472826476963969831779652612041694185011059582300,
+          1873166747482719481415382016663656979943826653742899
+        ],
+        "signed_error": [
+          -22437955325843182123943214478516750987575679683621274959,
+          342976831464085937047156447251115593027714660300324806900
+        ],
+        "signed_error_pct": -6.542119836509342,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          94905554337847212767865688648100138787398372889010139562900,
+          1873166747482719481415382016663656979943826653742899
+        ],
+        "signed_error": [
+          -26624983671261894487604151757448463736386750670291008357,
+          342976831464085937047156447251115593027714660300324806900
+        ],
+        "signed_error_pct": -7.762910269363157,
+        "within_30": true
+      }
+    },
+    "heap/jvm-dijkstra-heap-full": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 260234000,
+      "target_faults": {
+        "ns": [
+          806688414907504295321404589937291417280327905482876531275,
+          3185493623613775290441828624224140839345192943749
+        ],
+        "signed_error": [
+          -68570254584624318804413046950934307402550877048309953,
+          2550688454300022150562581015988754052880482893918699280
+        ],
+        "signed_error_pct": -2.6883037977071114,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          804534704696967425552324028499973516737896407787814310275,
+          3185493623613775290441828624224140839345192943749
+        ],
+        "signed_error": [
+          -75197055232430071940045543681143232148493946879270633,
+          2550688454300022150562581015988754052880482893918699280
+        ],
+        "signed_error_pct": -2.9481081903852573,
+        "within_30": true
+      }
+    },
+    "heap/jvm-dijkstra-heap-lite": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        476,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 151728000,
+      "target_faults": {
+        "ns": [
+          135460398372216121185393204088437447700562548485887532259600,
+          834526368317745819780463144501578217577502909510549
+        ],
+        "signed_error": [
+          22098453900252958604357730248754969759907967579177383969,
+          316552542030287344359125279972338649491498403635541446680
+        ],
+        "signed_error_pct": 6.980975025036636,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          134912296275880034315321941211237490252150500071736395679200,
+          834526368317745819780463144501578217577502909510549
+        ],
+        "signed_error": [
+          10364099329706370714589786527877538069438923271899771259,
+          158276271015143672179562639986169324745749201817770723340
+        ],
+        "signed_error_pct": 6.548106840800379,
+        "within_30": true
+      }
+    },
+    "heap/pypy-dijkstra-heap-full": {
+      "baseline_minor_faults_min_median_max": [
+        477,
+        480,
+        501
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 385025000,
+      "target_faults": {
+        "ns": [
+          4302225463977486687073783337705493894229525191025977000,
+          10347792861942534319377404765095109638716543133
+        ],
+        "signed_error": [
+          318066517308062410755498068024749305582688171242652,
+          3984158946669424276318285269680744588646837019783325
+        ],
+        "signed_error_pct": 7.983278819083048,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          4295343550443830754407317040594355839833857615845054400,
+          10347792861942534319377404765095109638716543133
+        ],
+        "signed_error": [
+          1555923018872032390445158854568056255935102980308647,
+          19920794733347121381591426348403722943234185098916625
+        ],
+        "signed_error_pct": 7.810546916923148,
+        "within_30": true
+      }
+    },
+    "heap/pypy-dijkstra-heap-lite": {
+      "baseline_minor_faults_min_median_max": [
+        478,
+        481,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 110411000,
+      "target_faults": {
+        "ns": [
+          121149917990149381528460022189907555216811510159569928800,
+          1061831207871258430147276208074713613115064314583
+        ],
+        "signed_error": [
+          19560362489379334987345543900851752395820720610731579,
+          586189227461367572654954567048686023688236830187118065
+        ],
+        "signed_error_pct": 3.336868296623286,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          120430549477650331830080052349279603402978948684552547500,
+          1061831207871258430147276208074713613115064314583
+        ],
+        "signed_error": [
+          6385407970753634598178277879084797330663165294257869,
+          234475690984547029061981826819474409475294732074847226
+        ],
+        "signed_error_pct": 2.723270776574643,
+        "within_30": true
+      }
+    },
+    "named/cpp-money-dense-scrambled": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        477,
+        489
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 11,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 4,
+        "target_faults_zero_remaining_system": 4,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 5,
+        "v2_zero_remaining_system": 5
+      },
+      "gce_ns": 6982000,
+      "target_faults": {
+        "ns": [
+          86742348869222352255602131869605186441817734400000,
+          13073363245876867630311769998929190129507689
+        ],
+        "signed_error": [
+          -2267936656744968769617323131459209521202475099,
+          45639111091356144897418389066261802742111342299
+        ],
+        "signed_error_pct": -4.969283148844033,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          12019767651651275434005054843236185130170208919892636971600,
+          1877078131816881345550867809089815588309216236208273
+        ],
+        "signed_error": [
+          -2714979661735475301577760499572268268511847103283812786,
+          32764398790863663886590397607662731093937369403015405215
+        ],
+        "signed_error_pct": -8.286371067161305,
+        "within_30": true
+      }
+    },
+    "named/cpp-rice-scattered-gaps": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 9,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 6,
+        "target_faults_zero_remaining_system": 6,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 7,
+        "v2_zero_remaining_system": 7
+      },
+      "gce_ns": 5241000,
+      "target_faults": {
+        "ns": [
+          957039831771083841281510948280988046056968967787013324300,
+          268154018830983049364409687012830798329888033744039
+        ],
+        "signed_error": [
+          -1494517936406994401457867404510860559966580723551650249,
+          4684650708977273872396237232114154046823143949508361330
+        ],
+        "signed_error_pct": -31.902441169050764,
+        "within_30": false
+      },
+      "v2": {
+        "ns": [
+          39039513782828490050800416189860490876099459840000,
+          11447065184000264717613388377393751794434687
+        ],
+        "signed_error": [
+          -6984851615505632444737117432020054092844244909,
+          19998022876448462461670589495306884384877398189
+        ],
+        "signed_error_pct": -34.927710897519,
+        "within_30": false
+      }
+    },
+    "named/rust-money-dense-scrambled": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        490
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 7,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 8,
+        "target_faults_zero_remaining_system": 8,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 9,
+        "v2_zero_remaining_system": 9
+      },
+      "gce_ns": 4709000,
+      "target_faults": {
+        "ns": [
+          211391191611668022625335911528494758727079308800000,
+          53426724450238819027208416085129797124256787
+        ],
+        "signed_error": [
+          -2364426695559210363164030577434203290061523599,
+          14799202672716152870536731255580953803419129999
+        ],
+        "signed_error_pct": -15.97671677216958,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          188921462812090483403284172714005113945519216000000,
+          53426724450238819027208416085129797124256787
+        ],
+        "signed_error": [
+          -3686175448475536199755309331227711806623881999,
+          14799202672716152870536731255580953803419129999
+        ],
+        "signed_error_pct": -24.907932744724,
+        "within_30": true
+      }
+    },
+    "named/rust-rice-scattered-gaps": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        478,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 11,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 4,
+        "target_faults_zero_remaining_system": 4,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 5,
+        "v2_zero_remaining_system": 5
+      },
+      "gce_ns": 3264000,
+      "target_faults": {
+        "ns": [
+          40779396108368811680616825745645369099881202428000,
+          14156741303402406221174556592776170581294337
+        ],
+        "signed_error": [
+          -26608860323218834437730034182235547438546635,
+          226507860854438499538792905484418729300709392
+        ],
+        "signed_error_pct": -11.74743349870695,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          31266632513969218131067245309741433729502679428100,
+          14156741303402406221174556592776170581294337
+        ],
+        "signed_error": [
+          -2929602176536516818597354393937252362321967949,
+          9060314434177539981551716219376749172028375680
+        ],
+        "signed_error_pct": -32.33444267105565,
+        "within_30": false
+      }
+    },
+    "native/cpp-dijkstra-heap-full": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        477,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 12,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 3,
+        "target_faults_zero_remaining_system": 3,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 3,
+        "v2_zero_remaining_system": 3
+      },
+      "gce_ns": 47596000,
+      "target_faults": {
+        "ns": [
+          10754385037758874046334333502561981490945682529210811033900,
+          237916290920639146378520355555889509840400844259677
+        ],
+        "signed_error": [
+          -5694787448998667646977213404761356194180360541727754581,
+          113238637826587408110320548430381171103637185833835864920
+        ],
+        "signed_error_pct": -5.029014440918666,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          10597797567995893298760486504662785186158658518884883533000,
+          237916290920639146378520355555889509840400844259677
+        ],
+        "signed_error": [
+          -726066214662847512271568338375331924205060064498702959,
+          11323863782658740811032054843038117110363718583383586492
+        ],
+        "signed_error_pct": -6.411823990454023,
+        "within_30": true
+      }
+    },
+    "native/cpp-dijkstra-heap-lite": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        476,
+        489
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 7,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 8,
+        "target_faults_zero_remaining_system": 8,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 8,
+        "v2_zero_remaining_system": 8
+      },
+      "gce_ns": 5144000,
+      "target_faults": {
+        "ns": [
+          25262788261627162253382708579882312766138516480000,
+          4897630393066680724761795292694681112302321
+        ],
+        "signed_error": [
+          8672189961519575651004199282609140556922157,
+          3149176342741875706021834373202679955210392403
+        ],
+        "signed_error_pct": 0.2753796236754722,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          40566682944166558175323020359983775773962074910209401700,
+          8775116991296574675525333088148079511187792673411
+        ],
+        "signed_error": [
+          -45725188590630219555792930454499452315879306018167823,
+          451392018032295801309023134054337210055500055120261840
+        ],
+        "signed_error_pct": -10.129817711432972,
+        "within_30": true
+      }
+    },
+    "native/cpp-lcs-full": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        476,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 8,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 7,
+        "target_faults_zero_remaining_system": 7,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 8,
+        "v2_zero_remaining_system": 8
+      },
+      "gce_ns": 120606000,
+      "target_faults": {
+        "ns": [
+          4186993780082830814195422520386926098558108151680000,
+          34283412751466765073332567048862767786116247
+        ],
+        "signed_error": [
+          26104250889715072880537469445891563472886032999,
+          2067392639151700334217173790747571485806168042841
+        ],
+        "signed_error_pct": 1.2626653687045273,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          4186993780082830814195422520386926098558108151680000,
+          34283412751466765073332567048862767786116247
+        ],
+        "signed_error": [
+          26104250889715072880537469445891563472886032999,
+          2067392639151700334217173790747571485806168042841
+        ],
+        "signed_error_pct": 1.2626653687045273,
+        "within_30": true
+      }
+    },
+    "native/rust-dijkstra-heap-full": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        477,
+        490
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 2,
+        "v2_zero_remaining_system": 2
+      },
+      "gce_ns": 56166000,
+      "target_faults": {
+        "ns": [
+          358692563184241272163660621459238381647979836919168517500,
+          5751416566964789548020958287633321629412538392271
+        ],
+        "signed_error": [
+          1927486501843075805919755582487850757318659761020299,
+          17461300697305101067791629361254764466896466558934756
+        ],
+        "signed_error_pct": 11.038619260136533,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          354946878030915327629429818882505017298294756177741102300,
+          5751416566964789548020958287633321629412538392271
+        ],
+        "signed_error": [
+          8625085170478637263590452891700506665056790496607599,
+          87306503486525505338958146806273822334482332794673780
+        ],
+        "signed_error_pct": 9.879086695769226,
+        "within_30": true
+      }
+    },
+    "native/rust-dijkstra-heap-lite": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        477,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 3,
+        "v2_zero_remaining_system": 3
+      },
+      "gce_ns": 5372000,
+      "target_faults": {
+        "ns": [
+          29466654530681754778790663248258846486326814889429981700,
+          5751416566964789548020958287633321629412538392271
+        ],
+        "signed_error": [
+          -10647470342912097343096981927828423729540888710721,
+          230056662678591581920838331505332865176501535690840
+        ],
+        "signed_error_pct": -4.628194732089765,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          25713033603725882395970388632167996195222909824397847400,
+          5751416566964789548020958287633321629412538392271
+        ],
+        "signed_error": [
+          -19298496626987963723001486556210750550935392475361,
+          115028331339295790960419165752666432588250767845420
+        ],
+        "signed_error_pct": -16.777168200470317,
+        "within_30": true
+      }
+    },
+    "native/rust-lcs-full": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        485,
+        490
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 12,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 3,
+        "target_faults_zero_remaining_system": 3,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 3,
+        "v2_zero_remaining_system": 3
+      },
+      "gce_ns": 166465000,
+      "target_faults": {
+        "ns": [
+          40801943906723790404923428483079796399138653673449316660200,
+          237916290920639146378520355555889509840400844259677
+        ],
+        "signed_error": [
+          35420370965076772278788091581912696554920921117224404,
+          1171737732784147795914212751112755835963974157978909225
+        ],
+        "signed_error_pct": 3.0228924079209243,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          40646341263814664882177089956865500700042114090861288074400,
+          237916290920639146378520355555889509840400844259677
+        ],
+        "signed_error": [
+          400617652196334377029499603559366709407610596605444719,
+          15232590526193921346884765764465825867531664053725819925
+        ],
+        "signed_error_pct": 2.6300034226445814,
+        "within_30": true
+      }
+    },
+    "price-repeat/beam-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 313509000,
+      "target_faults": {
+        "ns": [
+          4666040121008708393383607786273381099963106995218467700,
+          19209237987002399136062662290920031190397536281
+        ],
+        "signed_error": [
+          -13562288710584267573642614058906669585072342067015613,
+          60222689920671351507478691921640480584703412019200290
+        ],
+        "signed_error_pct": -22.520230711131074,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          4653423834682227651011645363638592264547005462037780100,
+          19209237987002399136062662290920031190397536281
+        ],
+        "signed_error": [
+          -13688451573849074997362238285254557939233357398822489,
+          60222689920671351507478691921640480584703412019200290
+        ],
+        "signed_error_pct": -22.729724613563857,
+        "within_30": true
+      }
+    },
+    "price-repeat/beam-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 710080000,
+      "target_faults": {
+        "ns": [
+          3859064284931046461578263816568820725938959263415616233000,
+          5248004273598642807470802761702311296634083597133
+        ],
+        "signed_error": [
+          132561410334122176849396191539243520425029182763415593,
+          3726502874596924284728867625029577205513930080652200640
+        ],
+        "signed_error_pct": 3.5572603804434375,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          3859064284931046461578263816568820725938959263415616233000,
+          5248004273598642807470802761702311296634083597133
+        ],
+        "signed_error": [
+          132561410334122176849396191539243520425029182763415593,
+          3726502874596924284728867625029577205513930080652200640
+        ],
+        "signed_error_pct": 3.5572603804434375,
+        "within_30": true
+      }
+    },
+    "price-repeat/js-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        476,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 68218000,
+      "target_faults": {
+        "ns": [
+          104894103002446884069377971820277962690236653701554991700,
+          1597218691964804332708505188344181698975590659997
+        ],
+        "signed_error": [
+          -1767374663481799086665580486167575848034865192226241,
+          47373506403676096508134263886288429191616018975511020
+        ],
+        "signed_error_pct": -3.7307237687279446,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          103816428295607504723528039550102080722384238489207222400,
+          1597218691964804332708505188344181698975590659997
+        ],
+        "signed_error": [
+          -12856591082118793112951918470903266045831512886170309,
+          272397661821137554921772017346158467851792109109188365
+        ],
+        "signed_error_pct": -4.719787606165548,
+        "within_30": true
+      }
+    },
+    "price-repeat/js-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        479,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 302683000,
+      "target_faults": {
+        "ns": [
+          1046829896914200549342536907758730098622718821018053989000,
+          3004400522403623966951386760085157321656983765067
+        ],
+        "signed_error": [
+          137448933591504436153790309055874425031618004056279228,
+          909380963322696113188746598702855673591100816961774761
+        ],
+        "signed_error_pct": 15.114560248687583,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1044869096380532573263225474483217811853980604673062987900,
+          3004400522403623966951386760085157321656983765067
+        ],
+        "signed_error": [
+          1354881330578364600744788757803621382628797877112882269,
+          9093809633226961131887465987028556735911008169617747610
+        ],
+        "signed_error_pct": 14.898940985391857,
+        "within_30": true
+      }
+    },
+    "price-repeat/jvm-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        480,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 161281000,
+      "target_faults": {
+        "ns": [
+          1084943588675750138513016602109820608312597702757979109800,
+          6311602088798342939833764127191782632999706728177
+        ],
+        "signed_error": [
+          335010460961322954168436449561013567398860009654321864,
+          5089707482417427738396646560988089474164128504135573685
+        ],
+        "signed_error_pct": 6.582116204489713,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1080685027237074932059153521021896062368133712719628298500,
+          6311602088798342939833764127191782632999706728177
+        ],
+        "signed_error": [
+          125487061507178768759648417648556335070616023785027123,
+          2035882992966971095358658624395235789665651401654229474
+        ],
+        "signed_error_pct": 6.163765891295236,
+        "within_30": true
+      }
+    },
+    "price-repeat/jvm-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        478,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 166246000,
+      "target_faults": {
+        "ns": [
+          115398003272570897234827739098975851018334096860114826900,
+          573782008072576630893978557017434784818155157107
+        ],
+        "signed_error": [
+          200090395585373226552273799090553877814550746117045049,
+          953889637140335745796003591899204632368790222484103220
+        ],
+        "signed_error_pct": 20.976262640322197,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          115021945142180355672160893306679111973228985265354344400,
+          573782008072576630893978557017434784818155157107
+        ],
+        "signed_error": [
+          49082453570366952731401335291896621840874907542360056,
+          238472409285083936449000897974801158092197555621025805
+        ],
+        "signed_error_pct": 20.582026120971882,
+        "within_30": true
+      }
+    },
+    "price-repeat/pypy-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        477,
+        479,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 87903000,
+      "target_faults": {
+        "ns": [
+          79127748196624785124950481099240004889323895292331216700,
+          1001466840801207988983795586695052440552327921689
+        ],
+        "signed_error": [
+          -29680638367746002435640341193383965975157953359656501,
+          293439799023161952852141944857517315606237604334093890
+        ],
+        "signed_error_pct": -10.114728290624011,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          78467238925945932012962556429969481227973037355117898500,
+          1001466840801207988983795586695052440552327921689
+        ],
+        "signed_error": [
+          -6376467187335102561786684684857142302598829296740179,
+          58687959804632390570428388971503463121247520866818778
+        ],
+        "signed_error_pct": -10.86503468268766,
+        "within_30": true
+      }
+    },
+    "price-repeat/pypy-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        477,
+        479,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 203147000,
+      "target_faults": {
+        "ns": [
+          1074201603601597615252395115073130175256247910607612414300,
+          5248004273598642807470802761702311296634083597133
+        ],
+        "signed_error": [
+          80852794328541248431239464415907422789237301008348633,
+          10661163241687434904092711686315394329773241805067775510
+        ],
+        "signed_error_pct": 0.7583862332431932,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1070725842934490765127305061826638285999721277845614350300,
+          5248004273598642807470802761702311296634083597133
+        ],
+        "signed_error": [
+          46095187657472747180338931950988530223970973388367993,
+          10661163241687434904092711686315394329773241805067775510
+        ],
+        "signed_error_pct": 0.4323654615589289,
+        "within_30": true
+      }
+    },
+    "product/beam-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 529287000,
+      "target_faults": {
+        "ns": [
+          312688213853729982502888963612566765280831769644102204900,
+          710972435681429305466445615551691672892558799881
+        ],
+        "signed_error": [
+          -636202537107866902995296369059414651894519998685126421,
+          3763084675645166728024186005185082304702837695126148470
+        ],
+        "signed_error_pct": -16.906410350673077,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          312203601858919474127439463844911378946060606855953355500,
+          710972435681429305466445615551691672892558799881
+        ],
+        "signed_error": [
+          -128209731411194397349958273347193703048446325313322983,
+          752616935129033345604837201037016460940567539025229694
+        ],
+        "signed_error_pct": -17.03519086893963,
+        "within_30": true
+      }
+    },
+    "product/beam-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 365120000,
+      "target_faults": {
+        "ns": [
+          12406152829293499813467336646804339861665907822075879643800,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          -1789309600722460012633693737935036205298999716924344483,
+          10650847335932102736538934199938136106488933875549972800
+        ],
+        "signed_error_pct": -16.799692496633362,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          12379274058826144333679146720375269344926212929904292329100,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          -25319122114787994974753611595381212041582944958656695909,
+          149111862703049438311545078799133905490845074257699619200
+        ],
+        "signed_error_pct": -16.979951598626364,
+        "within_30": true
+      }
+    },
+    "product/beam-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 313509000,
+      "target_faults": {
+        "ns": [
+          59244642536675430522227296216710888235072800,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          -25190183347925481228169795449427036509767,
+          123931254242384532098548622477278516901555
+        ],
+        "signed_error_pct": -20.32593271319482,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          59089192746883025332551157531743221559165300,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          -50898532661825646421926719848746295272559,
+          247862508484769064197097244954557033803110
+        ],
+        "signed_error_pct": -20.534986502387195,
+        "within_30": true
+      }
+    },
+    "product/beam-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        480,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 288592000,
+      "target_faults": {
+        "ns": [
+          54746123452398724088568770095455620556158100,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          -7597028529270103641777020338959801607,
+          37949151084239735004292277918078069920
+        ],
+        "signed_error_pct": -20.01896830947859,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          54590019137175614034936100300235458441615200,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          -960446905906442035282050880176994253,
+          4743643885529966875536534739759758740
+        ],
+        "signed_error_pct": -20.24702800385572,
+        "within_30": true
+      }
+    },
+    "product/beam-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 745727000,
+      "target_faults": {
+        "ns": [
+          2787206873736233218569988770082011643644665353224876000,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          238322366065371899772481440891074390494698141899945,
+          2548884507670861318797507329190937253149967211324931
+        ],
+        "signed_error_pct": 9.350065306927064,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          2787206873736233218569988770082011643644665353224876000,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          238322366065371899772481440891074390494698141899945,
+          2548884507670861318797507329190937253149967211324931
+        ],
+        "signed_error_pct": 9.350065306927064,
+        "within_30": true
+      }
+    },
+    "product/beam-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        484,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 710080000,
+      "target_faults": {
+        "ns": [
+          2559182469194007975283044141823937904531202639741088900,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          1321389114216258498514398089891327751517799858508489,
+          24270435577723821254316043328348051293794226538902400
+        ],
+        "signed_error_pct": 5.444439223122438,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          2559182469194007975283044141823937904531202639741088900,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          1321389114216258498514398089891327751517799858508489,
+          24270435577723821254316043328348051293794226538902400
+        ],
+        "signed_error_pct": 5.444439223122438,
+        "within_30": true
+      }
+    },
+    "product/beam-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        480,
+        501
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 1,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 3,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 1699273000,
+      "target_faults": {
+        "ns": [
+          72417173972538221334786252762361775764355671631622832233700,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          30203284776327304857574017856306547671096205062109114907,
+          693968454949054908490288509767311209972460511254119207430
+        ],
+        "signed_error_pct": 4.352256152413234,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          72390295202070865854998062835932705247615976739451244919000,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          2993449707165375005969211859201584250369925614039324176,
+          69396845494905490849028850976731120997246051125411920743
+        ],
+        "signed_error_pct": 4.313524175079583,
+        "within_30": true
+      }
+    },
+    "product/beam-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        476,
+        481,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 11,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 4,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 4,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 345412000,
+      "target_faults": {
+        "ns": [
+          12101802855968605598574763352531291159104393426845143779800,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          -10022628358174216455619019507838779419481016527995661561,
+          70531642638017244448492836270495235215002983662221380460
+        ],
+        "signed_error_pct": -14.210116173831917,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          12074360589265037215646359800810206585409987949932013754100,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          -20319679383384116740522074532888404575906087825122623379,
+          141063285276034488896985672540990470430005967324442760920
+        ],
+        "signed_error_pct": -14.404654863682142,
+        "within_30": true
+      }
+    },
+    "product/js-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        476,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 74980000,
+      "target_faults": {
+        "ns": [
+          37604137180637798629389757446961627895231874297077600,
+          488283726133953141181598116275591709863561179
+        ],
+        "signed_error": [
+          1240779243892490129491913360772201862077571369572,
+          45764392231904758157245283447929833006962271501775
+        ],
+        "signed_error_pct": 2.7112328676955046,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          37283441101926340102725253617813715539508144684749200,
+          488283726133953141181598116275591709863561179
+        ],
+        "signed_error": [
+          1679818291006333942322567148674622834845818708323,
+          91528784463809516314490566895859666013924543003550
+        ],
+        "signed_error_pct": 1.835289631395175,
+        "within_30": true
+      }
+    },
+    "product/js-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 100930000,
+      "target_faults": {
+        "ns": [
+          8880658710417539279314842330965152031228536690205800,
+          83365514217991999713931385705588828513290933
+        ],
+        "signed_error": [
+          2332886801978033740938737858500357846910414112579,
+          42070406750109662655635473796325402309232269338450
+        ],
+        "signed_error_pct": 5.545196688577185,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          361862134576138900765257008765535846790303897012139000,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          16884799225239666989046123635667547854599288436849,
+          344977335350899233776210885129868298935704608575290
+        ],
+        "signed_error_pct": 4.894466243141748,
+        "within_30": true
+      }
+    },
+    "product/js-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 68218000,
+      "target_faults": {
+        "ns": [
+          16414077247114094868422775549572786859178800,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          584955794899827131638023014315564432282,
+          40450237322885410039418915859616402715665
+        ],
+        "signed_error_pct": 1.4461121457225132,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          16258954720037042110724902419731367902589000,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          78859790882878094957336075884806816323,
+          16180094929154164015767566343846561086266
+        ],
+        "signed_error_pct": 0.4873876898014009,
+        "within_30": true
+      }
+    },
+    "product/js-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        478,
+        498
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 69608000,
+      "target_faults": {
+        "ns": [
+          137535007186748042915477198586217700398853507501695426900,
+          2132917307044287916399336846655075018677676399643
+        ],
+        "signed_error": [
+          -109331007219907503692478406357487615012621913246545171,
+          1484681079087387932847250392219664619001156988263499440
+        ],
+        "signed_error_pct": -7.363938879527696,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          136090000165784725431596402720314088918857712386425679600,
+          2132917307044287916399336846655075018677676399643
+        ],
+        "signed_error": [
+          -30945269357385169632821591254130932453144966099810661,
+          371170269771846983211812598054916154750289247065874860
+        ],
+        "signed_error_pct": -8.33721660315272,
+        "within_30": true
+      }
+    },
+    "product/js-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        487,
+        496
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 331365000,
+      "target_faults": {
+        "ns": [
+          1247059138524881524087001568229811218929755262397436000,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          114458180152239845693519749632181090357182611842091,
+          1132600958372641678393481818597630128572572650555345
+        ],
+        "signed_error_pct": 10.105781679427247,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          84572252333222766130362184252428738083883761961500,
+          232215917041760444885602745698019020928387
+        ],
+        "signed_error": [
+          15248049965359632621688860848409330427897607413,
+          153896454701085899639035507656448145739869916510
+        ],
+        "signed_error_pct": 9.907993004111772,
+        "within_30": true
+      }
+    },
+    "product/js-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        488
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 302683000,
+      "target_faults": {
+        "ns": [
+          75419918028948903434938889751052867790764200,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          18144499593777776227688212596588575278966,
+          358955090550966740947006236158675763674855
+        ],
+        "signed_error_pct": 5.054810496189774,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          75263813713725793381306219955832705676221300,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          34727956035324451919049727240975529412503,
+          717910181101933481894012472317351527349710
+        ],
+        "signed_error_pct": 4.83736781417696,
+        "within_30": true
+      }
+    },
+    "product/js-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 557495000,
+      "target_faults": {
+        "ns": [
+          22056905676649311055437994731964156210495405530540942116500,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          -1421419747510178618470430181735116940106184268287226857,
+          45535231100808800729346419645663429361096995329369111090
+        ],
+        "signed_error_pct": -3.121582372917684,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          22030139605429198156277847530593488505146652755317663344000,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          -737475944975202208395362292238226175401844909366892201,
+          22767615550404400364673209822831714680548497664684555545
+        ],
+        "signed_error_pct": -3.239144403780584,
+        "within_30": true
+      }
+    },
+    "product/js-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        476,
+        482,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 556961000,
+      "target_faults": {
+        "ns": [
+          1540855257317032454041143599040684886609839282666617500,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -19612415644433312119911615136870483978994216327163,
+          102901889012921552878892350220150748120066609984818
+        ],
+        "signed_error_pct": -19.059334899061522,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1540855257317032454041143599040684886609839282666617500,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -19612415644433312119911615136870483978994216327163,
+          102901889012921552878892350220150748120066609984818
+        ],
+        "signed_error_pct": -19.059334899061522,
+        "within_30": true
+      }
+    },
+    "product/jvm-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        478,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 197725000,
+      "target_faults": {
+        "ns": [
+          732876485319972174217135017346032797716569106662489200,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          285275935355604901681073022809466009435803339190321,
+          3379106491244255969404602063920697979147042194122125
+        ],
+        "signed_error_pct": 8.442348179756847,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          730556154868118680171268313170433196554568004173289600,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          273674283096337431451739501931468003625797826744323,
+          3379106491244255969404602063920697979147042194122125
+        ],
+        "signed_error_pct": 8.099013268906035,
+        "within_30": true
+      }
+    },
+    "product/jvm-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        478,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 202875000,
+      "target_faults": {
+        "ns": [
+          733586766697996524398538869030866472214553699225912800,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          66938066870027199630036406924986325407606466497563,
+          1155706544293300341034195041459791128283316365545625
+        ],
+        "signed_error_pct": 5.791960528436651,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          731332461909407154166985445055385558890495717539251400,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          63180892222378249244114033632518136534176497019794,
+          1155706544293300341034195041459791128283316365545625
+        ],
+        "signed_error_pct": 5.466862893037657,
+        "within_30": true
+      }
+    },
+    "product/jvm-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        478,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 161281000,
+      "target_faults": {
+        "ns": [
+          77579145377334158617921881578528073632884711678211200,
+          488283726133953141181598116275591709863561179
+        ],
+        "signed_error": [
+          -5858711286379689724937221062578164628101494160439,
+          393754438173050482814546628955218532792525052551495
+        ],
+        "signed_error_pct": -1.4879099048541655,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          77246322135982350819240652814664483919171429265416600,
+          488283726133953141181598116275591709863561179
+        ],
+        "signed_error": [
+          -7522827493138728718343364881896113196667906224412,
+          393754438173050482814546628955218532792525052551495
+        ],
+        "signed_error_pct": -1.9105378286130033,
+        "within_30": true
+      }
+    },
+    "product/jvm-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        479,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 102071000,
+      "target_faults": {
+        "ns": [
+          4354765363855356019182049600081665293307637639688870768200,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          931368260497530509612978968163589301556747063259130036,
+          20842458558779249586297269032244737164981441135185223805
+        ],
+        "signed_error_pct": 4.468610350697903,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          4327942943011621829707881036181796182263413805991437724600,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          797256156278859562242136148664243746335627894771964818,
+          20842458558779249586297269032244737164981441135185223805
+        ],
+        "signed_error_pct": 3.8251540912530193,
+        "within_30": true
+      }
+    },
+    "product/jvm-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        476,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 173702000,
+      "target_faults": {
+        "ns": [
+          8202894121085808934622920380497161444577578232200834283100,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          11090540752802947109178362225306962683147684467300468011,
+          70938400458055142237050841579664651762628097854707874820
+        ],
+        "signed_error_pct": 15.6340440173311,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          8175620903253104422636580916363681087969585930710167070700,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          10817808574475901989314967583972159117067761452393795887,
+          70938400458055142237050841579664651762628097854707874820
+        ],
+        "signed_error_pct": 15.249580628579745,
+        "within_30": true
+      }
+    },
+    "product/jvm-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        476,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 166246000,
+      "target_faults": {
+        "ns": [
+          46900386261929349065188005425260184350507500,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          14939590384477210811331335415910283552011,
+          78861182139381487319044675434610085149004
+        ],
+        "signed_error_pct": 18.94416236123947,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          46744609209421591443533601185166269955282300,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          73140181397308477840112634678612273807803,
+          394305910696907436595223377173050425745020
+        ],
+        "signed_error_pct": 18.54909587026947,
+        "within_30": true
+      }
+    },
+    "product/jvm-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 520330000,
+      "target_faults": {
+        "ns": [
+          129878158910365875145351747616636720209310100,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          64651477624754919279554915596769569501001,
+          1234130111478903832173962560569597632592100
+        ],
+        "signed_error_pct": 5.2386273556911,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          129722381857858117523697343376542805814084900,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          63093707099677343063010873195830425548749,
+          1234130111478903832173962560569597632592100
+        ],
+        "signed_error_pct": 5.112403182843486,
+        "within_30": true
+      }
+    },
+    "product/jvm-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        477,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 626828000,
+      "target_faults": {
+        "ns": [
+          2375776226949781934816909377762389731549285537946500700,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          2332868465541268777528578895608135293767912509750167,
+          21424893803956550570640514882015762021724942869714840
+        ],
+        "signed_error_pct": 10.888588232397476,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          2373479477091951342133297416515403947472264121458207600,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          577475241740740712673114820784569363249424586216809,
+          5356223450989137642660128720503940505431235717428710
+        ],
+        "signed_error_pct": 10.781388174425357,
+        "within_30": true
+      }
+    },
+    "product/pypy-contest-bfs_grid": {
+      "baseline_minor_faults_min_median_max": [
+        478,
+        480,
+        496
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 152922000,
+      "target_faults": {
+        "ns": [
+          34628155294856558753879182703580573131253300,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          -5474067394313736577202385233655060568869,
+          120901251710502265756799660912256971006380
+        ],
+        "signed_error_pct": -4.527717717448763,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          34466814776187809788594264026340447507627200,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          -1502967280802391615371361872780536495239,
+          30225312927625566439199915228064242751595
+        ],
+        "signed_error_pct": -4.97254498043161,
+        "within_30": true
+      }
+    },
+    "product/pypy-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        477,
+        480,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 154085000,
+      "target_faults": {
+        "ns": [
+          505426300659409635485765234729903167240282857750186200,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -106170424650207764135002927471843365300024560566594,
+          2633301927947255941563829101121359201501438849317525
+        ],
+        "signed_error_pct": -4.031836361923414,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          503115402445165301984800427725749092912273629661349200,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -117724915721429431639826962492613736940070701010779,
+          2633301927947255941563829101121359201501438849317525
+        ],
+        "signed_error_pct": -4.470619736841184,
+        "within_30": true
+      }
+    },
+    "product/pypy-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        479,
+        480,
+        506
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 87903000,
+      "target_faults": {
+        "ns": [
+          282625277615889224317978317390056259267198240808302800,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -89129765162904782335119085573785536188790437075781,
+          1502256153242350903925010672524066832524781641117295
+        ],
+        "signed_error_pct": -5.933060415198443,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          280361540589690693541522996243129819109148384721278800,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -100448450293897436217395691308417736979039717510901,
+          1502256153242350903925010672524066832524781641117295
+        ],
+        "signed_error_pct": -6.686506164551061,
+        "within_30": true
+      }
+    },
+    "product/pypy-contest-lcs": {
+      "baseline_minor_faults_min_median_max": [
+        479,
+        482,
+        496
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 99603000,
+      "target_faults": {
+        "ns": [
+          337022428932471605699734212774651870139724263443346600,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -1005658495990981572953178662686016883252272158886,
+          100129902299659100896404417714054213983171173171635
+        ],
+        "signed_error_pct": -1.0043538172856137,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          8164961171343357443798288785693858375577325476987900,
+          83365514217991999713931385705588828513290933
+        ],
+        "signed_error": [
+          -81467141947823355122599426317591594607053719183,
+          4884385478032151263239239888490449462593715764470
+        ],
+        "signed_error_pct": -1.667909756800057,
+        "within_30": true
+      }
+    },
+    "product/pypy-dreaming-long-path": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        481,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 209193000,
+      "target_faults": {
+        "ns": [
+          9370662305202495555505711424973594437168597111173737674400,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          1379000654723712123665006886154492092847843701215397019,
+          14238769853947113802177845488801498635766484817407499105
+        ],
+        "signed_error_pct": 9.68483000195021,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          9342881940757199430693179698077301429301365283415682022100,
+          40839138558021866321084870398535797954328734185391
+        ],
+        "signed_error": [
+          2665400094629770497954908015988007492804914643237275197,
+          28477539707894227604355690977602997271532969634814998210
+        ],
+        "signed_error_pct": 9.359657196407658,
+        "within_30": true
+      }
+    },
+    "product/pypy-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        477,
+        480,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 203147000,
+      "target_faults": {
+        "ns": [
+          7413256610673198718826880366821162827206516231415385000,
+          33577175713347136717400485848185625694878737221
+        ],
+        "signed_error": [
+          592154096033867936097123868219797524168985401180898,
+          6821102514639330782729756498601365303037530830234487
+        ],
+        "signed_error_pct": 8.68120798306428,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          7391064729223962653597481962698176183007213487347231100,
+          33577175713347136717400485848185625694878737221
+        ],
+        "signed_error": [
+          5699622145846318708677254640968108799696826571127441,
+          68211025146393307827297564986013653030375308302344870
+        ],
+        "signed_error_pct": 8.355866421321025,
+        "within_30": true
+      }
+    },
+    "product/pypy-euler-trail-extended": {
+      "baseline_minor_faults_min_median_max": [
+        477,
+        483,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 544519000,
+      "target_faults": {
+        "ns": [
+          148841780120845867102750575259218929976403200,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          180816177907485922876306035797251579,
+          1185910971382491718884133684939939685
+        ],
+        "signed_error_pct": 15.247028003855721,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          148841780120845867102750575259218929976403200,
+          237182194276498343776826736987987937
+        ],
+        "signed_error": [
+          180816177907485922876306035797251579,
+          1185910971382491718884133684939939685
+        ],
+        "signed_error_pct": 15.247028003855721,
+        "within_30": true
+      }
+    },
+    "product/pypy-subset-sum-extended": {
+      "baseline_minor_faults_min_median_max": [
+        479,
+        481,
+        498
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 277581000,
+      "target_faults": {
+        "ns": [
+          860755095382763840455934034633083456478169402137205200,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -146688165841930146200617120606969500718818045431313,
+          1581279991479869880293840511662108594849100382326655
+        ],
+        "signed_error_pct": -9.276546002751186,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          858406468218082864775361638943147274814192676446917800,
+          3417986082937671988271186813929141969044928253
+        ],
+        "signed_error": [
+          -150602544449731772334904446756863136825445921581792,
+          1581279991479869880293840511662108594849100382326655
+        ],
+        "signed_error_pct": -9.524090942856212,
+        "within_30": true
+      }
+    },
+    "repeat-a/beam-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        478,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 365120000,
+      "target_faults": {
+        "ns": [
+          24643760892346999525946511922879835499513561811382662500,
+          78399275503894207739246087476407958350635217197
+        ],
+        "signed_error": [
+          -1592553031853941441522807814602495301388147476634391,
+          11450057388792741251901412583754429501193572201187456
+        ],
+        "signed_error_pct": -13.908690391479823,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          24590647017201716053653435124787630529900543908970685800,
+          78399275503894207739246087476407958350635217197
+        ],
+        "signed_error": [
+          -20172482273900685380500481672992216115416932969989771,
+          143125717359909265648767657296930368764919652514843200
+        ],
+        "signed_error_pct": -14.094240117011402,
+        "within_30": true
+      }
+    },
+    "repeat-a/beam-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        477,
+        489
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 313509000,
+      "target_faults": {
+        "ns": [
+          1282754856018145615933146538975131251694075753663607017500,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          -932858226393238710329183785667403347810989080949547183,
+          3498367938429529942195476863617665851199140588276761218
+        ],
+        "signed_error_pct": -26.665526405779172,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1278990343187090764622416623844824248635200119322018830600,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          -2350968130138371032376609039820043384821850874081808892,
+          8745919846073824855488692159044164627997851470691903045
+        ],
+        "signed_error_pct": -26.880741780337218,
+        "within_30": true
+      }
+    },
+    "repeat-a/beam-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        485,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 710080000,
+      "target_faults": {
+        "ns": [
+          4492867546408487000179859900382801693192552988682821370100,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          1752649600957130547879763217640158810458449203171064901,
+          43176025863127739453918835786187858121467080683657148800
+        ],
+        "signed_error_pct": 4.059312004567541,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          4492867546408487000179859900382801693192552988682821370100,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          1752649600957130547879763217640158810458449203171064901,
+          43176025863127739453918835786187858121467080683657148800
+        ],
+        "signed_error_pct": 4.059312004567541,
+        "within_30": true
+      }
+    },
+    "repeat-a/js-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        476,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 100930000,
+      "target_faults": {
+        "ns": [
+          608783722984448430692071121183476361165538276692177564700,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          456575032815173233462062818249076847295679224523096347,
+          5631262197029311073458648393585686764359703542398679300
+        ],
+        "signed_error_pct": 8.107863154658872,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          605119289226611806512301306046408603586755450625519125100,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          419930695236806991664364666878399271507850963856511951,
+          5631262197029311073458648393585686764359703542398679300
+        ],
+        "signed_error_pct": 7.457132709223435,
+        "within_30": true
+      }
+    },
+    "repeat-a/js-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        476,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 68218000,
+      "target_faults": {
+        "ns": [
+          6194155404103388408277432276696015726271582251691229385800,
+          87890811980773536406362854585154963182281582944229
+        ],
+        "signed_error": [
+          992099961994896508540855313029572239513486132009077319,
+          29978677058522045532846306070450506391844425126447069610
+        ],
+        "signed_error_pct": 3.309352043981781,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          6135945194782545304002229653484110524596406767950302553800,
+          87890811980773536406362854585154963182281582944229
+        ],
+        "signed_error": [
+          701048915390680987164842196970046231137608713304443159,
+          29978677058522045532846306070450506391844425126447069610
+        ],
+        "signed_error_pct": 2.338491835454072,
+        "within_30": true
+      }
+    },
+    "repeat-a/js-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        487,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 302683000,
+      "target_faults": {
+        "ns": [
+          1878373802858303165795393714795271271286590882899644303100,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          379263833662609225086492673709388777844474085627531401,
+          18404474194920422432867444474243323935021434743368911630
+        ],
+        "signed_error_pct": 2.060715398037749,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1874262817674467153726010301998983544613374657098138534100,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          338153981824249104392658545746511511112311827612473711,
+          18404474194920422432867444474243323935021434743368911630
+        ],
+        "signed_error_pct": 1.8373466051943965,
+        "within_30": true
+      }
+    },
+    "repeat-a/jvm-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        476,
+        497
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 202875000,
+      "target_faults": {
+        "ns": [
+          18787573732375266051928241655277871565743316579865600840300,
+          87890811980773536406362854585154963182281582944229
+        ],
+        "signed_error": [
+          9567252517758348534873775313145584101379404400551424653,
+          178308484805994311984408641239633131556053761398104583750
+        ],
+        "signed_error_pct": 5.365562120146915,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          456825575808099918053382090746164200993872379475345895900,
+          2143678340994476497716167185003779589811745925469
+        ],
+        "signed_error": [
+          219268323788454985792146730885224167108144248458225209,
+          4348987434292544194741674176576417842830579546295233750
+        ],
+        "signed_error_pct": 5.041824725900218,
+        "within_30": true
+      }
+    },
+    "repeat-a/jvm-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        477,
+        488
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 161281000,
+      "target_faults": {
+        "ns": [
+          1016989886928361491114345538368951486401453932977534774000,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          36329591295319446997135681108901358854088531932454133,
+          980660295633042044117209857260050127547365401045080641
+        ],
+        "signed_error_pct": 3.704605096902362,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1012987968698382352834558012034606087170588341738109770300,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          323276730653403087173481547745559596232229406930291293,
+          9806602956330420441172098572600501275473654010450806410
+        ],
+        "signed_error_pct": 3.296521049062351,
+        "within_30": true
+      }
+    },
+    "repeat-a/jvm-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        476,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 166246000,
+      "target_faults": {
+        "ns": [
+          1110380957053140892435492635180592822222503249939772328400,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          248828126479202581311174561239496553478528750928440806,
+          2527124266153649649777557026711985502077729373920990015
+        ],
+        "signed_error_pct": 9.84629564172266,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1106286751400667476333739358763065453617340967917048215600,
+          6080445282662198548602810357450971456943876842561
+        ],
+        "signed_error": [
+          238592612348019041056791370195678131965623045871630524,
+          2527124266153649649777557026711985502077729373920990015
+        ],
+        "signed_error_pct": 9.441269491316442,
+        "within_30": true
+      }
+    },
+    "repeat-a/pypy-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        478,
+        480,
+        498
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 154085000,
+      "target_faults": {
+        "ns": [
+          821205709939939409967093259387919884603294187584069544400,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          -192460678623206926949809823766090387180521632824230203,
+          4298489228322903976785276120705689810196992570744577925
+        ],
+        "signed_error_pct": -4.477402836212231,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          817518181011360117987871113483181531913720713453965778500,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          -84359329306441354738368221315912860251355601389899613,
+          1719395691329161590714110448282275924078797028297831170
+        ],
+        "signed_error_pct": -4.9063359721012345,
+        "within_30": true
+      }
+    },
+    "repeat-a/pypy-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        478,
+        479,
+        499
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 87903000,
+      "target_faults": {
+        "ns": [
+          459838556084893401557137343418149053772389803442936949700,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          -102017194256694808608662270977987330080379113816555511,
+          1634812381206339480465786749038484175988345125293012010
+        ],
+        "signed_error_pct": -6.240299830700793,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          456158725546561665511065974435967566119746545333981625900,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          -114283296051133928762233500918592288922523307513073257,
+          1634812381206339480465786749038484175988345125293012010
+        ],
+        "signed_error_pct": -6.990606222764443,
+        "within_30": true
+      }
+    },
+    "repeat-a/pypy-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        478,
+        480,
+        496
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 203147000,
+      "target_faults": {
+        "ns": [
+          1174404982527478347050044098784379950154637804362792284000,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          40971888759606102286441557209276899407208204117409837,
+          1133433093767872244763602541575103050747429600245382447
+        ],
+        "signed_error_pct": 3.614848462153441,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          1170725151989146611003972729802198462501994546253836960200,
+          5579374018655812021657236097875445124699993601901
+        ],
+        "signed_error": [
+          186460291106371831201850941135477058772824730042272566,
+          5667165468839361223818012707875515253737148001226912235
+        ],
+        "signed_error_pct": 3.2901861103511947,
+        "within_30": true
+      }
+    },
+    "repeat-b/beam-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        476,
+        488
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 365120000,
+      "target_faults": {
+        "ns": [
+          106787437472080415261482496461534104080654720740721272900,
+          361021347390480924976026238115788805008852839857
+        ],
+        "signed_error": [
+          -250286768871319800657642035993027044041776281478665671,
+          1318161143592123953272467000608368084848323488885878400
+        ],
+        "signed_error_pct": -18.987569925575468,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          106551321333991700953901266351170779764818642153307515100,
+          361021347390480924976026238115788805008852839857
+        ],
+        "signed_error": [
+          -252647930252206943733454337096660287200137067352803249,
+          1318161143592123953272467000608368084848323488885878400
+        ],
+        "signed_error_pct": -19.16669532252449,
+        "within_30": true
+      }
+    },
+    "repeat-b/beam-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        476,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 313509000,
+      "target_faults": {
+        "ns": [
+          88638489492458898845375392201568030378019150822870595300,
+          361021347390480924976026238115788805008852839857
+        ],
+        "signed_error": [
+          -245449521065833854629336176838748020915012941478576177,
+          1131834415990422843083090098854428324695204449707282130
+        ],
+        "signed_error_pct": -21.685992014216218,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          88402871489682607985700451606205472569178507000409187200,
+          361021347390480924976026238115788805008852839857
+        ],
+        "signed_error": [
+          -123902850546798381613042791396186799501709689851595129,
+          565917207995211421541545049427214162347602224853641065
+        ],
+        "signed_error_pct": -21.894165576927783,
+        "within_30": true
+      }
+    },
+    "repeat-b/beam-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        475,
+        487
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 710080000,
+      "target_faults": {
+        "ns": [
+          281981097544127953309483951596526133613362401812637159600,
+          361021347390480924976026238115788805008852839857
+        ],
+        "signed_error": [
+          64067647972738145256268101088167047381690443217446499,
+          640885095887581738017441777903148286651715561314146400
+        ],
+        "signed_error_pct": 9.996744874213194,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          281981097544127953309483951596526133613362401812637159600,
+          361021347390480924976026238115788805008852839857
+        ],
+        "signed_error": [
+          64067647972738145256268101088167047381690443217446499,
+          640885095887581738017441777903148286651715561314146400
+        ],
+        "signed_error_pct": 9.996744874213194,
+        "within_30": true
+      }
+    },
+    "repeat-b/js-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        477,
+        489
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 100930000,
+      "target_faults": {
+        "ns": [
+          120086505563878208224701383065838071003975698006555776300,
+          1147553346906167552808627006185827484193603922429
+        ],
+        "signed_error": [
+          42639462606387171197266593315025030243152541157968063,
+          1158225593032394911049747237343355679796604438907589700
+        ],
+        "signed_error_pct": 3.6814471086544684,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          119335979683675348941664778814894903828790158663430249700,
+          1147553346906167552808627006185827484193603922429
+        ],
+        "signed_error": [
+          35134203804358578366900550805593358491297147726712797,
+          1158225593032394911049747237343355679796604438907589700
+        ],
+        "signed_error_pct": 3.033450824754474,
+        "within_30": true
+      }
+    },
+    "repeat-b/js-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        470,
+        477,
+        500
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 68218000,
+      "target_faults": {
+        "ns": [
+          5345332434259999416382885091441519850175791104345799918900,
+          79284688490499386953101727133966846863711413346069
+        ],
+        "signed_error": [
+          -633104451848877627838085301834305091728740912963351231,
+          54086428794448871791666936216249503593486651956421350420
+        ],
+        "signed_error_pct": -1.1705421599472583,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          5292165693202877991283359814824135610137619392870625597500,
+          79284688490499386953101727133966846863711413346069
+        ],
+        "signed_error": [
+          -232954372484018375766667613601629498422091605543018889,
+          10817285758889774358333387243249900718697330391284270084
+        ],
+        "signed_error_pct": -2.153538121081563,
+        "within_30": true
+      }
+    },
+    "repeat-b/js-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        471,
+        478,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 302683000,
+      "target_faults": {
+        "ns": [
+          26278322793684201303856491039779133150936783022432852311600,
+          79284688490499386953101727133966846863711413346069
+        ],
+        "signed_error": [
+          11400977136571876813654004828443230208440106483023245923,
+          119990636831849129705628450370452435546243808629141015635
+        ],
+        "signed_error_pct": 9.501555652670488,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          26225703035559766313171569932674273440117111019923471964700,
+          79284688490499386953101727133966846863711413346069
+        ],
+        "signed_error": [
+          22275756691899403720458798585837863308683492940952688377,
+          239981273663698259411256900740904871092487617258282031270
+        ],
+        "signed_error_pct": 9.282289551940584,
+        "within_30": true
+      }
+    },
+    "repeat-b/jvm-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        472,
+        475,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 14,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 1,
+        "target_faults_zero_remaining_system": 1,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 1,
+        "v2_zero_remaining_system": 1
+      },
+      "gce_ns": 202875000,
+      "target_faults": {
+        "ns": [
+          5751199953956938351708643624669788629245881516800000,
+          25573850613447743474467275530115076487273861
+        ],
+        "signed_error": [
+          7505400143383031924347934686635899825202626219,
+          69177265909376146098433980308961281898075794005
+        ],
+        "signed_error_pct": 10.84951832761833,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          5751199953956938351708643624669788629245881516800000,
+          25573850613447743474467275530115076487273861
+        ],
+        "signed_error": [
+          7505400143383031924347934686635899825202626219,
+          69177265909376146098433980308961281898075794005
+        ],
+        "signed_error_pct": 10.84951832761833,
+        "within_30": true
+      }
+    },
+    "repeat-b/jvm-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        474,
+        475,
+        484
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 161281000,
+      "target_faults": {
+        "ns": [
+          178994454336906361462702836646179224834430570685785960946500,
+          872131573395493256484118998473635315500825546806759
+        ],
+        "signed_error": [
+          76672404096215627127375280906705695030283851342490125335,
+          281316504577597095798030392385652754638577290029081796558
+        ],
+        "signed_error_pct": 27.254854531674535,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          178422857172249037499441479505591091801098374816531257594000,
+          872131573395493256484118998473635315500825546806759
+        ],
+        "signed_error": [
+          37764604883450489600426283312764714481809729801990359315,
+          140658252288798547899015196192826377319288645014540898279
+        ],
+        "signed_error_pct": 26.84848152806027,
+        "within_30": true
+      }
+    },
+    "repeat-b/jvm-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        471,
+        476,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 166246000,
+      "target_faults": {
+        "ns": [
+          1802577924786831351765312226758759398090305651573375400,
+          8805398716840998170146981417458263536801288777
+        ],
+        "signed_error": [
+          1693578048534413849855285770159964590756192987761167,
+          7319311575399742908971275363633832399695335270105710
+        ],
+        "signed_error_pct": 23.138488245623282,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          73670575048796218010609150216747344019857322656999333000,
+          361021347390480924976026238115788805008852839857
+        ],
+        "signed_error": [
+          13652220130518326157044692234949918342355573442132511,
+          60018354918277891853564457981797425677501749214866822
+        ],
+        "signed_error_pct": 22.746741641132022,
+        "within_30": true
+      }
+    },
+    "repeat-b/pypy-contest-fenwick": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        479,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 154085000,
+      "target_faults": {
+        "ns": [
+          16855427892749323917613985327701840680690528465874095900,
+          104323031536924322982602455107802498563054902039
+        ],
+        "signed_error": [
+          7808135783823396108396860324160926896022138851947809,
+          160746143143669843067742992952857479910883145806793150
+        ],
+        "signed_error_pct": 4.857432739051617,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          16786478545488646971588950146228542430419359815057615800,
+          104323031536924322982602455107802498563054902039
+        ],
+        "signed_error": [
+          3559321155608313324073254254713972196655226171891504,
+          80373071571834921533871496476428739955441572903396575
+        ],
+        "signed_error_pct": 4.4284996031626145,
+        "within_30": true
+      }
+    },
+    "repeat-b/pypy-contest-kmp": {
+      "baseline_minor_faults_min_median_max": [
+        475,
+        480,
+        495
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 87903000,
+      "target_faults": {
+        "ns": [
+          73026760910894852155287872742795481021071638264785890141000,
+          872131573395493256484118998473635315500825546806759
+        ],
+        "signed_error": [
+          -404024531698799063270626620003609346377492197352071804,
+          8518109077353782636080390258091996126496563115661615153
+        ],
+        "signed_error_pct": -4.743124653955622,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          72450350296429887569177998910497132130616644956632199812900,
+          872131573395493256484118998473635315500825546806759
+        ],
+        "signed_error": [
+          -4680701555282395728383903791478703342058247871469262849,
+          85181090773537826360803902580919961264965631156616151530
+        ],
+        "signed_error_pct": -5.495000724663757,
+        "within_30": true
+      }
+    },
+    "repeat-b/pypy-dreaming-many-trees": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        479,
+        494
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 203147000,
+      "target_faults": {
+        "ns": [
+          745686950198849895359095522780991097782416620886067984400,
+          3238595720135181890376112371307182941118899935457
+        ],
+        "signed_error": [
+          438879727202740499374297114435254024214677278488924027,
+          3289555023791508977421180499469701464697405825941415895
+        ],
+        "signed_error_pct": 13.341613805775227,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          743488400500773465311754018561264429225667854163698012000,
+          3238595720135181890376112371307182941118899935457
+        ],
+        "signed_error": [
+          85577395742471669827517918667324136286186688975414833,
+          657911004758301795484236099893940292939481165188283179
+        ],
+        "signed_error_pct": 13.007442514798855,
+        "within_30": true
+      }
+    },
+    "sort/beam-sort-bs-lite": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        476,
+        493
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 0,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 15,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 15,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 446914000,
+      "target_faults": {
+        "ns": [
+          247193848309416172806471829645334348432654992115780400,
+          510797282017212206775344285260317345600310211
+        ],
+        "signed_error": [
+          47278479534939491569189034356262205602594886192316,
+          570706141238600940446990539757073665479042594097135
+        ],
+        "signed_error_pct": 8.284207251096198,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          247193848309416172806471829645334348432654992115780400,
+          510797282017212206775344285260317345600310211
+        ],
+        "signed_error": [
+          47278479534939491569189034356262205602594886192316,
+          570706141238600940446990539757073665479042594097135
+        ],
+        "signed_error_pct": 8.284207251096198,
+        "within_30": true
+      }
+    },
+    "sort/js-sort-bs-lite": {
+      "baseline_minor_faults_min_median_max": [
+        470,
+        476,
+        492
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 172230000,
+      "target_faults": {
+        "ns": [
+          2936207209916067873175953972207001956382403241982063512600,
+          16529429473013065122443993768856609433235487178693
+        ],
+        "signed_error": [
+          148905952965046111895708208994713522827092141992946871,
+          4744772730228400343397548411350289737810246594643825650
+        ],
+        "signed_error_pct": 3.1383158147150745,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          2925350974224365394656959150620482590581982485499229389800,
+          16529429473013065122443993768856609433235487178693
+        ],
+        "signed_error": [
+          130812226812208647697383506350514579826390881188223333,
+          4744772730228400343397548411350289737810246594643825650
+        ],
+        "signed_error_pct": 2.756975607679142,
+        "within_30": true
+      }
+    },
+    "sort/jvm-sort-bs-lite": {
+      "baseline_minor_faults_min_median_max": [
+        473,
+        477,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 444308000,
+      "target_faults": {
+        "ns": [
+          114108030396615115953644436557788414328214433966628682200,
+          246623194011444975271138742042637782814884654883
+        ],
+        "signed_error": [
+          22656861558890109404376621791540531606493313624363591,
+          547883290424185470363845560997401540034578856208779820
+        ],
+        "signed_error_pct": 4.135344507650266,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          113945712373811042518024765332893547746613810788057431100,
+          246623194011444975271138742042637782814884654883
+        ],
+        "signed_error": [
+          43690542889739484452556531334132397396980395463014671,
+          1095766580848370940727691121994803080069157712417559640
+        ],
+        "signed_error_pct": 3.9872125736772452,
+        "within_30": true
+      }
+    },
+    "sort/pypy-sort-bs-lite": {
+      "baseline_minor_faults_min_median_max": [
+        476,
+        480,
+        491
+      ],
+      "credit_counts": {
+        "aligned_price_increased": 15,
+        "receipts": 15,
+        "target_faults_rss_strictly_caps": 0,
+        "target_faults_system_strictly_caps": 0,
+        "target_faults_zero_remaining_system": 0,
+        "v2_rss_strictly_caps": 0,
+        "v2_system_strictly_caps": 0,
+        "v2_zero_remaining_system": 0
+      },
+      "gce_ns": 260317000,
+      "target_faults": {
+        "ns": [
+          4564292922826096077065598733863340175638445843780413128300,
+          16529429473013065122443993768856609433235487178693
+        ],
+        "signed_error": [
+          2614014306997540035863456079358941778068835278845874473,
+          43028914921263420734792531259274459978315623158958256810
+        ],
+        "signed_error_pct": 6.075017954277493,
+        "within_30": true
+      },
+      "v2": {
+        "ns": [
+          4553391072698714176367952673530658963763233403446810794900,
+          16529429473013065122443993768856609433235487178693
+        ],
+        "signed_error": [
+          2504995805723721028886995476032129659316710875509851139,
+          43028914921263420734792531259274459978315623158958256810
+        ],
+        "signed_error_pct": 5.821656926063542,
+        "within_30": true
+      }
+    }
+  },
+  "changed_estimates": 103,
+  "comparison_count": 119,
+  "credit_counts": {
+    "aligned_price_increased": 1521,
+    "receipts": 1785,
+    "target_faults_rss_strictly_caps": 204,
+    "target_faults_system_strictly_caps": 60,
+    "target_faults_zero_remaining_system": 60,
+    "v2_rss_strictly_caps": 206,
+    "v2_system_strictly_caps": 74,
+    "v2_zero_remaining_system": 74
+  },
+  "credit_counts_by_language": {
+    "beam": {
+      "aligned_price_increased": 261,
+      "receipts": 405,
+      "target_faults_rss_strictly_caps": 144,
+      "target_faults_system_strictly_caps": 0,
+      "target_faults_zero_remaining_system": 0,
+      "v2_rss_strictly_caps": 146,
+      "v2_system_strictly_caps": 0,
+      "v2_zero_remaining_system": 0
+    },
+    "cpp": {
+      "aligned_price_increased": 47,
+      "receipts": 75,
+      "target_faults_rss_strictly_caps": 0,
+      "target_faults_system_strictly_caps": 28,
+      "target_faults_zero_remaining_system": 28,
+      "v2_rss_strictly_caps": 0,
+      "v2_system_strictly_caps": 31,
+      "v2_zero_remaining_system": 31
+    },
+    "js": {
+      "aligned_price_increased": 370,
+      "receipts": 405,
+      "target_faults_rss_strictly_caps": 30,
+      "target_faults_system_strictly_caps": 5,
+      "target_faults_zero_remaining_system": 5,
+      "v2_rss_strictly_caps": 30,
+      "v2_system_strictly_caps": 9,
+      "v2_zero_remaining_system": 9
+    },
+    "jvm": {
+      "aligned_price_increased": 414,
+      "receipts": 420,
+      "target_faults_rss_strictly_caps": 0,
+      "target_faults_system_strictly_caps": 6,
+      "target_faults_zero_remaining_system": 6,
+      "v2_rss_strictly_caps": 0,
+      "v2_system_strictly_caps": 6,
+      "v2_zero_remaining_system": 6
+    },
+    "pypy": {
+      "aligned_price_increased": 371,
+      "receipts": 405,
+      "target_faults_rss_strictly_caps": 30,
+      "target_faults_system_strictly_caps": 4,
+      "target_faults_zero_remaining_system": 4,
+      "v2_rss_strictly_caps": 30,
+      "v2_system_strictly_caps": 6,
+      "v2_zero_remaining_system": 6
+    },
+    "rust": {
+      "aligned_price_increased": 58,
+      "receipts": 75,
+      "target_faults_rss_strictly_caps": 0,
+      "target_faults_system_strictly_caps": 17,
+      "target_faults_zero_remaining_system": 17,
+      "v2_rss_strictly_caps": 0,
+      "v2_system_strictly_caps": 22,
+      "v2_zero_remaining_system": 22
+    }
+  },
+  "prices": {
+    "page_ns": [
+      13852773,
+      9344
+    ],
+    "v2_factor": [
+      220745897752971510102226254603225600,
+      237182194276498343776826736987987937
+    ]
+  },
+  "retrospective_offset_sensitivity": {
+    "target_faults": {
+      "feasible": true,
+      "lower_case": "named/cpp-rice-scattered-gaps",
+      "lower_ns": [
+        26736817114143671921698870462984303775891261609742555000,
+        268154018830983049364409687012830798329888033744039
+      ],
+      "upper_case": "named/rust-rice-scattered-gaps",
+      "upper_ns": [
+        19290488590228278397071052788822477910666928330400,
+        14156741303402406221174556592776170581294337
+      ]
+    },
+    "v2": {
+      "feasible": true,
+      "lower_case": "named/cpp-rice-scattered-gaps",
+      "lower_ns": [
+        2956334257713281118707821750283966332143076356900,
+        11447065184000264717613388377393751794434687
+      ],
+      "upper_case": "named/rust-rice-scattered-gaps",
+      "upper_ns": [
+        28803252184627871946620633224726413281045451330300,
+        14156741303402406221174556592776170581294337
+      ]
+    }
+  },
+  "target_faults": {
+    "median_absolute_error_pct": 6.542119836509342,
+    "misses": {
+      "named/cpp-rice-scattered-gaps": -31.902441169050764
+    },
+    "within_30": 118,
+    "worst": "named/cpp-rice-scattered-gaps",
+    "worst_signed_error_pct": -31.902441169050764
+  },
+  "v2": {
+    "median_absolute_error_pct": 7.457132709223435,
+    "misses": {
+      "named/cpp-rice-scattered-gaps": -34.927710897519,
+      "named/rust-rice-scattered-gaps": -32.33444267105565
+    },
+    "within_30": 117,
+    "worst": "named/cpp-rice-scattered-gaps",
+    "worst_signed_error_pct": -34.927710897519
+  }
+}
