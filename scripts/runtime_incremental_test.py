@@ -108,6 +108,30 @@ class IncrementalTests(unittest.TestCase):
                 with self.subTest(name=name, status=status), self.assertRaises(ValueError):
                     m.verify_jobs(snapshot, changed)
 
+    def test_partial_rerun_publishes_only_the_verified_attempt(self):
+        snapshot = self.make()
+        prior = dict(snapshot["context"], run_attempt="1")
+        snapshot["context"] = prior
+        ctx = dict(prior, run_attempt="2")
+        needs = {name: {"result": "success"} for name in
+                 ("policy", "unit", "supply-chain", "runtime-matrix", "toolchain-summary")}
+        source = snapshot["source_sha"]
+        result = m.verified_snapshot(snapshot, needs, ctx, source, "1")
+        self.assertEqual(result["context"]["run_attempt"], "2")
+        self.assertEqual(result["plan_attempt"], "1")
+        self.assertEqual(snapshot["context"]["run_attempt"], "1")
+        for wrong in (dict(ctx, run_id="another"), dict(ctx, pr_number=-1)):
+            with self.assertRaises(ValueError):
+                m.verified_snapshot(snapshot, needs, wrong, source, "1")
+        for attempt in ("2", "3", "", "0", "1.0"):
+            with self.assertRaises(ValueError):
+                m.verified_snapshot(snapshot, needs, ctx, source, attempt)
+        with self.assertRaises(ValueError):
+            m.verified_snapshot(snapshot, needs, ctx, source + "1", "1")
+        needs["unit"]["result"] = "failure"
+        with self.assertRaises(ValueError):
+            m.verified_snapshot(snapshot, needs, ctx, source, "1")
+
     def test_zero_change_accepts_intentional_skips(self):
         needs = {name: {'result': 'success'} for name in ['policy', 'unit', 'supply-chain', 'runtime-matrix', 'toolchain-summary']}
         needs['runtime-binaries'] = {'result': 'skipped'}
