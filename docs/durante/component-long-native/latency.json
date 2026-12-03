@@ -1,0 +1,86 @@
+{
+  "coins-1": {
+    "caller_ns": 19064885138,
+    "caller_over_ordinary": 7.640091463806823,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2495373940,
+    "ordinary_exchanges": 15
+  },
+  "coins-2": {
+    "caller_ns": 24565556207,
+    "caller_over_ordinary": 7.462275395938798,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3291965909,
+    "ordinary_exchanges": 15
+  },
+  "convolution-1": {
+    "caller_ns": 15722838749,
+    "caller_over_ordinary": 8.63594901333504,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1820626630,
+    "ordinary_exchanges": 15
+  },
+  "convolution-2": {
+    "caller_ns": 28564301230,
+    "caller_over_ordinary": 8.088207284139104,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3531598564,
+    "ordinary_exchanges": 15
+  },
+  "grid-1": {
+    "caller_ns": 92424459231,
+    "caller_over_ordinary": 14.185623225320475,
+    "includes_calibration": true,
+    "median_ordinary_exchange_ns": 6515361205,
+    "ordinary_exchanges": 15
+  },
+  "grid-2": {
+    "caller_ns": 58167522102,
+    "caller_over_ordinary": 9.412171546850612,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 6180032080,
+    "ordinary_exchanges": 15
+  },
+  "lcs-1": {
+    "caller_ns": 39720788410,
+    "caller_over_ordinary": 9.164974587977317,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 4333976928,
+    "ordinary_exchanges": 15
+  },
+  "lcs-2": {
+    "caller_ns": 24391731491,
+    "caller_over_ordinary": 6.094536652585858,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 4002229026,
+    "ordinary_exchanges": 15
+  },
+  "paths-1": {
+    "caller_ns": 18838405673,
+    "caller_over_ordinary": 9.095423228239559,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2071196161,
+    "ordinary_exchanges": 15
+  },
+  "paths-2": {
+    "caller_ns": 18305123092,
+    "caller_over_ordinary": 6.491122630705596,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2820024229,
+    "ordinary_exchanges": 15
+  },
+  "wall-1": {
+    "caller_ns": 31867299355,
+    "caller_over_ordinary": 8.670791136546155,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3675247028,
+    "ordinary_exchanges": 15
+  },
+  "wall-2": {
+    "caller_ns": 41541834837,
+    "caller_over_ordinary": 9.107504867219625,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 4561275063,
+    "ordinary_exchanges": 15
+  }
+}

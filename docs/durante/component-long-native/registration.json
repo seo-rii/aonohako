@@ -1,0 +1,74 @@
+{
+  "accepted_limit_ms": 10000,
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "case_order": [
+    "grid-1",
+    "grid-2",
+    "wall-2",
+    "coins-1",
+    "wall-1",
+    "convolution-2",
+    "paths-1",
+    "lcs-2",
+    "convolution-1",
+    "lcs-1",
+    "paths-2",
+    "coins-2"
+  ],
+  "clock": "component-startup-v1",
+  "collector_sources": {
+    "audit.py": "4b11f2dab9c53d18969dfb9963e080aee412d482957b646ef6e4f1a978d51da8",
+    "capture.py": "d554cfdcc06a8e35d497183070e1bbc7cbc99567662f98001aac674b18d188ca",
+    "common.py": "62afc09db992f5320877c3ded06b5ecc47a10026428067f8cb482184a399fd30",
+    "compare_reference.py": "c63c0ff08f45f86421c6f74d68273a7ea1439b652357a0c4731445bea331a849",
+    "run.py": "0a1862cf56307ca97d2266e2bb0a513df611571acdcb89a21b3ab1e3a1f436e5"
+  },
+  "corpus_commit": "5376d00118bf09bd0e5fe3b7b4839f44ced1307b",
+  "gce_repeats": 7,
+  "guest_sources": {
+    "contract.py": "11c7ca565570d531203358553911f9d0966ce6fabbfaa07765d109806850ef99",
+    "gce_guest.py": "0e80017f38f0bea039283f034789eacfbb343ab51a6457d3eb8971f719bc0c5c",
+    "guest.sh": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6"
+  },
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "languages": [
+    "CPP20",
+    "RUST2024"
+  ],
+  "launches_per_worker": 3,
+  "long_reference_min_ns": 500000000,
+  "memory_mb": 1536,
+  "parallel_workers": true,
+  "pass_condition": "Every registered ordinary reference and SDK price is available, every output matches, and each exact absolute relative error is <= 3/10; both native languages have at least one measured median >=500 ms.",
+  "profile": "standard-v1",
+  "raw_watchdog_ms": 20000,
+  "request_manifest_sha256": "4cd752c6eb420e4373672302cd4b1aeeed285c7c970d05557952a7379f12f29a",
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "sdk_commit": "976c7e545796c86f7aeef81ecf97eaebceb77623",
+  "sdk_files_sha256": {
+    "python/aonohako/__init__.py": "60102868d98543fb73077cc2963b85047325dd569e646a72bf1335b2756d3abc",
+    "python/aonohako/clock_model.py": "091a2d00b110e8d1c97df8698bcfc8c37a9ee857b0e7ac9bfe085aa9f8ba75a5",
+    "python/aonohako/component.py": "bff7bb9789aebcc50bf998c8d85263b7dd2b80051ebb20679bf6bf0327dcf830",
+    "python/aonohako/component_reference.json": "04f032c5bfc667b4a39354afc127634d036326e9aafa0e90167eaadcc793b218",
+    "python/aonohako/fleet.py": "bcde5054a1b8d590d022941e57ac52747f8045a6cb15f93444692805cee4d9e9",
+    "python/aonohako/http_fleet.py": "bf84e073056d7f6bcddf1c02a01c381e328606ef81048e219e9c028e1104652e",
+    "python/aonohako/milan.py": "967ce8d81af058e4957c1b9e3bdd9150d9de09cd121b7c2e8a8d58652d81e07e",
+    "python/aonohako/milan_reference.json": "e409d9fb87bf1acb06f57143e07be585c3f1ac12b69cc7afeb9c1e86abb70331",
+    "python/aonohako/standard_reference.json": "458fd8a4c2852187b3d252f4e591c77cd67a0979db7a1246dbea4a976a4d07c5",
+    "python/aonohako/threshold_vote.py": "055a1bf4f5ab456489ebb5fc62f5ba03b7aea9fc1e10fbd0769d07dfc8ce8425"
+  },
+  "sdk_tree": "e096576e46f982ced1cdac509a6d3f82909dc57c",
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "source_sha256": {
+    "artifacts.tar.gz": "7ca2e3b7ab4005454f3f7299a80ef8b0b964d449f75ac4eed872345219a77dc3",
+    "packet.py": "891d10faef594faf38d484353e9dc1e6b25e283e0770c88efaeb39fbb0262c6f",
+    "protocol.md": "6800463c5b950ec4bf84e0cfebdde8b0fe38839992d7fcc113f5b17ba4748c42",
+    "replay.py": "cb21f305fe4fb35eb6ef01dc908a581037d75347401edf8ba5abc96e8503a2a4"
+  },
+  "stdout_capture_bytes": 2097152,
+  "stdout_execution_bytes": 2097152,
+  "study": "component-long-native",
+  "wall_time_ms": 60000,
+  "workers": 5
+}
