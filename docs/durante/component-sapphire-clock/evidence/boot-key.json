@@ -1,0 +1,9 @@
+{
+  "boot_id": "01c6b0fd-b985-479e-8fac-669799af34ac",
+  "cpu1_thread_siblings": "1",
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+  "instance_id": "640635499559270785",
+  "kernel": "6.1.0-56-cloud-amd64",
+  "name": "aono-c3-mixed-ref-c6b18a1f0a",
+  "page_size_bytes": 4096
+}

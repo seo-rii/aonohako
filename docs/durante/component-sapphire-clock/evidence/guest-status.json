@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "outputs": [
+    "identity.json",
+    "controls-http.json",
+    "controls.json",
+    "trials.jsonl",
+    "summary.json",
+    "raw-sse.jsonl.gz"
+  ]
+}

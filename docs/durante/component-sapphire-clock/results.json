@@ -1,0 +1,4334 @@
+{
+  "boot_ratios": {
+    "beam-rank-long": [
+      75431,
+      81208
+    ],
+    "beam-rank-medium": [
+      130053,
+      122897
+    ],
+    "beam-rank-short": [
+      16029,
+      15689
+    ],
+    "beam-walk-long": [
+      153455,
+      155936
+    ],
+    "beam-walk-medium": [
+      16416,
+      15997
+    ],
+    "beam-walk-short": [
+      25711,
+      26170
+    ],
+    "js-rank-long": [
+      4329,
+      5194
+    ],
+    "js-rank-medium": [
+      1459,
+      1885
+    ],
+    "js-rank-short": [
+      4556,
+      5367
+    ],
+    "js-walk-long": [
+      2017,
+      2621
+    ],
+    "js-walk-medium": [
+      22774,
+      27129
+    ],
+    "js-walk-short": [
+      2019,
+      2500
+    ],
+    "jvm-rank-long": [
+      90681,
+      97897
+    ],
+    "jvm-rank-medium": [
+      7384,
+      9541
+    ],
+    "jvm-rank-short": [
+      32073,
+      38234
+    ],
+    "jvm-walk-long": [
+      34448,
+      42155
+    ],
+    "jvm-walk-medium": [
+      46649,
+      58019
+    ],
+    "jvm-walk-short": [
+      30690,
+      38287
+    ],
+    "pypy-rank-long": [
+      43833,
+      58430
+    ],
+    "pypy-rank-medium": [
+      13313,
+      17250
+    ],
+    "pypy-rank-short": [
+      11358,
+      14591
+    ],
+    "pypy-walk-long": [
+      10230,
+      13067
+    ],
+    "pypy-walk-medium": [
+      33501,
+      41944
+    ],
+    "pypy-walk-short": [
+      11389,
+      14883
+    ]
+  },
+  "boot_scale": [
+    34246189,
+    42155000
+  ],
+  "first_intel": {
+    "cases": {
+      "bfs-grid-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          147614000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 144140000,
+        "signed_pct": 2.41015679200777
+      },
+      "bfs-grid-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          150731000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 152496000,
+        "signed_pct": -1.1574074074074074
+      },
+      "bfs-grid-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          164308000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 174557000,
+        "signed_pct": -5.871434545735777
+      },
+      "bfs-grid-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          229276000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 216806000,
+        "signed_pct": 5.751685838952796
+      },
+      "bfs-grid-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          304232000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 274186000,
+        "signed_pct": 10.958254615480003
+      },
+      "deep-dfs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          148813000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 117004000,
+        "signed_pct": 27.186250042733583
+      },
+      "deep-dfs-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          163665000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 121947000,
+        "signed_pct": 34.209943664050776
+      },
+      "deep-dfs-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          171808000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 130384000,
+        "signed_pct": 31.770769419560683
+      },
+      "deep-dfs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          156703000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 129253000,
+        "signed_pct": 21.23741808700765
+      },
+      "deep-dfs-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          202193000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 142443000,
+        "signed_pct": 41.946603202684585
+      },
+      "dijkstra-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          184494000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 124334000,
+        "signed_pct": 48.38579953994885
+      },
+      "dijkstra-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          191716000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 138181000,
+        "signed_pct": 38.74266360787662
+      },
+      "dijkstra-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          175739000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 146260000,
+        "signed_pct": 20.155203063038424
+      },
+      "dijkstra-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          225305000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 158779000,
+        "signed_pct": 41.89848783529308
+      },
+      "dijkstra-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          213359000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 166623000,
+        "signed_pct": 28.048948824592042
+      },
+      "fenwick-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          74575000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 54453000,
+        "signed_pct": 36.95296861513599
+      },
+      "fenwick-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          87732000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 58518000,
+        "signed_pct": 49.92310058443556
+      },
+      "fenwick-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          83001000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 60433000,
+        "signed_pct": 37.34383532176129
+      },
+      "fenwick-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          101427000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 68773000,
+        "signed_pct": 47.480842772599715
+      },
+      "fenwick-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          125083000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 86671000,
+        "signed_pct": 44.319322495413694
+      },
+      "kmp-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          159808000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 143432000,
+        "signed_pct": 11.417256958001005
+      },
+      "kmp-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          151096000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 152400000,
+        "signed_pct": -0.8556430446194225
+      },
+      "kmp-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          168911000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 172244000,
+        "signed_pct": -1.9350456329393186
+      },
+      "kmp-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          219003000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 216800000,
+        "signed_pct": 1.0161439114391144
+      },
+      "kmp-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          319036000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 294896000,
+        "signed_pct": 8.185936737019153
+      },
+      "lcs-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          41473000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 30782000,
+        "signed_pct": 34.73133649535443
+      },
+      "lcs-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          48782000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 34627000,
+        "signed_pct": 40.878505212695295
+      },
+      "lcs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          54498000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 41856000,
+        "signed_pct": 30.20355504587156
+      },
+      "lcs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          73301000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 64098000,
+        "signed_pct": 14.35770226840151
+      },
+      "lcs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          135980000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 109562000,
+        "signed_pct": 24.11237472846425
+      },
+      "lis-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          35132000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 27446000,
+        "signed_pct": 28.004080740362895
+      },
+      "lis-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          40701000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 32256000,
+        "signed_pct": 26.181175595238095
+      },
+      "lis-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          46537000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 37139000,
+        "signed_pct": 25.304935512533994
+      },
+      "lis-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          62758000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 47075000,
+        "signed_pct": 33.31492299522039
+      },
+      "lis-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          74681000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 61300000,
+        "signed_pct": 21.828711256117455
+      },
+      "matching-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          70012000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 50023000,
+        "signed_pct": 39.95961857545529
+      },
+      "matching-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          90924000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 56706000,
+        "signed_pct": 60.34282086551688
+      },
+      "matching-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          77868000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 60121000,
+        "signed_pct": 29.518803745779344
+      },
+      "matching-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          89296000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 72905000,
+        "signed_pct": 22.482682943556682
+      },
+      "matching-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          141557000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 104547000,
+        "signed_pct": 35.400346255751
+      },
+      "mst-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          84151000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 53616000,
+        "signed_pct": 56.95128319904506
+      },
+      "mst-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          93046000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 65408000,
+        "signed_pct": 42.25477005870842
+      },
+      "mst-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          130133000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 96954000,
+        "signed_pct": 34.221383336427586
+      },
+      "mst-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          169333000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 133668000,
+        "signed_pct": 26.68177873537421
+      },
+      "mst-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          262098000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 196823000,
+        "signed_pct": 33.16431514609573
+      },
+      "native-coins-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          886323000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 759702000,
+        "signed_pct": 16.667193188908282
+      },
+      "native-coins-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2047341000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1694490000,
+        "signed_pct": 20.823433599490112
+      },
+      "native-coins-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          982582000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 813480000,
+        "signed_pct": 20.787480946058906
+      },
+      "native-coins-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2014379000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1759268000,
+        "signed_pct": 14.500974268843633
+      },
+      "native-coins-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1051549000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 883890000,
+        "signed_pct": 18.96831053637896
+      },
+      "native-coins-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1961369000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1718873000,
+        "signed_pct": 14.10784857287304
+      },
+      "native-coins-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1360890000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1166813000,
+        "signed_pct": 16.6330851644608
+      },
+      "native-convolution-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          836543000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 719695000,
+        "signed_pct": 16.235766539992635
+      },
+      "native-convolution-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1818602000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1409465000,
+        "signed_pct": 29.027822613544856
+      },
+      "native-convolution-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          933593000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 785639000,
+        "signed_pct": 18.8323135689547
+      },
+      "native-convolution-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1649527000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1419290000,
+        "signed_pct": 16.221984231552398
+      },
+      "native-convolution-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          886351000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 772683000,
+        "signed_pct": 14.710819314000696
+      },
+      "native-convolution-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1851252000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1526739000,
+        "signed_pct": 21.255302969269795
+      },
+      "native-convolution-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1178414000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1031417000,
+        "signed_pct": 14.251946593860678
+      },
+      "native-grid-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          418343000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 234113000,
+        "signed_pct": 78.69276802227984
+      },
+      "native-grid-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          598995000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 320874000,
+        "signed_pct": 86.6760784607042
+      },
+      "native-grid-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          422836000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 258313000,
+        "signed_pct": 63.69133570513292
+      },
+      "native-grid-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          615450000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 340920000,
+        "signed_pct": 80.52622316085885
+      },
+      "native-grid-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          445619000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 251470000,
+        "signed_pct": 77.20563089036466
+      },
+      "native-grid-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          596625000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 330543000,
+        "signed_pct": 80.49845254626479
+      },
+      "native-lcs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1256761000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1093036000,
+        "signed_pct": 14.97892109683487
+      },
+      "native-lcs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2159852000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1885157000,
+        "signed_pct": 14.571465400494494
+      },
+      "native-lcs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1505109000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1280725000,
+        "signed_pct": 17.52007651915907
+      },
+      "native-lcs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2478150000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 2128465000,
+        "signed_pct": 16.42897581120667
+      },
+      "native-lcs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1479098000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1283491000,
+        "signed_pct": 15.240231524802278
+      },
+      "native-lcs-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2506544000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 2103982000,
+        "signed_pct": 19.133338593200893
+      },
+      "native-lcs-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1729208000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1505871000,
+        "signed_pct": 14.831084468722752
+      },
+      "native-paths-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          763340000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 739826000,
+        "signed_pct": 3.178314901071333
+      },
+      "native-paths-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1194917000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1317034000,
+        "signed_pct": -9.272122056074483
+      },
+      "native-paths-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          749235000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 811570000,
+        "signed_pct": -7.680791552176645
+      },
+      "native-paths-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1290083000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1378239000,
+        "signed_pct": -6.396278149145395
+      },
+      "native-paths-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          838119000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 874808000,
+        "signed_pct": -4.193948843631974
+      },
+      "native-paths-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1344212000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1516251000,
+        "signed_pct": -11.346340414614732
+      },
+      "native-paths-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          966816000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1022544000,
+        "signed_pct": -5.449936628643853
+      },
+      "native-wall-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          420715000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 289214000,
+        "signed_pct": 45.46840747681647
+      },
+      "native-wall-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          589344000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 358901000,
+        "signed_pct": 64.20795706894101
+      },
+      "native-wall-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          479075000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 308100000,
+        "signed_pct": 55.493346316131124
+      },
+      "native-wall-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          567894000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 368757000,
+        "signed_pct": 54.00222911022706
+      },
+      "native-wall-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          463487000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 324722000,
+        "signed_pct": 42.733476635398894
+      },
+      "native-wall-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          541450000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 376096000,
+        "signed_pct": 43.965902322811196
+      },
+      "scheduling-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          175757000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 108819000,
+        "signed_pct": 61.51315487185142
+      },
+      "scheduling-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          187777000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 145259000,
+        "signed_pct": 29.270475495494257
+      },
+      "scheduling-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          238589000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 171344000,
+        "signed_pct": 39.2456111681763
+      },
+      "scheduling-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          336279000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 227115000,
+        "signed_pct": 48.06551746912357
+      },
+      "scheduling-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          387197000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 287843000,
+        "signed_pct": 34.51673308018607
+      },
+      "sieve-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          155154000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 148005000,
+        "signed_pct": 4.83024222154657
+      },
+      "sieve-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          159473000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 157157000,
+        "signed_pct": 1.4736855501186712
+      },
+      "sieve-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          164339000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 173566000,
+        "signed_pct": -5.3161333440881275
+      },
+      "sieve-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          229092000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 201774000,
+        "signed_pct": 13.538909869457909
+      },
+      "sieve-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          277331000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 245721000,
+        "signed_pct": 12.864183362431376
+      },
+      "sort-bs-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          46163000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 33268000,
+        "signed_pct": 38.76097150414813
+      },
+      "sort-bs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          45430000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 34606000,
+        "signed_pct": 31.277813095994915
+      },
+      "sort-bs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          51465000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 39234000,
+        "signed_pct": 31.17449151246368
+      },
+      "sort-bs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          71613000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 55057000,
+        "signed_pct": 30.07065404943967
+      },
+      "sort-bs-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          106902000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 78708000,
+        "signed_pct": 35.8210093001982
+      }
+    },
+    "groups": {
+      "CPP20": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 14,
+        "worst": "native-wall-2",
+        "worst_signed_pct": 64.20795706894101
+      },
+      "ERLANG": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "sieve-4",
+        "worst_signed_pct": 13.538909869457909
+      },
+      "JAVA21": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 5,
+        "worst": "scheduling-1",
+        "worst_signed_pct": 61.51315487185142
+      },
+      "JAVASCRIPT": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 6,
+        "worst": "lcs-2",
+        "worst_signed_pct": 40.878505212695295
+      },
+      "PYPY3": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 3,
+        "worst": "matching-2",
+        "worst_signed_pct": 60.34282086551688
+      },
+      "RUST2024": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 14,
+        "worst": "native-grid-2",
+        "worst_signed_pct": 86.6760784607042
+      },
+      "all": {
+        "enrolled": 100,
+        "measured": 100,
+        "passed": 57,
+        "worst": "native-grid-2",
+        "worst_signed_pct": 86.6760784607042
+      }
+    }
+  },
+  "fixed_scale_capacity": {
+    "best_scale": [
+      324350348916,
+      448472969609
+    ],
+    "complete": 100,
+    "high_case": "native-grid-2",
+    "low_case": "native-paths-6",
+    "minimum_worst_pct": 35.27937885642079
+  },
+  "raw_intel": {
+    "cases": {
+      "bfs-grid-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          133841000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 144140000,
+        "signed_pct": -7.14513667267934
+      },
+      "bfs-grid-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          160738000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 152496000,
+        "signed_pct": 5.404731927394817
+      },
+      "bfs-grid-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          178442000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 174557000,
+        "signed_pct": 2.225634033582154
+      },
+      "bfs-grid-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          229276000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 216806000,
+        "signed_pct": 5.751685838952796
+      },
+      "bfs-grid-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          307694000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 274186000,
+        "signed_pct": 12.220901140101974
+      },
+      "deep-dfs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          150917000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 117004000,
+        "signed_pct": 28.984479163105537
+      },
+      "deep-dfs-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          163665000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 121947000,
+        "signed_pct": 34.209943664050776
+      },
+      "deep-dfs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          164651000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 130384000,
+        "signed_pct": 26.281598969198676
+      },
+      "deep-dfs-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          187567000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 129253000,
+        "signed_pct": 45.116167516421285
+      },
+      "deep-dfs-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          192241000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 142443000,
+        "signed_pct": 34.959948891837435
+      },
+      "dijkstra-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          172016000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 124334000,
+        "signed_pct": 38.349928418614375
+      },
+      "dijkstra-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          186097000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 138181000,
+        "signed_pct": 34.67625795152735
+      },
+      "dijkstra-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          188840000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 146260000,
+        "signed_pct": 29.11253931355121
+      },
+      "dijkstra-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          225305000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 158779000,
+        "signed_pct": 41.89848783529308
+      },
+      "dijkstra-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          219276000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 166623000,
+        "signed_pct": 31.600079220755838
+      },
+      "fenwick-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          78373000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 54453000,
+        "signed_pct": 43.927790938974894
+      },
+      "fenwick-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          87732000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 58518000,
+        "signed_pct": 49.92310058443556
+      },
+      "fenwick-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          88273000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 60433000,
+        "signed_pct": 46.06754587725249
+      },
+      "fenwick-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          101427000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 68773000,
+        "signed_pct": 47.480842772599715
+      },
+      "fenwick-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          117143000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 86671000,
+        "signed_pct": 35.15824208789561
+      },
+      "kmp-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          159808000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 143432000,
+        "signed_pct": 11.417256958001005
+      },
+      "kmp-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          151096000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 152400000,
+        "signed_pct": -0.8556430446194225
+      },
+      "kmp-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          168911000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 172244000,
+        "signed_pct": -1.9350456329393186
+      },
+      "kmp-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          219003000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 216800000,
+        "signed_pct": 1.0161439114391144
+      },
+      "kmp-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          310793000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 294896000,
+        "signed_pct": 5.3907140144322065
+      },
+      "lcs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          36763000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 30782000,
+        "signed_pct": 19.430186472613865
+      },
+      "lcs-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          48782000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 34627000,
+        "signed_pct": 40.878505212695295
+      },
+      "lcs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          51848000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 41856000,
+        "signed_pct": 23.872324159021407
+      },
+      "lcs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          74438000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 64098000,
+        "signed_pct": 16.13154856625792
+      },
+      "lcs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          130558000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 109562000,
+        "signed_pct": 19.163578613022764
+      },
+      "lis-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          35369000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 27446000,
+        "signed_pct": 28.8675945492968
+      },
+      "lis-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          40018000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 32256000,
+        "signed_pct": 24.06374007936508
+      },
+      "lis-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          46537000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 37139000,
+        "signed_pct": 25.304935512533994
+      },
+      "lis-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          61656000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 47075000,
+        "signed_pct": 30.973977695167285
+      },
+      "lis-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          75075000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 61300000,
+        "signed_pct": 22.471451876019575
+      },
+      "matching-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          70012000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 50023000,
+        "signed_pct": 39.95961857545529
+      },
+      "matching-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          80483000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 56706000,
+        "signed_pct": 41.93030719853278
+      },
+      "matching-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          86187000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 60121000,
+        "signed_pct": 43.35589893714343
+      },
+      "matching-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          91995000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 72905000,
+        "signed_pct": 26.18476099032988
+      },
+      "matching-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          141557000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 104547000,
+        "signed_pct": 35.400346255751
+      },
+      "mst-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          77099000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 53616000,
+        "signed_pct": 43.79849298716801
+      },
+      "mst-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          93046000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 65408000,
+        "signed_pct": 42.25477005870842
+      },
+      "mst-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          130133000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 96954000,
+        "signed_pct": 34.221383336427586
+      },
+      "mst-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          182484000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 133668000,
+        "signed_pct": 36.520333961755995
+      },
+      "mst-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          288185000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 196823000,
+        "signed_pct": 46.41835557836229
+      },
+      "native-coins-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          886323000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 759702000,
+        "signed_pct": 16.667193188908282
+      },
+      "native-coins-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1958157000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1694490000,
+        "signed_pct": 15.560257068498487
+      },
+      "native-coins-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          971284000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 813480000,
+        "signed_pct": 19.398633033387423
+      },
+      "native-coins-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2077964000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1759268000,
+        "signed_pct": 18.115261574700387
+      },
+      "native-coins-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1020065000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 883890000,
+        "signed_pct": 15.406328841824209
+      },
+      "native-coins-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1974485000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1718873000,
+        "signed_pct": 14.87090669293194
+      },
+      "native-coins-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1360890000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1166813000,
+        "signed_pct": 16.6330851644608
+      },
+      "native-convolution-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          810690000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 719695000,
+        "signed_pct": 12.64355039287476
+      },
+      "native-convolution-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1682818000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1409465000,
+        "signed_pct": 19.394096341519656
+      },
+      "native-convolution-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          933593000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 785639000,
+        "signed_pct": 18.8323135689547
+      },
+      "native-convolution-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1663289000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1419290000,
+        "signed_pct": 17.191623981004586
+      },
+      "native-convolution-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          926253000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 772683000,
+        "signed_pct": 19.874903420937176
+      },
+      "native-convolution-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1803138000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1526739000,
+        "signed_pct": 18.103880231002154
+      },
+      "native-convolution-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1178414000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1031417000,
+        "signed_pct": 14.251946593860678
+      },
+      "native-grid-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          418343000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 234113000,
+        "signed_pct": 78.69276802227984
+      },
+      "native-grid-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          600189000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 320874000,
+        "signed_pct": 87.04818713887694
+      },
+      "native-grid-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          421133000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 258313000,
+        "signed_pct": 63.03205800714637
+      },
+      "native-grid-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          599438000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 340920000,
+        "signed_pct": 75.82952012202276
+      },
+      "native-grid-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          446905000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 251470000,
+        "signed_pct": 77.71702389947112
+      },
+      "native-grid-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          596625000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 330543000,
+        "signed_pct": 80.49845254626479
+      },
+      "native-lcs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1243868000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1093036000,
+        "signed_pct": 13.799362509560527
+      },
+      "native-lcs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2159852000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1885157000,
+        "signed_pct": 14.571465400494494
+      },
+      "native-lcs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1505109000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1280725000,
+        "signed_pct": 17.52007651915907
+      },
+      "native-lcs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2478150000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 2128465000,
+        "signed_pct": 16.42897581120667
+      },
+      "native-lcs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1443012000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1283491000,
+        "signed_pct": 12.428680839990308
+      },
+      "native-lcs-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2396490000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 2103982000,
+        "signed_pct": 13.902590421400944
+      },
+      "native-lcs-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1729208000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1505871000,
+        "signed_pct": 14.831084468722752
+      },
+      "native-paths-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          737291000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 739826000,
+        "signed_pct": -0.34264813618337286
+      },
+      "native-paths-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1225015000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1317034000,
+        "signed_pct": -6.986835571443106
+      },
+      "native-paths-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          758595000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 811570000,
+        "signed_pct": -6.527471444237712
+      },
+      "native-paths-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1326245000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1378239000,
+        "signed_pct": -3.772495191327484
+      },
+      "native-paths-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          838119000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 874808000,
+        "signed_pct": -4.193948843631974
+      },
+      "native-paths-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1356862000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1516251000,
+        "signed_pct": -10.512045828823856
+      },
+      "native-paths-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          966816000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1022544000,
+        "signed_pct": -5.449936628643853
+      },
+      "native-wall-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          429635000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 289214000,
+        "signed_pct": 48.55262884922583
+      },
+      "native-wall-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          551961000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 358901000,
+        "signed_pct": 53.79199277795269
+      },
+      "native-wall-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          463173000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 308100000,
+        "signed_pct": 50.332035053554044
+      },
+      "native-wall-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          567894000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 368757000,
+        "signed_pct": 54.00222911022706
+      },
+      "native-wall-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          463487000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 324722000,
+        "signed_pct": 42.733476635398894
+      },
+      "native-wall-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          541450000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 376096000,
+        "signed_pct": 43.965902322811196
+      },
+      "scheduling-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          155341000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 108819000,
+        "signed_pct": 42.751725342081805
+      },
+      "scheduling-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          198815000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 145259000,
+        "signed_pct": 36.86931618694883
+      },
+      "scheduling-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          238589000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 171344000,
+        "signed_pct": 39.2456111681763
+      },
+      "scheduling-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          328681000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 227115000,
+        "signed_pct": 44.72007573255839
+      },
+      "scheduling-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          387197000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 287843000,
+        "signed_pct": 34.51673308018607
+      },
+      "sieve-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          149652000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 148005000,
+        "signed_pct": 1.112800243235026
+      },
+      "sieve-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          159473000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 157157000,
+        "signed_pct": 1.4736855501186712
+      },
+      "sieve-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          165405000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 173566000,
+        "signed_pct": -4.701957756703502
+      },
+      "sieve-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          203267000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 201774000,
+        "signed_pct": 0.7399367609305461
+      },
+      "sieve-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          269349000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 245721000,
+        "signed_pct": 9.615783754746236
+      },
+      "sort-bs-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          43746000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 33268000,
+        "signed_pct": 31.495731634002645
+      },
+      "sort-bs-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          48024000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 34606000,
+        "signed_pct": 38.77362307114373
+      },
+      "sort-bs-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          58611000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 39234000,
+        "signed_pct": 49.388285670591834
+      },
+      "sort-bs-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          76532000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 55057000,
+        "signed_pct": 39.00503114953594
+      },
+      "sort-bs-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          106658000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 78708000,
+        "signed_pct": 35.511002693500025
+      }
+    },
+    "groups": {
+      "CPP20": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 14,
+        "worst": "native-wall-4",
+        "worst_signed_pct": 54.00222911022706
+      },
+      "ERLANG": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "bfs-grid-5",
+        "worst_signed_pct": 12.220901140101974
+      },
+      "JAVA21": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 3,
+        "worst": "deep-dfs-4",
+        "worst_signed_pct": 45.116167516421285
+      },
+      "JAVASCRIPT": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 8,
+        "worst": "sort-bs-3",
+        "worst_signed_pct": 49.388285670591834
+      },
+      "PYPY3": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 1,
+        "worst": "fenwick-2",
+        "worst_signed_pct": 49.92310058443556
+      },
+      "RUST2024": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 14,
+        "worst": "native-grid-2",
+        "worst_signed_pct": 87.04818713887694
+      },
+      "all": {
+        "enrolled": 100,
+        "measured": 100,
+        "passed": 55,
+        "worst": "native-grid-2",
+        "worst_signed_pct": 87.04818713887694
+      }
+    }
+  },
+  "raw_milan": {
+    "cases": {
+      "bfs-grid-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          133841000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 188913000,
+        "signed_pct": -29.152043533266635
+      },
+      "bfs-grid-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          160738000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 197844000,
+        "signed_pct": -18.755180849558236
+      },
+      "bfs-grid-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          178442000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 222201000,
+        "signed_pct": -19.693430722634012
+      },
+      "bfs-grid-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          229276000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 269776000,
+        "signed_pct": -15.01245477729672
+      },
+      "bfs-grid-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          307694000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 333444000,
+        "signed_pct": -7.722436151197802
+      },
+      "deep-dfs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          150917000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 131056000,
+        "signed_pct": 15.154590404102063
+      },
+      "deep-dfs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          163665000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 133956000,
+        "signed_pct": 22.1781779091642
+      },
+      "deep-dfs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          164651000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 140906000,
+        "signed_pct": 16.851659971896158
+      },
+      "deep-dfs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          187567000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 141747000,
+        "signed_pct": 32.32519912238001
+      },
+      "deep-dfs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          192241000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 154481000,
+        "signed_pct": 24.443135401764618
+      },
+      "dijkstra-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          172016000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 134858000,
+        "signed_pct": 27.55342656720402
+      },
+      "dijkstra-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          186097000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 149531000,
+        "signed_pct": 24.453792190248176
+      },
+      "dijkstra-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          188840000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 158972000,
+        "signed_pct": 18.788214276727977
+      },
+      "dijkstra-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          225305000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 175219000,
+        "signed_pct": 28.584799593651372
+      },
+      "dijkstra-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          219276000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 183077000,
+        "signed_pct": 19.772554717413986
+      },
+      "fenwick-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          78373000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 71279000,
+        "signed_pct": 9.952440410219
+      },
+      "fenwick-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          87732000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 73922000,
+        "signed_pct": 18.681853845945728
+      },
+      "fenwick-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          88273000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 78007000,
+        "signed_pct": 13.160357403822735
+      },
+      "fenwick-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          101427000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 90477000,
+        "signed_pct": 12.10252329321264
+      },
+      "fenwick-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          117143000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 104347000,
+        "signed_pct": 12.262930414865785
+      },
+      "kmp-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          159808000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 187662000,
+        "signed_pct": -14.842642623440014
+      },
+      "kmp-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          151096000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 195860000,
+        "signed_pct": -22.8551005820484
+      },
+      "kmp-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          168911000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 217844000,
+        "signed_pct": -22.462404289307944
+      },
+      "kmp-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          219003000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 264527000,
+        "signed_pct": -17.209585410941038
+      },
+      "kmp-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          310793000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 348437000,
+        "signed_pct": -10.803674695856065
+      },
+      "lcs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          36763000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 37035000,
+        "signed_pct": -0.7344403942216822
+      },
+      "lcs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          48782000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 39859000,
+        "signed_pct": 22.386412102661883
+      },
+      "lcs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          51848000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 46363000,
+        "signed_pct": 11.830554537023056
+      },
+      "lcs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          74438000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 63817000,
+        "signed_pct": 16.642900794459155
+      },
+      "lcs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          130558000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 100646000,
+        "signed_pct": 29.720008743516882
+      },
+      "lis-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          35369000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 33651000,
+        "signed_pct": 5.105346052123266
+      },
+      "lis-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          40018000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 38736000,
+        "signed_pct": 3.3095828170177612
+      },
+      "lis-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          46537000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 44595000,
+        "signed_pct": 4.354748290167059
+      },
+      "lis-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          61656000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 54495000,
+        "signed_pct": 13.140655105973025
+      },
+      "lis-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          75075000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 70760000,
+        "signed_pct": 6.09807801017524
+      },
+      "matching-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          70012000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 65402000,
+        "signed_pct": 7.048714106602245
+      },
+      "matching-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          80483000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 71717000,
+        "signed_pct": 12.223043350948869
+      },
+      "matching-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          86187000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 76316000,
+        "signed_pct": 12.934378112060381
+      },
+      "matching-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          91995000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 85951000,
+        "signed_pct": 7.031913532128771
+      },
+      "matching-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          141557000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 111443000,
+        "signed_pct": 27.02188562763027
+      },
+      "mst-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          77099000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 69730000,
+        "signed_pct": 10.567904775562885
+      },
+      "mst-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          93046000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 81058000,
+        "signed_pct": 14.789410052061486
+      },
+      "mst-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          130133000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 103767000,
+        "signed_pct": 25.408848670579278
+      },
+      "mst-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          182484000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 156765000,
+        "signed_pct": 16.406085542053393
+      },
+      "mst-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          288185000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 225754000,
+        "signed_pct": 27.654438016602143
+      },
+      "native-coins-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          886323000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1114616000,
+        "signed_pct": -20.48176232890969
+      },
+      "native-coins-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1958157000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 2460325000,
+        "signed_pct": -20.410636806113015
+      },
+      "native-coins-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          971284000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1207811000,
+        "signed_pct": -19.583113583168227
+      },
+      "native-coins-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2077964000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 2527790000,
+        "signed_pct": -17.795228242852453
+      },
+      "native-coins-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1020065000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1314330000,
+        "signed_pct": -22.38897384979419
+      },
+      "native-coins-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1974485000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 2491616000,
+        "signed_pct": -20.754843442970344
+      },
+      "native-coins-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1360890000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1722872000,
+        "signed_pct": -21.01038266336675
+      },
+      "native-convolution-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          810690000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 610231000,
+        "signed_pct": 32.84969134639178
+      },
+      "native-convolution-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1682818000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 1188591000,
+        "signed_pct": 41.5809138719711
+      },
+      "native-convolution-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          933593000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 665256000,
+        "signed_pct": 40.3359007660209
+      },
+      "native-convolution-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1663289000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 1197108000,
+        "signed_pct": 38.942267531417386
+      },
+      "native-convolution-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          926253000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 655424000,
+        "signed_pct": 41.32119055756274
+      },
+      "native-convolution-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1803138000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 1288264000,
+        "signed_pct": 39.966497550191576
+      },
+      "native-convolution-7": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1178414000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 873295000,
+        "signed_pct": 34.938823650656424
+      },
+      "native-grid-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          418343000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 202482000,
+        "signed_pct": 106.60750091366147
+      },
+      "native-grid-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          600189000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 276222000,
+        "signed_pct": 117.28500988335469
+      },
+      "native-grid-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          421133000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 211737000,
+        "signed_pct": 98.89438312623679
+      },
+      "native-grid-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          599438000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 274904000,
+        "signed_pct": 118.05357506620493
+      },
+      "native-grid-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          446905000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 213696000,
+        "signed_pct": 109.13119571728062
+      },
+      "native-grid-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          596625000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 280799000,
+        "signed_pct": 112.47404727224811
+      },
+      "native-lcs-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1243868000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 692203000,
+        "signed_pct": 79.69699640134469
+      },
+      "native-lcs-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          2159852000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 1190367000,
+        "signed_pct": 81.44421006294698
+      },
+      "native-lcs-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1505109000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 810369000,
+        "signed_pct": 85.73131499353998
+      },
+      "native-lcs-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          2478150000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 1344038000,
+        "signed_pct": 84.38094756249451
+      },
+      "native-lcs-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1443012000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 811931000,
+        "signed_pct": 77.72593976581754
+      },
+      "native-lcs-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          2396490000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 1330495000,
+        "signed_pct": 80.12018083495241
+      },
+      "native-lcs-7": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          1729208000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 950751000,
+        "signed_pct": 81.87811530043092
+      },
+      "native-paths-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          737291000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 586962000,
+        "signed_pct": 25.611368367969305
+      },
+      "native-paths-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1225015000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1037154000,
+        "signed_pct": 18.113124955406814
+      },
+      "native-paths-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          758595000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 636203000,
+        "signed_pct": 19.237884763196654
+      },
+      "native-paths-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1326245000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1109959000,
+        "signed_pct": 19.485944976345973
+      },
+      "native-paths-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          838119000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 688498000,
+        "signed_pct": 21.731508297772834
+      },
+      "native-paths-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1356862000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 1198480000,
+        "signed_pct": 13.215239303117281
+      },
+      "native-paths-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          966816000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 807146000,
+        "signed_pct": 19.782046866366183
+      },
+      "native-wall-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          429635000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 295669000,
+        "signed_pct": 45.30945077096347
+      },
+      "native-wall-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          551961000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 361143000,
+        "signed_pct": 52.83724175742019
+      },
+      "native-wall-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          463173000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 314420000,
+        "signed_pct": 47.3102856052414
+      },
+      "native-wall-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          567894000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 384916000,
+        "signed_pct": 47.5371249831132
+      },
+      "native-wall-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          463487000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 333334000,
+        "signed_pct": 39.04582190835618
+      },
+      "native-wall-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          541450000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 388957000,
+        "signed_pct": 39.205619130135204
+      },
+      "scheduling-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          155341000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 124101000,
+        "signed_pct": 25.173044536305106
+      },
+      "scheduling-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          198815000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 157155000,
+        "signed_pct": 26.508860678947535
+      },
+      "scheduling-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          238589000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 197286000,
+        "signed_pct": 20.935596038238902
+      },
+      "scheduling-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          328681000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 254612000,
+        "signed_pct": 29.090930513879943
+      },
+      "scheduling-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          387197000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 321676000,
+        "signed_pct": 20.368631790994666
+      },
+      "sieve-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          149652000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 190933000,
+        "signed_pct": -21.620673220449056
+      },
+      "sieve-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          159473000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 203440000,
+        "signed_pct": -21.61177742823437
+      },
+      "sieve-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          165405000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 219063000,
+        "signed_pct": -24.494323550759372
+      },
+      "sieve-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          203267000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 246326000,
+        "signed_pct": -17.480493329977346
+      },
+      "sieve-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          269349000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 291108000,
+        "signed_pct": -7.4745455294942085
+      },
+      "sort-bs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          43746000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 39491000,
+        "signed_pct": 10.774606872451951
+      },
+      "sort-bs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          48024000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 40552000,
+        "signed_pct": 18.425724995068062
+      },
+      "sort-bs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          58611000,
+          1
+        ],
+        "passed": false,
+        "reference_ns": 44950000,
+        "signed_pct": 30.39154616240267
+      },
+      "sort-bs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          76532000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 62052000,
+        "signed_pct": 23.335267195255593
+      },
+      "sort-bs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          106658000,
+          1
+        ],
+        "passed": true,
+        "reference_ns": 83808000,
+        "signed_pct": 27.264700267277586
+      }
+    },
+    "groups": {
+      "CPP20": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 14,
+        "worst": "native-wall-2",
+        "worst_signed_pct": 52.83724175742019
+      },
+      "ERLANG": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "bfs-grid-1",
+        "worst_signed_pct": -29.152043533266635
+      },
+      "JAVA21": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 14,
+        "worst": "deep-dfs-4",
+        "worst_signed_pct": 32.32519912238001
+      },
+      "JAVASCRIPT": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 14,
+        "worst": "sort-bs-3",
+        "worst_signed_pct": 30.39154616240267
+      },
+      "PYPY3": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "mst-5",
+        "worst_signed_pct": 27.654438016602143
+      },
+      "RUST2024": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 0,
+        "worst": "native-grid-4",
+        "worst_signed_pct": 118.05357506620493
+      },
+      "all": {
+        "enrolled": 100,
+        "measured": 100,
+        "passed": 72,
+        "worst": "native-grid-4",
+        "worst_signed_pct": 118.05357506620493
+      }
+    }
+  },
+  "scaled_intel": {
+    "cases": {
+      "bfs-grid-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          4583544181949,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 144140000,
+        "signed_pct": -24.565883072551483
+      },
+      "bfs-grid-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5504663927482,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 152496000,
+        "signed_pct": -14.370528500061743
+      },
+      "bfs-grid-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          6110958457538,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 174557000,
+        "signed_pct": -16.953187433071125
+      },
+      "bfs-grid-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          7851829229164,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 216806000,
+        "signed_pct": -14.088667529132938
+      },
+      "bfs-grid-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          10537346878166,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 274186000,
+        "signed_pct": -8.833158814037535
+      },
+      "deep-dfs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5168332105313,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 117004000,
+        "signed_pct": 4.7853600162797765
+      },
+      "deep-dfs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1120980504537,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 121947000,
+        "signed_pct": 9.030461307043895
+      },
+      "deep-dfs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5638669265039,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 130384000,
+        "signed_pct": 2.589574321465615
+      },
+      "deep-dfs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          6423454932163,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 129253000,
+        "signed_pct": 17.890539668438475
+      },
+      "deep-dfs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          6583521619549,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 142443000,
+        "signed_pct": 9.639756071170808
+      },
+      "dijkstra-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5890892447024,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 124334000,
+        "signed_pct": 12.39373257645212
+      },
+      "dijkstra-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          6373113034333,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 138181000,
+        "signed_pct": 9.409289138198512
+      },
+      "dijkstra-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1293410066152,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 146260000,
+        "signed_pct": 4.889394463333057
+      },
+      "dijkstra-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1543167522529,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 158779000,
+        "signed_pct": 15.276537379234911
+      },
+      "dijkstra-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          7509367339164,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 166623000,
+        "signed_pct": 6.910240431952963
+      },
+      "fenwick-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2683976570497,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 54453000,
+        "signed_pct": 16.925117562534023
+      },
+      "fenwick-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          3004486653348,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 58518000,
+        "signed_pct": 21.795631314923273
+      },
+      "fenwick-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          3023013841597,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 60433000,
+        "signed_pct": 18.663427419726244
+      },
+      "fenwick-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          3473488211703,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 68773000,
+        "signed_pct": 19.811571948042552
+      },
+      "fenwick-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          4011701318027,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 86671000,
+        "signed_pct": 9.800846956466078
+      },
+      "kmp-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5472814971712,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 143432000,
+        "signed_pct": -9.486029186448405
+      },
+      "kmp-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5174462173144,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 152400000,
+        "signed_pct": -19.456377972306303
+      },
+      "kmp-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5784558030179,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 172244000,
+        "signed_pct": -20.333270987291296
+      },
+      "kmp-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          7500018129567,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 216800000,
+        "signed_pct": -17.93576191573139
+      },
+      "kmp-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          10643475817877,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 294896000,
+        "signed_pct": -14.381916475312678
+      },
+      "lcs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1258992646207,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 30782000,
+        "signed_pct": -2.976426562771255
+      },
+      "lcs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1670597591798,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 34627000,
+        "signed_pct": 14.447916393107539
+      },
+      "lcs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1775596407272,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 41856000,
+        "signed_pct": 0.6323099281013675
+      },
+      "lcs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2549217816782,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 64098000,
+        "signed_pct": -5.656198290529056
+      },
+      "lcs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          4471113943462,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 109562000,
+        "signed_pct": -3.1930154169627465
+      },
+      "lis-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1211253458741,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 27446000,
+        "signed_pct": 4.6904044338889355
+      },
+      "lis-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1370463991402,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 32256000,
+        "signed_pct": 0.7878138015611792
+      },
+      "lis-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1593714897493,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 37139000,
+        "signed_pct": 1.7961452780227973
+      },
+      "lis-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2111483028984,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 47075000,
+        "signed_pct": 6.401603468876368
+      },
+      "lis-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          514206527835,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 61300000,
+        "signed_pct": -0.5057410022400436
+      },
+      "matching-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2397644184268,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 50023000,
+        "signed_pct": 13.70142450724594
+      },
+      "matching-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2756236029287,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 56706000,
+        "signed_pct": 15.30238702761272
+      },
+      "matching-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2951576291343,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 60121000,
+        "signed_pct": 16.46051973114252
+      },
+      "matching-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          630095631411,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 72905000,
+        "signed_pct": 2.510904371834048
+      },
+      "matching-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          4847787776273,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 104547000,
+        "signed_pct": 9.997529321311616
+      },
+      "mst-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2640346925711,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 53616000,
+        "signed_pct": 16.820077541305427
+      },
+      "mst-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          3186470901694,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 65408000,
+        "signed_pct": 15.56597655277119
+      },
+      "mst-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          4456559313137,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 96954000,
+        "signed_pct": 9.039754752241718
+      },
+      "mst-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          6249381553476,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 133668000,
+        "signed_pct": 10.90739317275328
+      },
+      "mst-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1973847595393,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 196823000,
+        "signed_pct": 18.948420785335053
+      },
+      "native-coins-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          30353184973047,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 759702000,
+        "signed_pct": -5.221047371679143
+      },
+      "native-coins-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          67059414713673,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1694490000,
+        "signed_pct": -6.120308280005098
+      },
+      "native-coins-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          33262775436676,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 813480000,
+        "signed_pct": -3.002060177842985
+      },
+      "native-coins-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          71162347879196,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1759268000,
+        "signed_pct": -4.044654924169682
+      },
+      "native-coins-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          6986667756457,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 883890000,
+        "signed_pct": -6.2453576251153375
+      },
+      "native-coins-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          13523717297533,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 1718873000,
+        "signed_pct": -6.680327809097091
+      },
+      "native-coins-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          9321059229642,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 1166813000,
+        "signed_pct": -5.248756299484743
+      },
+      "native-convolution-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5552608592082,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 719695000,
+        "signed_pct": -8.489803904983672
+      },
+      "native-convolution-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          57630103280602,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1409465000,
+        "signed_pct": -3.0057457289552687
+      },
+      "native-convolution-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          31972002327077,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 785639000,
+        "signed_pct": -3.462130950309877
+      },
+      "native-convolution-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          56961309455621,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1419290000,
+        "signed_pct": -4.795006426985755
+      },
+      "native-convolution-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          31720635299817,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 772683000,
+        "signed_pct": -2.615144136871994
+      },
+      "native-convolution-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          61750604741082,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1526739000,
+        "signed_pct": -4.0539009838865265
+      },
+      "native-convolution-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          40356188564246,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1031417000,
+        "signed_pct": -7.18316316756591
+      },
+      "native-grid-1": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          14326653444827,
+          42155
+        ],
+        "passed": false,
+        "reference_ns": 234113000,
+        "signed_pct": 45.16774538308982
+      },
+      "native-grid-2": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          20554185929721,
+          42155
+        ],
+        "passed": false,
+        "reference_ns": 320874000,
+        "signed_pct": 51.95558222904398
+      },
+      "native-grid-3": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          14422200312137,
+          42155
+        ],
+        "passed": false,
+        "reference_ns": 258313000,
+        "signed_pct": 32.44518257790767
+      },
+      "native-grid-4": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          20528467041782,
+          42155
+        ],
+        "passed": false,
+        "reference_ns": 340920000,
+        "signed_pct": 42.84167899129628
+      },
+      "native-grid-5": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          3060958619009,
+          8431
+        ],
+        "passed": false,
+        "reference_ns": 251470000,
+        "signed_pct": 44.3750631948477
+      },
+      "native-grid-6": {
+        "compatible_with_reference_range": false,
+        "estimate_ns": [
+          4086426502425,
+          8431
+        ],
+        "passed": false,
+        "reference_ns": 330543000,
+        "signed_pct": 46.63466065963504
+      },
+      "native-lcs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          42597738619052,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1093036000,
+        "signed_pct": -7.550836755262149
+      },
+      "native-lcs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          73966699804028,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1885157000,
+        "signed_pct": -6.9235901289931165
+      },
+      "native-lcs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          51544247279601,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1280725000,
+        "signed_pct": -4.528175737882016
+      },
+      "native-lcs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          16973438654070,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 2128465000,
+        "signed_pct": -5.414572157347601
+      },
+      "native-lcs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          49417661681268,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1283491000,
+        "signed_pct": -8.664361212976235
+      },
+      "native-lcs-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          16414129895322,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 2103982000,
+        "signed_pct": -7.466975704877562
+      },
+      "native-lcs-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          59218783988312,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1505871000,
+        "signed_pct": -6.712678880539818
+      },
+      "native-paths-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          25249406933999,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 739826000,
+        "signed_pct": -19.039627394905313
+      },
+      "native-paths-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          8390419043567,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 1317034000,
+        "signed_pct": -24.437281259436926
+      },
+      "native-paths-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5195797548891,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 811570000,
+        "signed_pct": -24.064099650610075
+      },
+      "native-paths-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          9083767386061,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 1378239000,
+        "signed_pct": -21.82599177615448
+      },
+      "native-paths-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          28702381678491,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 874808000,
+        "signed_pct": -22.168375394504853
+      },
+      "native-paths-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          46467352498918,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1516251000,
+        "signed_pct": -27.3011175004285
+      },
+      "native-paths-7": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          33109763464224,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 1022544000,
+        "signed_pct": -23.18872399057194
+      },
+      "native-wall-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2942672282203,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 289214000,
+        "signed_pct": 20.682277405229282
+      },
+      "native-wall-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          18902560726629,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 358901000,
+        "signed_pct": 24.938670415381402
+      },
+      "native-wall-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          15861910097697,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 308100000,
+        "signed_pct": 22.12784450714356
+      },
+      "native-wall-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          19448205255966,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 368757000,
+        "signed_pct": 25.109463753531912
+      },
+      "native-wall-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          15872663401043,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 324722000,
+        "signed_pct": 15.954871722997382
+      },
+      "native-wall-6": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          3708519806810,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 376096000,
+        "signed_pct": 16.956078768889366
+      },
+      "scheduling-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5319837245449,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 108819000,
+        "signed_pct": 15.969696741573317
+      },
+      "scheduling-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1361731213207,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 145259000,
+        "signed_pct": 11.190901920033422
+      },
+      "scheduling-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          8170763987321,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 171344000,
+        "signed_pct": 13.121373917349695
+      },
+      "scheduling-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          11256071646709,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 227115000,
+        "signed_pct": 17.5687597113393
+      },
+      "scheduling-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          13260021642233,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 287843000,
+        "signed_pct": 9.279693149723744
+      },
+      "sieve-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5125010676228,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 148005000,
+        "signed_pct": -17.85723953388512
+      },
+      "sieve-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          5461342498397,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 157157000,
+        "signed_pct": -17.564060873539724
+      },
+      "sieve-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1132898178309,
+          8431
+        ],
+        "passed": true,
+        "reference_ns": 173566000,
+        "signed_pct": -22.5810754123137
+      },
+      "sieve-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          6961120099463,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 201774000,
+        "signed_pct": -18.16014911249258
+      },
+      "sieve-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          9224176760961,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 245721000,
+        "signed_pct": -10.94952323927958
+      },
+      "sort-bs-1": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1498133783994,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 33268000,
+        "signed_pct": 6.8254697718261985
+      },
+      "sort-bs-2": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          1644638980536,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 34606000,
+        "signed_pct": 12.737936755050379
+      },
+      "sort-bs-3": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2007203383479,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 39234000,
+        "signed_pct": 21.36115444101719
+      },
+      "sort-bs-4": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          2620929336548,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 55057000,
+        "signed_pct": 12.925929752055389
+      },
+      "sort-bs-5": {
+        "compatible_with_reference_range": true,
+        "estimate_ns": [
+          3652630026362,
+          42155
+        ],
+        "passed": true,
+        "reference_ns": 78708000,
+        "signed_pct": 10.08742521221945
+      }
+    },
+    "groups": {
+      "CPP20": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 20,
+        "worst": "native-paths-6",
+        "worst_signed_pct": -27.3011175004285
+      },
+      "ERLANG": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "bfs-grid-1",
+        "worst_signed_pct": -24.565883072551483
+      },
+      "JAVA21": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "deep-dfs-4",
+        "worst_signed_pct": 17.890539668438475
+      },
+      "JAVASCRIPT": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "sort-bs-3",
+        "worst_signed_pct": 21.36115444101719
+      },
+      "PYPY3": {
+        "enrolled": 15,
+        "measured": 15,
+        "passed": 15,
+        "worst": "fenwick-2",
+        "worst_signed_pct": 21.795631314923273
+      },
+      "RUST2024": {
+        "enrolled": 20,
+        "measured": 20,
+        "passed": 14,
+        "worst": "native-grid-2",
+        "worst_signed_pct": 51.95558222904398
+      },
+      "all": {
+        "enrolled": 100,
+        "measured": 100,
+        "passed": 94,
+        "worst": "native-grid-2",
+        "worst_signed_pct": 51.95558222904398
+      }
+    }
+  }
+}
