@@ -1,0 +1,14 @@
+{
+  "cloud/http.jsonl.xz": {
+    "original_gzip_sha256": "d43c9d56cfb6a3c95141be6b64236e7de45858241d2629439128b32ffaaeb84d",
+    "raw_sha256": "afc4bae65995ce3e34b83495aa9fb3353af68b9d406f2138ff367c08593032db"
+  },
+  "gce/raw-sse.jsonl.xz": {
+    "original_gzip_sha256": "604e68bdb5c7a22cd9a8eb140de15a61145cc53ab7d9c63490fd3e572afa13d7",
+    "raw_sha256": "ebd7c642990c9541069b6ec6317960bc24d3112362af9fe52c39761bad0f1a2e"
+  },
+  "gce/trials.jsonl.xz": {
+    "original_gzip_sha256": "110ce8d4df3331e09ea0673bfa91a2b6755a8f81e0820800c050dc246f2daa39",
+    "raw_sha256": "c5e7dd92566cec52baf79397d37fac22707d33533d5348a52251dbe167c0e0fc"
+  }
+}

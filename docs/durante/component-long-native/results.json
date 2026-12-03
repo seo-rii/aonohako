@@ -1,0 +1,383 @@
+{
+  "cases": {
+    "coins-1": {
+      "caller_ns": 19064885138,
+      "estimate_ns": [
+        3288689751996128248770774825397593960604000379,
+        4868853538497030080510481410432000000
+      ],
+      "gce_median_ns": 1097854000,
+      "gce_samples_ns": [
+        1097114000,
+        1099810000,
+        1098823000,
+        1096244000,
+        1098603000,
+        1097854000,
+        1097291000
+      ],
+      "language": "CPP20",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          861811000,
+          1
+        ],
+        "signed_error_pct": -21.500399871021102,
+        "within_30": true
+      },
+      "signed_error_pct": -38.47500234166332,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": false
+    },
+    "coins-2": {
+      "caller_ns": 24565556207,
+      "estimate_ns": [
+        25791626413976007244803526020646850262339447061,
+        17040987384739605281786684936512000000
+      ],
+      "gce_median_ns": 2486341000,
+      "gce_samples_ns": [
+        2504681000,
+        2485342000,
+        2484832000,
+        2483556000,
+        2486995000,
+        2486341000,
+        2486741000
+      ],
+      "language": "CPP20",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          1917369000,
+          1
+        ],
+        "signed_error_pct": -22.8839085226041,
+        "within_30": true
+      },
+      "signed_error_pct": -39.12719939987695,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": false
+    },
+    "convolution-1": {
+      "caller_ns": 15722838749,
+      "estimate_ns": [
+        25163911717594854213516941320304616957762354850026641,
+        49309203051959435009286722859971203968000000
+      ],
+      "gce_median_ns": 609982000,
+      "gce_samples_ns": [
+        603463000,
+        605725000,
+        611324000,
+        610036000,
+        610936000,
+        607082000,
+        609982000
+      ],
+      "language": "RUST2024",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          735847000,
+          1
+        ],
+        "signed_error_pct": 20.634215435865322,
+        "within_30": true
+      },
+      "signed_error_pct": -16.33705463664772,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    },
+    "convolution-2": {
+      "caller_ns": 28564301230,
+      "estimate_ns": [
+        80667253078418008863367951944732416568383639684381921,
+        70748863634067840796064860139625195648000000
+      ],
+      "gce_median_ns": 1273481000,
+      "gce_samples_ns": [
+        1275056000,
+        1276820000,
+        1271912000,
+        1269551000,
+        1273379000,
+        1290121000,
+        1273481000
+      ],
+      "language": "RUST2024",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          1520053000,
+          1
+        ],
+        "signed_error_pct": 19.362047804403836,
+        "within_30": true
+      },
+      "signed_error_pct": -10.466547847045305,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    },
+    "grid-1": {
+      "caller_ns": 92424459231,
+      "estimate_ns": [
+        29461130045011438598440430673076019909240110873459,
+        93200635968375970131082970553686656000000
+      ],
+      "gce_median_ns": 230655000,
+      "gce_samples_ns": [
+        231533000,
+        223796000,
+        219182000,
+        216711000,
+        234426000,
+        230681000,
+        230655000
+      ],
+      "language": "RUST2024",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          431118000,
+          1
+        ],
+        "signed_error_pct": 86.91032060870131,
+        "within_30": false
+      },
+      "signed_error_pct": 37.046406341675116,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": false
+    },
+    "grid-2": {
+      "caller_ns": 58167522102,
+      "estimate_ns": [
+        9970850316852089285944134841519942208743144280491,
+        23671703641855451348964387572271027200000
+      ],
+      "gce_median_ns": 274319000,
+      "gce_samples_ns": [
+        285427000,
+        277809000,
+        277236000,
+        270687000,
+        274319000,
+        272990000,
+        274012000
+      ],
+      "language": "RUST2024",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          584289000,
+          1
+        ],
+        "signed_error_pct": 112.9961832756754,
+        "within_30": false
+      },
+      "signed_error_pct": 53.54892938129854,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": false
+    },
+    "lcs-1": {
+      "caller_ns": 39720788410,
+      "estimate_ns": [
+        258349791055501189272442172844681454740253697,
+        387199659417023716904547572371200000
+      ],
+      "gce_median_ns": 703677000,
+      "gce_samples_ns": [
+        702040000,
+        705003000,
+        706777000,
+        701500000,
+        704082000,
+        703677000,
+        701326000
+      ],
+      "language": "RUST2024",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          1059952000,
+          1
+        ],
+        "signed_error_pct": 50.630473924826305,
+        "within_30": false
+      },
+      "signed_error_pct": -5.180034741014015,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    },
+    "lcs-2": {
+      "caller_ns": 24391731491,
+      "estimate_ns": [
+        12637203300223840725738895323728791166799899,
+        9774874633332205207691607848000000
+      ],
+      "gce_median_ns": 1347115000,
+      "gce_samples_ns": [
+        1345613000,
+        1346728000,
+        1347115000,
+        1345890000,
+        1364828000,
+        1347252000,
+        1350274000
+      ],
+      "language": "RUST2024",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          2004030000,
+          1
+        ],
+        "signed_error_pct": 48.76458208838889,
+        "within_30": false
+      },
+      "signed_error_pct": -4.030086329139598,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    },
+    "paths-1": {
+      "caller_ns": 18838405673,
+      "estimate_ns": [
+        2193693880955246449548728719680669403014647942841069269,
+        5018949930321675701779416329649884973696000000
+      ],
+      "gce_median_ns": 576107000,
+      "gce_samples_ns": [
+        576107000,
+        574741000,
+        574565000,
+        575369000,
+        577705000,
+        580018000,
+        576668000
+      ],
+      "language": "CPP20",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          671702000,
+          1
+        ],
+        "signed_error_pct": 16.593271735979602,
+        "within_30": true
+      },
+      "signed_error_pct": -24.131760143472672,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    },
+    "paths-2": {
+      "caller_ns": 18305123092,
+      "estimate_ns": [
+        2085236993263862002698762580335888501331303031871354201,
+        2513603341703398371158996665737693683648000000
+      ],
+      "gce_median_ns": 1067228000,
+      "gce_samples_ns": [
+        1066560000,
+        1066440000,
+        1076701000,
+        1067526000,
+        1068962000,
+        1067228000,
+        1064284000
+      ],
+      "language": "CPP20",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          1287814000,
+          1
+        ],
+        "signed_error_pct": 20.66906040696084,
+        "within_30": true
+      },
+      "signed_error_pct": -22.26770952066153,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    },
+    "wall-1": {
+      "caller_ns": 31867299355,
+      "estimate_ns": [
+        14940242614718404518200898209815217029576895271619,
+        50653532345222081242199430009745472000000
+      ],
+      "gce_median_ns": 297433000,
+      "gce_samples_ns": [
+        305561000,
+        286810000,
+        288515000,
+        298611000,
+        295884000,
+        301985000,
+        297433000
+      ],
+      "language": "CPP20",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          389413000,
+          1
+        ],
+        "signed_error_pct": 30.924611593199142,
+        "within_30": false
+      },
+      "signed_error_pct": -0.8349210369372535,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    },
+    "wall-2": {
+      "caller_ns": 41541834837,
+      "estimate_ns": [
+        37071968971042755892889862918395116092720728526363,
+        101307064690444162484398860019490944000000
+      ],
+      "gce_median_ns": 401813000,
+      "gce_samples_ns": [
+        393240000,
+        402557000,
+        445344000,
+        397672000,
+        401813000,
+        401267000,
+        425515000
+      ],
+      "language": "CPP20",
+      "launches": 15,
+      "raw": {
+        "estimate_ns": [
+          522413000,
+          1
+        ],
+        "signed_error_pct": 30.01396171851085,
+        "within_30": false
+      },
+      "signed_error_pct": -8.928615841856116,
+      "status": "Accepted",
+      "valid_reference": true,
+      "within_30": true
+    }
+  },
+  "long_counts": {
+    "CPP20": 4,
+    "RUST2024": 4
+  },
+  "passed": 8,
+  "qualifies": false,
+  "total": 12
+}
