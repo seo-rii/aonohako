@@ -1,0 +1,234 @@
+{
+  "artifact_archive_sha256": "10ffcda9b9b6dfe0c4730303ad8b6f31d3978fbeb3218a2252c9f7e096506723",
+  "source_commit": "12311723fdece49e80284fa841b2169a180f47d7",
+  "source_manifest_sha256": "5cbb12c9cba240da0786455d5fdb2fed37f33f52c86b6bff7e63d3f8589aad3e",
+  "sources": {
+    "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91": {
+      "artifact_sha256": {
+        "Main.py": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91"
+      },
+      "language": "PYPY3",
+      "method": "unmodified source",
+      "source": "tests/contest/dijkstra/sol.py"
+    },
+    "1e450b0f0ad611567817bece0a91bd592a6810885e40c726c3b84fd40684651e": {
+      "archive": "docs/durante/component-corpus100/artifacts.tar.gz",
+      "archive_sha256": "026bc124469bcea811e9178ca112d820f1c739a4f9032c781cc4f3b101298e74",
+      "artifact_sha256": {
+        "Main": "2a4289ee0288657dc0fe50dd7e1def5690c7dbe95047cfb516085e06bd14d8b2"
+      },
+      "language": "RUST2024",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/contest_accuracy/money.rs"
+    },
+    "1f760159c76306ae17464ee11445127c67abaabcd9e5d3fbb1582591b4b3fdf4": {
+      "archive": "docs/durante/component-corpus100/artifacts.tar.gz",
+      "archive_sha256": "026bc124469bcea811e9178ca112d820f1c739a4f9032c781cc4f3b101298e74",
+      "artifact_sha256": {
+        "Main": "a106287ee3647443bb61cd5f5ba211ed7e80af005a52556b7b67c0ee81c6e2f9"
+      },
+      "language": "RUST2024",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/contest_accuracy/rice.rs"
+    },
+    "275694d40442128fc8ac79de0a5fa8bd8c74fb4103fd7fd200b4ca305e556020": {
+      "archive": "docs/durante/component-long-mixed100/artifacts.tar.gz",
+      "archive_sha256": "d16b17e7442bdaca8a604386bf1a283fdd22e0d98e96bebc6ec5457e66ae4d38",
+      "artifact_sha256": {
+        "Main": "6c240c58a34ffabed2399154401908579872d8d47383cd519bef7351c44a8882"
+      },
+      "language": "RUST2024",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/contest_hundred/convolution/sol.rs"
+    },
+    "36446cde163f0d9a1959ca1e86f5c2d17dbea7eddac620787b81c0573e4216cb": {
+      "archive": "docs/durante/component-long-mixed100/artifacts.tar.gz",
+      "archive_sha256": "d16b17e7442bdaca8a604386bf1a283fdd22e0d98e96bebc6ec5457e66ae4d38",
+      "artifact_sha256": {
+        "Main": "5f739da6aa45012f7ab349b81913d2a249a6838cdd5d10d97c1caaac5b74369e"
+      },
+      "language": "RUST2024",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "tests/contest/bfs_grid/sol.rs"
+    },
+    "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8": {
+      "artifact_sha256": {
+        "sol.beam": "a917f03066a7d243663541f518218874b720a4972a5dc74dcacd18bad0ff7aa4"
+      },
+      "compiler_binary_sha256": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+      "debian_package": "erlang-base 1:25.2.3+dfsg-1+deb12u4",
+      "language": "ERLANG",
+      "method": "OTP compile:file(sol.erl, [deterministic, {outdir, .}, report_errors, report_warnings])",
+      "otp": "25.2.3",
+      "source": "tests/contest/dijkstra/sol.erl"
+    },
+    "47f013c4815ccbc44441c7bc8e331e2bc52c827fe1b5bdc5903929af87369fda": {
+      "archive": "docs/durante/component-corpus100/artifacts.tar.gz",
+      "archive_sha256": "026bc124469bcea811e9178ca112d820f1c739a4f9032c781cc4f3b101298e74",
+      "artifact_sha256": {
+        "Main": "f3ebbd641bdc59483ae41efc7d45791b46bf990b7b2e9a1129091f8600a5bb13"
+      },
+      "language": "CPP20",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/contest_accuracy/plane.cpp"
+    },
+    "53abdbc4d732f0dbe056237f64411ed8aa2ce54f63f57b3965762b64cc91fdf1": {
+      "archive": "docs/durante/component-corpus100/artifacts.tar.gz",
+      "archive_sha256": "026bc124469bcea811e9178ca112d820f1c739a4f9032c781cc4f3b101298e74",
+      "artifact_sha256": {
+        "Main": "deeeaf2bc1b735537c8a1101c5f359fe9454e0c2ebb207381ac8542a16aefa59"
+      },
+      "language": "CPP20",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/contest_warm/posterize.cpp"
+    },
+    "66f537c5f568534a881f26f945b76735dc164a595ac0ca373a4c4249b345b24c": {
+      "artifact_sha256": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3bb3442e749dc2e0641f4aa32730b59cf88086e91d853f05b44d2feb660157c9"
+      },
+      "distribution": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+      "distribution_sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+      "language": "JAVA21",
+      "method": "javac -encoding UTF-8 -d . Main.java",
+      "source": "tests/contest/fenwick/Main.java",
+      "version": "javac 21.0.13.1"
+    },
+    "715b0f5afabdfa14f309921da17f5628415d6692123f0d2048be1fc204b5eb40": {
+      "archive": "docs/durante/component-corpus100/artifacts.tar.gz",
+      "archive_sha256": "026bc124469bcea811e9178ca112d820f1c739a4f9032c781cc4f3b101298e74",
+      "artifact_sha256": {
+        "Main": "2a0b29e2beaba0ca7e96abaac3331bcebd2ab459a3c9f1e15da13d8505c26bba"
+      },
+      "language": "CPP20",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/contest_warm/dreaming.cpp"
+    },
+    "77467a1bd2c77979311e951fadf076fb9bca48ef287c3819060d6a98e5d19908": {
+      "archive": "docs/durante/component-long-mixed100/artifacts.tar.gz",
+      "archive_sha256": "d16b17e7442bdaca8a604386bf1a283fdd22e0d98e96bebc6ec5457e66ae4d38",
+      "artifact_sha256": {
+        "Main": "757072e37d341306ad57633f857bcd5a01838b22082a523c570da05909b22234"
+      },
+      "language": "RUST2024",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "tests/contest/lcs/sol.rs"
+    },
+    "85e1f9bbf94529b0e106cda143df7389c01769617c060171c883921af1a8b1be": {
+      "artifact_sha256": {
+        "sol.beam": "91d34785a100a4213be2c5281b0a970fbb03b471ee7d56a728c12aff7257ac49"
+      },
+      "compiler_binary_sha256": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+      "debian_package": "erlang-base 1:25.2.3+dfsg-1+deb12u4",
+      "language": "ERLANG",
+      "method": "OTP compile:file(sol.erl, [deterministic, {outdir, .}, report_errors, report_warnings])",
+      "otp": "25.2.3",
+      "source": "tests/contest/sort_bs/sol.erl"
+    },
+    "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c": {
+      "artifact_sha256": {
+        "Main.js": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c"
+      },
+      "language": "JAVASCRIPT",
+      "method": "unmodified source",
+      "source": "experiments/contest_confirmation/deep_dfs.js"
+    },
+    "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358": {
+      "artifact_sha256": {
+        "Main.py": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358"
+      },
+      "language": "PYPY3",
+      "method": "unmodified source",
+      "source": "tests/contest/lcs/sol.py"
+    },
+    "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d": {
+      "artifact_sha256": {
+        "Main.js": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d"
+      },
+      "language": "JAVASCRIPT",
+      "method": "unmodified source",
+      "source": "tests/contest/bfs_grid/sol.js"
+    },
+    "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c": {
+      "artifact_sha256": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3587ccdabc1b2d2a475a7d91686201588e3875834db06114317e30920e591df3"
+      },
+      "distribution": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+      "distribution_sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+      "language": "JAVA21",
+      "method": "javac -encoding UTF-8 -d . Main.java",
+      "source": "tests/contest/kmp/Main.java",
+      "version": "javac 21.0.13.1"
+    },
+    "bff31d4e7f081a6be9dd408cde2933c5261f407ca211b5ebe2baa048ea948cdd": {
+      "archive": "docs/durante/component-long-mixed100/artifacts.tar.gz",
+      "archive_sha256": "d16b17e7442bdaca8a604386bf1a283fdd22e0d98e96bebc6ec5457e66ae4d38",
+      "artifact_sha256": {
+        "Main": "92627d2a9df40d2f31db9e62f32abd93963ba1d1810428f333def5676ada34f3"
+      },
+      "language": "CPP20",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/judge_disagreement/variants/dijkstra/bellman_ford_edges.cpp"
+    },
+    "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b": {
+      "archive": "docs/durante/component-long-mixed100/artifacts.tar.gz",
+      "archive_sha256": "d16b17e7442bdaca8a604386bf1a283fdd22e0d98e96bebc6ec5457e66ae4d38",
+      "artifact_sha256": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "language": "CPP20",
+      "original_commit": "71195ae7f6858747e96dc9468b8259b82d64b525",
+      "original_repo": "seo-rii/aonohako",
+      "source": "experiments/capacity_misses/coin_scale/coin.cpp"
+    },
+    "dbcded0463adebbf4a10504897813f49d8eb3dae575575cda5ad3504c4bf3dbf": {
+      "artifact_sha256": {
+        "sol.beam": "6a6a955a268314a373a52d476ff969e17fe6e1e3f7ce9491c74db22dd3049a76"
+      },
+      "compiler_binary_sha256": "c00ced9c7eb5318e69a80fa9017bf2cc3cb949852888b86fad98b2d453eb910d",
+      "debian_package": "erlang-base 1:25.2.3+dfsg-1+deb12u4",
+      "language": "ERLANG",
+      "method": "OTP compile:file(sol.erl, [deterministic, {outdir, .}, report_errors, report_warnings])",
+      "otp": "25.2.3",
+      "source": "tests/contest/deep_dfs/sol.erl"
+    },
+    "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003": {
+      "artifact_sha256": {
+        "Main.js": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003"
+      },
+      "language": "JAVASCRIPT",
+      "method": "unmodified source",
+      "source": "tests/contest/fenwick/sol.js"
+    },
+    "f758b594d28533f5df8bc2b5974df2bb52b320a5ecfa4c2c0c574555f026bae5": {
+      "artifact_sha256": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "e424272a8f081f0e78b33e6fd5859cc6615c564a6992b1e144f108024a83cffd"
+      },
+      "distribution": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+      "distribution_sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+      "language": "JAVA21",
+      "method": "javac -encoding UTF-8 -d . Main.java",
+      "source": "tests/contest/bfs_grid/Main.java",
+      "version": "javac 21.0.13.1"
+    },
+    "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550": {
+      "artifact_sha256": {
+        "Main.py": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550"
+      },
+      "language": "PYPY3",
+      "method": "unmodified source",
+      "source": "experiments/contest_confirmation/interval_cover.py"
+    }
+  }
+}
