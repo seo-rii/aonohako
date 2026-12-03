@@ -1,0 +1,1419 @@
+{
+  "cases": [
+    {
+      "artifact_digests": {
+        "Main.py": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358"
+      },
+      "case_id": "managed-pypy3-lcs-1",
+      "entry_point": "Main.py",
+      "expected_sha256": "8b8dec72d646d84a9af4b9b8b140fa693f6b6e2826be00136c77071b49b528ad",
+      "input_sha256": "a3b3a5b1456850462c3590c4aee0f20c3429816c148897daf0704417e7981925",
+      "language": "PYPY3",
+      "problem": "lcs",
+      "request_sha256": "2962796e0a0f8f637ef9fda70685bd6bd39f3604fb712929dabe0f93ce6a4823",
+      "source_sha256": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3587ccdabc1b2d2a475a7d91686201588e3875834db06114317e30920e591df3"
+      },
+      "case_id": "managed-java21-kmp-4",
+      "entry_point": "Main",
+      "expected_sha256": "5d0d3cf81c64105c1325611cbf2ad1d5dffc966d7e0012ddd7a9d1a42f2f6fb8",
+      "input_sha256": "ced03f13bdb3a46844d81a54947d26c390c94a2774b3049564913b262fcc1e58",
+      "language": "JAVA21",
+      "problem": "kmp",
+      "request_sha256": "35821538a352ac33fa29bde991a8185b339a07017882bce1050243814b9a28e5",
+      "source_sha256": "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "757072e37d341306ad57633f857bcd5a01838b22082a523c570da05909b22234"
+      },
+      "case_id": "native-lcs-3",
+      "entry_point": "Main",
+      "expected_sha256": "70d7302db30a61206cb2fe509f4a4d6355955ff122558adffbabbc062ebd1bd3",
+      "input_sha256": "333e660fdfd3dbf9b5fc4ed80b53193d26ad14a17a4e731a37952fcb85527d22",
+      "language": "RUST2024",
+      "problem": "lcs",
+      "request_sha256": "d3f078286bd6900f41393247389acbefd4b18c1db17edf619be5f75f2911d152",
+      "source_sha256": "77467a1bd2c77979311e951fadf076fb9bca48ef287c3819060d6a98e5d19908",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "6a6a955a268314a373a52d476ff969e17fe6e1e3f7ce9491c74db22dd3049a76"
+      },
+      "case_id": "managed-erlang-deep-dfs-3",
+      "entry_point": "sol:main",
+      "expected_sha256": "0ef9f7f0381e4ccdc34b325f53cf7ce3d43b6f7fdd77228d48554d8c8bd5c1ad",
+      "input_sha256": "c63ef3874710fa6d23ccae5ec42f47631fe7b8bc2f6d04f7c893f72d5afb6027",
+      "language": "ERLANG",
+      "problem": "deep_dfs",
+      "request_sha256": "56c7dd2f939842694a0458f1953a9c57e641549f3b531bbaaf8a73922a4dfc6e",
+      "source_sha256": "dbcded0463adebbf4a10504897813f49d8eb3dae575575cda5ad3504c4bf3dbf",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "e424272a8f081f0e78b33e6fd5859cc6615c564a6992b1e144f108024a83cffd"
+      },
+      "case_id": "managed-java21-bfs-grid-5",
+      "entry_point": "Main",
+      "expected_sha256": "7123345b017e05c2c407484ac3b1b8bf919e3c278fc5ed25860db969d0dc59ec",
+      "input_sha256": "4561adb0c9f84ea33e10bff2a949f69a10f028f3ff7db72ddbf5ffae5e15dcca",
+      "language": "JAVA21",
+      "problem": "bfs_grid",
+      "request_sha256": "0deb1deab37db6568bde3f820c23d8da5ceba3834d248834906d759aa4e796e7",
+      "source_sha256": "f758b594d28533f5df8bc2b5974df2bb52b320a5ecfa4c2c0c574555f026bae5",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358"
+      },
+      "case_id": "managed-pypy3-lcs-5",
+      "entry_point": "Main.py",
+      "expected_sha256": "8d631dbc1a2e1f561cc47c1055ec9f4e6cc3224a9c643cedab6e6497b8439d46",
+      "input_sha256": "fba435299e57183097061e136df95ee63f2089299688f5b98955eafea04efe98",
+      "language": "PYPY3",
+      "problem": "lcs",
+      "request_sha256": "cb80f175857d17c42e89cc6ff1fe01740b65dfa0f7eda16d76152d923049425f",
+      "source_sha256": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main": "6c240c58a34ffabed2399154401908579872d8d47383cd519bef7351c44a8882"
+      },
+      "case_id": "native-convolution-4",
+      "entry_point": "Main",
+      "expected_sha256": "287c446ef04699c1a5dac64edb0f31effe53a1bdaa31d70a293f13a3f7a7ab34",
+      "input_sha256": "d989f646e9bcd7936a3f4b62051daf6612a4a9344cb0ab495270bfbb02482cbd",
+      "language": "RUST2024",
+      "problem": "convolution",
+      "request_sha256": "b0752b7b1c75d8fd9bcf575605517fc7371463eea2f2fb2a28765a17b834a194",
+      "source_sha256": "275694d40442128fc8ac79de0a5fa8bd8c74fb4103fd7fd200b4ca305e556020",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a4289ee0288657dc0fe50dd7e1def5690c7dbe95047cfb516085e06bd14d8b2"
+      },
+      "case_id": "native-money-4",
+      "entry_point": "Main",
+      "expected_sha256": "1e5684f15dd968aea039d7997ba59eda7e819e6280854dc9afba8e1a2ee829a0",
+      "input_sha256": "509b11cc3ee0078d4f32b6bf4ed01812d2087d00734961113d5d45b2972344d7",
+      "language": "RUST2024",
+      "problem": "money",
+      "request_sha256": "4bc0577fe27136493982a3b429db99fec328f81e09dc5c566616d9b6adbf5988",
+      "source_sha256": "1e450b0f0ad611567817bece0a91bd592a6810885e40c726c3b84fd40684651e",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-4",
+      "entry_point": "Main",
+      "expected_sha256": "4c29639363374a5202168d04aa446ff9c800adfed441451b8ec209ba111f2279",
+      "input_sha256": "75f613fd82295c5edeb967c151e54f9ce809dec241fe1c5c47c43b17a07ddaaf",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "265498e0594cd2e97fa613b9dad9fff1e085498e511887258aec66469bca8124",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358"
+      },
+      "case_id": "managed-pypy3-lcs-3",
+      "entry_point": "Main.py",
+      "expected_sha256": "58704d5a050ea7ce883f0a0293848cde3e76903f12e9543725faddb10cd6c3ea",
+      "input_sha256": "6679f55310f6d5d4ec5aeabe0c5ff0e5704bba33b37ee12a0553bdcba2dd4701",
+      "language": "PYPY3",
+      "problem": "lcs",
+      "request_sha256": "2f2d08da52c49c1fe6566cbbe32d20957f3be3fe277d55e599eb13b48159a6a5",
+      "source_sha256": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91"
+      },
+      "case_id": "managed-pypy3-dijkstra-2",
+      "entry_point": "Main.py",
+      "expected_sha256": "f4948c7fed744985d61ee557d69658f0f03da7b4e441e5447b32382940ff0168",
+      "input_sha256": "b9a71e691bd54f64d8d33c459db45f23e1de67991733506cb767dd79e5134382",
+      "language": "PYPY3",
+      "problem": "dijkstra",
+      "request_sha256": "ca213b30c7819b55e3e1517fa6c82d596a3b90007acd1a2cf1624ec28638c4a0",
+      "source_sha256": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "e424272a8f081f0e78b33e6fd5859cc6615c564a6992b1e144f108024a83cffd"
+      },
+      "case_id": "managed-java21-bfs-grid-2",
+      "entry_point": "Main",
+      "expected_sha256": "a41b011fb87ccfb8edbadff2dce095d6527e5c437255c0ea5aaad8a39fa29c1c",
+      "input_sha256": "8daa3c5e590694506e6bd8c7884b4f0f2ca320ad3724070725bdef6bde677bc6",
+      "language": "JAVA21",
+      "problem": "bfs_grid",
+      "request_sha256": "2192a23ee47dc93c95c0908d1e8a214c2af7687cd50abd39c6797405c0e96d7c",
+      "source_sha256": "f758b594d28533f5df8bc2b5974df2bb52b320a5ecfa4c2c0c574555f026bae5",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "f3ebbd641bdc59483ae41efc7d45791b46bf990b7b2e9a1129091f8600a5bb13"
+      },
+      "case_id": "native-plane-1",
+      "entry_point": "Main",
+      "expected_sha256": "3c386110413b414afb5b777ca51bc1d55ae2543c1f504ca87235433b0f725f7b",
+      "input_sha256": "72375e2798ccaeeafe821ee07527a731baec1d9236b349c7f743ab612c1ff83b",
+      "language": "CPP20",
+      "problem": "plane",
+      "request_sha256": "e420acfa086fd826e56d8763ab3601a4b76c66354854974b0cfa4b4ea709cf70",
+      "source_sha256": "47f013c4815ccbc44441c7bc8e331e2bc52c827fe1b5bdc5903929af87369fda",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3587ccdabc1b2d2a475a7d91686201588e3875834db06114317e30920e591df3"
+      },
+      "case_id": "managed-java21-kmp-3",
+      "entry_point": "Main",
+      "expected_sha256": "cb243c9906744c266924e65b83f85e11cbc4f49757676d9874e17da978763914",
+      "input_sha256": "f2808de531411f0d2efc9bc25d6ec6e011d088566bdf290e859bd6c8c258459f",
+      "language": "JAVA21",
+      "problem": "kmp",
+      "request_sha256": "9e757d560eb6a437d7cfa87c2d43625ede0f6fbec678249edd6930f10b0b2050",
+      "source_sha256": "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3bb3442e749dc2e0641f4aa32730b59cf88086e91d853f05b44d2feb660157c9"
+      },
+      "case_id": "managed-java21-fenwick-5",
+      "entry_point": "Main",
+      "expected_sha256": "0c0689315bcbba41fa42e5c57b83ea4f9c5dada096b03a7cba3dfe6908abd8bd",
+      "input_sha256": "d16e09812d7b9676ddb8eed2cb41166fc871323f7bb5845671094e5927bef0f7",
+      "language": "JAVA21",
+      "problem": "fenwick",
+      "request_sha256": "fde14d6187b5d8dc86dbb01b8974c2b307df4cbb72eddca8719dc7848003a8fe",
+      "source_sha256": "66f537c5f568534a881f26f945b76735dc164a595ac0ca373a4c4249b345b24c",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3587ccdabc1b2d2a475a7d91686201588e3875834db06114317e30920e591df3"
+      },
+      "case_id": "managed-java21-kmp-5",
+      "entry_point": "Main",
+      "expected_sha256": "e9978a8575d0887a583371dced2f40942ea3ee189ce74e7dbce6590b90761380",
+      "input_sha256": "890da174372ab4a793dc5305060b0bdccae3e968abf34f4945240028655d27a2",
+      "language": "JAVA21",
+      "problem": "kmp",
+      "request_sha256": "35e6020ebdd8fee589285ddbbc870a40486a0b4603ef0b081bbe6af317a1345f",
+      "source_sha256": "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "a917f03066a7d243663541f518218874b720a4972a5dc74dcacd18bad0ff7aa4"
+      },
+      "case_id": "managed-erlang-dijkstra-heap-3",
+      "entry_point": "sol:main",
+      "expected_sha256": "318e0eeb03b1702f4971ffd4c642be78f08aa768fa1dc3961078c1b2bcd1d6e5",
+      "input_sha256": "3ef75751c19b34406a2f8d2a20435a03320c52466ba858ba495994e42baea37a",
+      "language": "ERLANG",
+      "problem": "dijkstra_heap",
+      "request_sha256": "03bfb50354457247b7b70fb6d04b130c278de9b70c97f33ad0db1b03c02da4d1",
+      "source_sha256": "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3587ccdabc1b2d2a475a7d91686201588e3875834db06114317e30920e591df3"
+      },
+      "case_id": "managed-java21-kmp-2",
+      "entry_point": "Main",
+      "expected_sha256": "0769d0666637a25c0b8e530a483dda5b0fa5914549fef25992cb8159edbf4ee1",
+      "input_sha256": "776f924b7959428ddac4f80880b26333eff2da8a2a85df5d48b5ad99a4927741",
+      "language": "JAVA21",
+      "problem": "kmp",
+      "request_sha256": "f494dd3a7f7e993a596554f56c635ef6c1224e7caa36e540a77516a648e8cf69",
+      "source_sha256": "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358"
+      },
+      "case_id": "managed-pypy3-lcs-2",
+      "entry_point": "Main.py",
+      "expected_sha256": "f633d15c1d503ad547fd405870d34dfadad5b5386f6990699d234c06a4150447",
+      "input_sha256": "8dc83770c09e904043bfbc14139ade56e31c32849153c4218537b47da6505d75",
+      "language": "PYPY3",
+      "problem": "lcs",
+      "request_sha256": "40be6dde59aaf9811d4a03ea04f75db2e48f6ffed3a1850450686978d7de609d",
+      "source_sha256": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003"
+      },
+      "case_id": "managed-javascript-fenwick-3",
+      "entry_point": "Main.js",
+      "expected_sha256": "d1908b49aa4d63b15fa774ee4fc6e3db7dc4d3bf1191bb1db91806f52f0b7b31",
+      "input_sha256": "6543f34b31fb3bc569db03d8f38e419bebf0c842a1a8f083df7c4d1b7fca998e",
+      "language": "JAVASCRIPT",
+      "problem": "fenwick",
+      "request_sha256": "8714e6a346333e6216990f65e38ba80d37f99a7636d6ef18f70794121d38a9ce",
+      "source_sha256": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "a106287ee3647443bb61cd5f5ba211ed7e80af005a52556b7b67c0ee81c6e2f9"
+      },
+      "case_id": "native-rice-3",
+      "entry_point": "Main",
+      "expected_sha256": "56c2799e32bf4b8c4d4c9bbaf7fe6b6122e4b1280373bd9b2ff0d194a08999d0",
+      "input_sha256": "62adc51eef738ad9a459a47e6b12b07b4727c265c89eca000bec5306410abbd6",
+      "language": "RUST2024",
+      "problem": "rice",
+      "request_sha256": "835ce958de086744af5ce6c9d10fc1f7165516589b659fe1e7c2fc2c8e3e2e3d",
+      "source_sha256": "1f760159c76306ae17464ee11445127c67abaabcd9e5d3fbb1582591b4b3fdf4",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "91d34785a100a4213be2c5281b0a970fbb03b471ee7d56a728c12aff7257ac49"
+      },
+      "case_id": "managed-erlang-sort-bs-1",
+      "entry_point": "sol:main",
+      "expected_sha256": "f8e611992387d6aed2cb12be5bcd5efe931722f716640a3cd64d8a508add00bc",
+      "input_sha256": "ac048b09115325d8ab3580118cc5b14660528c1e9a09c43cc5d71e5b0e6d7309",
+      "language": "ERLANG",
+      "problem": "sort_bs",
+      "request_sha256": "3606aebb0f5a54dca9e352c5da613a5c9c9a51fe4f7d45306c694b6a5e74db10",
+      "source_sha256": "85e1f9bbf94529b0e106cda143df7389c01769617c060171c883921af1a8b1be",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c"
+      },
+      "case_id": "managed-javascript-deep-dfs-4",
+      "entry_point": "Main.js",
+      "expected_sha256": "8be669f14025711a0c0846e3d3872ed7d4794b2ed3a27154120a389ee23f4c6a",
+      "input_sha256": "a445a23c4924c6a9060bf4b0441df4267950480e759189d520ca6069618ad9e4",
+      "language": "JAVASCRIPT",
+      "problem": "deep_dfs",
+      "request_sha256": "60d53290a92cad1792bbf39727fdf0557e8248c70a6957b33a6858a7057c763d",
+      "source_sha256": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "e424272a8f081f0e78b33e6fd5859cc6615c564a6992b1e144f108024a83cffd"
+      },
+      "case_id": "managed-java21-bfs-grid-1",
+      "entry_point": "Main",
+      "expected_sha256": "0c2d7125d01797e4c0f19ea9bbc003d53d99d2b99e6bcbd21348da9b533c2c42",
+      "input_sha256": "04367d824d1c50d1395b883b1caaedafca066b8124d22ceef695b57517dd34a1",
+      "language": "JAVA21",
+      "problem": "bfs_grid",
+      "request_sha256": "d9506d7702238b8b5e100a187363d10b01ac2581b54eb87aef07383a056cc0d4",
+      "source_sha256": "f758b594d28533f5df8bc2b5974df2bb52b320a5ecfa4c2c0c574555f026bae5",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "757072e37d341306ad57633f857bcd5a01838b22082a523c570da05909b22234"
+      },
+      "case_id": "native-lcs-2",
+      "entry_point": "Main",
+      "expected_sha256": "c74e3313c9a20e72426504cb18c86e4212ec8ab11219dbe6362a18df776fa97c",
+      "input_sha256": "68b65cf9c515b0ffaeb6cab68a9f95c4a65fe06920e57bfa0f91f140f474c15c",
+      "language": "RUST2024",
+      "problem": "lcs",
+      "request_sha256": "2c6650b3f1696041e584c02d77153db895cdd9e4487624adae30ac523a32416d",
+      "source_sha256": "77467a1bd2c77979311e951fadf076fb9bca48ef287c3819060d6a98e5d19908",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "5f739da6aa45012f7ab349b81913d2a249a6838cdd5d10d97c1caaac5b74369e"
+      },
+      "case_id": "native-grid-3",
+      "entry_point": "Main",
+      "expected_sha256": "a10ecc5b128d4a7d09d7485d40ebe19a627591d30244956e8c49b4acc1d944be",
+      "input_sha256": "c7a3e33aa6226f9ef1b699f16c8ea3ea408259355960504e56455dd79dac61d5",
+      "language": "RUST2024",
+      "problem": "grid",
+      "request_sha256": "0dbde458a9b5750f040b006c45dc750073a7b5972264c75bc2867452c608d56c",
+      "source_sha256": "36446cde163f0d9a1959ca1e86f5c2d17dbea7eddac620787b81c0573e4216cb",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-3",
+      "entry_point": "Main",
+      "expected_sha256": "c0e45f5672f7bccf37453741c4a5243d040e3f5b3ca78e7c89c75d9e34c2d4ac",
+      "input_sha256": "d4edfc2233e0cd29cb0b1908a95745fb3fad02a9a6772a3912f0d65772e16958",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "605cdd699d61f8512a4f98d58178c7858f4f680e78f3ed0896b569b32de865e9",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "6a6a955a268314a373a52d476ff969e17fe6e1e3f7ce9491c74db22dd3049a76"
+      },
+      "case_id": "managed-erlang-deep-dfs-4",
+      "entry_point": "sol:main",
+      "expected_sha256": "f8ab91d465314b5af5e7a72b7e520b450ef219b289a37bdd75786b9542c9b67f",
+      "input_sha256": "0a157af796015bf58882626436198f89507fdd6778ff2d08c343940584197cf5",
+      "language": "ERLANG",
+      "problem": "deep_dfs",
+      "request_sha256": "c6f2907038d6d25f3c94a614e8555d942911c6f9f1c2350c7a5e182d6c7360b4",
+      "source_sha256": "dbcded0463adebbf4a10504897813f49d8eb3dae575575cda5ad3504c4bf3dbf",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c"
+      },
+      "case_id": "managed-javascript-deep-dfs-2",
+      "entry_point": "Main.js",
+      "expected_sha256": "ecd9f283b89490933b87f56fe39d4b57ee7f4be9bbe64cc545e92fe0e747be6b",
+      "input_sha256": "62dc6e75b877c1a45b6edaee8c3021adf8507efdc69088c4fd3ec54beb562f50",
+      "language": "JAVASCRIPT",
+      "problem": "deep_dfs",
+      "request_sha256": "c858b81a7d9e70330151f01994078b20478f2d277811bca2229d74d7232258bd",
+      "source_sha256": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "a106287ee3647443bb61cd5f5ba211ed7e80af005a52556b7b67c0ee81c6e2f9"
+      },
+      "case_id": "native-rice-4",
+      "entry_point": "Main",
+      "expected_sha256": "c043e6f83183fdaa14d5018f366e425a797af1b096dea7bab68610c227da9027",
+      "input_sha256": "0fdbda6c1b0ab1860988d061c69e374fcbf1cbebea63890876fbdf93e633d7b7",
+      "language": "RUST2024",
+      "problem": "rice",
+      "request_sha256": "d2347e329603e4e2ea5ff60ce10d3ac81a3f5d291a15c51a28359a7948b1e309",
+      "source_sha256": "1f760159c76306ae17464ee11445127c67abaabcd9e5d3fbb1582591b4b3fdf4",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a0b29e2beaba0ca7e96abaac3331bcebd2ab459a3c9f1e15da13d8505c26bba"
+      },
+      "case_id": "native-dreaming-4",
+      "entry_point": "Main",
+      "expected_sha256": "c8c75dbcb634562d4c2efcd1d1c2804aa27eb410d18ed14bf074fa30d8fbb608",
+      "input_sha256": "fe4f773ff356f997d25a85c7ea39e1819d99fde2b9480a839f701b63a3cc98d4",
+      "language": "CPP20",
+      "problem": "dreaming",
+      "request_sha256": "a291d86d07fde4a415c923c20b9c8e09520227ed71ac23a418b4ebcbb8f99db8",
+      "source_sha256": "715b0f5afabdfa14f309921da17f5628415d6692123f0d2048be1fc204b5eb40",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "5f739da6aa45012f7ab349b81913d2a249a6838cdd5d10d97c1caaac5b74369e"
+      },
+      "case_id": "native-grid-4",
+      "entry_point": "Main",
+      "expected_sha256": "37ddff0789708b119e407d49b307ae13d575d414fd89297184d8459e1d816bda",
+      "input_sha256": "be4da2346ca64b3fe10719f0e5e094ae62a83cd472e604c84760787d1f6882f9",
+      "language": "RUST2024",
+      "problem": "grid",
+      "request_sha256": "38693e79633fe5a7ea9e265c0143352bf860aabfbafada219542e5c5635aaf7a",
+      "source_sha256": "36446cde163f0d9a1959ca1e86f5c2d17dbea7eddac620787b81c0573e4216cb",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "a917f03066a7d243663541f518218874b720a4972a5dc74dcacd18bad0ff7aa4"
+      },
+      "case_id": "managed-erlang-dijkstra-heap-5",
+      "entry_point": "sol:main",
+      "expected_sha256": "e0d3deb4d7a8265c84dd0de3efb4a51dc82ad576c7c59b41f3f4ebd7a6fe3e6e",
+      "input_sha256": "82c60d5f07f43e9930d8d1bcb2a98bd04ebf2579ffbbae6774ea599549ff1c31",
+      "language": "ERLANG",
+      "problem": "dijkstra_heap",
+      "request_sha256": "d00a8d4929b5ccc57945a22a28bd9a105fc6142fa6659aa139105f7ce58392d4",
+      "source_sha256": "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003"
+      },
+      "case_id": "managed-javascript-fenwick-4",
+      "entry_point": "Main.js",
+      "expected_sha256": "4cbf1499b8a05631c7738e1b4e1d3e2fac2911fff6bab28c223a970cfd0e32ab",
+      "input_sha256": "79a685053202d5b923757840bf05bcdc4a87a45ad683bc9a8576dc0f5da3ebe4",
+      "language": "JAVASCRIPT",
+      "problem": "fenwick",
+      "request_sha256": "1e84595cad89b2895bee881f6a34a220177bd21d7cb1ea13e8cf428491a5a492",
+      "source_sha256": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "92627d2a9df40d2f31db9e62f32abd93963ba1d1810428f333def5676ada34f3"
+      },
+      "case_id": "native-paths-3",
+      "entry_point": "Main",
+      "expected_sha256": "71db7f2e7585ef9762e346385c96404553a16bc35f51446ea328169d4f3ec064",
+      "input_sha256": "967527f23158c69825fdc04dea0e2ca6368ec8910b747433eb174d29ccbb8db4",
+      "language": "CPP20",
+      "problem": "paths",
+      "request_sha256": "d25c8f2c267f905850b8719d0e24b8ff0a92fa79bea57eff6b4e030e0d65cd78",
+      "source_sha256": "bff31d4e7f081a6be9dd408cde2933c5261f407ca211b5ebe2baa048ea948cdd",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3bb3442e749dc2e0641f4aa32730b59cf88086e91d853f05b44d2feb660157c9"
+      },
+      "case_id": "managed-java21-fenwick-2",
+      "entry_point": "Main",
+      "expected_sha256": "90a3d15893fa987e79952dbec2d66d2bcc1f815d81a9c62e5c0347d2cb4070ef",
+      "input_sha256": "0228f52f4fc959b504cb875369af03792a457f68c4111d7e40b671d56e36009f",
+      "language": "JAVA21",
+      "problem": "fenwick",
+      "request_sha256": "aa8ca5265f9b272d1fb0c56b63551c10a86e438fb0ec3c021353575c7108c9be",
+      "source_sha256": "66f537c5f568534a881f26f945b76735dc164a595ac0ca373a4c4249b345b24c",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91"
+      },
+      "case_id": "managed-pypy3-dijkstra-4",
+      "entry_point": "Main.py",
+      "expected_sha256": "694f09edcf800d1a8c34a33cc67ca9ae2e3d9b9a8ff414543a2a3a525f1e29db",
+      "input_sha256": "7e6e606f679893478a16bf003bc4809512b64f0bb6c7ac1fa5cf7a9803c08d44",
+      "language": "PYPY3",
+      "problem": "dijkstra",
+      "request_sha256": "be9225afb1cb93e8fdb2243181a26d0a7d3d62a95da11cdb4be0ec766612fb32",
+      "source_sha256": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "deeeaf2bc1b735537c8a1101c5f359fe9454e0c2ebb207381ac8542a16aefa59"
+      },
+      "case_id": "native-posterize-3",
+      "entry_point": "Main",
+      "expected_sha256": "5070b9f19f2c9ab5758e3e6b5467f4341184f7d5db4adc1ef6dc5eea3f8fd9b9",
+      "input_sha256": "7fbd6caf9614ecc80b44655754297656e8017cb962f388dad914518174b69d1e",
+      "language": "CPP20",
+      "problem": "posterize",
+      "request_sha256": "bcb23bbcf0d82b31e4f674bd1848f2f65b5c7bdd6b88960986987a4f5ce90a99",
+      "source_sha256": "53abdbc4d732f0dbe056237f64411ed8aa2ce54f63f57b3965762b64cc91fdf1",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d"
+      },
+      "case_id": "managed-javascript-bfs-grid-3",
+      "entry_point": "Main.js",
+      "expected_sha256": "69d02a0d54a7f6ba63b2d1f326a44ac6f2fc3c6a1728e5ec05fd1f2012d43209",
+      "input_sha256": "d427f34d74e6ea35eeef78c992d8c2ca2fa90e49d46ddaaa1e8ecb4946181ea4",
+      "language": "JAVASCRIPT",
+      "problem": "bfs_grid",
+      "request_sha256": "4fb273d4685d94ddeada46f1cc569f2a72f6b00afb502c79235b1e00c292c49b",
+      "source_sha256": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3bb3442e749dc2e0641f4aa32730b59cf88086e91d853f05b44d2feb660157c9"
+      },
+      "case_id": "managed-java21-fenwick-4",
+      "entry_point": "Main",
+      "expected_sha256": "d9ce23c2db211856a4a76341ad27e3cf32a28b5c9aaccbc45c12b5264dae885e",
+      "input_sha256": "2f173d191bdff6c79f712a2eecb8b1ce5fa92c7709b6315ba4db4d13c859e07b",
+      "language": "JAVA21",
+      "problem": "fenwick",
+      "request_sha256": "ab70b8aff7ff9db9d9185aae9f59ef368ec063d2ee6032067e809337e87e881d",
+      "source_sha256": "66f537c5f568534a881f26f945b76735dc164a595ac0ca373a4c4249b345b24c",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "91d34785a100a4213be2c5281b0a970fbb03b471ee7d56a728c12aff7257ac49"
+      },
+      "case_id": "managed-erlang-sort-bs-3",
+      "entry_point": "sol:main",
+      "expected_sha256": "7f0566b9917ac7a564a889fd41f07951aad5a7c80557a3c7ae8181beef9e38cc",
+      "input_sha256": "5c54ca79b8e298c950c1deb97e5a15f17aa3c2a0f37091fa8057be80f11eaef5",
+      "language": "ERLANG",
+      "problem": "sort_bs",
+      "request_sha256": "adac1fef1882fb7089e7f8c2153cd4a86d9130dd04fb5c0a0f72567e767fec2e",
+      "source_sha256": "85e1f9bbf94529b0e106cda143df7389c01769617c060171c883921af1a8b1be",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "e424272a8f081f0e78b33e6fd5859cc6615c564a6992b1e144f108024a83cffd"
+      },
+      "case_id": "managed-java21-bfs-grid-4",
+      "entry_point": "Main",
+      "expected_sha256": "f890affe99dd225a13006e33ae9f5873fc4bf287787cc422b276a15a93f9ae7f",
+      "input_sha256": "55f9fad7b1eaa4e5067149f2f4d56831603a96c500e3dbbde9627c58ad3e3ae4",
+      "language": "JAVA21",
+      "problem": "bfs_grid",
+      "request_sha256": "f1c63abd1c4686fc695007c62063692ee7d3e67b1a4383d7b124f5f54ffd2105",
+      "source_sha256": "f758b594d28533f5df8bc2b5974df2bb52b320a5ecfa4c2c0c574555f026bae5",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c"
+      },
+      "case_id": "managed-javascript-deep-dfs-1",
+      "entry_point": "Main.js",
+      "expected_sha256": "9f7d2af72f5d4fc0076c30927880d6ada9aa4d29403935edbc631f75424ef7ae",
+      "input_sha256": "d9fd73b1df2d6bda2771255ac5125dad04747bc93f40197a2523e0b3e5b6a4c6",
+      "language": "JAVASCRIPT",
+      "problem": "deep_dfs",
+      "request_sha256": "6c5e7bccafc4054c53dd40ad91ed9be5e2aad6a8a3e9d8d21536c113f96ceff1",
+      "source_sha256": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003"
+      },
+      "case_id": "managed-javascript-fenwick-1",
+      "entry_point": "Main.js",
+      "expected_sha256": "63cbb6d45cddc3c3013079fc75130ba67bc2f10b6717212a6e72a71fb249027c",
+      "input_sha256": "466ccf8b5a8fa0fa42b3864e5101b6554fb08419938ed09f5ff1081f688967cd",
+      "language": "JAVASCRIPT",
+      "problem": "fenwick",
+      "request_sha256": "a75379e213ab2ec784d831d2840ee43c8611e0d89881e751ba858d68f07cc693",
+      "source_sha256": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "5f739da6aa45012f7ab349b81913d2a249a6838cdd5d10d97c1caaac5b74369e"
+      },
+      "case_id": "native-grid-2",
+      "entry_point": "Main",
+      "expected_sha256": "6507dec4dce26b8e31bec3ec50d5888a3a302aa5d063d1e8214b275b3010e632",
+      "input_sha256": "bbe1f0e0aec5c727aaff08a71067023377434618559084c5ac79ff92ada01580",
+      "language": "RUST2024",
+      "problem": "grid",
+      "request_sha256": "29d71617af2033b1f2963fc9540bc433faa38e1dbcdfeb0162b4f1715d0a79d7",
+      "source_sha256": "36446cde163f0d9a1959ca1e86f5c2d17dbea7eddac620787b81c0573e4216cb",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "6c240c58a34ffabed2399154401908579872d8d47383cd519bef7351c44a8882"
+      },
+      "case_id": "native-convolution-2",
+      "entry_point": "Main",
+      "expected_sha256": "2489d04106177a67cd5f88e417bfd150666a4c521b09d834b31c58f4b3b7542c",
+      "input_sha256": "c1f75f9a69846a414b7d235d9ee75c0307dc82b84c0d5ceb1ebb9205feef1428",
+      "language": "RUST2024",
+      "problem": "convolution",
+      "request_sha256": "a6a4a22ed8e97f6b537f3b7351849e92f2c7f2f5dc82861a99cbabb87350f40b",
+      "source_sha256": "275694d40442128fc8ac79de0a5fa8bd8c74fb4103fd7fd200b4ca305e556020",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550"
+      },
+      "case_id": "managed-pypy3-interval-cover-4",
+      "entry_point": "Main.py",
+      "expected_sha256": "e3667f7d8c030260bf49046f955ec9bebdb9a4cb8a66b812fd498ded5431a821",
+      "input_sha256": "4e510ba99eedf709d02d9e7753b85b36b9fe3f49ff671884bbcbd6043d714ff9",
+      "language": "PYPY3",
+      "problem": "interval_cover",
+      "request_sha256": "d8b48000217c7c5ee964a50ae9cc8eb17e110c45b143ae31a4b951de9d9ae6bb",
+      "source_sha256": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a4289ee0288657dc0fe50dd7e1def5690c7dbe95047cfb516085e06bd14d8b2"
+      },
+      "case_id": "native-money-2",
+      "entry_point": "Main",
+      "expected_sha256": "94d05035a237ea41003212fa54a81ec9f6231e1381fe6389debd14ff1a5d018b",
+      "input_sha256": "e6b68b6d6f66468a513d7ecb5a33876b299b45af7437e2467fb960f8989d7292",
+      "language": "RUST2024",
+      "problem": "money",
+      "request_sha256": "97dcd6aac2d00a2bc8de445b66a42d9e20a236e902b309dbc9448676f7194504",
+      "source_sha256": "1e450b0f0ad611567817bece0a91bd592a6810885e40c726c3b84fd40684651e",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "757072e37d341306ad57633f857bcd5a01838b22082a523c570da05909b22234"
+      },
+      "case_id": "native-lcs-4",
+      "entry_point": "Main",
+      "expected_sha256": "a46e517656869ea2bcafc07cb4baa787ef4fc9e387ee7f388e903b7399ae0bae",
+      "input_sha256": "fca1e48ff643f380fd72642e26ee6debd67aea2db6bfb1a843c05ef41db27337",
+      "language": "RUST2024",
+      "problem": "lcs",
+      "request_sha256": "1eff6f9494637ec37afe3941dd94faa8c51bba8ef2fac88fb93283d9484b7539",
+      "source_sha256": "77467a1bd2c77979311e951fadf076fb9bca48ef287c3819060d6a98e5d19908",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "a106287ee3647443bb61cd5f5ba211ed7e80af005a52556b7b67c0ee81c6e2f9"
+      },
+      "case_id": "native-rice-2",
+      "entry_point": "Main",
+      "expected_sha256": "1fc917c7ad66487470e466c0ad40ddd45b9f7730a4b43e1b2542627f0596bbdc",
+      "input_sha256": "b3d3597ab3157cae320e3f99749c3bdd3bcab1a9c53deffe16c5ec193b25eae3",
+      "language": "RUST2024",
+      "problem": "rice",
+      "request_sha256": "23646aac42f6f063a97308bd35f686c460b3e522e49b92b53ce90b42d5fae4f1",
+      "source_sha256": "1f760159c76306ae17464ee11445127c67abaabcd9e5d3fbb1582591b4b3fdf4",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550"
+      },
+      "case_id": "managed-pypy3-interval-cover-2",
+      "entry_point": "Main.py",
+      "expected_sha256": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58",
+      "input_sha256": "8f02973a6f7e4665ec89395a58accd1c950268dc4d99bbd2f4d0ece580efa888",
+      "language": "PYPY3",
+      "problem": "interval_cover",
+      "request_sha256": "fd37a5e3752afe2973e42721e13ecacb95d500b6378d657cf9836bdb772456c0",
+      "source_sha256": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d"
+      },
+      "case_id": "managed-javascript-bfs-grid-1",
+      "entry_point": "Main.js",
+      "expected_sha256": "c93abe8bc3c1f42048d1ccb3bf42b474fcc4b085196cd4de4e58ae2c684158cd",
+      "input_sha256": "0d897041e24274e009c8f276eb4a53753fc388789210aebd21dbd1691b64490d",
+      "language": "JAVASCRIPT",
+      "problem": "bfs_grid",
+      "request_sha256": "143fe43b456c25dc90d73d8b0514d564149eff889f7390d66916c1f290cf3626",
+      "source_sha256": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550"
+      },
+      "case_id": "managed-pypy3-interval-cover-5",
+      "entry_point": "Main.py",
+      "expected_sha256": "496ecdb854d49463f8655b210ddf17d3395d26b20a6f297b07cf99834c6336f0",
+      "input_sha256": "8433faba5cf392dd8cb50f47bcfb2409490548863014e1ebb2b943815da3b001",
+      "language": "PYPY3",
+      "problem": "interval_cover",
+      "request_sha256": "1ebbc0dffd0436d483e8614f2d39b9a99e0658a83771ef594221a8473ac12302",
+      "source_sha256": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3bb3442e749dc2e0641f4aa32730b59cf88086e91d853f05b44d2feb660157c9"
+      },
+      "case_id": "managed-java21-fenwick-3",
+      "entry_point": "Main",
+      "expected_sha256": "c44fc7e608e31640a24a753c907311e62c3593c3267a37ed1d50c27aff2cb241",
+      "input_sha256": "d3b2532ef5af8064b7c4e4dc830ae95807c7fe0a9692c5be6a195c2a92600d9b",
+      "language": "JAVA21",
+      "problem": "fenwick",
+      "request_sha256": "f8b0703e4fef3586f054f6fd52616e30cfb4512e3d2e18278bff8b89b8be42fe",
+      "source_sha256": "66f537c5f568534a881f26f945b76735dc164a595ac0ca373a4c4249b345b24c",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "5f739da6aa45012f7ab349b81913d2a249a6838cdd5d10d97c1caaac5b74369e"
+      },
+      "case_id": "native-grid-1",
+      "entry_point": "Main",
+      "expected_sha256": "696624c924562be4678ee25c69a0ab7cbed28a441c80aea3fa87f7afa0f2af6c",
+      "input_sha256": "45123cbf81f60cb57299640ad123501ea3989d22953989310a5f770174546920",
+      "language": "RUST2024",
+      "problem": "grid",
+      "request_sha256": "33edf34f10d7a8f406c5a627dfd2a68c829fa1769c972923273720b30f3373ca",
+      "source_sha256": "36446cde163f0d9a1959ca1e86f5c2d17dbea7eddac620787b81c0573e4216cb",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91"
+      },
+      "case_id": "managed-pypy3-dijkstra-1",
+      "entry_point": "Main.py",
+      "expected_sha256": "68034f78d7733ae90185373999a45b9557dc608d550fc14200d020a2727c8bd3",
+      "input_sha256": "837e35d64614c0e6544a59a22523aeb2ccbd9471eda58b067cbc775139a16e2e",
+      "language": "PYPY3",
+      "problem": "dijkstra",
+      "request_sha256": "6986605051b821c285b85cd15272f744f955e385f695435b4afb8acd5abaac01",
+      "source_sha256": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "6a6a955a268314a373a52d476ff969e17fe6e1e3f7ce9491c74db22dd3049a76"
+      },
+      "case_id": "managed-erlang-deep-dfs-2",
+      "entry_point": "sol:main",
+      "expected_sha256": "03a862c6b3f8dad57de1df8204027b5efee496d5efbdcd089bbc36dbfb4ee954",
+      "input_sha256": "10129b00204a7a8104c60bf089a7e509d822b4e47657eb24856359c2110b11ef",
+      "language": "ERLANG",
+      "problem": "deep_dfs",
+      "request_sha256": "ede160192851aeb4b5a2a9db2c368760f59f151c30dbe2f3f7fd6747ba1319a7",
+      "source_sha256": "dbcded0463adebbf4a10504897813f49d8eb3dae575575cda5ad3504c4bf3dbf",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-1",
+      "entry_point": "Main",
+      "expected_sha256": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+      "input_sha256": "e0dc7475f5ff1776ad1a6a5d91a8fd00ce08d9a2ab4678dc06b881f7fd50ea9b",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "a041b278b951d42ab7ca721164c981448cf9124f9653c742d608187fd6fdd64b",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "a917f03066a7d243663541f518218874b720a4972a5dc74dcacd18bad0ff7aa4"
+      },
+      "case_id": "managed-erlang-dijkstra-heap-1",
+      "entry_point": "sol:main",
+      "expected_sha256": "0cc0e1c8ea0bc1337f0e6cdd0917e024501c84858bf01bb120d8bf00b87b7742",
+      "input_sha256": "7120408da4747c365ec03029d25cac9a9c8f961845edfe7654a71e12d25211a6",
+      "language": "ERLANG",
+      "problem": "dijkstra_heap",
+      "request_sha256": "2bcd1abf543249fb1dae5a93684ccd2da527881c5df583d96919195843ef1917",
+      "source_sha256": "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d"
+      },
+      "case_id": "managed-javascript-bfs-grid-5",
+      "entry_point": "Main.js",
+      "expected_sha256": "c36f01431dd3956adec86c0e0575f2d204ab108c6160f4c7d467c181d69d282b",
+      "input_sha256": "3532d9641158bc85ed8cdd5d67ef81f61c2ecc3af038763f068951f82a8da466",
+      "language": "JAVASCRIPT",
+      "problem": "bfs_grid",
+      "request_sha256": "16d0aec3abce980f8b461d01fb3c77fdd23054c3adee45fae7dd72c8564175dd",
+      "source_sha256": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91"
+      },
+      "case_id": "managed-pypy3-dijkstra-5",
+      "entry_point": "Main.py",
+      "expected_sha256": "2e556fa226bc1e11e04a8d991e8d0721de2ce2decde9de637ff51eb86835007c",
+      "input_sha256": "a79a5ec619a88181d0abaa9e72e857e67452bf43a3101f8a0a4bc28d7619d659",
+      "language": "PYPY3",
+      "problem": "dijkstra",
+      "request_sha256": "d7d256c1881d0f6d8f0342e0ab6d006680d37868f3c42705b6e207108292afdb",
+      "source_sha256": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550"
+      },
+      "case_id": "managed-pypy3-interval-cover-3",
+      "entry_point": "Main.py",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28",
+      "input_sha256": "b6d33976cbc1b4cd9dc90d176f73a025973713bf87e8d2c749cfd2fe2ab17c3d",
+      "language": "PYPY3",
+      "problem": "interval_cover",
+      "request_sha256": "4dc48959d6a0431ba5f85514cc54c3ebf39157371866c6b5e1da3f864e220c73",
+      "source_sha256": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "e424272a8f081f0e78b33e6fd5859cc6615c564a6992b1e144f108024a83cffd"
+      },
+      "case_id": "managed-java21-bfs-grid-3",
+      "entry_point": "Main",
+      "expected_sha256": "79ef8fd32dbce99e8681fc584a456a7a3e336bda25fc26bb415ddc0c9da849e1",
+      "input_sha256": "7648bd99561dde6f2a4c8d750fe3b0c635a61178a11e4f4178b56cb2864859da",
+      "language": "JAVA21",
+      "problem": "bfs_grid",
+      "request_sha256": "de4a22e6e6c2e2375213a210ab94b9fe2bb641a907a6345b6a8d80f7f1040b0c",
+      "source_sha256": "f758b594d28533f5df8bc2b5974df2bb52b320a5ecfa4c2c0c574555f026bae5",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d"
+      },
+      "case_id": "managed-javascript-bfs-grid-2",
+      "entry_point": "Main.js",
+      "expected_sha256": "45cc87d7d99f6a65abdc90429e7e5e9f317198d265d5823727776e9725753baf",
+      "input_sha256": "c5657fb23a9e5dc2fca261038e6d173844c53a42ef42b0ca73c7b882b496193f",
+      "language": "JAVASCRIPT",
+      "problem": "bfs_grid",
+      "request_sha256": "da060163351f856723da3c8872019221c3622a09ea9ea0b965f78d627884f716",
+      "source_sha256": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "a917f03066a7d243663541f518218874b720a4972a5dc74dcacd18bad0ff7aa4"
+      },
+      "case_id": "managed-erlang-dijkstra-heap-2",
+      "entry_point": "sol:main",
+      "expected_sha256": "fcd1c5934f072534fed72444beae368a7b249abd80b8d1e66aef7bf7ccbfe3ab",
+      "input_sha256": "05ab9a5403a200f0bb6270c7ac567a8c1c045bbdcf6899da6460207f391b8bda",
+      "language": "ERLANG",
+      "problem": "dijkstra_heap",
+      "request_sha256": "49dbf245b6271004e7e580e257f7e0e4fa8dd6f2b9951a60f8ce93659f4dd48f",
+      "source_sha256": "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c"
+      },
+      "case_id": "managed-javascript-deep-dfs-5",
+      "entry_point": "Main.js",
+      "expected_sha256": "9841b67363f365496eb130050e3f2606c0c25330d70ff03455d438ae7b687489",
+      "input_sha256": "6043b8f3bc89dddb070c20a0e5003685cc2ba2aa39d8a08328b0e3519ec93d92",
+      "language": "JAVASCRIPT",
+      "problem": "deep_dfs",
+      "request_sha256": "b3cc6b9a87842ccd3b26b38af4504861b882c5b15d30e71685c0df96e9687e01",
+      "source_sha256": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a0b29e2beaba0ca7e96abaac3331bcebd2ab459a3c9f1e15da13d8505c26bba"
+      },
+      "case_id": "native-dreaming-1",
+      "entry_point": "Main",
+      "expected_sha256": "3572442269f4b3ccb9ed8049af37170a4c24fd57df3f71ab19b714c1ea3ee3c5",
+      "input_sha256": "9f0ca7d02b93861bc8f0e60a7764e052ad3c8481a03b1e26d301a3ebb898c949",
+      "language": "CPP20",
+      "problem": "dreaming",
+      "request_sha256": "b09aefa3e0134eeb50aef32001839b4e55072f7f246843c0343e7b74c1dff1b6",
+      "source_sha256": "715b0f5afabdfa14f309921da17f5628415d6692123f0d2048be1fc204b5eb40",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "91d34785a100a4213be2c5281b0a970fbb03b471ee7d56a728c12aff7257ac49"
+      },
+      "case_id": "managed-erlang-sort-bs-5",
+      "entry_point": "sol:main",
+      "expected_sha256": "0a70f511929981775770a3be5075287e584149c081585af8e0d541f819ec55cb",
+      "input_sha256": "569428f6ab55587b02d9652f74c48b07d830c83f112a0da1907aae82a074e6b1",
+      "language": "ERLANG",
+      "problem": "sort_bs",
+      "request_sha256": "06eb3bb14602f05347956a58f5e1a41fb13de3a4af4cb80ea6ac4a599bdfc669",
+      "source_sha256": "85e1f9bbf94529b0e106cda143df7389c01769617c060171c883921af1a8b1be",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main": "f3ebbd641bdc59483ae41efc7d45791b46bf990b7b2e9a1129091f8600a5bb13"
+      },
+      "case_id": "native-plane-4",
+      "entry_point": "Main",
+      "expected_sha256": "09a070975f638f89cda974e4cbea68bb7d534d0fe8e77b7bc533853d1999262d",
+      "input_sha256": "6d00dde7cfbd8f96291bf3529274952bc10f144d6a8723134abd7fb9b248cfcd",
+      "language": "CPP20",
+      "problem": "plane",
+      "request_sha256": "91795b7a0091be5f510458f7297e9fb3a5bbf709cff55ca5a98b6945709d5ad7",
+      "source_sha256": "47f013c4815ccbc44441c7bc8e331e2bc52c827fe1b5bdc5903929af87369fda",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a4289ee0288657dc0fe50dd7e1def5690c7dbe95047cfb516085e06bd14d8b2"
+      },
+      "case_id": "native-money-1",
+      "entry_point": "Main",
+      "expected_sha256": "9c9dfe327a0081cd828ce6ede4ae44ad1254af2f1371a69178b147500cc90437",
+      "input_sha256": "ff36a07af02708f91789d366018a72d6398add2fa7fda0c321065acdd6fe6641",
+      "language": "RUST2024",
+      "problem": "money",
+      "request_sha256": "478e6baba2258e2ad0b4a1a7dca27abf31a872e82e0222fbbbd1798c742a904c",
+      "source_sha256": "1e450b0f0ad611567817bece0a91bd592a6810885e40c726c3b84fd40684651e",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "f3ebbd641bdc59483ae41efc7d45791b46bf990b7b2e9a1129091f8600a5bb13"
+      },
+      "case_id": "native-plane-3",
+      "entry_point": "Main",
+      "expected_sha256": "9510fbbd72a9585ac16baf5453d2f9162152f6bffafd993e29e88aea3b32344b",
+      "input_sha256": "8aeb2d3978e7c436ed4b5ab396a3716c5400fc03cfceb8afd592866711dca78a",
+      "language": "CPP20",
+      "problem": "plane",
+      "request_sha256": "36c73e0e8a01c63a9ed0245366007842edb2a9739b7b94130fc0ba7cbc200db6",
+      "source_sha256": "47f013c4815ccbc44441c7bc8e331e2bc52c827fe1b5bdc5903929af87369fda",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a0b29e2beaba0ca7e96abaac3331bcebd2ab459a3c9f1e15da13d8505c26bba"
+      },
+      "case_id": "native-dreaming-2",
+      "entry_point": "Main",
+      "expected_sha256": "ac50da45aab70651843087b98b540a10fd12c68bcef4ec67b9bab18f8109268c",
+      "input_sha256": "79ed02b788dddfb75d2686b67328c3d01a25886e5bf697f006480c1c82a7803f",
+      "language": "CPP20",
+      "problem": "dreaming",
+      "request_sha256": "f09a2a37c789e34eaaad9ba53d96c62489192710a9ba8fcd1c29e761d26ee7a0",
+      "source_sha256": "715b0f5afabdfa14f309921da17f5628415d6692123f0d2048be1fc204b5eb40",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "a917f03066a7d243663541f518218874b720a4972a5dc74dcacd18bad0ff7aa4"
+      },
+      "case_id": "managed-erlang-dijkstra-heap-4",
+      "entry_point": "sol:main",
+      "expected_sha256": "a5ea834754a41b6453b91f939e7df3bb73417f47dc37c9d1753a35500631db19",
+      "input_sha256": "3d684446de4b06d3dfe597aca13d4ee93a2c3e6e2594455400a5397e94f554e6",
+      "language": "ERLANG",
+      "problem": "dijkstra_heap",
+      "request_sha256": "a705100e988f08cf6b3043040a50cc9418fbdde4d5e20cbfea5076f00363d676",
+      "source_sha256": "41a123ced2dbd5a06f45f692c5afcb7fa5710f5fb2ad64fe015b81f9e8984be8",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003"
+      },
+      "case_id": "managed-javascript-fenwick-5",
+      "entry_point": "Main.js",
+      "expected_sha256": "597835aa3e26f8e3426b76dcb7d163f17a6cd4d36a844415c08aa03a87753e8b",
+      "input_sha256": "08016bd16c28713eafd0bbb9b01f9dbfd5bd28a966ec63bcc30662b2a51fd4e9",
+      "language": "JAVASCRIPT",
+      "problem": "fenwick",
+      "request_sha256": "56a1240329a7a066aa1d481d19d1feddffccc86cee5fce18d91d34627e5349d1",
+      "source_sha256": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003"
+      },
+      "case_id": "managed-javascript-fenwick-2",
+      "entry_point": "Main.js",
+      "expected_sha256": "77255b13079db136d6f6e077601d203b7cc80b37abc7b3194c991b5049b4708f",
+      "input_sha256": "ab82d141a858b7d1f0806446f1aa8748aea9c2c8c823b994f8a001dbe377073f",
+      "language": "JAVASCRIPT",
+      "problem": "fenwick",
+      "request_sha256": "4899d2e02ee3c40fed190b0ab95c0714ca0523dea6aa88ac5c0f27acfb499f3a",
+      "source_sha256": "f56ac14682bd3189a101d127f36071992de00e0c5d23cf958883e52ee9532003",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "92627d2a9df40d2f31db9e62f32abd93963ba1d1810428f333def5676ada34f3"
+      },
+      "case_id": "native-paths-1",
+      "entry_point": "Main",
+      "expected_sha256": "8fd83fc8c273882510ca7dd8bbb7e8157c30d6911937d4325b146fcd71f90be4",
+      "input_sha256": "63cd8f4f7c5cff0751a4cf93141839695502dbb2aabca60a8a30084c203df595",
+      "language": "CPP20",
+      "problem": "paths",
+      "request_sha256": "0d2faf3b604046d517fb252c462442510f35b0988edecfe206b285ab8ff8a043",
+      "source_sha256": "bff31d4e7f081a6be9dd408cde2933c5261f407ca211b5ebe2baa048ea948cdd",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550"
+      },
+      "case_id": "managed-pypy3-interval-cover-1",
+      "entry_point": "Main.py",
+      "expected_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "input_sha256": "6a371b8917235a13e73b66ce5386c155e4b5f35b7c7a4fea32c86c08976107e0",
+      "language": "PYPY3",
+      "problem": "interval_cover",
+      "request_sha256": "3753a4ad7c1c170b96f3c37dd19263ba381ecd9d0fa0e83c46838e437a538646",
+      "source_sha256": "fef48b7b70ef6c5feaa843a59cb91765f0f98eec721fc887da6ed874bc010550",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3bb3442e749dc2e0641f4aa32730b59cf88086e91d853f05b44d2feb660157c9"
+      },
+      "case_id": "managed-java21-fenwick-1",
+      "entry_point": "Main",
+      "expected_sha256": "c3712bbffeb82efb52036754298c6b6e21ec30159bd2c61b246bfecfea524055",
+      "input_sha256": "3f9dd23f68e369e2ea174740ac3ada00ee0d260bbd528b958f0d281a913833fb",
+      "language": "JAVA21",
+      "problem": "fenwick",
+      "request_sha256": "6cae3c3c3282088629345126498defe5bc8a0f786516922d72f73e82149306b8",
+      "source_sha256": "66f537c5f568534a881f26f945b76735dc164a595ac0ca373a4c4249b345b24c",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "92627d2a9df40d2f31db9e62f32abd93963ba1d1810428f333def5676ada34f3"
+      },
+      "case_id": "native-paths-2",
+      "entry_point": "Main",
+      "expected_sha256": "2498541dbed5b28f8fe5017abdf5f8700e84e16aa8142ae843d930cf1c232c7b",
+      "input_sha256": "42fdccc50198afde3a0f38e288cbc55fa2691c4eaf994c87b4d1090264722a76",
+      "language": "CPP20",
+      "problem": "paths",
+      "request_sha256": "608d6571e7fbdee624860bbd396ddbca7f822bfa557e6c3df77e657f375e7274",
+      "source_sha256": "bff31d4e7f081a6be9dd408cde2933c5261f407ca211b5ebe2baa048ea948cdd",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91"
+      },
+      "case_id": "managed-pypy3-dijkstra-3",
+      "entry_point": "Main.py",
+      "expected_sha256": "2ff3e791ce24df0138c4798128a5f80a5b4871ddcfcaf6b5167cfc5be91e9a1b",
+      "input_sha256": "eeb187ae23309aa72159f934c551e0384e27827bafe51d68277280daa6626f42",
+      "language": "PYPY3",
+      "problem": "dijkstra",
+      "request_sha256": "7cc0e26388366ebb68fd1c0eb000b4e0044e2461b693e6808038904298b19e5b",
+      "source_sha256": "0de156bbf60357c746c7dd47080e211366d22701a9cd1b90b191c61359d76c91",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main.py": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358"
+      },
+      "case_id": "managed-pypy3-lcs-4",
+      "entry_point": "Main.py",
+      "expected_sha256": "cb4551d0abd496a54412335c5acb60eb6a0cbb595a5675259baf64833077d330",
+      "input_sha256": "57106d73150f65aa2284f930ea161db867ed7f36b1682cbdad7417ab978e1f41",
+      "language": "PYPY3",
+      "problem": "lcs",
+      "request_sha256": "a5a7f684eb3be7b0639c987c159ca539498a5c9d1963f35316453127e5940a74",
+      "source_sha256": "8fd6ffa06665e09c7eda383afa77d651a3700d4e4d491dafce0203b137a78358",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "a106287ee3647443bb61cd5f5ba211ed7e80af005a52556b7b67c0ee81c6e2f9"
+      },
+      "case_id": "native-rice-1",
+      "entry_point": "Main",
+      "expected_sha256": "79f0cdc11a64b21e76816c25cc0d066a873134770fba891b54e01445c2620c4c",
+      "input_sha256": "3b72615dbcb966556ff6ee1830e00131709e7ead1b14fbc31cf32413276027bb",
+      "language": "RUST2024",
+      "problem": "rice",
+      "request_sha256": "8b7e86bcc51753f660fcc69b601819811f4b32211a211cd88d31fac91112edb8",
+      "source_sha256": "1f760159c76306ae17464ee11445127c67abaabcd9e5d3fbb1582591b4b3fdf4",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "deeeaf2bc1b735537c8a1101c5f359fe9454e0c2ebb207381ac8542a16aefa59"
+      },
+      "case_id": "native-posterize-2",
+      "entry_point": "Main",
+      "expected_sha256": "2b0179fef6d7f34072fd24e17abbc77eec526e5693ceec0ab17da0e47a47d7e2",
+      "input_sha256": "5fd0d879512e2df7bb741d1a4d515e55fbd8c1e5876ff2f8efaafba64cdcabec",
+      "language": "CPP20",
+      "problem": "posterize",
+      "request_sha256": "c2bc7ea16e4d0bb45182845e9f4b81a726cb2fad1ffc46b986ffae540d18caf4",
+      "source_sha256": "53abdbc4d732f0dbe056237f64411ed8aa2ce54f63f57b3965762b64cc91fdf1",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "91d34785a100a4213be2c5281b0a970fbb03b471ee7d56a728c12aff7257ac49"
+      },
+      "case_id": "managed-erlang-sort-bs-4",
+      "entry_point": "sol:main",
+      "expected_sha256": "e5e688375484638dc86f10f6ef3626c54c34708834913941921f96da0bf21156",
+      "input_sha256": "66c6545648986373f0b317a2fe602c2bfd56b0116ad3a0b35d7a087f6b6475b1",
+      "language": "ERLANG",
+      "problem": "sort_bs",
+      "request_sha256": "d204e4154be0d7fdb1ad156cf46965ded2d559b8cbb300e0bb5e2fb4bfccea2c",
+      "source_sha256": "85e1f9bbf94529b0e106cda143df7389c01769617c060171c883921af1a8b1be",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a4289ee0288657dc0fe50dd7e1def5690c7dbe95047cfb516085e06bd14d8b2"
+      },
+      "case_id": "native-money-3",
+      "entry_point": "Main",
+      "expected_sha256": "703d2c10fa601276a4dd96193faed68902a642a44eb5b01b40d6fc8499e12822",
+      "input_sha256": "340b298e5d46034ddd49b775ebb35c6199faf6ffbd17a9935c0adea7cbdd9783",
+      "language": "RUST2024",
+      "problem": "money",
+      "request_sha256": "4df9473eb98a692bbc705d9ce515cc7b858f0d751eee779209d52183ce42dfe8",
+      "source_sha256": "1e450b0f0ad611567817bece0a91bd592a6810885e40c726c3b84fd40684651e",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "92627d2a9df40d2f31db9e62f32abd93963ba1d1810428f333def5676ada34f3"
+      },
+      "case_id": "native-paths-4",
+      "entry_point": "Main",
+      "expected_sha256": "ec59fe059aaa6c1749d44d4c90c3ecb3418ef8525cca2ecaeadf40d5aa1b4ba1",
+      "input_sha256": "9f83178fd6e756126017dd1efeaf1d813de2677fb81fd896deb4627b653b57b4",
+      "language": "CPP20",
+      "problem": "paths",
+      "request_sha256": "0eba959ccd4ae68a689107686a9fc11e32fcac8a1f97ce443d216aa1a98a61d1",
+      "source_sha256": "bff31d4e7f081a6be9dd408cde2933c5261f407ca211b5ebe2baa048ea948cdd",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "6c240c58a34ffabed2399154401908579872d8d47383cd519bef7351c44a8882"
+      },
+      "case_id": "native-convolution-1",
+      "entry_point": "Main",
+      "expected_sha256": "881f16af0097ada3de6d7811344a08854bc73e3f2eff1f3249353ad18027b53f",
+      "input_sha256": "0a840e8ad1e661014f5f88465a781b585929546e72443a5b33ccfbf8da954e01",
+      "language": "RUST2024",
+      "problem": "convolution",
+      "request_sha256": "5b119ab1120a532d95ecb0c41f03a1e8b3daa3fff601b1d869a9313d191c698f",
+      "source_sha256": "275694d40442128fc8ac79de0a5fa8bd8c74fb4103fd7fd200b4ca305e556020",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "f3ebbd641bdc59483ae41efc7d45791b46bf990b7b2e9a1129091f8600a5bb13"
+      },
+      "case_id": "native-plane-2",
+      "entry_point": "Main",
+      "expected_sha256": "d1943fc6a6e31da012ba0b55bb26293269efc5f35e8c3ec8ddc1a5c36f3a20b9",
+      "input_sha256": "c245cac9b4496378da9fe5f7440d361cd43fecc87e5d742a43482e4d42aca293",
+      "language": "CPP20",
+      "problem": "plane",
+      "request_sha256": "51fef193558d54f0887be3c57ecd5f5b6c3c204a4ba4a25597a7bb3c00db74cf",
+      "source_sha256": "47f013c4815ccbc44441c7bc8e331e2bc52c827fe1b5bdc5903929af87369fda",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "6a6a955a268314a373a52d476ff969e17fe6e1e3f7ce9491c74db22dd3049a76"
+      },
+      "case_id": "managed-erlang-deep-dfs-1",
+      "entry_point": "sol:main",
+      "expected_sha256": "28f99033f8714aa6f14346120cc081eb961075e38c26efe3a8bbb40fb9654f45",
+      "input_sha256": "b1fbfcfc6cd8d61700e8f0ca7b6f2004efd7fea2e9cda710303527638af4e152",
+      "language": "ERLANG",
+      "problem": "deep_dfs",
+      "request_sha256": "87ec3096437aef6bee3e8de516ec6d6fcc3db786308a19c2a26b9cd7e7b6c446",
+      "source_sha256": "dbcded0463adebbf4a10504897813f49d8eb3dae575575cda5ad3504c4bf3dbf",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "6a6a955a268314a373a52d476ff969e17fe6e1e3f7ce9491c74db22dd3049a76"
+      },
+      "case_id": "managed-erlang-deep-dfs-5",
+      "entry_point": "sol:main",
+      "expected_sha256": "de80b8129abad3e1532304fa042e12db79fc59651808ef4090a5f774b1bb64fb",
+      "input_sha256": "2f9d73c28b24c680d80706a4c7a3de60531d4820c5a321c7df45a9385416ec73",
+      "language": "ERLANG",
+      "problem": "deep_dfs",
+      "request_sha256": "f68af2f4e36cbad8cc8b47e0c9807823162e07bef5cecb114d814ea7b647e91e",
+      "source_sha256": "dbcded0463adebbf4a10504897813f49d8eb3dae575575cda5ad3504c4bf3dbf",
+      "variant": 5
+    },
+    {
+      "artifact_digests": {
+        "Main": "2a0b29e2beaba0ca7e96abaac3331bcebd2ab459a3c9f1e15da13d8505c26bba"
+      },
+      "case_id": "native-dreaming-3",
+      "entry_point": "Main",
+      "expected_sha256": "014c9033fc4da334af2f5edad31591f1171d66723db3c1c27ce15d5ae9ae6b21",
+      "input_sha256": "35919838222f0a2d9c8b25ac19597e193eeff63d90e3e9b8bd01d62ad52ca65e",
+      "language": "CPP20",
+      "problem": "dreaming",
+      "request_sha256": "1378513917964354d014c51669a2dff6ccb0a3ec5f5d070fa8ee089d34a96013",
+      "source_sha256": "715b0f5afabdfa14f309921da17f5628415d6692123f0d2048be1fc204b5eb40",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "6c240c58a34ffabed2399154401908579872d8d47383cd519bef7351c44a8882"
+      },
+      "case_id": "native-convolution-3",
+      "entry_point": "Main",
+      "expected_sha256": "d2e84edaf5ea828274627cf151c2d223533ef594d730a3867d43058ecc0cfaed",
+      "input_sha256": "4d315a1d39bab3d2fb97da29a4c203955ec3b17cfe135945189f876eb0a97041",
+      "language": "RUST2024",
+      "problem": "convolution",
+      "request_sha256": "adcdfe75dd795bbe25bc896b6600bcdd3739aba81759579be3076d8752efd7fc",
+      "source_sha256": "275694d40442128fc8ac79de0a5fa8bd8c74fb4103fd7fd200b4ca305e556020",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c"
+      },
+      "case_id": "managed-javascript-deep-dfs-3",
+      "entry_point": "Main.js",
+      "expected_sha256": "f3e88174cf8e5f759c605d218cc53fe214250061ad1c5da9382e5265e2f68ba4",
+      "input_sha256": "6719fccb1de2a298240bb3357b618b073ea64361f3178173aa9b0e69ee29bb13",
+      "language": "JAVASCRIPT",
+      "problem": "deep_dfs",
+      "request_sha256": "fb5c54d616be4ac26f99818654853fd48efeb11b0e622a58d539f5423d16a303",
+      "source_sha256": "8aa052be44257e6da12989c399ea58f333f0af47f8853b7387aa6d5d8cb9399c",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main.js": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d"
+      },
+      "case_id": "managed-javascript-bfs-grid-4",
+      "entry_point": "Main.js",
+      "expected_sha256": "5da1c440b45b10613da6c10ae69e1d8acfa935733e257db5893aaf06c2c8e5fd",
+      "input_sha256": "de4615d402954479e9b4d1f9de45837c1946d74ffb4235cc4b8352d2f404ee48",
+      "language": "JAVASCRIPT",
+      "problem": "bfs_grid",
+      "request_sha256": "526af86b4b3016e85614e5d7a2541bdcd9d05289b9b97263084be88a43d843e6",
+      "source_sha256": "9b2dcf68d88a59c73515c3c22b9b11a94815a4318c043ed67bb09941649d025d",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "757072e37d341306ad57633f857bcd5a01838b22082a523c570da05909b22234"
+      },
+      "case_id": "native-lcs-1",
+      "entry_point": "Main",
+      "expected_sha256": "53abae0399c4531dd60a8c4b274dc72443390bca15ec2149bc52feeeee2c40b5",
+      "input_sha256": "ece676bde577ce9f14b0bf7e9162dbd4ad001dc16b25136a604a428232edb135",
+      "language": "RUST2024",
+      "problem": "lcs",
+      "request_sha256": "c00727fef6b29e155be91106dbe15a50314ed7e24f1533dff31ecb8521b42ee2",
+      "source_sha256": "77467a1bd2c77979311e951fadf076fb9bca48ef287c3819060d6a98e5d19908",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-2",
+      "entry_point": "Main",
+      "expected_sha256": "56292515f7d3a7110811eb8de26b3f75f82a0766aa5a1fd66ebcfcb84fe6d5ff",
+      "input_sha256": "a5cae87ef02c0d62b10dbee0b6e93617a3c28d0160ede48bd39ef1ee8b4ff5fd",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "27e39c812d6261c8502eaeb5fa60a889b33643bf7ba0a367f1ff64f23b86f0b5",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "deeeaf2bc1b735537c8a1101c5f359fe9454e0c2ebb207381ac8542a16aefa59"
+      },
+      "case_id": "native-posterize-1",
+      "entry_point": "Main",
+      "expected_sha256": "ea72fefc2f01a3ca24e762cf9c7845bd34682c95f731b14cb5ca6bf220aa6149",
+      "input_sha256": "4418232ae8b0235e9fec96157999951ad5aa3ef460ad410641b897268c98c2d2",
+      "language": "CPP20",
+      "problem": "posterize",
+      "request_sha256": "5e5155b872b517e3b02b9994c43a8904d672e36fb5cc2228883b2ebaa9a0569e",
+      "source_sha256": "53abdbc4d732f0dbe056237f64411ed8aa2ce54f63f57b3965762b64cc91fdf1",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "sol.beam": "91d34785a100a4213be2c5281b0a970fbb03b471ee7d56a728c12aff7257ac49"
+      },
+      "case_id": "managed-erlang-sort-bs-2",
+      "entry_point": "sol:main",
+      "expected_sha256": "3d75b6c3aca4f315af97c5f2dc2efc7a55f425213f119657eef0a1058f0f5d5f",
+      "input_sha256": "b3b58f9c3bd10ddee51379afde20fc2cedc372f98370e87f0492deab446a5bb7",
+      "language": "ERLANG",
+      "problem": "sort_bs",
+      "request_sha256": "401fcce8dcbc656b2431c6a031108e190ecfdd999677bbe78eca34fda6938c86",
+      "source_sha256": "85e1f9bbf94529b0e106cda143df7389c01769617c060171c883921af1a8b1be",
+      "variant": 2
+    },
+    {
+      "artifact_digests": {
+        "Main": "deeeaf2bc1b735537c8a1101c5f359fe9454e0c2ebb207381ac8542a16aefa59"
+      },
+      "case_id": "native-posterize-4",
+      "entry_point": "Main",
+      "expected_sha256": "30eaf7fc625d1c68a510e7a8419217595863b2bc190864c3b675b402697b77f0",
+      "input_sha256": "eaaa39b850150b894081b86132b0bd6bae03b406f9d8e31bb960fedf59cc695a",
+      "language": "CPP20",
+      "problem": "posterize",
+      "request_sha256": "1953d1a664faaa8b6873d6a1b30eb4e85250cd2711042bd9f69c275e096661f8",
+      "source_sha256": "53abdbc4d732f0dbe056237f64411ed8aa2ce54f63f57b3965762b64cc91fdf1",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main$Reader.class": "be5741c0a5be4b7c6ae5328168253caed1857b33ebddb88e5cf7a987dbf66ba7",
+        "Main.class": "3587ccdabc1b2d2a475a7d91686201588e3875834db06114317e30920e591df3"
+      },
+      "case_id": "managed-java21-kmp-1",
+      "entry_point": "Main",
+      "expected_sha256": "1403c9ce555a71c9579e518f8dbd89fb8b82560e5af98378498a1a6adae11ea9",
+      "input_sha256": "87d38959819a02cabfd7996939c77fc59c9a3c2f7fe52faf80545ea24d77524f",
+      "language": "JAVA21",
+      "problem": "kmp",
+      "request_sha256": "1b39b5a883429cc321212e91961d548076411b7433b04e88bb53feceea583b50",
+      "source_sha256": "a5703eac63e6f79ee1f5342e481c212d0617327a51c8351e75c2bfd8ea53322c",
+      "variant": 1
+    }
+  ]
+}
