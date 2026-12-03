@@ -1,0 +1,22 @@
+{
+  "boot_image": "debian-12-bookworm-v20261117",
+  "cpu_platform": "AMD Milan",
+  "disk_auto_delete": true,
+  "disk_id": "9180967312394355159",
+  "external_ip": false,
+  "image_id": "2250282185721494505",
+  "instance_id": "2213214814094557655",
+  "machine_type": "n2d-standard-4",
+  "name": "aono-long-mixed-ref-bdaa98d071",
+  "oci_normalized_manifest_sha256": "86fcbbefe82cfd675deba728247fec4c1e41f9e31767cc0b265f5e050a25f98f",
+  "oci_source_manifest_sha256": "4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "oci_verified_blobs": 51,
+  "oci_verified_bytes": 1777330211,
+  "project": "hancomac",
+  "registration_sha256": "a7293336a843f5e25dcea85e8eb5d4f2dbd6ffbef86b01079238456dde7259f7",
+  "service": "aono-long-mixed-ref-bdaa98d071",
+  "service_account": false,
+  "source": "dbd5b8f0e1257abb9001997b9ba07680fbe50d49",
+  "threads_per_core": 1,
+  "zone": "asia-northeast3-a"
+}
