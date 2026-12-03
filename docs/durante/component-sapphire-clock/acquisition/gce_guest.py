@@ -113,15 +113,17 @@ class Worker:
                       "ordinary reference worker changed")
         self.nonce = nonce
 
-    def start(self, log):
+    def start(self, log, *, controls=False):
         env = dict(PATH=os.environ["PATH"], PORT=str(PORT), AONOHAKO_DEPLOYMENT_TARGET="dev",
                    AONOHAKO_EXECUTION_TRANSPORT="embedded", AONOHAKO_SANDBOX_BACKEND="helper",
                    AONOHAKO_INBOUND_AUTH="bearer", AONOHAKO_API_BEARER_TOKEN=self.bearer,
                    AONOHAKO_MAX_ACTIVE_RUNS="1", AONOHAKO_WORK_ROOT="/var/aono-clock-work",
                    AONOHAKO_REQUIRE_WORK_ROOT_TMPFS="true", AONOHAKO_WORK_ROOT_MAX_FILES=str(1 << 20),
                    AONOHAKO_WORK_ROOT_MAX_BYTES=str(256 << 20), AONOHAKO_CPU_NORMALIZATION="false",
-                   AONOHAKO_CPU_SHORT_CASE_SAMPLING="false", AONOHAKO_DURANTE_OBSERVE="off",
-                   AONOHAKO_CLOCK_PROBE_DIR="/trial/probes", AONOHAKO_CLOCK_PROBE_IMAGE=contract.IMAGE)
+                   AONOHAKO_CPU_SHORT_CASE_SAMPLING="false", AONOHAKO_DURANTE_OBSERVE="off")
+        if controls:
+            env.update(AONOHAKO_NATIVE_CPU_PROFILE="standard-v1",
+                       AONOHAKO_CLOCK_PROBE_DIR="/trial/probes", AONOHAKO_CLOCK_PROBE_IMAGE=contract.IMAGE)
         self.proc = subprocess.Popen([str(ROOT / "aonohako")], env=env, stdout=log, stderr=log, umask=0o022)
         for _ in range(100):
             contract.need(self.proc.poll() is None, "ordinary worker failed to boot")
@@ -179,24 +181,37 @@ def run():
                   server_sha256=binding["server_sha256"], request_manifest_sha256=binding["request_manifest_sha256"],
                   boot_id=host["boot_id"],
                   runtime_bundle_sha256=binding["runtime_bundle_sha256"])
+    control=Worker()
+    with (OUT / "control-worker.log").open("xb") as control_log:
+        try:
+            control.start(control_log, controls=True)
+            control_affinity=control.thread_affinity()
+            request=b'{"slot":0,"runtime_profile":"standard-v1","include_component_probes":true}'
+            code,nonce,kind,body=control.request("POST","/internal/clock-probes",request,expected=control.nonce)
+            report=dict(**common, slot=0, worker_nonce=nonce, http_status=code, content_type=kind,
+                        request_sha256=contract.digest(request), panel_sha256=contract.PROBE_PANEL,
+                        response_sha256=contract.digest(body), response_body=body.decode("utf-8"))
+            contract.write_json(OUT/"controls-http.json", report)
+            contract.need(code==200 and kind.split(";")[0]=="application/json" and nonce==control.nonce,"fixed control endpoint failure")
+            contract.confirm_probes(json.loads(body))
+            control.discover()
+            contract.need(control.thread_affinity()["affinity"]==[1],"control worker lost CPU1 affinity")
+        finally:
+            control.stop()
+    contract.need(control.proc.poll() is not None, "control worker did not terminate")
+    report.update(control_pid=control.proc.pid, worker=control_affinity, confirmed_exit=control.proc.returncode)
+    contract.write_json(OUT/"controls.json",report)
     worker = Worker()
     with ExitStack() as resources:
         log = resources.enter_context((OUT / "worker.log").open("xb"))
         resources.callback(worker.stop)
         worker.start(log)
-        identity = dict(**common, runtime="ordinary", kernel=host, executables=executable_identity(),
+        contract.need(worker.nonce != control.nonce and worker.proc.pid != control.proc.pid,
+                      "target and control processes are not distinct")
+        identity = dict(**common, runtime="ordinary", control_nonce=control.nonce, target_pid=worker.proc.pid, kernel=host, executables=executable_identity(),
                         guest_sha256=contract.file_sha(Path(__file__)), worker=worker.thread_affinity(),
                         raw_watchdog_ms=contract.NATIVE_LIMIT_MS, rejected_nonce_http=412)
         contract.write_json(OUT / "identity.json", identity)
-        control_request=b'{"slot":0,"runtime_profile":"standard-v1","include_component_probes":true}'
-        code, nonce, kind, body=worker.request("POST", "/internal/clock-probes", control_request, expected=worker.nonce)
-        contract.need(code==200 and kind.split(";")[0]=="application/json" and nonce==worker.nonce,"fixed control endpoint failure")
-        receipt=json.loads(body)
-        contract.confirm_probes(receipt)
-        contract.write_json(OUT / "controls.json", dict(**common, worker_nonce=nonce, slot=0,
-                  request_sha256=contract.digest(control_request), panel_sha256=contract.PROBE_PANEL,
-                  response_sha256=contract.digest(body), response_body=body.decode("utf-8")))
-
         journal = resources.enter_context((OUT / "trials.jsonl").open("x"))
         raw_journal = resources.enter_context(gzip.open(OUT / "raw-sse.jsonl.gz", "wt", compresslevel=1))
         failures = 0
