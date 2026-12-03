@@ -1,0 +1,8 @@
+# Supplementary checks on the frozen clock
+
+The primary price, full 15-launch protocol and all 100 inputs were published before Cloud or GCE enrollment. The supplementary scripts below were recorded after enrollment and before comparing the mixed Cloud and GCE outcomes. They have no effect on the primary comparison.
+
+* Replay the new public SDK with the actual request bodies and the fifteen responses originally received by the live startup-clock SDK. Check its exact estimate against the independent calculator. Also set integer-millisecond common limits around the candidate, startup and pinned-CPU estimates to verify the completed verdict above and below these limits. The external raw watchdog and captured responses stay fixed. Each re-evaluation uses the recorded data offline.
+* Price the first one, first two and all three real launches on each of the five workers. For the two-launch calculation, take the arithmetic median of each pair of component values within each worker before ranking the workers. Use the same 24 control probes, formula and inclusive band. Report projected launch counts. The live collector always performed fifteen launches; only its full caller wall time was observed.
+* For each recorded estimate, calculate its signed error against every one of the seven identical pinned-reference trials. For a median miss, report whether any value between the fastest and slowest reference could bring the estimate into band.
+* Recompute the 119 historical comparisons, four previous 100-input cohorts and 12-case long-native pilot from their published records. All of these are development data.
