@@ -1,0 +1,15 @@
+{
+  "commit": "9b7244bd2338457e4177e00947b1f4c5bd3a4157",
+  "decisions": {
+    "seo-rii/durante#191": {
+      "commit": "ffa1effc03d8c30c91db450ee36e0dc99c34fc5b",
+      "decision": "freeze",
+      "record": "experiments/contest_long_native/counter_transfer/pilot/prices.json"
+    },
+    "seo-rii/durante#194": {
+      "commit": "9b7244bd2338457e4177e00947b1f4c5bd3a4157",
+      "decision": "rejection",
+      "record": "experiments/native_cache_transfer/README.md"
+    }
+  }
+}
