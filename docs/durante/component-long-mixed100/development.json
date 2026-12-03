@@ -1,0 +1,92 @@
+{
+  "component-corpus100": {
+    "cases": 100,
+    "within_30": 100,
+    "worst_case": "bfs-grid-5",
+    "worst_signed_error_pct": -29.184980990796266
+  },
+  "component-corpus100-confirmation": {
+    "cases": 100,
+    "within_30": 100,
+    "worst_case": "sieve-1",
+    "worst_signed_error_pct": -27.08869945845012
+  },
+  "component-corpus100-startup": {
+    "cases": 100,
+    "within_30": 100,
+    "worst_case": "convolution-1",
+    "worst_signed_error_pct": 29.565771392220263
+  },
+  "component-corpus100-validation": {
+    "cases": 100,
+    "within_30": 100,
+    "worst_case": "sieve-1",
+    "worst_signed_error_pct": -28.60284960251215
+  },
+  "component-long-native": {
+    "cases": 12,
+    "within_30": 12,
+    "worst_case": "grid-2",
+    "worst_signed_error_pct": 28.823694964118165
+  },
+  "cutoff": {
+    "cases": 1,
+    "within_30": 1,
+    "worst_case": "jvm-contest-kmp",
+    "worst_signed_error_pct": 24.281220009666104
+  },
+  "fresh": {
+    "cases": 32,
+    "within_30": 32,
+    "worst_case": "beam-contest-bfs_grid",
+    "worst_signed_error_pct": -25.83354369646744
+  },
+  "heap": {
+    "cases": 8,
+    "within_30": 8,
+    "worst_case": "beam-dijkstra-heap-lite",
+    "worst_signed_error_pct": -28.029732191998207
+  },
+  "named": {
+    "cases": 4,
+    "within_30": 4,
+    "worst_case": "cpp-rice-scattered-gaps",
+    "worst_signed_error_pct": -22.836555863045596
+  },
+  "native": {
+    "cases": 6,
+    "within_30": 6,
+    "worst_case": "cpp-dijkstra-heap-full",
+    "worst_signed_error_pct": -13.136801717538006
+  },
+  "price-repeat": {
+    "cases": 8,
+    "within_30": 8,
+    "worst_case": "beam-contest-kmp",
+    "worst_signed_error_pct": -21.89492662345214
+  },
+  "product": {
+    "cases": 32,
+    "within_30": 32,
+    "worst_case": "js-subset-sum-extended",
+    "worst_signed_error_pct": -22.831678012602325
+  },
+  "repeat-a": {
+    "cases": 12,
+    "within_30": 12,
+    "worst_case": "beam-contest-kmp",
+    "worst_signed_error_pct": -25.808689964208614
+  },
+  "repeat-b": {
+    "cases": 12,
+    "within_30": 12,
+    "worst_case": "beam-contest-kmp",
+    "worst_signed_error_pct": -23.8688017265308
+  },
+  "sort": {
+    "cases": 4,
+    "within_30": 4,
+    "worst_case": "beam-sort-bs-lite",
+    "worst_signed_error_pct": 4.176006861165222
+  }
+}

@@ -1,0 +1,702 @@
+{
+  "bfs-grid-1": {
+    "caller_ns": 9540668306,
+    "caller_over_ordinary": 5.611067682424458,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1700330284,
+    "ordinary_exchanges": 15
+  },
+  "bfs-grid-2": {
+    "caller_ns": 13200954183,
+    "caller_over_ordinary": 7.37800476686377,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1789230910,
+    "ordinary_exchanges": 15
+  },
+  "bfs-grid-3": {
+    "caller_ns": 16187054629,
+    "caller_over_ordinary": 6.467074198410776,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2502995038,
+    "ordinary_exchanges": 15
+  },
+  "bfs-grid-4": {
+    "caller_ns": 12043520411,
+    "caller_over_ordinary": 6.547773764390075,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1839330564,
+    "ordinary_exchanges": 15
+  },
+  "bfs-grid-5": {
+    "caller_ns": 9051444983,
+    "caller_over_ordinary": 5.128744754509926,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1764846062,
+    "ordinary_exchanges": 15
+  },
+  "deep-dfs-1": {
+    "caller_ns": 8498287041,
+    "caller_over_ordinary": 8.872136404851046,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 957862532,
+    "ordinary_exchanges": 15
+  },
+  "deep-dfs-2": {
+    "caller_ns": 5023470727,
+    "caller_over_ordinary": 8.81075610710152,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 570152058,
+    "ordinary_exchanges": 15
+  },
+  "deep-dfs-3": {
+    "caller_ns": 9752893833,
+    "caller_over_ordinary": 11.432148592683145,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 853111185,
+    "ordinary_exchanges": 15
+  },
+  "deep-dfs-4": {
+    "caller_ns": 7957334946,
+    "caller_over_ordinary": 10.919314137251583,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 728739447,
+    "ordinary_exchanges": 15
+  },
+  "deep-dfs-5": {
+    "caller_ns": 7707368054,
+    "caller_over_ordinary": 11.273090548164468,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 683696101,
+    "ordinary_exchanges": 15
+  },
+  "dijkstra-1": {
+    "caller_ns": 7739783096,
+    "caller_over_ordinary": 11.390880926895893,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 679471864,
+    "ordinary_exchanges": 15
+  },
+  "dijkstra-2": {
+    "caller_ns": 6334848324,
+    "caller_over_ordinary": 9.185512081352416,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 689656523,
+    "ordinary_exchanges": 15
+  },
+  "dijkstra-3": {
+    "caller_ns": 6088826743,
+    "caller_over_ordinary": 10.433836411012242,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 583565479,
+    "ordinary_exchanges": 15
+  },
+  "dijkstra-4": {
+    "caller_ns": 6147885612,
+    "caller_over_ordinary": 7.446160411686926,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 825645067,
+    "ordinary_exchanges": 15
+  },
+  "dijkstra-5": {
+    "caller_ns": 8110916419,
+    "caller_over_ordinary": 8.475753446182711,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 956955210,
+    "ordinary_exchanges": 15
+  },
+  "fenwick-1": {
+    "caller_ns": 8081521345,
+    "caller_over_ordinary": 13.585047808542411,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 594883541,
+    "ordinary_exchanges": 15
+  },
+  "fenwick-2": {
+    "caller_ns": 7572443314,
+    "caller_over_ordinary": 14.532798995721855,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 521058835,
+    "ordinary_exchanges": 15
+  },
+  "fenwick-3": {
+    "caller_ns": 9109888306,
+    "caller_over_ordinary": 9.947889809287092,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 915760878,
+    "ordinary_exchanges": 15
+  },
+  "fenwick-4": {
+    "caller_ns": 9440049045,
+    "caller_over_ordinary": 12.675034734382681,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 744775004,
+    "ordinary_exchanges": 15
+  },
+  "fenwick-5": {
+    "caller_ns": 8994013795,
+    "caller_over_ordinary": 13.49044148039504,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 666695290,
+    "ordinary_exchanges": 15
+  },
+  "kmp-1": {
+    "caller_ns": 8894035632,
+    "caller_over_ordinary": 5.431773119959719,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1637409265,
+    "ordinary_exchanges": 15
+  },
+  "kmp-2": {
+    "caller_ns": 9967561076,
+    "caller_over_ordinary": 6.014858948912896,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1657156246,
+    "ordinary_exchanges": 15
+  },
+  "kmp-3": {
+    "caller_ns": 12624847835,
+    "caller_over_ordinary": 5.722734399802545,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2206086628,
+    "ordinary_exchanges": 15
+  },
+  "kmp-4": {
+    "caller_ns": 8913509669,
+    "caller_over_ordinary": 4.7768100218819995,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1865996267,
+    "ordinary_exchanges": 15
+  },
+  "kmp-5": {
+    "caller_ns": 10870348181,
+    "caller_over_ordinary": 5.3446546463822076,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2033872888,
+    "ordinary_exchanges": 15
+  },
+  "lcs-1": {
+    "caller_ns": 11152870230,
+    "caller_over_ordinary": 13.942840594276758,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 799899429,
+    "ordinary_exchanges": 15
+  },
+  "lcs-2": {
+    "caller_ns": 6497483803,
+    "caller_over_ordinary": 13.554383865822551,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 479364010,
+    "ordinary_exchanges": 15
+  },
+  "lcs-3": {
+    "caller_ns": 6158715077,
+    "caller_over_ordinary": 10.84468650330889,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 567901624,
+    "ordinary_exchanges": 15
+  },
+  "lcs-4": {
+    "caller_ns": 6910823993,
+    "caller_over_ordinary": 11.898822947272494,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 580798960,
+    "ordinary_exchanges": 15
+  },
+  "lcs-5": {
+    "caller_ns": 6665472311,
+    "caller_over_ordinary": 11.008686928098053,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 605473873,
+    "ordinary_exchanges": 15
+  },
+  "lis-1": {
+    "caller_ns": 7448976715,
+    "caller_over_ordinary": 14.678524461397064,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 507474490,
+    "ordinary_exchanges": 15
+  },
+  "lis-2": {
+    "caller_ns": 5125307382,
+    "caller_over_ordinary": 11.720044208236693,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 437311267,
+    "ordinary_exchanges": 15
+  },
+  "lis-3": {
+    "caller_ns": 7609794089,
+    "caller_over_ordinary": 13.365183765843232,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 569374445,
+    "ordinary_exchanges": 15
+  },
+  "lis-4": {
+    "caller_ns": 8649797318,
+    "caller_over_ordinary": 14.94777916436127,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 578667722,
+    "ordinary_exchanges": 15
+  },
+  "lis-5": {
+    "caller_ns": 5830307719,
+    "caller_over_ordinary": 8.647077260609787,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 674251836,
+    "ordinary_exchanges": 15
+  },
+  "matching-1": {
+    "caller_ns": 4851046111,
+    "caller_over_ordinary": 10.824723977685107,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 448145017,
+    "ordinary_exchanges": 15
+  },
+  "matching-2": {
+    "caller_ns": 8392635200,
+    "caller_over_ordinary": 10.77109350532814,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 779181352,
+    "ordinary_exchanges": 15
+  },
+  "matching-3": {
+    "caller_ns": 9240094094,
+    "caller_over_ordinary": 12.38830542255316,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 745872319,
+    "ordinary_exchanges": 15
+  },
+  "matching-4": {
+    "caller_ns": 4954984279,
+    "caller_over_ordinary": 14.028794990070669,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 353200990,
+    "ordinary_exchanges": 15
+  },
+  "matching-5": {
+    "caller_ns": 8670165552,
+    "caller_over_ordinary": 12.322786263454644,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 703588082,
+    "ordinary_exchanges": 15
+  },
+  "mst-1": {
+    "caller_ns": 5809289901,
+    "caller_over_ordinary": 9.722308885100034,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 597521635,
+    "ordinary_exchanges": 15
+  },
+  "mst-2": {
+    "caller_ns": 6226774392,
+    "caller_over_ordinary": 10.906680832074713,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 570913781,
+    "ordinary_exchanges": 15
+  },
+  "mst-3": {
+    "caller_ns": 9041757117,
+    "caller_over_ordinary": 10.641218380208059,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 849691905,
+    "ordinary_exchanges": 15
+  },
+  "mst-4": {
+    "caller_ns": 5775638351,
+    "caller_over_ordinary": 8.469512007089344,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 681932837,
+    "ordinary_exchanges": 15
+  },
+  "mst-5": {
+    "caller_ns": 6268877249,
+    "caller_over_ordinary": 7.411472494340221,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 845834246,
+    "ordinary_exchanges": 15
+  },
+  "native-coins-1": {
+    "caller_ns": 11908175891,
+    "caller_over_ordinary": 6.850392277823554,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1738320290,
+    "ordinary_exchanges": 15
+  },
+  "native-coins-2": {
+    "caller_ns": 17383982048,
+    "caller_over_ordinary": 5.72772826018033,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3035057052,
+    "ordinary_exchanges": 15
+  },
+  "native-coins-3": {
+    "caller_ns": 10957333005,
+    "caller_over_ordinary": 6.060931148347602,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1807862973,
+    "ordinary_exchanges": 15
+  },
+  "native-coins-4": {
+    "caller_ns": 13355493974,
+    "caller_over_ordinary": 5.11523213508986,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2610926273,
+    "ordinary_exchanges": 15
+  },
+  "native-coins-5": {
+    "caller_ns": 13263189093,
+    "caller_over_ordinary": 7.418594110857835,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1787830537,
+    "ordinary_exchanges": 15
+  },
+  "native-coins-6": {
+    "caller_ns": 17681415401,
+    "caller_over_ordinary": 5.953415596544282,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2969961548,
+    "ordinary_exchanges": 15
+  },
+  "native-coins-7": {
+    "caller_ns": 13699358307,
+    "caller_over_ordinary": 6.647438369336879,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2060847735,
+    "ordinary_exchanges": 15
+  },
+  "native-convolution-1": {
+    "caller_ns": 15521206358,
+    "caller_over_ordinary": 7.950476266356945,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1952236047,
+    "ordinary_exchanges": 15
+  },
+  "native-convolution-2": {
+    "caller_ns": 14980253305,
+    "caller_over_ordinary": 5.468716924382116,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2739262886,
+    "ordinary_exchanges": 15
+  },
+  "native-convolution-3": {
+    "caller_ns": 12472605079,
+    "caller_over_ordinary": 7.682790443322181,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1623447258,
+    "ordinary_exchanges": 15
+  },
+  "native-convolution-4": {
+    "caller_ns": 22265047797,
+    "caller_over_ordinary": 6.676683252474854,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3334746753,
+    "ordinary_exchanges": 15
+  },
+  "native-convolution-5": {
+    "caller_ns": 17112433879,
+    "caller_over_ordinary": 8.322889813038584,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2056068777,
+    "ordinary_exchanges": 15
+  },
+  "native-convolution-6": {
+    "caller_ns": 20461683161,
+    "caller_over_ordinary": 6.262454266890934,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3267358497,
+    "ordinary_exchanges": 15
+  },
+  "native-convolution-7": {
+    "caller_ns": 15345889909,
+    "caller_over_ordinary": 6.360305541969685,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2412759860,
+    "ordinary_exchanges": 15
+  },
+  "native-grid-1": {
+    "caller_ns": 20081174129,
+    "caller_over_ordinary": 7.132498254233986,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2815447465,
+    "ordinary_exchanges": 15
+  },
+  "native-grid-2": {
+    "caller_ns": 36006773545,
+    "caller_over_ordinary": 8.598298032531336,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 4187662885,
+    "ordinary_exchanges": 15
+  },
+  "native-grid-3": {
+    "caller_ns": 28394317055,
+    "caller_over_ordinary": 9.970667450162148,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2847784985,
+    "ordinary_exchanges": 15
+  },
+  "native-grid-4": {
+    "caller_ns": 25854673534,
+    "caller_over_ordinary": 6.207846195374485,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 4164837968,
+    "ordinary_exchanges": 15
+  },
+  "native-grid-5": {
+    "caller_ns": 18668331774,
+    "caller_over_ordinary": 8.262965310255465,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2259277520,
+    "ordinary_exchanges": 15
+  },
+  "native-grid-6": {
+    "caller_ns": 84578766715,
+    "caller_over_ordinary": 16.19187527370756,
+    "includes_calibration": true,
+    "median_ordinary_exchange_ns": 5223531264,
+    "ordinary_exchanges": 15
+  },
+  "native-lcs-1": {
+    "caller_ns": 20491444318,
+    "caller_over_ordinary": 7.239721167416868,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2830418996,
+    "ordinary_exchanges": 15
+  },
+  "native-lcs-2": {
+    "caller_ns": 24400196706,
+    "caller_over_ordinary": 6.210279528182775,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3929001359,
+    "ordinary_exchanges": 15
+  },
+  "native-lcs-3": {
+    "caller_ns": 21516093739,
+    "caller_over_ordinary": 6.932417704970998,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3103692630,
+    "ordinary_exchanges": 15
+  },
+  "native-lcs-4": {
+    "caller_ns": 23696778926,
+    "caller_over_ordinary": 6.2125895921415,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3814315846,
+    "ordinary_exchanges": 15
+  },
+  "native-lcs-5": {
+    "caller_ns": 21606229325,
+    "caller_over_ordinary": 6.4969277515151935,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3325607141,
+    "ordinary_exchanges": 15
+  },
+  "native-lcs-6": {
+    "caller_ns": 16920656516,
+    "caller_over_ordinary": 5.304781388474523,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3189699118,
+    "ordinary_exchanges": 15
+  },
+  "native-lcs-7": {
+    "caller_ns": 16041496893,
+    "caller_over_ordinary": 5.40514795758337,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2967818276,
+    "ordinary_exchanges": 15
+  },
+  "native-paths-1": {
+    "caller_ns": 10084217219,
+    "caller_over_ordinary": 6.784056151803697,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1486458395,
+    "ordinary_exchanges": 15
+  },
+  "native-paths-2": {
+    "caller_ns": 13036349012,
+    "caller_over_ordinary": 5.434998523797031,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2398592926,
+    "ordinary_exchanges": 15
+  },
+  "native-paths-3": {
+    "caller_ns": 11399891941,
+    "caller_over_ordinary": 6.884946029408099,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1655770705,
+    "ordinary_exchanges": 15
+  },
+  "native-paths-4": {
+    "caller_ns": 14808552142,
+    "caller_over_ordinary": 5.745467095097561,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2577432243,
+    "ordinary_exchanges": 15
+  },
+  "native-paths-5": {
+    "caller_ns": 14894528734,
+    "caller_over_ordinary": 7.949963002172793,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1873534346,
+    "ordinary_exchanges": 15
+  },
+  "native-paths-6": {
+    "caller_ns": 16388508804,
+    "caller_over_ordinary": 5.6634918452760905,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2893711027,
+    "ordinary_exchanges": 15
+  },
+  "native-paths-7": {
+    "caller_ns": 10478753224,
+    "caller_over_ordinary": 6.254310891717841,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1675444890,
+    "ordinary_exchanges": 15
+  },
+  "native-wall-1": {
+    "caller_ns": 17589955834,
+    "caller_over_ordinary": 8.010302877430018,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2195916447,
+    "ordinary_exchanges": 15
+  },
+  "native-wall-2": {
+    "caller_ns": 34904415323,
+    "caller_over_ordinary": 5.684913455173855,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 6139832312,
+    "ordinary_exchanges": 15
+  },
+  "native-wall-3": {
+    "caller_ns": 21376142234,
+    "caller_over_ordinary": 8.273553514143778,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2583671236,
+    "ordinary_exchanges": 15
+  },
+  "native-wall-4": {
+    "caller_ns": 17262661142,
+    "caller_over_ordinary": 6.668512265201021,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 2588682521,
+    "ordinary_exchanges": 15
+  },
+  "native-wall-5": {
+    "caller_ns": 22520341613,
+    "caller_over_ordinary": 7.4759767076479,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 3012361126,
+    "ordinary_exchanges": 15
+  },
+  "native-wall-6": {
+    "caller_ns": 35747924956,
+    "caller_over_ordinary": 8.856335632711577,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 4036423916,
+    "ordinary_exchanges": 15
+  },
+  "scheduling-1": {
+    "caller_ns": 8193841642,
+    "caller_over_ordinary": 9.474234341991679,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 864855285,
+    "ordinary_exchanges": 15
+  },
+  "scheduling-2": {
+    "caller_ns": 9890253593,
+    "caller_over_ordinary": 10.513495934449793,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 940719781,
+    "ordinary_exchanges": 15
+  },
+  "scheduling-3": {
+    "caller_ns": 8246066768,
+    "caller_over_ordinary": 9.001831009564661,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 916043276,
+    "ordinary_exchanges": 15
+  },
+  "scheduling-4": {
+    "caller_ns": 6415875122,
+    "caller_over_ordinary": 6.743486246993839,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 951418137,
+    "ordinary_exchanges": 15
+  },
+  "scheduling-5": {
+    "caller_ns": 8231195234,
+    "caller_over_ordinary": 6.649595065543914,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1237849095,
+    "ordinary_exchanges": 15
+  },
+  "sieve-1": {
+    "caller_ns": 9298236710,
+    "caller_over_ordinary": 5.589760001443946,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1663441133,
+    "ordinary_exchanges": 15
+  },
+  "sieve-2": {
+    "caller_ns": 8084961469,
+    "caller_over_ordinary": 4.985705279062389,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1621628439,
+    "ordinary_exchanges": 15
+  },
+  "sieve-3": {
+    "caller_ns": 10040852342,
+    "caller_over_ordinary": 5.755699121307755,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1744506120,
+    "ordinary_exchanges": 15
+  },
+  "sieve-4": {
+    "caller_ns": 11077162222,
+    "caller_over_ordinary": 6.164851169073216,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1796825571,
+    "ordinary_exchanges": 15
+  },
+  "sieve-5": {
+    "caller_ns": 9498233662,
+    "caller_over_ordinary": 5.350034630680383,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 1775359286,
+    "ordinary_exchanges": 15
+  },
+  "sort-bs-1": {
+    "caller_ns": 8892745926,
+    "caller_over_ordinary": 16.50671667616469,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 538734995,
+    "ordinary_exchanges": 15
+  },
+  "sort-bs-2": {
+    "caller_ns": 4889344254,
+    "caller_over_ordinary": 11.319431631462441,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 431942558,
+    "ordinary_exchanges": 15
+  },
+  "sort-bs-3": {
+    "caller_ns": 4746686831,
+    "caller_over_ordinary": 11.178231995507801,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 424636636,
+    "ordinary_exchanges": 15
+  },
+  "sort-bs-4": {
+    "caller_ns": 7419994818,
+    "caller_over_ordinary": 10.515944049531967,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 705594741,
+    "ordinary_exchanges": 15
+  },
+  "sort-bs-5": {
+    "caller_ns": 9349301746,
+    "caller_over_ordinary": 13.833919197450363,
+    "includes_calibration": false,
+    "median_ordinary_exchange_ns": 675824516,
+    "ordinary_exchanges": 15
+  }
+}
