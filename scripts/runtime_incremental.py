@@ -225,22 +225,41 @@ def verify_jobs(snapshot, needs):
             raise ValueError(f"prerequisite {name} failed or was cancelled")
 
 
+def verified_snapshot(snapshot, needs, ctx, source_sha, plan_attempt):
+    # Partial reruns inherit the successful producer's outputs. The artifact
+    # carries its original attempt while the published snapshot must identify
+    # the attempt whose prerequisite results were verified.
+    current_attempt = ctx["run_attempt"]
+    if (not isinstance(plan_attempt, str) or not re.fullmatch(r"[1-9][0-9]*", plan_attempt)
+            or not re.fullmatch(r"[1-9][0-9]*", current_attempt) or int(plan_attempt) > int(current_attempt)
+            or snapshot.get("schema_version") != SCHEMA or snapshot.get("source_sha") != source_sha
+            or snapshot.get("context") != dict(ctx, run_attempt=plan_attempt)):
+        raise ValueError("runtime plan does not belong to the tested source, run and producer attempt")
+    verify_jobs(snapshot, needs)
+    return dict(snapshot, context=ctx, plan_attempt=plan_attempt)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["plan", "verify"])
     parser.add_argument("--impact", default="runtime-impact.json")
     parser.add_argument("--snapshot", default="runtime-snapshot.json")
     args = parser.parse_args()
-    if args.mode == "verify":
-        verify_jobs(json.loads(Path(args.snapshot).read_text()), json.loads(os.environ["RUNTIME_NEEDS"]))
-        return
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     ctx = context(os.environ, event)
+    source_sha = command("git", "rev-parse", "HEAD").decode().strip()
+    if args.mode == "verify":
+        path = Path(args.snapshot)
+        result = verified_snapshot(json.loads(path.read_text()), json.loads(os.environ["RUNTIME_NEEDS"]),
+                                   ctx, source_sha, os.environ["RUNTIME_PLAN_ATTEMPT"])
+        path.write_text(json.dumps(result, indent=2) + "\n")
+        return
     snapshot = plan(json.loads(Path(args.impact).read_text()), validation_inputs(),
-                    command("git", "rev-parse", "HEAD").decode().strip(), ctx,
+                    source_sha, ctx,
                     load_baseline(ctx), os.environ.get("FORCE_RUNTIME_CHECKS") == "true")
     Path(args.snapshot).write_text(json.dumps(snapshot, indent=2) + "\n")
     with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+        stream.write(f"plan_attempt={ctx['run_attempt']}\n")
         for key, value in snapshot["outputs"].items():
             stream.write(f"{key}={json.dumps(value, separators=(',', ':')) if not isinstance(value, str) else value}\n")
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
