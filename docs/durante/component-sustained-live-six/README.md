@@ -15,6 +15,8 @@ The first occurrence of each language in the preceding 100-case manifest determi
 
 The first-fleet error comes from offline evaluation of this same fixed clock on the previous 100-case live receipts. The new-fleet price was returned online by the SDK. The two experiments share the same seven GCE executions per input. [Mixed holdout results](../component-long-mixed100/results.json)
 
+Calibration and the first decision together took 92.88 s. A single ordinary HTTP execution of that same input took a median of 3.41 s. For the five subsequent decisions, the median ratio of whole-SDK elapsed time to one ordinary HTTP execution of the same input was 7.59× (range 6.52–11.48×). [Caller and ordinary exchange timings](results.json)
+
 The six additional threshold decisions reused the captured responses. The budget was the pinned median rounded down to whole milliseconds. The replay checks that the SDK returns TLE precisely when its exact price exceeds that budget. These rows add zero live executions. [Exact prices and seven-sample references](results.json)
 
 Every original worker service and revision had returned HTTP 404 before the new fleet started. The five new service UIDs, process identities and revision identities are distinct. Independent checks obtained HTTP 404 for every new service and revision after collection. [Enrollment](evidence/cloud/enrollment.json) · [First-fleet deletion](evidence/first-fleet-deletion-binding.json) · [Second-fleet deletion](evidence/cloud/independent-deletion.json)
