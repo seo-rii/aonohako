@@ -4653,6 +4653,27 @@ for(i=1,#v,c=v[i];if(c==45,sgn=-1,if(c>=48&&c<=57,n=n*10+c-48;active=1,if(active
 if(active,listput(values,sgn*n));
 print(values[1]+values[2]);`)},
 		},
+		"lisette": {
+			compileLang: "LISETTE",
+			judgeIO:     standardABJudgeIO,
+			limits:      model.Limits{TimeMs: 8000, MemoryMB: 1120},
+			sources: []model.Source{source("main.lis", `import "go:fmt"
+
+fn sum(pair: Option<(int, int)>) -> int {
+  match pair {
+    Some((a, b)) => a + b,
+    None => 0,
+  }
+}
+
+fn main() {
+  let mut a = 0
+  let mut b = 0
+  let _ = fmt.Scan(&a, &b)
+  fmt.Println(sum(Some((a, b))))
+}
+`)},
+		},
 		"nimony": {
 			compileLang: "NIMONY",
 			judgeIO:     standardABJudgeIO,

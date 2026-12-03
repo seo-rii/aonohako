@@ -38,6 +38,7 @@ func TestResolveSupportsDoolSourceLanguages(t *testing.T) {
 		"JAVASCRIPT_BUN",
 		"TYPESCRIPT_BUN",
 		"GO",
+		"LISETTE",
 		"NIMONY",
 		"ZIG",
 		"SCHEME",
@@ -212,6 +213,7 @@ func TestNormalizeRunLangSupportsExtendedRuntimeSet(t *testing.T) {
 	tests := map[string]string{
 		"OCAML":        "ocaml",
 		"ELIXIR":       "elixir",
+		"lisette":      "go-binary",
 		"GO":           "go-binary",
 		"go":           "go-binary",
 		"go-binary":    "go-binary",

@@ -501,6 +501,7 @@ func TestToolchainVersionReportScriptCoversNewRuntimesAndPythonLibraries(t *test
 		`report_once "PARI/GP" aonohako-pari-gp --version-short`,
 		`report_once "Nim" nim --version`,
 		`report_once "Picat" picat --version`,
+		`report_once "Lisette" lis version`,
 		`report_once "Nimony" nimony --version`,
 		`report_once "Clojure" clojure -e "(println (clojure-version))"`,
 		`report_once "Racket" racket --version`,

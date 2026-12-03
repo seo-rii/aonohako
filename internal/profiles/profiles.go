@@ -66,6 +66,7 @@ var profiles = map[string]Profile{
 	"FISH":          {SourceLang: "FISH", Extension: "fish", DefaultTarget: "Main.fish", CompileKind: "shell", RunLang: "fish", TimeMultiplier: 1, MemoryMultiplier: 1, MemoryOffsetMB: 64},
 	"POWERSHELL":    {SourceLang: "POWERSHELL", Extension: "ps1", DefaultTarget: "Main.ps1", CompileKind: "powershell", RunLang: "powershell", TimeMultiplier: 2, TimeOffsetMs: 1000, MemoryMultiplier: 2, MemoryOffsetMB: 1024},
 	"ZEROLANG":      {SourceLang: "ZEROLANG", Extension: "0", DefaultTarget: "Main", CompileKind: "zerolang", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1, MemoryOffsetMB: 16},
+	"LISETTE":       {SourceLang: "LISETTE", Extension: "lis", DefaultTarget: "Main", CompileKind: "lisette", RunLang: "go-binary", TimeMultiplier: 1, TimeOffsetMs: 2000, MemoryMultiplier: 1, MemoryOffsetMB: 1088},
 	"GO":            {SourceLang: "GO", Extension: "go", DefaultTarget: "Main", CompileKind: "go", RunLang: "go-binary", TimeMultiplier: 1, TimeOffsetMs: 2000, MemoryMultiplier: 1, MemoryOffsetMB: 1088},
 	"ZIG":           {SourceLang: "ZIG", Extension: "zig", DefaultTarget: "Main", CompileKind: "zig", RunLang: "binary", TimeMultiplier: 1, TimeOffsetMs: 1000, MemoryMultiplier: 1, MemoryOffsetMB: 128},
 	"JAVA":          {SourceLang: "JAVA", Extension: "java", CompileKind: "java", JavaRelease: "11", RunLang: "java", TimeMultiplier: 2, TimeOffsetMs: 1000, MemoryMultiplier: 2, MemoryOffsetMB: 1280},
