@@ -313,6 +313,11 @@ if has_language "nasm"; then
     report_once "NASM" nasm -v
 fi
 
+if has_language "lisette"; then
+    report_once "Lisette" lis version
+    report_once "Go" go version
+fi
+
 if has_language "go"; then
     report_once "Go" go version
 fi
@@ -772,6 +777,7 @@ report_compile_option "asm" "gcc -nostdlib -static -no-pie"
 report_compile_option "nasm" "nasm -felf64 -dONLINE_JUDGE=1 plus gcc -nostdlib -static -no-pie"
 report_compile_option "objective-c" "clang -x objective-c -O2 -pipe -DONLINE_JUDGE=1 -lobjc"
 report_compile_option "objective-cpp" "clang++ -x objective-c++ -O2 -pipe -DONLINE_JUDGE=1 -lobjc"
+report_compile_option "lisette" 'lis build main.lis --go-flags "-trimpath -buildvcs=false -tags=online_judge,ONLINE_JUDGE" -o Main'
 report_compile_option "go" "go build -tags=online_judge,ONLINE_JUDGE -o <target>"
 report_compile_option "rust" "rustc --edition 2018 -O --cfg ONLINE_JUDGE -o <target>"
 report_compile_option "zig" "zig build-exe -O ReleaseSafe -femit-bin=<target>"

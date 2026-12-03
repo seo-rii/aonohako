@@ -39,6 +39,19 @@ var compileRegistry = map[string]Compiler{
 	"nimony": singleSourceExecutableCompiler{exts: []string{".nim"}, preferredBases: []string{"Main.nim", "main.nim"}, noSourceReason: "no nimony sources", bin: "nimony", args: func(job CompileJob, sourcePath string) []string {
 		return []string{"c", "-d:release", "-d:ONLINE_JUDGE", "--opt:speed", "--parallelBuild:1", "--nimcache:" + filepath.Join(job.WorkDir, ".cache", "nimony"), "--out:" + outputPath(job), sourcePath}
 	}},
+	"lisette": singleSourceExecutableCompiler{
+		exts:           []string{".lis"},
+		preferredBases: []string{"main.lis"},
+		noSourceReason: "no Lisette sources",
+		bin:            "lis",
+		env: []string{
+			"CGO_ENABLED=0", "GOMAXPROCS=2", "GOMODCACHE=/opt/lisette/modcache",
+			"GOPROXY=off", "GOSUMDB=off", "GOVCS=*:off",
+		},
+		args: func(job CompileJob, sourcePath string) []string {
+			return []string{"build", sourcePath, "--go-flags", "-trimpath -buildvcs=false -tags=online_judge,ONLINE_JUDGE", "-o", outputPath(job)}
+		},
+	},
 	"zig": singleSourceExecutableCompiler{exts: []string{".zig"}, preferredBases: []string{"Main.zig"}, noSourceReason: "no zig sources", bin: "zig", args: func(job CompileJob, sourcePath string) []string {
 		return []string{"build-exe", sourcePath, "-O", "ReleaseSafe", "-mcpu=baseline", "-femit-bin=" + outputPath(job)}
 	}},

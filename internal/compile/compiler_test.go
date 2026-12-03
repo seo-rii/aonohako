@@ -48,7 +48,7 @@ func TestCompileRegistryIncludesSimpleCompilers(t *testing.T) {
 
 		"pari-gp",
 		"c", "cpp", "asm", "fortran", "objective-c", "objective-cpp",
-		"picat", "pascal", "delphi", "objectpascal", "nim", "nimony", "zig", "sml", "smlnj", "idris2", "ada", "d",
+		"picat", "pascal", "delphi", "objectpascal", "nim", "nimony", "lisette", "zig", "sml", "smlnj", "idris2", "ada", "d",
 		"rust", "go", "java", "groovy", "clojure",
 		"scheme", "chez-scheme", "guile", "chicken-scheme", "awk", "tcl", "gdl", "octave", "carbon", "graphql", "lean4", "agda", "dafny", "tla", "why3", "fstar", "alloy", "acl2", "kframework",
 		"vhdl", "verilog", "crystal", "vala", "vlang", "odin", "c3", "hare", "vbnet", "gleam", "cuda-ocelot", "rocq", "isabelle",

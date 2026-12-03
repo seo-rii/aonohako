@@ -1933,6 +1933,61 @@ languages:
           output="$(./Main)"
           test "${output}" = 'ok'
 
+  lisette:
+    install:
+      apt:
+        - curl
+        - xz-utils
+      script:
+        - |
+          (
+            set -euo pipefail
+            work="$(mktemp -d)"
+            trap 'rm -rf "$work"' EXIT
+            cd "$work"
+            archive=lisette-x86_64-unknown-linux-musl
+            curl --fail --location --retry 5 --output lisette.tar.xz \
+              "https://github.com/ivov/lisette/releases/download/lisette-v0.13.1/${archive}.tar.xz"
+            echo '2cbc0a412293130e8b05d5ae9ec492dcba898859f3b02746592f43f7efb9d68e  lisette.tar.xz' | sha256sum -c -
+            tar -xJf lisette.tar.xz
+            install -m 0755 "$archive/lis" /usr/local/bin/lis
+            install -Dm 0644 "$archive/LICENSE" /usr/local/share/licenses/lisette/LICENSE
+            # The CLI emits imports of its matching Go prelude. Populate an image-owned
+            # module cache so submissions can use it with module downloads disabled.
+            cat >go.mod <<'EOF'
+          module aonohako/lisette-toolchain
+          go 1.26
+          require github.com/ivov/lisette/prelude v0.13.1
+          EOF
+            cat >go.sum <<'EOF'
+          github.com/ivov/lisette/prelude v0.13.1 h1:KfrDRD3QZHlGqiaclLjhbtfv/TihbtuP8T0IEOpIOe0=
+          github.com/ivov/lisette/prelude v0.13.1/go.mod h1:FmPoVA3jzgWmewPcDkFCPV55oPupGnJAiyXxqdBtYMQ=
+          EOF
+            GOMODCACHE=/opt/lisette/modcache GOTOOLCHAIN=local /usr/local/go/bin/go mod download all
+            ln -sfn /usr/local/go/bin/go /usr/local/bin/go
+            ln -sfn /usr/local/go/bin/gofmt /usr/local/bin/gofmt
+          )
+    smoke:
+      command:
+        - bash
+        - -lc
+        - |
+          set -euo pipefail
+          export GOMODCACHE=/opt/lisette/modcache GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local CGO_ENABLED=0 GOMAXPROCS=2
+          cat >main.lis <<'EOF'
+          import "go:fmt"
+          fn main() {
+            let value: Option<int> = Some(42)
+            fmt.Println(value.unwrap_or(0))
+          }
+          EOF
+          lis build main.lis --go-flags "-trimpath -buildvcs=false -tags=online_judge,ONLINE_JUDGE" -o Main
+          output="$(./Main)"
+          test "$output" = 42
+          echo 'fn main() { let x: int = "oops" }' >broken.lis
+          if lis build broken.lis -o Broken; then exit 1; fi
+          test ! -e Broken
+
   zig:
     install:
       apt:
@@ -5467,6 +5522,7 @@ profiles:
       - gnucobol
       - hare
       - koka
+      - lisette
       - mojo
       - moonbit
       - nasm

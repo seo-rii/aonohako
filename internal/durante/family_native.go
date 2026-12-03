@@ -14,6 +14,7 @@ func init() {
 			"KOKA",
 			"PONY",
 			"ZEROLANG",
+			"LISETTE",
 			"GO",
 			"ZIG",
 			"KOTLIN",
