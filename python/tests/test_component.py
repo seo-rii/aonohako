@@ -226,6 +226,42 @@ class ComponentsTest(unittest.TestCase):
         with self.assertRaisesRegex(TimingUnavailable, "watchdog") as failure:
             clock.judge(dict(self.body, lang="CPP20"), 1)
         self.assertEqual(failure.exception.response.result["status"], "Time Limit Exceeded")
+        sustained = ComponentFleetClock(self.slots, raw_watchdog_ms=200, clock="component-sustained-v1")
+        with self.assertRaisesRegex(TimingUnavailable, "watchdog"):
+            sustained.judge(dict(self.body, lang="CPP20"), 1)
+
+    def test_sustained_clock_uses_independent_user_ranks_and_preserves_system_work(self):
+        times = [240_000_000, 250_000_000, 260_000_000, 270_000_000, 280_000_000]
+        for i, slot in enumerate(self.slots):
+            def calibrate(totals, pairs, i=i):
+                factor = (1, 4, 1, 1, 2)[i]
+                for name, rows in pairs.items():
+                    for j, pair in enumerate(rows):
+                        pair["user_ns"] = REFERENCE[name]["user_ns"] * factor
+                        totals[name][j] = pair["user_ns"] + pair["system_ns"]
+            slot.boot_edit = calibrate
+            def charge(result, i=i, slot=slot):
+                # One noisy user/system split per worker leaves the median intact.
+                user = second_user + (10, 30, 0, -5, 20)[i] * 1_000_000 if len(slot.runs) % 3 else 1
+                raw = times[i]
+                result["cpu_time_ns"] = raw
+                result["cpu_accounting"].update(wait_user_ns=user + 11_000, wait_system_ns=raw - user + 1_000,
+                    wait_target_ns=raw, minor_faults_baseline=3, wait_target_minor_faults=0)
+            slot.edit = charge
+        base = ComponentFleetClock(self.slots, raw_watchdog_ms=2000, clock="component-startup-v1")
+        candidate = ComponentFleetClock(self.slots, raw_watchdog_ms=2000, clock="component-sustained-v1")
+        # R2=250ms, so the duration weight is exactly 1/2. User and scaled user
+        # come from slots 2 and 4, respectively, while R2 comes from slot 1.
+        for second_user, share in ((120_000_000, 0), (125_000_000, 0), (150_000_000, Fraction(1, 2)),
+                                   (175_000_000, 1), (185_000_000, 1)):
+            for lang in ("CPP20", "RUST2024", "JAVA21", "ERLANG", "PYPY3", "JAVASCRIPT"):
+                request = dict(self.body, lang=lang)
+                startup = base.judge(request, 1000).reference_cpu_ns
+                expected = startup + share * Fraction(1, 2) * (Fraction(second_user + 20_000_000, 2) - startup)
+                with self.subTest(user=second_user, lang=lang):
+                    result = candidate.judge(request, 1000, report_time=True)
+                    self.assertEqual((result.reference_cpu_ns, result.launches, result.status),
+                                     (expected, 15, "Wrong Answer"))
 
     def test_target_watchdog_requires_a_strict_fleet_lower_bound(self):
         def cutoff(result, user):

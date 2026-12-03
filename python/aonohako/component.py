@@ -23,11 +23,14 @@ TARGET_MULTIPLIERS = {
     "component-target-v2": TARGET_MULTIPLIER * Fraction(39, 40),
 }
 STARTUP_CLOCK = "component-startup-v1"
+SUSTAINED_CLOCK = "component-sustained-v1"
+STARTUP_CLOCKS = (STARTUP_CLOCK, SUSTAINED_CLOCK)
+SUSTAINED_TRANSITION_NS = 250_000_000
 # Ordinary Milan medians for the short walk and rank controls, registered with the price.
 STARTUP_REFERENCE_NS = {"beam": 169_562_000, "js": 22_935_000, "jvm": 32_903_500, "pypy": 30_568_000}
 STARTUP_RUNTIME = {"ERLANG": "beam", "JAVASCRIPT": "js", "JAVA21": "jvm", "PYPY3": "pypy",
                    "CPP20": None, "RUST2024": None}
-COMPONENT_CLOCKS = ("component-v1", *TARGET_MULTIPLIERS, STARTUP_CLOCK)
+COMPONENT_CLOCKS = ("component-v1", *TARGET_MULTIPLIERS, *STARTUP_CLOCKS)
 
 
 @dataclass(frozen=True)
@@ -85,13 +88,14 @@ def _scales(reference, totals, components):
 class _Measurement:
     adjusted: Fraction
     raw: int
+    user: int
     memory: Fraction
     cutoff: BoundResult | None
 
 
 def _price(request, receipt, scale, clock):
     censored = completed_cpu_ns(request, receipt, Fraction(1)) is None
-    if censored and clock in ("component-v1", STARTUP_CLOCK):
+    if censored and clock in ("component-v1", *STARTUP_CLOCKS):
         raise TimingUnavailable("the native watchdog censored the component observation", receipt)
     audit = receipt.result["cpu_accounting"]
     keys = ("wait_user_ns", "wait_system_ns", "wait_minor_faults", "wait_max_rss_kb",
@@ -110,11 +114,11 @@ def _price(request, receipt, scale, clock):
     if censored:
         # Target user CPU can only increase. The remaining system contribution
         # is always nonnegative, even if later allocations consume more credit.
-        return _Measurement(scale.user * user, audit["wait_target_ns"], 0, receipt)
+        return _Measurement(scale.user * user, audit["wait_target_ns"], user, 0, receipt)
     faults = audit["wait_minor_faults"]
     rss = audit["wait_max_rss_kb"]
     memory = 0
-    if clock == STARTUP_CLOCK:
+    if clock in STARTUP_CLOCKS:
         before, target = audit.get("minor_faults_baseline"), audit.get("wait_target_minor_faults")
         if (type(before) is not int or before < 0 or type(target) is not int or target < 0
                 or before + target != faults):
@@ -128,17 +132,16 @@ def _price(request, receipt, scale, clock):
             memory = audit["wait_target_ns"] * Fraction(min(anon, rss), rss)
     pages = min(faults, Fraction(rss, 4))
     adjusted = scale.user * user + max(0, scale.system * system - PAGE_PRICE_NS * pages)
-    return _Measurement(adjusted, audit["wait_target_ns"], memory, None)
+    return _Measurement(adjusted, audit["wait_target_ns"], user, memory, None)
 
 
-def _startup_estimate(workers, profile, runtime):
+def _startup_estimate(workers, profile, runtime, raw):
     adjusted = sorted(row.adjusted for row in workers)
     memory = sorted(row.memory for row in workers)
     weighted = 470_385 * adjusted[1] + 337_356 * adjusted[2] + 97_334 * memory[1]
     base = Fraction(weighted, 1_000_000) + 415_278
     if runtime is None:
         return base
-    raw = sorted(row.raw for row in workers)[1]
     boot = sorted(worker.boot_ns[runtime] for worker in profile)[1]
     share = Fraction(min(1, Fraction(boot, raw)), 2)
     reference = min(1, Fraction(raw, boot)) * STARTUP_REFERENCE_NS[runtime]
@@ -169,17 +172,17 @@ class ComponentFleetClock(_BoundFleet):
             raise ValueError("the raw watchdog must exceed the common time threshold")
         # Output is needed internally for agreement, including when display logs are disabled.
         payload = super()._payload(submission, limit_ms)
-        if self._clock == STARTUP_CLOCK:
+        if self._clock in STARTUP_CLOCKS:
             lang = payload.get("lang") if isinstance(payload, Mapping) else None
             if not isinstance(lang, str) or lang not in STARTUP_RUNTIME:
-                raise FleetUnavailable(f"unsupported submission language for {STARTUP_CLOCK}: {lang!r}")
+                raise FleetUnavailable(f"unsupported submission language for {self._clock}: {lang!r}")
         payload["emit_logs"] = True
         return payload
 
     def _calibrate(self, slot, instance):
         totals, components = self._workers[slot].component_probes(instance, slot)
         scales = _scales(self._reference, totals, components)
-        if self._clock != STARTUP_CLOCK:
+        if self._clock not in STARTUP_CLOCKS:
             return scales
         # _scales has verified all 24 controls and all three aligned positive totals.
         boot = {runtime: Fraction(median(totals[f"{runtime}-walk-short"])
@@ -202,7 +205,7 @@ class ComponentFleetClock(_BoundFleet):
                 stop.set()
                 raise
             return _Measurement(median(row.adjusted for row in samples), median(row.raw for row in samples),
-                                median(row.memory for row in samples),
+                                median(row.user for row in samples), median(row.memory for row in samples),
                                 next((row.cutoff for row in samples if row.cutoff is not None), None))
 
         if self._parallel_workers:
@@ -217,8 +220,17 @@ class ComponentFleetClock(_BoundFleet):
             workers = [future.result() for future in futures]
         else:
             workers = [measure(slot, scale) for slot, scale in enumerate(profile)]
-        if self._clock == STARTUP_CLOCK:
-            estimate = _startup_estimate(workers, profile, STARTUP_RUNTIME[submission["lang"]])
+        if self._clock in STARTUP_CLOCKS:
+            raw = sorted(row.raw for row in workers)[1]
+            estimate = _startup_estimate(workers, profile, STARTUP_RUNTIME[submission["lang"]], raw)
+            if self._clock == SUSTAINED_CLOCK:
+                user = sorted(row.user for row in workers)[1]
+                scaled = sorted(row.user * scale.user for row, scale in zip(workers, profile, strict=True))[1]
+                # Take independent worker ranks after applying each worker's control scale.
+                # System-heavy runs retain their startup price. User-heavy runs approach scaled user CPU.
+                share = min(1, max(0, 5 * (Fraction(user, raw) - Fraction(1, 2))))
+                duration = Fraction(raw ** 2, raw ** 2 + SUSTAINED_TRANSITION_NS ** 2)
+                estimate += duration * share * (scaled - estimate)
         else:
             adjusted = sorted(row.adjusted for row in workers)
             estimate = adjusted[1] * TARGET_MULTIPLIERS.get(self._clock, 1)

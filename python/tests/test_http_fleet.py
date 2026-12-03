@@ -256,6 +256,15 @@ class WireTests(unittest.TestCase):
                     self.assertEqual((measured["status"], measured["reference_cpu_ns"]),
                                      ("Time Limit Exceeded", list(exact.as_integer_ratio())))
                     self.assertNotIn("reference_cpu_lower_bound_ns", measured)
+                    argv[clock_arg] = "component-sustained-v1"
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        self.assertEqual(main(), 0)
+                    weight = Fraction(900_000 ** 2, 900_000 ** 2 + 250_000_000 ** 2)
+                    expected = exact + weight * (810_000 - exact)
+                    measured = json.loads(output.getvalue())
+                    self.assertEqual((measured["status"], measured["reference_cpu_ns"]),
+                                     ("Time Limit Exceeded", list(expected.as_integer_ratio())))
                     argv[clock_arg] = "component-target-v1"
 
                     servers[2][0].execute_receipt.update(status="Time Limit Exceeded", reason="wall time limit exceeded")
