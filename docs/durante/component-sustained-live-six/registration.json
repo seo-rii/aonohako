@@ -1,0 +1,63 @@
+{
+  "accepted_limit_ms": 10000,
+  "bootstrap_sha256": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+  "calibration_panel_sha256": "124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6",
+  "case_order": [
+    "native-grid-6",
+    "sort-bs-4",
+    "native-wall-1",
+    "mst-1",
+    "dijkstra-2",
+    "sieve-4"
+  ],
+  "clock": "component-sustained-v1",
+  "collector_sources": {
+    "audit.py": "0f4fcd0932e1cc9c969beaaee8db8dd21e9927826ea84a4f0bc0345949d7b86a",
+    "boot-source.py": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
+    "capture.py": "de42f36e3d0c4ad67a4c89d0fa5c43ede2d4c6175b7a30642525715aeacc25ab",
+    "common.py": "53d776ee1ca0ba184b6e8ac90a0eb19bb770031b768c6732fda126796cb81733",
+    "provisioner.py": "acf307b6e7b213b64e0840678dc9daa77bc52ab6388800d1d60b97498af2ecb7",
+    "run.py": "957120acdc46da2ca1c0dbb2224f4b1f70439f57b4ed8839bca1a41c4e668dc3",
+    "share.py": "27f932a9225c80f6ea488fbbf10ccf0eb01a506e106fb45364dfc5e38147e598",
+    "supervise.sh": "ce73a313f0ae9237bcdc60b29d86caf40b9a79af986e643dbe1c6f04dd3cbf5e"
+  },
+  "fresh_services": 5,
+  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "languages": [
+    "CPP20",
+    "ERLANG",
+    "JAVA21",
+    "JAVASCRIPT",
+    "PYPY3",
+    "RUST2024"
+  ],
+  "ordinary_gce_reference": "seven existing CPU-pinned Milan executions per unchanged request from component-long-mixed100",
+  "phase": "fresh-five-worker-public-sdk",
+  "profile": "standard-v1",
+  "protocol_sha256": "a86d5ece8478ecdece165c867b223255243308bcf4599a15c6fd55d03234d5bd",
+  "raw_watchdog_ms": 20000,
+  "request_manifest_sha256": "6da34f71127abdf2a7da110f74668caaba6ae6ab3520a51912f4c2b539846fc3",
+  "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",
+  "sdk_commit": "50fe6be518af86d84526f3a52a8538d0c712e306",
+  "sdk_files_sha256": {
+    "python/aonohako/__init__.py": "60102868d98543fb73077cc2963b85047325dd569e646a72bf1335b2756d3abc",
+    "python/aonohako/clock_model.py": "091a2d00b110e8d1c97df8698bcfc8c37a9ee857b0e7ac9bfe085aa9f8ba75a5",
+    "python/aonohako/component.py": "41400728a8220380be8debcc3ee485b99139b4089e63c5eb60e6b1cc1cd116eb",
+    "python/aonohako/component_reference.json": "04f032c5bfc667b4a39354afc127634d036326e9aafa0e90167eaadcc793b218",
+    "python/aonohako/fleet.py": "bcde5054a1b8d590d022941e57ac52747f8045a6cb15f93444692805cee4d9e9",
+    "python/aonohako/http_fleet.py": "bf84e073056d7f6bcddf1c02a01c381e328606ef81048e219e9c028e1104652e",
+    "python/aonohako/milan.py": "967ce8d81af058e4957c1b9e3bdd9150d9de09cd121b7c2e8a8d58652d81e07e",
+    "python/aonohako/milan_reference.json": "e409d9fb87bf1acb06f57143e07be585c3f1ac12b69cc7afeb9c1e86abb70331",
+    "python/aonohako/standard_reference.json": "458fd8a4c2852187b3d252f4e591c77cd67a0979db7a1246dbea4a976a4d07c5",
+    "python/aonohako/threshold_vote.py": "055a1bf4f5ab456489ebb5fc62f5ba03b7aea9fc1e10fbd0769d07dfc8ce8425"
+  },
+  "sdk_replay_support_sha256": "ebe660c62a84b14f5db97dfd9e4c8c2982709ff42343d0284111c98b19dcec80",
+  "selection_sha256": "73901e9338d21fdea6e2d68c9a75010c32664ed61ba7add5e8718beb8c5c7cc4",
+  "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
+  "source_manifest_sha256": "f3efc0e67be22870f8049a0d000941d53977c4e4a94ea6361be8518b0e90b730",
+  "source_registration_sha256": "a7293336a843f5e25dcea85e8eb5d4f2dbd6ffbef86b01079238456dde7259f7",
+  "sustained_price_sha256": "8a65ecb97f942753d24ec580f28c2e221a3b596e6e7f7f6650717119704a57c6",
+  "thresholds": "common 10000 ms live; offline one replay per case at max(1, floor(pinned ordinary CPU median / 1 ms)) with the identical raw 20000 ms safety watchdog",
+  "wall_time_ms": 60000,
+  "workers": 5
+}

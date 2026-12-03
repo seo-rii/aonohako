@@ -1,0 +1,36 @@
+{
+  "rule": "first submission for each language in original registered order",
+  "selected": [
+    {
+      "case_id": "native-grid-6",
+      "language": "RUST2024",
+      "source_position": 1
+    },
+    {
+      "case_id": "sort-bs-4",
+      "language": "JAVASCRIPT",
+      "source_position": 3
+    },
+    {
+      "case_id": "native-wall-1",
+      "language": "CPP20",
+      "source_position": 4
+    },
+    {
+      "case_id": "mst-1",
+      "language": "PYPY3",
+      "source_position": 5
+    },
+    {
+      "case_id": "dijkstra-2",
+      "language": "JAVA21",
+      "source_position": 8
+    },
+    {
+      "case_id": "sieve-4",
+      "language": "ERLANG",
+      "source_position": 11
+    }
+  ],
+  "source_manifest_sha256": "f3efc0e67be22870f8049a0d000941d53977c4e4a94ea6361be8518b0e90b730"
+}

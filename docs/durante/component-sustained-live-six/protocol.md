@@ -1,0 +1,11 @@
+# Public sustained-clock check on six submissions and a new five-worker fleet
+
+Run the frozen Python `component-sustained-v1` SDK at commit `50fe6be518af86d84526f3a52a8538d0c712e306` on five newly created, IAM-protected, single-vCPU Cloud Run services in Seoul. Each language contributes the **first submission in its original registered order** from the 100-case mixed holdout. The source manifest SHA-256 is `f3efc0e67be22870f8049a0d000941d53977c4e4a94ea6361be8518b0e90b730`. Selection uses only order and language. [Selected original positions](selection.json) · [Six registered request hashes](request-manifest.json)
+
+Keep the original HTTP bytes, executable digests, input and expected stdout. The public SDK enrolls the standard worker process, measures its 24 three-trial controls, and runs each submission three times on each of the five workers. Use parallel workers, zero fleet restarts, a common threshold of 10,000 ms and the original raw safety limits of 20,000 ms CPU and 60,000 ms wall. Every case receives one real judging decision. The planned total is 90 ordinary executions. The clock is the same across the six inputs and runtimes. [Runtime, SDK, artifact and runner bindings](registration.json)
+
+Compute each signed relative error from its exact fractional SDK time and the median of all seven ordinary pinned GCE executions collected for the original **identical** request in the mixed study. This study reuses those fixed references. Keep any non-completion, mismatch, identity failure or missing reference visible. The transfer gate requires all six registered inputs to complete correctly and fall within an inclusive ±30% of their reference.
+
+Replay one additional common threshold per case on its fresh archived responses, preserving the original raw CPU safety limit. The threshold in milliseconds is the larger of one and the floor of the pinned GCE median in milliseconds. Record whether the SDK selects the original stdout verdict at or below the threshold and TLE strictly above. Label these six checks offline. Only the ample-limit observations are fresh live calls.
+
+Archive the ordinary HTTP streams, process identities, enrollment controls, exact SDK decisions, stdout hashes, timing and cleanup receipts. Verify the identity and deletion of all five service UIDs and revisions. The reference arm creates no additional VM.
