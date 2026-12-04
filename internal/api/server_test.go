@@ -2512,6 +2512,68 @@ func TestExecuteSSESequence(t *testing.T) {
 	}
 }
 
+func TestExecuteOmitsRedundantTimeoutReasons(t *testing.T) {
+	s := newServerForTest(t)
+	s.execute = executeRunnerStub{run: func(context.Context, *model.RunRequest, execute.Hooks) model.RunResponse {
+		return model.RunResponse{
+			Status:        model.RunStatusTLE,
+			Reason:        "wall time limit exceeded",
+			VerdictSource: "wall_time",
+			Steps: []model.StepResult{
+				{Status: model.RunStatusTLE, Reason: "cpu time limit exceeded", VerdictSource: "cpu_time"},
+				{Status: model.RunStatusTLE, Reason: "time limit exceeded"},
+				{Status: model.RunStatusTLE, Reason: "interactor did not finish"},
+			},
+		}
+	}}
+	script := base64.StdEncoding.EncodeToString([]byte("#!/bin/sh\nexit 0\n"))
+	body := fmt.Sprintf(`{"lang":"binary","binaries":[{"name":"run.sh","data_b64":%q,"mode":"exec"}],"limits":{"time_ms":1000,"memory_mb":64}}`, script)
+	ts := httptest.NewServer(s.Handler())
+	defer ts.Close()
+	req, err := http.NewRequest(http.MethodPost, ts.URL+"/execute", strings.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := ts.Client().Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("execute status = %d", resp.StatusCode)
+	}
+	var result map[string]any
+	for _, event := range readSSEEvents(resp.Body, t) {
+		switch event.Name {
+		case "error", "log":
+			t.Fatalf("unexpected diagnostic event: %#v", event)
+		case "result":
+			result = event.JSON
+		}
+	}
+	if result["status"] != model.RunStatusTLE || result["verdict_source"] != "wall_time" {
+		t.Fatalf("timeout result lost verdict metadata: %#v", result)
+	}
+	if _, ok := result["reason"]; ok {
+		t.Fatalf("timeout result contains a redundant reason: %#v", result)
+	}
+	steps, ok := result["steps"].([]any)
+	if !ok || len(steps) != 3 {
+		t.Fatalf("unexpected step results: %#v", result["steps"])
+	}
+	for i, entry := range steps {
+		step := entry.(map[string]any)
+		if i == 2 {
+			if step["reason"] != "interactor did not finish" {
+				t.Fatalf("step lost its specific reason: %#v", step)
+			}
+		} else if _, ok := step["reason"]; ok {
+			t.Fatalf("step contains a redundant reason: %#v", step)
+		}
+	}
+}
+
 func TestExecuteCanDisableLogEventsWithoutChangingResult(t *testing.T) {
 	type observation struct {
 		emitLogs *bool
