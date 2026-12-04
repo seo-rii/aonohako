@@ -14,3 +14,6 @@ Measured SDK launches use one wire attempt each. The primary HTTP journal captur
 After the positive block and supplemental sets finish, the collector may retry up to 20 primary case/slot pairs that returned 429, prioritizing slot zero. It honors Retry-After in seconds or HTTP-date form. The allowance is two actual requests per pair, up to 15 seconds of waiting per attempt and 120 seconds to schedule diagnostics. A retry skipped for a budget reason is recorded separately from a wire attempt. A wait that cannot fit its bound is skipped instead of shortening the server delay. The per-attempt socket timeout is also capped at 15 seconds.
 
 Each diagnostic request uses the exact original wire bytes and the same bound worker identity. Attempts and skips go to `rate-limit-diagnostic-http.jsonl.gz` with the original primary ordinal. Keep this journal separate from the primary CPU gate and first ordinary comparator.
+
+The [earlier acquisition results and RSS replay](../results/) record the
+baseline to compare against in the paced follow-up.

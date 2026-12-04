@@ -1,0 +1,2541 @@
+{
+  "available_outlier_details": {
+    "expanded-native-coins-2": {
+      "input": {
+        "coins": 97,
+        "dp_bytes": 2097156,
+        "target": 524288,
+        "target_times_coins": 50855936
+      },
+      "language": "CPP20",
+      "median_cloud_minor_faults": 558,
+      "median_cloud_rss_kb": 24376,
+      "median_cloud_target_system_pct": 3.8439093,
+      "page_credit_removed_extra_ns": [
+        3121857307706247,
+        4672000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "coins",
+      "raw_slot_medians_ns": {
+        "0": 85625000,
+        "1": 104962000,
+        "2": 105451000,
+        "3": 104813000,
+        "4": 105335000
+      }
+    },
+    "expanded-native-coins-3": {
+      "input": {
+        "coins": 173,
+        "dp_bytes": 5242884,
+        "target": 1310720,
+        "target_times_coins": 226754560
+      },
+      "language": "CPP20",
+      "median_cloud_minor_faults": 1326,
+      "median_cloud_rss_kb": 100824,
+      "median_cloud_target_system_pct": 1.5986624,
+      "page_credit_removed_extra_ns": [
+        14843730437769123,
+        9344000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "coins",
+      "raw_slot_medians_ns": {
+        "0": 393965000,
+        "1": 483982000,
+        "2": 484300000,
+        "3": 483842000,
+        "4": 504165000
+      }
+    },
+    "expanded-native-coins-4": {
+      "input": {
+        "coins": 239,
+        "dp_bytes": 9437188,
+        "target": 2359296,
+        "target_times_coins": 563871744
+      },
+      "language": "CPP20",
+      "median_cloud_minor_faults": 2350,
+      "median_cloud_rss_kb": 100824,
+      "median_cloud_target_system_pct": 1.3555702,
+      "page_credit_removed_extra_ns": [
+        26306403334829343,
+        9344000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "coins",
+      "raw_slot_medians_ns": {
+        "0": 998861000,
+        "1": 1172547000,
+        "2": 1174258000,
+        "3": 1171081000,
+        "4": 1182077000
+      }
+    },
+    "expanded-native-coins-6": {
+      "input": {
+        "coins": 151,
+        "dp_bytes": 2097156,
+        "target": 524288,
+        "target_times_coins": 79167488
+      },
+      "language": "CPP20",
+      "median_cloud_minor_faults": 558,
+      "median_cloud_rss_kb": 100824,
+      "median_cloud_target_system_pct": 2.371168,
+      "page_credit_removed_extra_ns": [
+        3135653841803435081732392159149,
+        9980630303086099664000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "coins",
+      "raw_slot_medians_ns": {
+        "0": 131043000,
+        "1": 162974000,
+        "2": 164703000,
+        "3": 164468000,
+        "4": 163957000
+      }
+    },
+    "expanded-native-coins-7": {
+      "input": {
+        "coins": 227,
+        "dp_bytes": 5242884,
+        "target": 1310720,
+        "target_times_coins": 297533440
+      },
+      "language": "CPP20",
+      "median_cloud_minor_faults": 1326,
+      "median_cloud_rss_kb": 100988,
+      "median_cloud_target_system_pct": 1.3147931,
+      "page_credit_removed_extra_ns": [
+        128238427531268435028969,
+        121405808272000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "coins",
+      "raw_slot_medians_ns": {
+        "0": 538355000,
+        "1": 614491000,
+        "2": 620909000,
+        "3": 615013000,
+        "4": 612207000
+      }
+    },
+    "expanded-native-grid-2": {
+      "input": {
+        "cells": 3932160,
+        "height": 1536,
+        "visited": 3280428,
+        "walls": 651732,
+        "width": 2560
+      },
+      "language": "RUST2024",
+      "median_cloud_minor_faults": 12231,
+      "median_cloud_rss_kb": 100988,
+      "median_cloud_target_system_pct": 23.5848128,
+      "page_credit_removed_extra_ns": [
+        34216178075872947,
+        2336000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "grid",
+      "raw_slot_medians_ns": {
+        "0": 97251000,
+        "1": 107912000,
+        "2": 106993000,
+        "3": 106766000,
+        "4": 108127000
+      }
+    },
+    "expanded-native-grid-3": {
+      "input": {
+        "cells": 12582912,
+        "height": 3072,
+        "visited": 10497143,
+        "walls": 2085769,
+        "width": 4096
+      },
+      "language": "RUST2024",
+      "median_cloud_minor_faults": 38998,
+      "median_cloud_rss_kb": 156976,
+      "median_cloud_target_system_pct": 20.643561,
+      "page_credit_removed_extra_ns": [
+        218183138505247707,
+        4672000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "grid",
+      "raw_slot_medians_ns": {
+        "0": 371242000,
+        "1": 395377000,
+        "2": 402668000,
+        "3": 413412000,
+        "4": 400311000
+      }
+    },
+    "expanded-native-grid-4": {
+      "input": {
+        "cells": 17694720,
+        "height": 3840,
+        "visited": 14759270,
+        "walls": 2935450,
+        "width": 4608
+      },
+      "language": "RUST2024",
+      "median_cloud_minor_faults": 54810,
+      "median_cloud_rss_kb": 220216,
+      "median_cloud_target_system_pct": 21.5087985,
+      "page_credit_removed_extra_ns": [
+        613305092805330123,
+        9344000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "grid",
+      "raw_slot_medians_ns": {
+        "0": 640300000,
+        "1": 621570000,
+        "2": 609690000,
+        "3": 587946000,
+        "4": 616349000
+      }
+    },
+    "expanded-native-grid-6": {
+      "input": {
+        "cells": 3932160,
+        "height": 2560,
+        "visited": 3281371,
+        "walls": 650789,
+        "width": 1536
+      },
+      "language": "RUST2024",
+      "median_cloud_minor_faults": 12232,
+      "median_cloud_rss_kb": 100988,
+      "median_cloud_target_system_pct": 28.3341059,
+      "page_credit_removed_extra_ns": [
+        136862869482952371,
+        9344000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "grid",
+      "raw_slot_medians_ns": {
+        "0": 98287000,
+        "1": 106789000,
+        "2": 105703000,
+        "3": 100912000,
+        "4": 103990000
+      }
+    },
+    "expanded-native-grid-7": {
+      "input": {
+        "cells": 12582912,
+        "height": 4096,
+        "visited": 10497772,
+        "walls": 2085140,
+        "width": 3072
+      },
+      "language": "RUST2024",
+      "median_cloud_minor_faults": 39000,
+      "median_cloud_rss_kb": 156940,
+      "median_cloud_target_system_pct": 23.5157847,
+      "page_credit_removed_extra_ns": [
+        436388655915927,
+        9344000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "grid",
+      "raw_slot_medians_ns": {
+        "0": 354506000,
+        "1": 387064000,
+        "2": 403176000,
+        "3": 420686000,
+        "4": 419107000
+      }
+    },
+    "expanded-native-grid-8": {
+      "input": {
+        "cells": 17694720,
+        "height": 4608,
+        "visited": 14760592,
+        "walls": 2934128,
+        "width": 3840
+      },
+      "language": "RUST2024",
+      "median_cloud_minor_faults": 54814,
+      "median_cloud_rss_kb": 220204,
+      "median_cloud_target_system_pct": 22.7760294,
+      "page_credit_removed_extra_ns": [
+        306666993923694657,
+        4672000000
+      ],
+      "page_credit_removed_passes": false,
+      "problem": "grid",
+      "raw_slot_medians_ns": {
+        "0": 522080000,
+        "1": 565695000,
+        "2": 567483000,
+        "3": 577357000,
+        "4": 560377000
+      }
+    }
+  },
+  "earlier_fleet_only": {
+    "expanded-managed-erlang-deep-dfs-7": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        3012162798405874612692944974941655591555033634582163043,
+        18950838107676609676275517304176764225779200000
+      ]
+    },
+    "expanded-managed-java21-bfs-grid-2": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        246333831242081168098119401108020575290501305026424862683,
+        2271889860095895875248927143215922796664512000000
+      ]
+    },
+    "expanded-managed-java21-bfs-grid-4": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        342709240971977205913623879638567854854113827387479037,
+        2755333928913131543496732696802442103552000000
+      ]
+    },
+    "expanded-managed-java21-kmp-2": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        681227526625019558002949500554083593706755604507675037821,
+        5564807066073839427694787476828714539849984000000
+      ]
+    },
+    "expanded-managed-java21-kmp-3": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        231062547130364670012266816749771486859174118928279,
+        1871978805672380361237356301306964098475000
+      ]
+    },
+    "expanded-managed-java21-kmp-7": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        7161066059157050283832026182845913613377413548326072483119,
+        56240579407486851929013691397399127314472704000000
+      ]
+    },
+    "expanded-managed-javascript-bfs-grid-4": {
+      "native_peak_rss_kib": 52452,
+      "startup_ns": [
+        20422902009707793615556854256888136109160217551726288851,
+        517879306703432306972295078310833737544812800000
+      ]
+    },
+    "expanded-managed-javascript-deep-dfs-5": {
+      "native_peak_rss_kib": 61908,
+      "startup_ns": [
+        167184274323543630367674514431741307900869179285703613,
+        3100456377961176262731954541207300963188224000
+      ]
+    },
+    "expanded-managed-javascript-fenwick-13": {
+      "native_peak_rss_kib": 58536,
+      "startup_ns": [
+        14989498914889650503175677303633750681424442211916128893,
+        233349055266652941689798363405595234399488000000
+      ]
+    },
+    "expanded-managed-pypy3-interval-cover-9": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        2735032402758477367125244093162836209604751597176506107,
+        39112806487740451461684476148534333192381440000
+      ]
+    },
+    "expanded-native-coins-1": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        9315574824384321213594962439904954635003090111417,
+        594480483966379535634698915789822528000000
+      ]
+    },
+    "expanded-native-coins-8": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        11224838203835386392514900044984014877276589923369,
+        19771103293282430752732303481307328000000
+      ]
+    },
+    "expanded-native-convolution-7": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        432395033926785066308039288538951791409938904871007,
+        1011565500005193646915254863229129196000000
+      ]
+    },
+    "expanded-native-dreaming-2": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        81239522930349992889552931447257,
+        27137436361574087494000000
+      ]
+    },
+    "expanded-native-dreaming-4": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        136044355027896795688067130237901173653259,
+        8452235766537603646757387704000000
+      ]
+    },
+    "expanded-native-dreaming-8": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        2085455984770746824384578912430721303371672174151,
+        137933201799159647804612494091527472000000
+      ]
+    },
+    "expanded-native-money-4": {
+      "native_peak_rss_kib": 100612,
+      "startup_ns": [
+        489392800858608793773852474513,
+        136985208625120036886500
+      ]
+    },
+    "expanded-native-plane-2": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        161387718487257786178779946330197,
+        86839796357037079980800000
+      ]
+    },
+    "expanded-native-plane-4": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        7873786833736254187640049943823144568415851,
+        942460946678336767388038700768000000
+      ]
+    },
+    "expanded-native-plane-5": {
+      "native_peak_rss_kib": 41816,
+      "startup_ns": [
+        2093149166453740689855772626191925531,
+        1277333059764648917821312000000
+      ]
+    }
+  },
+  "historical_diagnostics": {
+    "native-coins-1": {
+      "cloud-standard-v1-slot-0": 30035000,
+      "cloud-standard-v1-slot-1": 35682000,
+      "cloud-standard-v1-slot-2": 37500000,
+      "cloud-standard-v1-slot-3": 42598000,
+      "cloud-standard-v1-slot-4": 36623000,
+      "gce-ordinary": 43818000
+    },
+    "native-coins-2": {
+      "cloud-standard-v1-slot-0": 87487000,
+      "cloud-standard-v1-slot-1": 113711000,
+      "cloud-standard-v1-slot-2": 104460000,
+      "cloud-standard-v1-slot-3": 112470000,
+      "cloud-standard-v1-slot-4": 110577000,
+      "gce-ordinary": 141707000
+    },
+    "native-coins-3": {
+      "cloud-standard-v1-slot-0": 542508000,
+      "cloud-standard-v1-slot-1": 632742000,
+      "cloud-standard-v1-slot-2": 621552000,
+      "cloud-standard-v1-slot-3": 638138000,
+      "cloud-standard-v1-slot-4": 661325000,
+      "gce-ordinary": 814448000
+    },
+    "native-coins-4": {
+      "cloud-standard-v1-slot-0": 1189080000,
+      "cloud-standard-v1-slot-1": 1408183000,
+      "cloud-standard-v1-slot-2": 1412792000,
+      "cloud-standard-v1-slot-3": 1457602000,
+      "cloud-standard-v1-slot-4": 1426483000,
+      "gce-ordinary": 1931134000
+    },
+    "native-grid-3": {
+      "cloud-standard-v1-slot-0": 497866000,
+      "cloud-standard-v1-slot-1": 457497000,
+      "cloud-standard-v1-slot-2": 506142000,
+      "cloud-standard-v1-slot-3": 518085000,
+      "cloud-standard-v1-slot-4": 453484000,
+      "gce-ordinary": 157442000
+    },
+    "native-grid-4": {
+      "cloud-standard-v1-slot-0": 746685000,
+      "cloud-standard-v1-slot-1": 938668000,
+      "cloud-standard-v1-slot-2": 907550000,
+      "cloud-standard-v1-slot-3": 905025000,
+      "cloud-standard-v1-slot-4": 905500000,
+      "gce-ordinary": 218768000
+    }
+  },
+  "native_candidate_training": {
+    "cases": 92,
+    "models": [
+      {
+        "name": "one_gate",
+        "retry_native_passes": 63,
+        "retry_total_passes": 213,
+        "rule": {
+          "feature": "rss_kb",
+          "high": {
+            "knot": [
+              123900,
+              1
+            ],
+            "option": 21
+          },
+          "mode": "one_gate"
+        },
+        "source_group_holdout_passes": 68,
+        "training_passes": 77
+      },
+      {
+        "name": "source_guarded_extremes",
+        "retry_native_passes": 59,
+        "retry_total_passes": 209,
+        "rule": {
+          "mode": "uniform",
+          "option": 40
+        },
+        "source_group_holdout_passes": 69,
+        "training_passes": 69
+      },
+      {
+        "name": "two_extremes",
+        "retry_native_passes": 63,
+        "retry_total_passes": 213,
+        "rule": {
+          "feature": "rss_kb",
+          "high": {
+            "knot": [
+              123900,
+              1
+            ],
+            "option": 21
+          },
+          "low": {
+            "knot": [
+              123900,
+              1
+            ],
+            "option": 46
+          },
+          "mode": "two_extremes"
+        },
+        "source_group_holdout_passes": 68,
+        "training_passes": 79
+      },
+      {
+        "name": "uniform",
+        "retry_native_passes": 59,
+        "retry_total_passes": 209,
+        "rule": {
+          "mode": "uniform",
+          "option": 46
+        },
+        "source_group_holdout_passes": 58,
+        "training_passes": 71
+      }
+    ],
+    "nearest_neighbor_retry_passes": 209,
+    "nearest_neighbor_selected_weight": [
+      0,
+      1
+    ],
+    "released_passes": 69,
+    "solver_source_groups": 11
+  },
+  "negative_status_by_target": {
+    "verdict-cpp-abort": {
+      "cloud-standard-v1-slot-0": "Runtime Error",
+      "cloud-standard-v1-slot-1": "Runtime Error",
+      "cloud-standard-v1-slot-2": "Runtime Error",
+      "cloud-standard-v1-slot-3": "Runtime Error",
+      "cloud-standard-v1-slot-4": "Runtime Error",
+      "gce-ordinary": "Runtime Error"
+    },
+    "verdict-cpp-anonymous": {
+      "cloud-standard-v1-slot-0": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-1": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-2": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-3": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-4": "Memory Limit Exceeded",
+      "gce-ordinary": "Memory Limit Exceeded"
+    },
+    "verdict-cpp-exit": {
+      "cloud-standard-v1-slot-0": "Runtime Error",
+      "cloud-standard-v1-slot-1": "Runtime Error",
+      "cloud-standard-v1-slot-2": "Runtime Error",
+      "cloud-standard-v1-slot-3": "Runtime Error",
+      "cloud-standard-v1-slot-4": "Runtime Error",
+      "gce-ordinary": "Runtime Error"
+    },
+    "verdict-cpp-heap": {
+      "cloud-standard-v1-slot-0": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-1": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-2": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-3": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-4": "Memory Limit Exceeded",
+      "gce-ordinary": "Memory Limit Exceeded"
+    },
+    "verdict-rust-chunks": {
+      "cloud-standard-v1-slot-0": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-1": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-2": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-3": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-4": "Memory Limit Exceeded",
+      "gce-ordinary": "Memory Limit Exceeded"
+    },
+    "verdict-rust-exit": {
+      "cloud-standard-v1-slot-0": "Runtime Error",
+      "cloud-standard-v1-slot-1": "Runtime Error",
+      "cloud-standard-v1-slot-2": "Runtime Error",
+      "cloud-standard-v1-slot-3": "Runtime Error",
+      "cloud-standard-v1-slot-4": "Runtime Error",
+      "gce-ordinary": "Runtime Error"
+    },
+    "verdict-rust-panic": {
+      "cloud-standard-v1-slot-0": "Runtime Error",
+      "cloud-standard-v1-slot-1": "Runtime Error",
+      "cloud-standard-v1-slot-2": "Runtime Error",
+      "cloud-standard-v1-slot-3": "Runtime Error",
+      "cloud-standard-v1-slot-4": "Runtime Error",
+      "gce-ordinary": "Runtime Error"
+    },
+    "verdict-rust-vector": {
+      "cloud-standard-v1-slot-0": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-1": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-2": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-3": "Memory Limit Exceeded",
+      "cloud-standard-v1-slot-4": "Memory Limit Exceeded",
+      "gce-ordinary": "Memory Limit Exceeded"
+    }
+  },
+  "retry_http_429s_by_case": {
+    "expanded-managed-erlang-deep-dfs-7": 5,
+    "expanded-managed-java21-bfs-grid-2": 5,
+    "expanded-managed-java21-bfs-grid-4": 5,
+    "expanded-managed-java21-kmp-2": 5,
+    "expanded-managed-java21-kmp-3": 5,
+    "expanded-managed-java21-kmp-7": 5,
+    "expanded-managed-javascript-bfs-grid-4": 5,
+    "expanded-managed-javascript-deep-dfs-5": 5,
+    "expanded-managed-javascript-fenwick-13": 5,
+    "expanded-managed-pypy3-interval-cover-9": 5,
+    "expanded-native-coins-1": 5,
+    "expanded-native-coins-8": 5,
+    "expanded-native-convolution-7": 5,
+    "expanded-native-dreaming-2": 5,
+    "expanded-native-dreaming-4": 5,
+    "expanded-native-dreaming-8": 5,
+    "expanded-native-money-4": 5,
+    "expanded-native-plane-2": 5,
+    "expanded-native-plane-4": 5,
+    "expanded-native-plane-5": 5
+  },
+  "retry_native_peak_rss_kib": {
+    "expanded-native-coins-2": [
+      [
+        23540,
+        25196,
+        25196
+      ],
+      [
+        24328,
+        24376,
+        24376
+      ],
+      [
+        24336,
+        24336,
+        24436
+      ],
+      [
+        24300,
+        26308,
+        26308
+      ],
+      [
+        24332,
+        24460,
+        24460
+      ]
+    ],
+    "expanded-native-coins-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-coins-4": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-coins-5": [
+      [
+        44072,
+        44072,
+        44072
+      ],
+      [
+        41040,
+        41040,
+        41040
+      ],
+      [
+        42968,
+        42968,
+        42968
+      ],
+      [
+        39360,
+        39360,
+        39360
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-coins-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-coins-7": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-convolution-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-convolution-2": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-convolution-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-convolution-4": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-convolution-5": [
+      [
+        45072,
+        45072,
+        45072
+      ],
+      [
+        43608,
+        43608,
+        43608
+      ],
+      [
+        44872,
+        44872,
+        44872
+      ],
+      [
+        42424,
+        42424,
+        42424
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-convolution-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-convolution-8": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-dreaming-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-dreaming-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-dreaming-5": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-dreaming-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-dreaming-7": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-grid-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-grid-2": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-grid-3": [
+      [
+        157008,
+        156900,
+        156904
+      ],
+      [
+        157012,
+        156972,
+        157020
+      ],
+      [
+        156976,
+        157008,
+        156992
+      ],
+      [
+        156892,
+        156952,
+        156932
+      ],
+      [
+        156976,
+        157012,
+        156984
+      ]
+    ],
+    "expanded-native-grid-4": [
+      [
+        220124,
+        220240,
+        220252
+      ],
+      [
+        220132,
+        220136,
+        220168
+      ],
+      [
+        220244,
+        220252,
+        220240
+      ],
+      [
+        220164,
+        220216,
+        220168
+      ],
+      [
+        220240,
+        220220,
+        220216
+      ]
+    ],
+    "expanded-native-grid-5": [
+      [
+        45072,
+        45072,
+        45072
+      ],
+      [
+        43608,
+        43608,
+        43608
+      ],
+      [
+        44872,
+        44872,
+        44872
+      ],
+      [
+        42424,
+        42424,
+        42424
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-grid-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-grid-7": [
+      [
+        156936,
+        156932,
+        156976
+      ],
+      [
+        156904,
+        156988,
+        156932
+      ],
+      [
+        156972,
+        156980,
+        156940
+      ],
+      [
+        156988,
+        156932,
+        156940
+      ],
+      [
+        156900,
+        156992,
+        156980
+      ]
+    ],
+    "expanded-native-grid-8": [
+      [
+        220252,
+        220244,
+        220172
+      ],
+      [
+        220216,
+        220168,
+        220172
+      ],
+      [
+        220276,
+        220132,
+        220132
+      ],
+      [
+        220168,
+        220252,
+        220220
+      ],
+      [
+        220164,
+        220244,
+        220204
+      ]
+    ],
+    "expanded-native-lcs-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-lcs-2": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-lcs-3": [
+      [
+        44072,
+        44072,
+        45072
+      ],
+      [
+        41040,
+        43608,
+        43608
+      ],
+      [
+        42968,
+        42968,
+        44872
+      ],
+      [
+        39360,
+        39360,
+        42424
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-lcs-4": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-lcs-5": [
+      [
+        69972,
+        69972,
+        69972
+      ],
+      [
+        70516,
+        70516,
+        70516
+      ],
+      [
+        71380,
+        71380,
+        71380
+      ],
+      [
+        70292,
+        70292,
+        70292
+      ],
+      [
+        69612,
+        69612,
+        69612
+      ]
+    ],
+    "expanded-native-lcs-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-lcs-7": [
+      [
+        35508,
+        35712,
+        44072
+      ],
+      [
+        33156,
+        41008,
+        41040
+      ],
+      [
+        35204,
+        38732,
+        42968
+      ],
+      [
+        35580,
+        39360,
+        39360
+      ],
+      [
+        37188,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-lcs-8": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-money-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-money-2": [
+      [
+        45072,
+        45072,
+        45072
+      ],
+      [
+        43608,
+        43608,
+        43608
+      ],
+      [
+        44872,
+        44872,
+        44872
+      ],
+      [
+        42424,
+        42424,
+        42424
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-money-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-money-5": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-money-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-money-7": [
+      [
+        44072,
+        44072,
+        44072
+      ],
+      [
+        41040,
+        41040,
+        41040
+      ],
+      [
+        42968,
+        42968,
+        42968
+      ],
+      [
+        39360,
+        39360,
+        39360
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-money-8": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-paths-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-paths-2": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-paths-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-paths-4": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-paths-5": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-paths-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-paths-7": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-paths-8": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-plane-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-plane-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-plane-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-plane-7": [
+      [
+        26600,
+        26964,
+        26964
+      ],
+      [
+        25840,
+        25840,
+        25840
+      ],
+      [
+        25416,
+        25416,
+        25416
+      ],
+      [
+        26716,
+        26968,
+        26968
+      ],
+      [
+        26056,
+        26056,
+        26056
+      ]
+    ],
+    "expanded-native-plane-8": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-posterize-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-posterize-2": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-posterize-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-posterize-4": [
+      [
+        44072,
+        44072,
+        44072
+      ],
+      [
+        41040,
+        41040,
+        41040
+      ],
+      [
+        42968,
+        42968,
+        42968
+      ],
+      [
+        39360,
+        39360,
+        39360
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-posterize-5": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-posterize-6": [
+      [
+        44072,
+        44072,
+        44072
+      ],
+      [
+        41040,
+        41040,
+        41040
+      ],
+      [
+        42968,
+        42968,
+        42968
+      ],
+      [
+        39360,
+        39360,
+        39360
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-posterize-7": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-posterize-8": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-rice-1": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-rice-2": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-rice-3": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-rice-4": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-rice-5": [
+      [
+        45072,
+        45072,
+        45072
+      ],
+      [
+        43608,
+        43608,
+        43608
+      ],
+      [
+        44872,
+        44872,
+        44872
+      ],
+      [
+        42424,
+        42424,
+        42424
+      ],
+      [
+        40400,
+        40400,
+        40400
+      ]
+    ],
+    "expanded-native-rice-6": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101204,
+        101204,
+        101204
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        100988,
+        100988,
+        100988
+      ],
+      [
+        100984,
+        100984,
+        100984
+      ]
+    ],
+    "expanded-native-rice-7": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ],
+    "expanded-native-rice-8": [
+      [
+        102056,
+        102056,
+        102056
+      ],
+      [
+        101048,
+        101048,
+        101048
+      ],
+      [
+        100824,
+        100824,
+        100824
+      ],
+      [
+        99932,
+        99932,
+        99932
+      ],
+      [
+        100400,
+        100400,
+        100400
+      ]
+    ]
+  },
+  "source_digests": {
+    "cloud_timing_journal_sha256": "213c46b4129f669084672ab03363d7e30f36d63580374c8c66d1b3714869e975",
+    "earlier_fleet_timing_journal_sha256": "47faba9219fbec3b7f4265d54fd9a920f9c25b818c7df1c99ec13f46aa515eee",
+    "gce_timing_sample_journal_sha256": "2a0baeb47ca74d3c34571ea3b55c0676c2be52a74a6727e9a02c907b2b3697d8",
+    "registration_sha256": "a422102656e2ad8a3d96e33756f9e15870a8ff884e96c0e997b09721fa261577",
+    "source_fit_archive_sha256": "b1206ba57f19daf1ca788a01256a63e2cf5c246c9dc5984b9707726899344528"
+  }
+}
