@@ -143,18 +143,32 @@ def cloud_first(directory, meta, common):
     return estimates
 
 
+def verify_registration(plan, reg):
+    require(all(reg.get(key) == plan[key] for key in
+                ("case_order", "request_manifest_sha256", "gce_order", "gce_repeats", "gce_schedule_sha256")),
+            "registration and request plan differ")
+    gate = reg.get("gate")
+    acceptance = plan["acceptance"]
+    require(isinstance(gate, dict) and gate.get("include_endpoints") is True
+            and gate.get("absolute_error_ns") == acceptance["absolute_ns"]
+            and gate.get("relative_error") == acceptance["relative"]
+            and gate.get("combination") == acceptance["combination"]
+            and gate.get("required_valid_inputs") == len(plan["case_order"]),
+            "registration and acceptance gate differ")
+    require(reg.get("direct_ordinary") == dict(clock="unmodified wait_target_ns", execute_attempt=1, slot=0),
+            "registration and first ordinary comparator differ")
+    require(reg["workers"] == 5 and reg["launches_per_worker"] * reg["workers"] == EXECUTES
+            and reg["gce_repeats"] == REPEATS and reg["raw_watchdog_ms"] == LIMITS["time_ms"]
+            and reg["profile"] == "standard-v1" and reg["clock"] == "component-startup-v1",
+            "registration does not bind the ordinary startup comparison")
+
+
 def replay(directory, registration, evidence):
     require(__debug__, "raw execution replay requires Python assertions")
     plan, cases = packet_cases(directory)
     meta = {case["case_id"]: case for case in cases}
     reg = read_json(registration)
-    require(all(reg[key] == plan[key] for key in
-                ("case_order", "request_manifest_sha256", "gce_order", "gce_repeats")),
-            "registration and request plan differ")
-    require(reg["workers"] == 5 and reg["launches_per_worker"] * reg["workers"] == EXECUTES
-            and reg["gce_repeats"] == REPEATS and reg["raw_watchdog_ms"] == LIMITS["time_ms"]
-            and reg["profile"] == "standard-v1" and reg["clock"] == "component-startup-v1",
-            "registration does not bind the ordinary startup comparison")
+    verify_registration(plan, reg)
     reg_sha = sha(registration)
     verify_evidence(evidence)
     freeze = read_json(evidence / "freeze.json")["commit"]

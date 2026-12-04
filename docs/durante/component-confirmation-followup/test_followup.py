@@ -4,10 +4,11 @@ from pathlib import Path
 import tarfile
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from build import add_files
-from plan import ENTRY_ARTIFACT, SOURCES_PER_LANGUAGE, TARGETS, build_packet, packet, packet_cases, verify_packet
-from replay import live_replay, local_ordinary, score_clock
+from plan import ENTRY_ARTIFACT, SOURCES_PER_LANGUAGE, TARGETS, build_packet, packet, packet_cases, plan_data, verify_packet
+from replay import live_replay, local_ordinary, replay, score_clock, verify_registration
 
 
 def synthetic_export(root, suite):
@@ -80,6 +81,33 @@ class FollowupTests(unittest.TestCase):
         self.assertFalse(result["cases"]["case-0"]["startup"]["within_relative"])
         self.assertFalse(result["cases"]["case-1"]["startup"]["passed"])
         self.assertTrue(result["cases"]["case-1"]["ordinary"]["within_relative"])
+
+    def test_registration_must_match_schedule_gate_and_first_execute(self):
+        plan = plan_data("native-sensitivity", ["native-sensitivity-example"], b"manifest")
+        gate = dict(absolute_error_ns=10_000_000, relative_error=[3, 10], combination="or",
+                    include_endpoints=True, required_valid_inputs=1)
+        ordinary = dict(clock="unmodified wait_target_ns", execute_attempt=1, slot=0)
+        registration = dict(plan, gate=gate, direct_ordinary=ordinary, workers=5, launches_per_worker=3,
+                            raw_watchdog_ms=20_000, profile="standard-v1", clock="component-startup-v1")
+        verify_registration(plan, registration)
+        for changes, error in (
+            (dict(gce_schedule_sha256="different"), "request plan"),
+            (dict(gate=dict(gate, relative_error=[1, 100])), "acceptance gate"),
+            (dict(gate=dict(gate, absolute_error_ns=1)), "acceptance gate"),
+            (dict(gate=dict(gate, include_endpoints=False)), "acceptance gate"),
+            (dict(gate=dict(gate, required_valid_inputs=2)), "acceptance gate"),
+            (dict(direct_ordinary=dict(ordinary, execute_attempt=3)), "ordinary comparator"),
+            (dict(direct_ordinary=dict(ordinary, slot=4)), "ordinary comparator"),
+        ):
+            with (
+                self.subTest(changes=changes),
+                patch("replay.packet_cases", return_value=(plan, [])),
+                patch("replay.read_json", return_value=dict(registration, **changes)),
+                patch("replay.verify_evidence") as verify_evidence,
+            ):
+                with self.assertRaisesRegex(ValueError, error):
+                    replay(Path("packet"), Path("registration.json"), Path("evidence"))
+                verify_evidence.assert_not_called()
 
     def test_local_ordinary_checks_bound_request_response_and_oracle(self):
         data = accepted("ok\n", 100)

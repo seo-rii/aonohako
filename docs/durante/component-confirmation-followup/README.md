@@ -30,13 +30,15 @@ python3 -B replay.py ordinary "$scratch/matrix" "$scratch/ordinary-http.jsonl"
 
 ## Timing replay
 
-To use the standard acquisition receipts, register the packet's case order, manifest digest, GCE schedule, and existing startup-clock and runtime identities before enrollment. Retain and hash Cloud enrollment, HTTP journals and SDK decisions under `cloud/`. Keep the GCE identity, platform, trial and raw SSE journals under `gce/`. Include both independent deletion receipts and `freeze.json`, then list each receipt in `sha256.json`.
+To use the standard acquisition receipts, register the packet's case order, manifest digest, GCE schedule digest, and startup-clock and runtime identities before enrollment. Record the inclusive OR gate and suite size under `gate`. Bind `direct_ordinary` to the unmodified `wait_target_ns` from execute attempt 1 on slot 0. Retain and hash Cloud enrollment, HTTP journals and SDK decisions under `cloud/`. Keep the GCE identity, platform, trial and raw SSE journals under `gce/`. Include both independent deletion receipts and `freeze.json`, then list each receipt in `sha256.json`.
 
 ```sh
 python3 -B replay.py timing "$scratch/matrix" "$scratch/registration.json" "$scratch/evidence"
 ```
 
 The replay authenticates the five Cloud workers and the pinned GCE reference. It takes only the first `/execute` attempt on Cloud slot zero for the ordinary comparator and recomputes the released startup estimate. Seven valid GCE times yield the case median. Missing measurements remain unavailable. Both comparisons use exact arithmetic for the inclusive **10 ms absolute error or 30% relative error** gate.
+
+Replay uses the released formula in this checkout and checks the collector's reported SDK commit against the registration. Preserve the acquisition's SDK source digest receipt for independent provenance checks.
 
 The `score` subcommand also accepts an already audited `cases` table using the expanded 240-case study's observation schema.
 
