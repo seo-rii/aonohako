@@ -95,6 +95,80 @@ class WireTests(unittest.TestCase):
         self.assertEqual(req["limits"]["time_ms"], 2)
         self.assertEqual(self.server.last["stdin"], "abc")
 
+    def test_execute_pacing_reuses_a_budget_without_delaying_other_workers(self):
+        now = [-3_000_000_000]
+        authenticated_at = []
+
+        def headers():
+            authenticated_at.append(now[0])
+            return {}
+
+        workers = [
+            HTTPWorker(self.client.origin, headers, max_execute_requests_per_minute=54)
+            for _ in range(2)
+        ]
+
+        def advance(seconds):
+            now[0] += round(seconds * 1_000_000_000)
+
+        body = {"limits": {"time_ms": 4}}
+        with patch("aonohako.http_fleet.monotonic_ns", side_effect=lambda: now[0]), \
+                patch("aonohako.http_fleet.sleep", side_effect=advance) as wait:
+            self.assertEqual(workers[0].execute(self.old, body, 4)["status"], "Accepted")
+            self.assertEqual(workers[0].identity(), self.old)
+            self.assertEqual(workers[1].execute(self.old, body, 4)["status"], "Accepted")
+            wait.assert_not_called()
+            self.assertEqual(workers[0].execute(self.old, body, 4)["status"], "Accepted")
+            wait.assert_called_once_with(1.111111112)
+            self.assertEqual(authenticated_at, [-3_000_000_000] * 3 + [-1_888_888_888])
+
+    def test_execute_pacing_rejects_invalid_rate(self):
+        for value in (0, -1, 54.0, True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                HTTPWorker(self.client.origin, lambda: {}, max_execute_requests_per_minute=value)
+
+    def test_paced_execute_preserves_the_first_http_429(self):
+        calls = []
+
+        def rate_limited(handler):
+            calls.append(handler.rfile.read(int(handler.headers["Content-Length"])))
+            handler.reply(429, b'{"error":"principal_rate_limited"}', "application/json")
+
+        worker = HTTPWorker(self.client.origin, lambda: {}, max_execute_requests_per_minute=54)
+        with patch.object(self.server.RequestHandlerClass, "do_POST", rate_limited), \
+                self.assertRaisesRegex(ProtocolError, "HTTP 429"):
+            worker.execute(self.old, {"limits": {"time_ms": 4}}, 4)
+        self.assertEqual(len(calls), 1)
+
+    def test_paced_batch_completes_under_the_worker_minute_limit(self):
+        now = [0]
+        admissions = []
+
+        def advance(seconds):
+            now[0] += max(1, round(seconds * 1_000_000_000))
+
+        def limited_execute(handler):
+            handler.rfile.read(int(handler.headers["Content-Length"]))
+            if admissions and now[0] - admissions[0] >= 60_000_000_000:
+                admissions.clear()
+            if len(admissions) == 60:
+                return handler.reply(429, b'{"error":"principal_rate_limited"}', "application/json")
+            admissions.append(now[0])
+            handler.reply(200, b'event: result\ndata: {"status":"Accepted"}\n\n', "text/event-stream")
+
+        body = {"limits": {"time_ms": 4}}
+        with patch.object(self.server.RequestHandlerClass, "do_POST", limited_execute), \
+                patch("aonohako.http_fleet.monotonic_ns", side_effect=lambda: now[0]), \
+                patch("aonohako.http_fleet.sleep", side_effect=advance):
+            for _ in range(60):
+                self.client.execute(self.old, body, 4)
+            with self.assertRaisesRegex(ProtocolError, "HTTP 429"):
+                self.client.execute(self.old, body, 4)
+            admissions.clear()
+            paced = HTTPWorker(self.client.origin, lambda: {}, max_execute_requests_per_minute=54)
+            for _ in range(240 * 3 + 8 + 6):
+                self.assertEqual(paced.execute(self.old, body, 4)["status"], "Accepted")
+
     def test_interrupted_chunked_calibration_is_a_protocol_failure(self):
         def interrupted(handler):
             handler.rfile.read(int(handler.headers["Content-Length"]))
@@ -155,7 +229,8 @@ class WireTests(unittest.TestCase):
             configs.write_text(json.dumps([{"url": url} for url in urls]))
             req = Path(tmp) / "request.json"
             req.write_text('{"limits":{"time_ms":4}}')
-            args = ["http_fleet", "--clock", "standard-v1", "--workers", str(configs), str(req)]
+            args = ["http_fleet", "--clock", "standard-v1", "--workers", str(configs),
+                    "--max-execute-requests-per-minute", "54", str(req)]
             with patch.object(sys, "argv", args), patch("aonohako.http_fleet.FleetClock") as clock:
                 clock.return_value.judge.return_value = Mock(status="Accepted", within_limit=True,
                     launches=4, restarts=0, instances=("a", "b", "c", "d", "e"))
@@ -167,6 +242,7 @@ class WireTests(unittest.TestCase):
                 self.assertNotEqual(reference, fixed_reference())
                 self.assertEqual([w.origin for w in workers], urls)
                 self.assertTrue(all(w.runtime_profile == "standard-v1" for w in workers))
+                self.assertTrue(all(w._execute_interval_ns == 1_111_111_112 for w in workers))
 
     def test_component_cli_full_bound_five_worker_receipts_and_censored_watchdog(self):
         fixed = json.loads((PYTHON / "aonohako/component_reference.json").read_bytes())["medians"]

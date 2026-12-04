@@ -29,6 +29,8 @@ PYTHONPATH=python python3 -B -m aonohako.http_fleet \
 
 The CLI prints one JSON verdict per completed request. An ineligible native result produces `Unavailable`, includes the native receipt, and exits with code 2. A truncated stream or a fleet that keeps changing cannot yield a timing verdict. Keep one `FleetClock` alive across submissions to reuse the process-bound scales.
 
+For long runs on private Cloud Run workers using the default 60 requests per minute per authenticated principal, use `--max-execute-requests-per-minute 54` or construct each `HTTPWorker` with `max_execute_requests_per_minute=54`. Reuse the worker objects throughout the run. Each worker serializes and spaces its execute requests independently, so separate workers can run in parallel. Include compile requests and traffic from other clients using the same principal on that worker when selecting the rate.
+
 ```python
 from aonohako.fleet import FleetClock
 from aonohako.http_fleet import HTTPWorker, fixed_reference

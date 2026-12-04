@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import re
 import sys
+from threading import Lock
+from time import monotonic_ns, sleep
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -26,6 +28,7 @@ STANDARD_REFERENCE_FILE = "458fd8a4c2852187b3d252f4e591c77cd67a0979db7a1246dbea4
 STANDARD_NURSERY_BYTES = 4 * 1024 * 1024
 MAX_EVENT = 64 << 20
 MAX_STREAM = 128 << 20
+NANOSECONDS_PER_SECOND = 1_000_000_000
 
 
 class ProtocolError(ValueError):
@@ -110,7 +113,7 @@ def _worker_id(headers):
 
 class HTTPWorker:
     """A direct native endpoint. headers() may refresh credentials on each call."""
-    def __init__(self, origin, headers, *, timeout=180, runtime_profile=None):
+    def __init__(self, origin, headers, *, timeout=180, runtime_profile=None, max_execute_requests_per_minute=None):
         url = urlsplit(origin)
         loopback = url.hostname in ("localhost", "127.0.0.1", "::1")
         if (not url.hostname or url.username is not None or url.password is not None
@@ -119,19 +122,33 @@ class HTTPWorker:
             raise ValueError("expected a worker HTTPS origin or a loopback HTTP origin")
         if runtime_profile not in (None, STANDARD_PROFILE):
             raise ValueError("unknown worker calibration profile")
+        rate = max_execute_requests_per_minute
+        if rate is not None and (type(rate) is not int or rate <= 0):
+            raise ValueError("max_execute_requests_per_minute must be a positive integer")
         self.runtime_profile = runtime_profile
         self.origin = origin.rstrip("/")
         self.headers = headers
         self.timeout = timeout
         self.opener = build_opener(_NoRedirect())
+        self._execute_interval_ns = (60 * NANOSECONDS_PER_SECOND + rate - 1) // rate if rate else 0
+        self._next_execute_ns = None
+        self._execute_lock = Lock()
 
     def _request(self, path, expected=None, body=None, *, with_profile=False):
         try:
+            if path == "/execute" and self._execute_interval_ns:
+                with self._execute_lock:
+                    return self._exchange(path, expected, body, with_profile, pace=True)
             return self._exchange(path, expected, body, with_profile)
         except HTTPException as error:
             raise ProtocolError(f"{path}: incomplete or invalid HTTP response") from error
 
-    def _exchange(self, path, expected, body, with_profile):
+    def _exchange(self, path, expected, body, with_profile, *, pace=False):
+        if pace:
+            now = monotonic_ns()
+            while self._next_execute_ns is not None and now < self._next_execute_ns:
+                sleep((self._next_execute_ns - now) / NANOSECONDS_PER_SECOND)
+                now = monotonic_ns()
         headers = dict(self.headers())
         encoded = None
         if body is not None:
@@ -140,6 +157,8 @@ class HTTPWorker:
         if expected is not None:
             headers[INSTANCE] = expected
         request = Request(self.origin + path, data=encoded, headers=headers)
+        if pace:
+            self._next_execute_ns = monotonic_ns() + self._execute_interval_ns
         try:
             response = self.opener.open(request, timeout=self.timeout)
         except HTTPError as error:
@@ -247,6 +266,8 @@ def main():
     parser.add_argument("--raw-watchdog-ms", type=int, help="explicit native CPU watchdog for component clocks, in milliseconds")
     parser.add_argument("--parallel-workers", action="store_true",
                         help="run component clock worker slots concurrently, with serial repetitions per worker")
+    parser.add_argument("--max-execute-requests-per-minute", type=int,
+                        help="space /execute launches under a per-worker request rate")
     parser.add_argument("--report-time", action="store_true",
                         help="include common CPU time for within-limit submissions")
     parser.add_argument("--workers", required=True, type=Path, help="JSON array of worker configurations in enrollment order")
@@ -264,7 +285,8 @@ def main():
         if args.parallel_workers and not component:
             raise ValueError("--parallel-workers applies only to component clocks")
         profile = STANDARD_PROFILE if (component or args.clock == STANDARD_PROFILE) else None
-        workers = [HTTPWorker(c["url"], lambda c=c: _headers(c), runtime_profile=profile) for c in configs]
+        workers = [HTTPWorker(c["url"], lambda c=c: _headers(c), runtime_profile=profile,
+                              max_execute_requests_per_minute=args.max_execute_requests_per_minute) for c in configs]
         if len({w.origin for w in workers}) != len(workers):
             raise ValueError("expected distinct worker origins in enrollment order")
         clock = None
