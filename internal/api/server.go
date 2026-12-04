@@ -784,9 +784,24 @@ func (s *Server) executeHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	resp.Reason = executeResultReason(resp.Status, resp.Reason)
+	for i := range resp.Steps {
+		step := &resp.Steps[i]
+		step.Reason = executeResultReason(step.Status, step.Reason)
+	}
 	if err := stream.Event("result", resp); err != nil {
 		slog.Error("execute: write result failed", "reqID", reqID, "err", err)
 	}
+}
+
+func executeResultReason(status, reason string) string {
+	if status == model.RunStatusTLE {
+		switch reason {
+		case "wall time limit exceeded", "cpu time limit exceeded", "time limit exceeded":
+			return ""
+		}
+	}
+	return reason
 }
 
 func firstNonEmpty(v ...string) string {

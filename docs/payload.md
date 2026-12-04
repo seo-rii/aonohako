@@ -560,7 +560,7 @@ root. Self-hosted cgroup timing is unchanged.
   "stderr": "",                             // truncated stderr (up to capture_limits.stderr_bytes when set, on non-zero exit only)
   "stdout_truncated": false,                // true when stdout exceeded the capture cap
   "stderr_truncated": false,                // true when stderr exceeded the capture cap
-  "reason": "",                             // human-readable error
+  "reason": "",                             // optional human-readable detail; standard time-limit messages are omitted
   "verdict_source": "stdout",               // source that selected the final verdict, when known
   "score": null,                            // nullable float 0.0–1.0 (SPJ, interactive, or communication score)
   "started_participants": 64,               // communication-v1 only; participant targets whose exec was confirmed
