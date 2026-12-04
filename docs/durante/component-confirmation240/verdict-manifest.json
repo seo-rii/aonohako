@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "artifact_sha256": "ee62d0a4fac5a4ff5bb0b78782da1fc4a9ac099cd8d2caad7f59312360f475be",
+      "case_id": "verdict-cpp-exit",
+      "expected_status": "Runtime Error",
+      "language": "CPP20",
+      "memory_mb": 128,
+      "request_sha256": "d42648713860baa1bd144d1b1da3bed9faf7758472e99caadb9edbfca9549071",
+      "source": "exit.cpp",
+      "source_sha256": "cb54c8ddd4e6920b30ea7b6097af3501daff20faf3c4a1db4d6c9f849137cbfc"
+    },
+    {
+      "artifact_sha256": "1218218a407aa6d5ccbaee56ba0c0ff27b5fcd828cad5b554288c8df8b3355f2",
+      "case_id": "verdict-cpp-abort",
+      "expected_status": "Runtime Error",
+      "language": "CPP20",
+      "memory_mb": 128,
+      "request_sha256": "328b4cfdf0e8acb183548e98eda07584fd6fee6bf49cd4bdaa5a1bb07045afff",
+      "source": "abort.cpp",
+      "source_sha256": "e3a1d3c78142ee8f2e0376c8e5ed1df6c99eb23d13b2cfb0bd1893de9097fab8"
+    },
+    {
+      "artifact_sha256": "4b1daf9575ca60a3b4a17f3526759f7b443d426a535b397c315eeedbe497cef3",
+      "case_id": "verdict-rust-panic",
+      "expected_status": "Runtime Error",
+      "language": "RUST2024",
+      "memory_mb": 128,
+      "request_sha256": "bf4f5e79d5d0ab7735b0e6a94c412290ed73833d1e8f04ef8233a5af8bd1a98e",
+      "source": "panic.rs",
+      "source_sha256": "1426dfcd566b75c4c728a2346a289f8bf9dc4c0a7e74568bb4260ecf6e3248da"
+    },
+    {
+      "artifact_sha256": "a74de0a98912b757e6a872055c572c8cf103a5d7733558e050df8a32ff23777b",
+      "case_id": "verdict-rust-exit",
+      "expected_status": "Runtime Error",
+      "language": "RUST2024",
+      "memory_mb": 128,
+      "request_sha256": "55c843d2cb53763fa2160de0d7b230db149821022d33efc017153e9bc3119f5b",
+      "source": "exit.rs",
+      "source_sha256": "61990315227f3681c19d1efb7a07b8fd43d3b96657d9286e4f25666827fb0a35"
+    },
+    {
+      "artifact_sha256": "57a9fe6c9a36929e0ab71c588eaefcb17a70c25e08c6394170101f760ccea152",
+      "case_id": "verdict-cpp-heap",
+      "expected_status": "Memory Limit Exceeded",
+      "language": "CPP20",
+      "memory_mb": 64,
+      "request_sha256": "60f0a465ca1221789f5dc5dd9162d6a398f2fac82626d3bfa800e94dcb08a48b",
+      "source": "heap.cpp",
+      "source_sha256": "4ba8dd7d063496fc4cde93e70b79cfb673d6010abe8d7eb49769cf0511ec071b"
+    },
+    {
+      "artifact_sha256": "5bddc936c18ce65212d8544699fbadb20470e0f1d07827f53aa19463e3f75b5b",
+      "case_id": "verdict-cpp-anonymous",
+      "expected_status": "Memory Limit Exceeded",
+      "language": "CPP20",
+      "memory_mb": 64,
+      "request_sha256": "6ebd451e5f7a280a6b204d3ef9b37cf03fa2f2b667664207195ddd3e55279d4a",
+      "source": "anonymous.cpp",
+      "source_sha256": "270af9a1a9e8e16b632dab0cad16d6e66ab9e1f3cd1125407060d34ceec9883c"
+    },
+    {
+      "artifact_sha256": "b2229e51bf69523bba02fbaeb6f71227116af58cbd5545ca0a4da84027017aaf",
+      "case_id": "verdict-rust-vector",
+      "expected_status": "Memory Limit Exceeded",
+      "language": "RUST2024",
+      "memory_mb": 64,
+      "request_sha256": "9c023287140e18eb15729c2ecac2c056ff1beb2b24b05ef2bdabde2a3abeaf43",
+      "source": "vector.rs",
+      "source_sha256": "3e9bb6883ca9f4929a5f856be1f1ddafcad7700358a24ac25ab13ef810c00f9e"
+    },
+    {
+      "artifact_sha256": "435331491613356746fcab538580b0f71430e2b9f1aa2dfece0a70eee8c10413",
+      "case_id": "verdict-rust-chunks",
+      "expected_status": "Memory Limit Exceeded",
+      "language": "RUST2024",
+      "memory_mb": 64,
+      "request_sha256": "f4840eeb064e1ba7e2a27b06af1c163f1aa28f78668e2aabce4c6f262a0a6ded",
+      "source": "chunks.rs",
+      "source_sha256": "004479bd92f18f83336db8a8c9016f90332d945765ece02538a18406505939d0"
+    }
+  ]
+}
