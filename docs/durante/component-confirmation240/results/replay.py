@@ -5,19 +5,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median
-import sys
 
+from qualify import CLOUD_TARGETS, TARGETS, combined_report, registered_cases
+from score import comparison, estimate_ns, score
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
-sys.path.insert(0, str(STUDY))
-
-from score import case_rows, combined_report, comparison, estimate_ns, score
-
-
 NATIVE = {"CPP20", "RUST2024"}
-CLOUD_TARGETS = [f"cloud-standard-v1-slot-{slot}" for slot in range(5)]
-TARGETS = CLOUD_TARGETS + ["gce-ordinary"]
 
 
 def read(path):
@@ -46,13 +40,22 @@ def replay():
     inputs = read(HERE / "analysis-inputs.json")
     if sha256(registration).hexdigest() != inputs["source_digests"]["registration_sha256"]:
         raise ValueError("public observations do not belong to this registration")
-    manifest = STUDY / "request-manifest.json"
-    if sha256(manifest.read_bytes()).hexdigest() != json.loads(registration)["request_manifest_sha256"]:
-        raise ValueError("timing manifest differs from the registration")
-    cases = case_rows(manifest, "input_sha256")
+    cases, verdict_cases = registered_cases()
     observations = read(HERE / "timing-observations.json")["cases"]
-    verdict_cases = read(STUDY / "verdict-manifest.json")["cases"]
-    verdict_observations = read(HERE / "gce-verdicts.json")["cases"]
+    matrix = inputs["negative_status_by_target"]
+    if set(matrix) != {row["case_id"] for row in verdict_cases} or any(set(row) != set(TARGETS) for row in matrix.values()):
+        raise ValueError("archived verdict projections must cover every case and all six targets")
+    gce_verdicts = read(HERE / "gce-verdicts.json")["cases"]
+    statuses = {row["case_id"]: row["status"] for row in gce_verdicts}
+    if statuses != {case: row["gce-ordinary"] for case, row in matrix.items()}:
+        raise ValueError("GCE verdict projection differs between the reports")
+    # Cloud case-to-request bindings were validated before projecting the archived matrix.
+    verdict_observations = [dict(row, target="gce-ordinary") for row in gce_verdicts]
+    verdict_observations.extend(
+        {"target": target, "case_id": case["case_id"], "request_sha256": case["request_sha256"],
+         "status": matrix[case["case_id"]][target]}
+        for case in verdict_cases for target in CLOUD_TARGETS
+    )
     baseline = combined_report(cases, observations, verdict_cases, verdict_observations)
     baseline_cases = baseline["accuracy"]["cases"]
     missing = {case for case, row in baseline_cases.items() if not row["startup"]["available"]}
@@ -98,15 +101,6 @@ def replay():
             value = shadow(value, entry["native_peak_rss_kib"], model)
         earlier_shadow += comparison(list(value.as_integer_ratio()), row["reference_ns"])["passed"]
 
-    matrix = inputs["negative_status_by_target"]
-    if set(matrix) != {row["case_id"] for row in verdict_cases} or any(set(row) != set(TARGETS) for row in matrix.values()):
-        raise ValueError("negative verdict projections must cover every case and all six targets")
-    statuses = {row["case_id"]: row["status"] for row in verdict_observations}
-    if any(statuses[case] != row["gce-ordinary"] for case, row in matrix.items()):
-        raise ValueError("GCE verdict projection differs between the reports")
-    verdict_total = len(verdict_cases) * len(TARGETS)
-    verdict_matches = sum(matrix[row["case_id"]][target] == row["expected_status"]
-                          for row in verdict_cases for target in TARGETS)
     diagnostic = inputs["historical_diagnostics"]
     if (set(diagnostic) != {row["case_id"] for row in read(STUDY / "diagnostic-manifest.json")["cases"]}
             or any(set(row) != set(TARGETS) for row in diagnostic.values())):
@@ -125,7 +119,7 @@ def replay():
         "http_429_timing_cases": len(missing),
         "http_429_attempts": sum(limits.values()),
         "startup_outside_gate": sorted(misses),
-        "negative_verdicts": {"passed": verdict_matches, "total": verdict_total},
+        "negative_verdicts": baseline["negative_verdicts"],
         "historical_diagnostics": diagnostic_summary,
         "single_fleet_shadow": {"counts": shadow_results["summaries"]["all"]["startup"], "gains": gains, "losses": losses},
         "retrospective_cross_fleet": {

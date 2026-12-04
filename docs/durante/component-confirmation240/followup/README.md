@@ -17,3 +17,6 @@ Each diagnostic request uses the exact original wire bytes and the same bound wo
 
 The [earlier acquisition results and RSS replay](../results/) record the
 baseline to compare against in the paced follow-up.
+The original study's [six-target audited scorer](../results/README.md#qualification-with-audited-observations)
+applies its sealed 240/240 timing criterion and checks all 48 required
+negative verdict observations.

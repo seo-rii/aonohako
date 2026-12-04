@@ -12,7 +12,7 @@ The complete Cloud Run retry measured **220 of 240** registered timing cases. Th
 | JavaScript | 37/40 | 37/40 | 25/40 |
 | **All** | **220/240** | **209/240** | **144/240** |
 
-Four Runtime Error cases and four Memory Limit Exceeded cases each reproduced the registered verdict on five Cloud Run workers and one ordinary GCE target, **48/48 verdict observations**. Six historical diagnosis cases supplied 36 supplemental timings and stay outside the 240-case denominator. The completed run failed the registered accuracy gate. [Study registration](../README.md)
+Four Runtime Error cases and four Memory Limit Exceeded cases each reproduced the registered verdict on five Cloud Run workers and one ordinary GCE target, **48/48 verdict observations**. Six historical diagnosis cases supplied 36 supplemental timings and stay outside the 240-case denominator. The completed run failed the registered accuracy gate. The original study README records the pre-acquisition plan. [Study registration](../README.md)
 
 ## Eleven measured startup misses
 
@@ -57,3 +57,13 @@ The separately restored original-fleet prefix contained complete timings for all
 From the study directory, run `python3 -B results/replay.py`. It uses the checked-in registration, manifests and exact scorer to rebuild the released totals, RSS shadow and separate cross-fleet diagnostic. The public projections retain case and request bindings, exact rational estimates, seven reference samples, negative status by logical slot and the peak RSS readings needed to apply the candidate.
 
 The input file digests link the projections to independently audited acquisitions. Replay starts from those numerical projections. Raw HTTP or SSE receipts, service identities, keys and host paths are absent. Candidate fit and source-group holdout totals are archived summaries. The replay reproduces scores for the frozen RSS rule without fitting the earlier source folds.
+
+## Qualification with audited observations
+
+Apply the sealed 240/240 timing gate and all **48** verdict requirements with the six-target scorer.
+
+```sh
+python3 -B results/qualify.py /path/to/audited-timing.json /path/to/audited-verdict-matrix.json
+```
+
+Both files use a top-level `cases` array. Timing rows follow the [study observation schema](../README.md#acquisition-and-scoring). Supply one audited verdict row per registered case and target with `case_id`, `request_sha256`, `status` and `target`. Use `cloud-standard-v1-slot-0` through `cloud-standard-v1-slot-4` and `gce-ordinary`. A transport failure can carry `transport_error`. An omitted target, failed transport, wrong status or mismatched request digest fails qualification. The original frozen `score.py` applies the negative verdict primitive to one target per invocation. The six-target scorer validates the two manifests against the original registration and aggregates all targets before deciding qualification.
