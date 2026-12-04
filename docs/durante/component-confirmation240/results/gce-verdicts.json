@@ -1,0 +1,11 @@
+{"cases": [
+
+  {"case_id": "verdict-cpp-abort", "request_sha256": "328b4cfdf0e8acb183548e98eda07584fd6fee6bf49cd4bdaa5a1bb07045afff", "status": "Runtime Error"},
+  {"case_id": "verdict-cpp-anonymous", "request_sha256": "6ebd451e5f7a280a6b204d3ef9b37cf03fa2f2b667664207195ddd3e55279d4a", "status": "Memory Limit Exceeded"},
+  {"case_id": "verdict-cpp-exit", "request_sha256": "d42648713860baa1bd144d1b1da3bed9faf7758472e99caadb9edbfca9549071", "status": "Runtime Error"},
+  {"case_id": "verdict-cpp-heap", "request_sha256": "60f0a465ca1221789f5dc5dd9162d6a398f2fac82626d3bfa800e94dcb08a48b", "status": "Memory Limit Exceeded"},
+  {"case_id": "verdict-rust-chunks", "request_sha256": "f4840eeb064e1ba7e2a27b06af1c163f1aa28f78668e2aabce4c6f262a0a6ded", "status": "Memory Limit Exceeded"},
+  {"case_id": "verdict-rust-exit", "request_sha256": "55c843d2cb53763fa2160de0d7b230db149821022d33efc017153e9bc3119f5b", "status": "Runtime Error"},
+  {"case_id": "verdict-rust-panic", "request_sha256": "bf4f5e79d5d0ab7735b0e6a94c412290ed73833d1e8f04ef8233a5af8bd1a98e", "status": "Runtime Error"},
+  {"case_id": "verdict-rust-vector", "request_sha256": "9c023287140e18eb15729c2ecac2c056ff1beb2b24b05ef2bdabde2a3abeaf43", "status": "Memory Limit Exceeded"}
+]}

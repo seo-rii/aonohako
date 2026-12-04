@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-4",
+      "entry_point": "Main",
+      "expected_sha256": "4c29639363374a5202168d04aa446ff9c800adfed441451b8ec209ba111f2279",
+      "input_sha256": "75f613fd82295c5edeb967c151e54f9ce809dec241fe1c5c47c43b17a07ddaaf",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "265498e0594cd2e97fa613b9dad9fff1e085498e511887258aec66469bca8124",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "5f739da6aa45012f7ab349b81913d2a249a6838cdd5d10d97c1caaac5b74369e"
+      },
+      "case_id": "native-grid-3",
+      "entry_point": "Main",
+      "expected_sha256": "a10ecc5b128d4a7d09d7485d40ebe19a627591d30244956e8c49b4acc1d944be",
+      "input_sha256": "c7a3e33aa6226f9ef1b699f16c8ea3ea408259355960504e56455dd79dac61d5",
+      "language": "RUST2024",
+      "problem": "grid",
+      "request_sha256": "0dbde458a9b5750f040b006c45dc750073a7b5972264c75bc2867452c608d56c",
+      "source_sha256": "36446cde163f0d9a1959ca1e86f5c2d17dbea7eddac620787b81c0573e4216cb",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-3",
+      "entry_point": "Main",
+      "expected_sha256": "c0e45f5672f7bccf37453741c4a5243d040e3f5b3ca78e7c89c75d9e34c2d4ac",
+      "input_sha256": "d4edfc2233e0cd29cb0b1908a95745fb3fad02a9a6772a3912f0d65772e16958",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "605cdd699d61f8512a4f98d58178c7858f4f680e78f3ed0896b569b32de865e9",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 3
+    },
+    {
+      "artifact_digests": {
+        "Main": "5f739da6aa45012f7ab349b81913d2a249a6838cdd5d10d97c1caaac5b74369e"
+      },
+      "case_id": "native-grid-4",
+      "entry_point": "Main",
+      "expected_sha256": "37ddff0789708b119e407d49b307ae13d575d414fd89297184d8459e1d816bda",
+      "input_sha256": "be4da2346ca64b3fe10719f0e5e094ae62a83cd472e604c84760787d1f6882f9",
+      "language": "RUST2024",
+      "problem": "grid",
+      "request_sha256": "38693e79633fe5a7ea9e265c0143352bf860aabfbafada219542e5c5635aaf7a",
+      "source_sha256": "36446cde163f0d9a1959ca1e86f5c2d17dbea7eddac620787b81c0573e4216cb",
+      "variant": 4
+    },
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-1",
+      "entry_point": "Main",
+      "expected_sha256": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc",
+      "input_sha256": "e0dc7475f5ff1776ad1a6a5d91a8fd00ce08d9a2ab4678dc06b881f7fd50ea9b",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "a041b278b951d42ab7ca721164c981448cf9124f9653c742d608187fd6fdd64b",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 1
+    },
+    {
+      "artifact_digests": {
+        "Main": "58954d045074b5dcd4d8358bfc46fb59d27920a8a40294e08fcf64efb59bb687"
+      },
+      "case_id": "native-coins-2",
+      "entry_point": "Main",
+      "expected_sha256": "56292515f7d3a7110811eb8de26b3f75f82a0766aa5a1fd66ebcfcb84fe6d5ff",
+      "input_sha256": "a5cae87ef02c0d62b10dbee0b6e93617a3c28d0160ede48bd39ef1ee8b4ff5fd",
+      "language": "CPP20",
+      "problem": "coins",
+      "request_sha256": "27e39c812d6261c8502eaeb5fa60a889b33643bf7ba0a367f1ff64f23b86f0b5",
+      "source_sha256": "cc56bf8fb3c01554f7a0fcaaaa9d81142dcff91e77a3bbe4290136f58a654a7b",
+      "variant": 2
+    }
+  ]
+}

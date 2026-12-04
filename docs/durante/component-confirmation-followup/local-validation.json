@@ -1,0 +1,58 @@
+{
+  "profiles": {
+    "ordinary": {
+      "native-sensitivity": {
+        "accepted": 48,
+        "enrolled": 48,
+        "unavailable": 0
+      },
+      "positive_http_status": {
+        "200": 138
+      },
+      "runtime-matrix": {
+        "accepted": 90,
+        "enrolled": 90,
+        "unavailable": 0
+      },
+      "supplemental-verdicts": {
+        "enrolled": 12,
+        "passed": 12
+      }
+    },
+    "standard-v1": {
+      "native-sensitivity": {
+        "accepted": 48,
+        "enrolled": 48,
+        "unavailable": 0
+      },
+      "positive_http_status": {
+        "200": 138
+      },
+      "runtime-matrix": {
+        "accepted": 90,
+        "enrolled": 90,
+        "unavailable": 0
+      },
+      "supplemental-verdicts": {
+        "enrolled": 12,
+        "passed": 12
+      }
+    }
+  },
+  "scope": "local-execute",
+  "suites": {
+    "native-sensitivity": {
+      "cases": 48,
+      "request_manifest_sha256": "f1f9ae3ecfe916176e4df661e0aee3e4aebe829af11c12d5b46452646b1935e5"
+    },
+    "runtime-matrix": {
+      "cases": 90,
+      "request_manifest_sha256": "d8dd633c662c6b146236ccc351af32ce35c0452420967f67deceeadf1f215d6f"
+    },
+    "supplemental-verdicts": {
+      "cases": 12,
+      "request_manifest_sha256": "82bc416bc893dcaed60420049a62190aaef18d9045b115a8a437194ee1831de0"
+    }
+  },
+  "timing_qualification": "pending"
+}
