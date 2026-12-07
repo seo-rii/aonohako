@@ -5356,7 +5356,7 @@ languages:
     smoke:
       command:
         - bash
-        - -lc
+        - -c
         - |
           set -euo pipefail
           printf '%s\n' '어떻게' '식........... ........ㅋ' '이 사람이름이냐ㅋㅋ' > Hello.uhm
