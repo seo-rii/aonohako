@@ -302,8 +302,8 @@ func runtimeStartupMemoryMB() map[string]int {
 		"dart":       288,
 		"bun":        64,
 		// A 4 MiB judge problem receives 2x + 64 MiB for these runtimes.
-		"csharp":     72,
-		"vbnet":      72,
+		"csharp": 72,
+		"vbnet":  72,
 	}
 }
 
@@ -5075,10 +5075,11 @@ console.log(fs.readFileSync('same-folder.txt', 'utf8'));`),
 			limits:          model.Limits{TimeMs: 12000, MemoryMB: 1536},
 			sources: []model.Source{
 				source("Program.vb", `Imports System
+Imports System.Linq
 
 Module Program
   Sub Main()
-    Dim input = Console.ReadLine().Split(" "c)
+    Dim input As String() = Console.ReadLine().Split(" "c)
     Console.WriteLine(input.Sum(Function(x) CInt(x)))
   End Sub
 End Module`),
