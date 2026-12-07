@@ -60,7 +60,7 @@ func TestUHMLANGSmokeFailureHandling(t *testing.T) {
 		}
 	}
 	smoke := uhmlangCatalogEntry(t).Smoke.Command
-	if len(smoke) != 3 || smoke[0] != "bash" || smoke[1] != "-lc" {
+	if len(smoke) != 3 || smoke[0] != "bash" || smoke[1] != "-c" {
 		t.Fatalf("unexpected smoke command: %q", smoke)
 	}
 	fake := filepath.Join(t.TempDir(), "interpreter")
@@ -95,9 +95,10 @@ fi
 		t.Helper()
 		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 		defer cancel()
-		cmd := exec.CommandContext(ctx, "bash", "-lc", script)
+		cmd := exec.CommandContext(ctx, smoke[0], smoke[1], script)
 		cmd.Dir = t.TempDir()
-		cmd.Env = append(os.Environ(), "UHMLANG_FAIL_SOURCE="+source, "UHMLANG_FAIL_MODE="+mode)
+		// Keep host Bash startup files outside the fault-injection deadline.
+		cmd.Env = append(os.Environ(), "BASH_ENV=", "UHMLANG_FAIL_SOURCE="+source, "UHMLANG_FAIL_MODE="+mode)
 		output, err := cmd.CombinedOutput()
 		if ctx.Err() != nil {
 			t.Fatalf("smoke script hung: %v\n%s", ctx.Err(), output)
