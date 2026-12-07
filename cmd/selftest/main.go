@@ -301,6 +301,9 @@ func runtimeStartupMemoryMB() map[string]int {
 		"swift":      288,
 		"dart":       288,
 		"bun":        64,
+		// A 4 MiB judge problem receives 2x + 64 MiB for these runtimes.
+		"csharp":     72,
+		"vbnet":      72,
 	}
 }
 
@@ -5075,10 +5078,8 @@ console.log(fs.readFileSync('same-folder.txt', 'utf8'));`),
 
 Module Program
   Sub Main()
-    Dim values = Array.ConvertAll(
-      Console.In.ReadToEnd().Split(CType(Nothing, Char()), StringSplitOptions.RemoveEmptyEntries),
-      AddressOf Integer.Parse)
-    Console.WriteLine(values(0) + values(1))
+    Dim input = Console.ReadLine().Split(" "c)
+    Console.WriteLine(input.Sum(Function(x) CInt(x)))
   End Sub
 End Module`),
 			},
