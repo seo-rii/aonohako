@@ -736,3 +736,17 @@ func TestMalbolgeProfileUsesValidatedBundledRuntime(t *testing.T) {
 		t.Fatalf("MALBOLGE resource profile = %+v, want 5x+1000ms and 64 MiB reserve", profile)
 	}
 }
+
+func TestDotnetProfilesReserveManagedStartupMemory(t *testing.T) {
+	for _, language := range []string{"VBNET", "VB", "CSHARP"} {
+		t.Run(language, func(t *testing.T) {
+			profile, ok := Resolve(language)
+			if !ok {
+				t.Fatalf("Resolve(%q) reported unsupported language", language)
+			}
+			if profile.MemoryMultiplier != 2 || profile.MemoryOffsetMB != 64 {
+				t.Fatalf("%s resource profile = %+v, want 2x + 64 MiB", language, profile)
+			}
+		})
+	}
+}
