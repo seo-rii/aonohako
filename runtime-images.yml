@@ -307,6 +307,7 @@ languages:
         - filelock==4.2.1
         - numpy==2.4.4
         - pandas==3.0.2
+        - scikit-learn==1.9.1
         - seaborn==0.13.2
         - matplotlib==3.10.8
         - pillow==13.0.0
@@ -331,12 +332,14 @@ languages:
           import qiskit
           import seaborn as sns
           import torch
+          from sklearn.tree import DecisionTreeClassifier
           total = int(np.arange(5).sum())
           assert int(pd.Series([1, 2, 3]).sum()) == 6
           assert torch.tensor([1, 2]).sum().item() == 3
           assert int(jnp.arange(5).sum()) == 10
           assert callable(PIL.Image.new)
           assert callable(qiskit.QuantumCircuit)
+          assert callable(DecisionTreeClassifier)
           assert sns.__version__
           assert "/usr/local/lib/aonohako/python" in os.environ.get("PYTHONPATH", "")
           pathlib.Path("same-folder.txt").write_text(str(total), encoding="utf-8")

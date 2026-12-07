@@ -4870,6 +4870,7 @@ import pandas as pd
 import PIL.Image
 import qiskit
 import seaborn as sns
+from sklearn.tree import DecisionTreeClassifier
 
 values = list(map(int, input().split()))
 total = sum(values)
@@ -4878,6 +4879,8 @@ assert int(pd.Series([1, 2, 3]).sum()) == 6
 assert callable(PIL.Image.new)
 assert callable(qiskit.QuantumCircuit)
 assert sns.__version__
+classifier = DecisionTreeClassifier(random_state=0).fit([[0], [1]], [0, 1])
+assert classifier.predict([[0], [1]]).tolist() == [0, 1]
 pathlib.Path("same-folder.txt").write_text(str(total), encoding="utf-8")
 print(pathlib.Path("same-folder.txt").read_text(encoding="utf-8"))`),
 			},

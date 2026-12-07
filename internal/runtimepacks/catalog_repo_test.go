@@ -513,7 +513,7 @@ func TestRepositoryCatalogStrengthensNewLanguageSmokeCoverage(t *testing.T) {
 			"g++ -std=c++17 -O2 -pipe Checker.cpp -o Checker",
 			"./Checker input.txt output.txt answer.txt",
 		},
-		"python":     {"import qiskit", `"/usr/local/lib/aonohako/python" in os.environ.get("PYTHONPATH", "")`},
+		"python":     {"import qiskit", "from sklearn.tree import DecisionTreeClassifier", `"/usr/local/lib/aonohako/python" in os.environ.get("PYTHONPATH", "")`},
 		"purescript": {"purescript@0.15.16", "spago@1.0.4", "registry: 77.4.1", "spago build", `require("./output/Main/index.js").main();`},
 		"quickjs":    {"QUICKJS_VERSION=2026-06-04", "QUICKJS_SHA256=b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a", "sha256sum -c -", `if (0 && has_suffix(module_name, ".so"))`, "examples/fib.so", "make -C /tmp/quickjs-src -j2 qjs qjsc examples/fib.so", "dlopen|dlsym|dlclose", `qjs_status=0; qjs_help="$(qjs --help 2>&1)" || qjs_status=$?`, `test "${qjs_status}" -eq 0 || test "${qjs_status}" -eq 1`, `grep -Fqx "QuickJS version ${QUICKJS_VERSION}"`, `qjsc_status=0; qjsc_help="$(qjsc --help 2>&1)" || qjsc_status=$?`, `test "${qjsc_status}" -eq 0 || test "${qjsc_status}" -eq 1`, `grep -Fqx "QuickJS Compiler version ${QUICKJS_VERSION}"`, "qjsc -s -c -o .cache/quickjs/check.c", "qjs --memory-limit 134217728 --stack-size 1048576 --std Main.js", "test ! -e aonohako-quickjs-compile-leak", "Broken.js", "Reject.js", "InternalError: out of memory"},
 		"typescript": {"declare const require: any;", "const fs = require('fs');", "tsc Main.ts --module commonjs --target es2019 --outDir dist", "node --disable-wasm-trap-handler --max-old-space-size=64 --max-semi-space-size=1 --stack-size=2048 dist/Main.js"},
@@ -1666,6 +1666,7 @@ func TestRepositoryCatalogPythonIncludesJudgeLibrariesAndPyPy(t *testing.T) {
 	for _, pkg := range []string{
 		"numpy==2.4.4",
 		"pandas==3.0.2",
+		"scikit-learn==1.9.1",
 		"seaborn==0.13.2",
 		"matplotlib==3.10.8",
 		"pillow==13.0.0",
