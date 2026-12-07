@@ -203,7 +203,7 @@ func TestCompileExecuteCasesExerciseAPlusBJudgeIO(t *testing.T) {
 func TestRuntimeStartupMemoryCoversResourceSensitiveLanguages(t *testing.T) {
 	limits := runtimeStartupMemoryMB()
 	compileCases := compileExecuteCases()
-	for _, language := range []string{"go", "rust", "pony", "powershell", "zig", "java", "java25", "kotlin-jvm", "erlang", "julia", "swift", "dart", "bun"} {
+	for _, language := range []string{"go", "rust", "pony", "powershell", "zig", "java", "java25", "kotlin-jvm", "erlang", "julia", "swift", "dart", "bun", "csharp", "vbnet"} {
 		memoryMB, ok := limits[language]
 		if !ok || memoryMB <= 0 {
 			t.Fatalf("runtime startup memory is missing language %q", language)
@@ -217,6 +217,11 @@ func TestRuntimeStartupMemoryCoversResourceSensitiveLanguages(t *testing.T) {
 	}
 	if got := limits["java"]; got != 64 {
 		t.Fatalf("Java constrained startup memory = %d, want 64", got)
+	}
+	for _, language := range []string{"csharp", "vbnet"} {
+		if got := limits[language]; got != 72 {
+			t.Fatalf("%s constrained startup memory = %d, want 72", language, got)
+		}
 	}
 }
 
