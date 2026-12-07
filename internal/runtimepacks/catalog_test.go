@@ -484,6 +484,7 @@ func TestToolchainVersionReportScriptCoversNewRuntimesAndPythonLibraries(t *test
 		`report_once "Ada" gnatmake -v`,
 		`report_python_pkg_once "Aheui" "aheui"`,
 		`report_python_pkg_once "NumPy" "numpy"`,
+		`report_python_pkg_once "scikit-learn" "scikit-learn"`,
 		`report_python_pkg_once "Torch" "torch"`,
 		`report_python_pkg_once "JAXLIB" "jaxlib"`,
 		`report_once "GCC" gcc -dumpfullversion -dumpversion`,

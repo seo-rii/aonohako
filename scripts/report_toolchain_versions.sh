@@ -146,6 +146,7 @@ if has_language "python"; then
     report_once "Python" python3 --version
     report_python_pkg_once "NumPy" "numpy"
     report_python_pkg_once "Pandas" "pandas"
+    report_python_pkg_once "scikit-learn" "scikit-learn"
     report_python_pkg_once "Seaborn" "seaborn"
     report_python_pkg_once "Matplotlib" "matplotlib"
     report_python_pkg_once "Pillow" "Pillow"

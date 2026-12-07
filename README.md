@@ -71,7 +71,8 @@ language-specific commands keep their declared order.
   downloads, empty profile sets, failed probes, malformed evidence, and
   non-portable archive checksum paths fail the summary job.
 - The current catalog covers native binaries, Python plus bundled judge
-  libraries (`numpy`, `pandas`, `seaborn`, `matplotlib`, `Pillow`, `qiskit`,
+  libraries (`numpy`, `pandas`, `scikit-learn` (imported as `sklearn`),
+  `seaborn`, `matplotlib`, `Pillow`, `qiskit`,
   `torch`, `torchvision`, `jax[cpu]`, and related dependencies), optional
   custom Python packages supplied at image build time, PyPy, Java/Kotlin/JVM languages,
   Scala 3, Node/Deno/Bun/QuickJS/TypeScript/CoffeeScript/Elm/ReScript/PureScript, AssemblyScript/WASI, .NET languages and PowerShell, Ruby, PHP, Lua/LuaJIT, Perl,
