@@ -138,7 +138,8 @@ func (i *InstallationIdentity) validForSource(commit, patch, replayPatch string)
 	return i.CoreSHA256 != stockReleaseSHA256
 }
 
-func snapshotInstallation(cfg Config) (InstallationIdentity, error) {
+// verifyInstallation reads and hashes the installation (see snapshotInstallation).
+func verifyInstallation(cfg Config) (InstallationIdentity, error) {
 	core, err := verifyRuntimeInstallation(cfg.Drrun)
 	if err != nil {
 		return InstallationIdentity{}, err

@@ -130,6 +130,13 @@ The runner checks the installation again after the execution tree stops.
 unavailable installation discards all totals. This does not prove that an
 administrator did not temporarily replace a file between the checks. Keep the
 installation immutable and operator-owned for the lifetime of the service.
+On Linux the worker reuses the last verified digests while the device, inode,
+size, mode, owner, modification and change times of the manifest, release
+core, launcher, client and runtime directories all stay the same, and only when
+each of those paths last changed more than one second before that verification
+began. Any write, permission change or replacement after that changes the
+change time, so the next check reads and hashes the files again. This saves
+reading and hashing about 3 MiB twice per measured execution.
 The installation identity includes `runtime_code_replay_patch_sha256` in
 addition to `runtime_patch_sha256`. Old seven-field identities remain readable
 and retain their original values, but do not satisfy current installation
