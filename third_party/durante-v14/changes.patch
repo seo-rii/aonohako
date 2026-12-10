@@ -1,0 +1,3258 @@
+diff --git a/README.md b/README.md
+index 70477464..9dbb6958 100644
+--- a/README.md
++++ b/README.md
+@@ -300,6 +300,10 @@ makes writable only around each patch no longer keeps running in its old form:
+ a block built while the protection change was still pending was taken for
+ read-only code
+ ([stress modes](docs/JIT_LIFECYCLE.md#code-that-keeps-changing-under-load)).
++A write to one page of a JIT's code cache no longer flushes the code of all its
++pages: the original runtime protected and flushed the whole mapping, so a JVM
++rebuilt its interpreter and compiled code after every new method
++([measurements](docs/JIT_LIFECYCLE.md#writes-to-a-large-code-cache)).
+ Updating this patch requires rebuilding the prepared SDK, client and CLI together;
+ `isolate` checks the reviewed patch digest.
+ 
+diff --git a/client/README.md b/client/README.md
+index f3eb9e8f..35101e52 100644
+--- a/client/README.md
++++ b/client/README.md
+@@ -2,7 +2,17 @@
+ 
+ Build `libdurante.so` using the [repository instructions](../README.md).
+ Launch it with `-outdir ABSOLUTE_PRIVATE_DIRECTORY`, optionally followed by
+-`-rep_bytes`. Add `-disallow_cpu_feature avx` and/or
++`-rep_bytes`. Add `-protect_meter` to isolate the counters, code cache and
++records from the measured application; this requires the prepared runtime
++launched with `-durante_window BASE` (the `durante run --protect-meter` flag
++sets both) and reports `meter_protection_version: 1` in each image's start
++record. The collector turns a tree whose images all carry it into
++`meter_protection: {"version": 1}` in the measurement; `SECURITY.md` lists
++every receipt field and its scope. The measurement contract keeps
++`counter_integrity: application_mutable` either way. See
++`client/meter_protect.h` and `SECURITY.md` for the protected ranges, the
++per-store range check, the allow-listed system calls and the compatibility
++limits. Add `-disallow_cpu_feature avx` and/or
+ `-disallow_cpu_feature simd` to stop before selected instructions execute.
+ Add `-cpuid_profile x86-64-v1` or `x86-64-v2` to report one fixed virtual
+ processor to application CPUID/XGETBV ([CPUID profiles](../docs/CPUID_PROFILE.md)).
+@@ -20,11 +30,27 @@ The inline entry preserves application flags, including values a signal handler
+ may inspect. Its scratch registers spill to client-owned TLS slots.
+ A restore-state handler recovers them if the runtime translates a thread inside
+ the entry. Each memory write records its replay checkpoint as one packed word in
+-another slot: the write's address, its length and its block suffix, stored as
+-two immediates with no scratch register. A block entry stores zero there.
+-Callbacks settle the word into the checkpoint state before they read or replace
+-it. A write that does not fit the word (a suffix above 4095 instructions) takes
+-the callback instead. It also returns a stored entry charge when a relocated
++another slot: the low 17 bits of the write's address, its length and its block
++suffix, stored by one move of a sign-extended 32-bit immediate with no scratch
++register. With `-memory_operand_bytes` two moves first store the write's suffix
++and operand widths in a further slot, and settling reads them with the word. A
++block entry stores zero there, or its callback clears it. Callbacks settle the word into the
++checkpoint state before they read or replace it. Each knows the write it
++expects (the REP instruction it observes, or the write or continuation the
++runtime replays) and takes the full address from it; a word whose low bits do
++not match leaves no checkpoint. The low bits identify the write because the word
++and the expected write are in the block being executed: every entry clears the
++word, and every settling callback names a write of the current block. Traces
++are off, and the runtime does not elide jumps or calls for a client, so a block
++is about `-max_bb_instrs` (256) contiguous instructions, under 4 KiB. A block whose code still spans 128 KiB
++less 16 bytes or more (with `-max_elide_jmp` or `-max_elide_call`) stores no
++packed words. A write that does not fit the word (a suffix above 1023
++instructions) or such a block takes the callback instead.
++`tests/checkpoint_identity.py` runs a build that also stores every write's full
++address and aborts if a settled word is kept or dropped differently from the
++full address; it covers HotSpot, V8, PyPy, PHP's JIT, `tests/jit_stress.py` and
++a fixture that writes its own code. The restore-state handler also returns a
++stored entry charge when a relocated
+ thread will enter the same block again. The layout depends only on the block, so
+ no translations are stored. A retry's first-block checks move from block entry
+ to the replay, REP, signal and snapshot callbacks. The entry sequence for each
+@@ -64,6 +90,39 @@ relocation will re-enter an unfinished entry, the restore-state handler takes
+ that entry's charge back and re-arms a pending REP retry. Work
+ already published for earlier blocks remains visible.
+ 
++The plain counter (no `-latency_bound`, operand bytes or `-protect_meter`),
++with or without `-live_work_v1`, keeps the countdown, the routine's arguments, its private stack top and its
++saved stack pointer in raw TLS slots of their own, so an entry addresses its
++whole state through the segment register and needs neither R11 nor the state
++pointer. The fast path spills RCX, reads the countdown's sign with one MOVZX,
++counts down and clears the write word: eight flag-free instructions instead
++of thirteen. A negative countdown stores the block's count and first address
++in their slots and jumps through the routine slot with the block's end in
++RCX; the routine charges the block through the same callback, reloads RCX
++and returns directly to the application code, so no instruction of the
++fragment runs after a callback charge. The callback still runs at the entries
++that find the countdown negative before charging, as on the other entries.
++Relocation inside an entry restores RCX while it is spilled and, between the
++countdown store and the final reload, returns the count the entry subtracted
++once, however often the same stop is restored. Fork and new threads reset the
++slot with the rest of the thread state. Without a live page the callback sets
++the countdown to its largest room, so it runs only for a new thread or after a
++replay or REP observation, and terminal records read the same settled count.
++
++In the same mode, a block whose arithmetic flags are dead at its entry takes a
++shorter entry that may write them: `cmp qword gs:ROOM, 0`, `jns`, `sub qword
++gs:ROOM, count` and the write-word clear, with the same slow path after the
++branch. A block qualifies when one of its first four instructions overwrites
++all six arithmetic flags (ADD, SUB, CMP, NEG, AND, OR, XOR or TEST on
++registers and immediates) and every instruction before it is a register or
++immediate move, LEA or integer operation that reads no flag. None of those
++can fault, trap or leave the block, and asynchronous signals are delivered at
++fragment boundaries, so no handler, translation or later instruction sees the
++entry's flags. AND, OR, XOR and TEST leave AF architecturally undefined; the
++processor still writes it, so no defined result depends on the entry's value.
++Relocation after the subtraction and before the write-word clear returns the
++subtracted count once, as on the flag-free entry.
++
+ Without raw TLS, or with the cache probe, the ordinary counter can instead
+ update that state directly in the original executable text containing a
+ fixed-address, statically linked program's entry point. It saves and restores
+diff --git a/client/durante.c b/client/durante.c
+index 17131e12..da00baa2 100644
+--- a/client/durante.c
++++ b/client/durante.c
+@@ -51,7 +51,9 @@ static uint32_t DURANTE_TEST_BLOCK_LATENCY_BOUND(void *drcontext, void *tag, ins
+ #include <linux/mman.h>
+ #include <sys/shm.h>
+ #include <sys/stat.h>
++#include <signal.h>
+ #include <sys/syscall.h>
++#include <sys/uio.h>
+ #include <unistd.h>
+ #ifndef X86_64
+ #error "durante supports Linux x86-64 only"
+@@ -128,6 +130,23 @@ typedef struct {
+    * the two registers it keeps here while that stack is in use. */
+   byte *boundary_stack, *boundary_stack_top;
+   reg_t boundary_rsp;
++  /* -protect_meter syscall state (meter_protect.h): a parameter replaced by a
++   * validated copy for the current syscall, and the copies themselves. */
++  int protect_param;
++  reg_t protect_param_value, protect_param_saved;
++  bool protect_open, protect_map;
++  int protect_open_flags;
++  struct iovec protect_iov[64];
++  stack_t protect_stack;
++  uint64_t protect_clone_args[16];
++  /* The robust futex list this thread registered, which protection records
++   * instead of registering it with the kernel (protect_exit_robust_list()). */
++  ptr_uint_t protect_robust_head;
++  /* tls_live: the stop and countdown at which restore_state() last undid an
++   * inline charge, so that restoring the same stop again changes nothing. */
++  byte *undo_stop;
++  uint64_t undo_instructions;
++  int64_t undo_room;
+ } thread_data_t;
+ /* Flat and live entries address these fields with 8-bit displacements. */
+ _Static_assert(offsetof(thread_data_t, entry_base) + 8 <= 128 &&
+@@ -138,12 +157,51 @@ static int tls_index;
+  * store. Mirror the drmgr-owned pointer for a single segment-relative load. */
+ static bool raw_tls_enabled;
+ static reg_id_t raw_tls_register;
+-static uint raw_tls_offset;
++static uint raw_tls_offset, raw_tls_slots;
++static bool packed_memory_writes;
+ /* Client-owned raw TLS slots: the accounting pointer, two scratch spills and
+- * the flat write checkpoint. Private spill slots let restore_state() recognize
++ * the packed write checkpoint. Operand-byte mode also uses a word for the
++ * suffix and operand widths. Private spill slots let restore_state() recognize
+  * exactly this client's sequences; the runtime's shared spill slots are also
+  * used by its mangling. */
+-enum { RAW_TLS_STATE, RAW_TLS_SPILL_RCX, RAW_TLS_SPILL_R11, RAW_TLS_WRITE, RAW_TLS_SLOTS };
++enum {
++  RAW_TLS_STATE,
++  RAW_TLS_SPILL_RCX,
++  RAW_TLS_SPILL_R11,
++  RAW_TLS_WRITE,
++  RAW_TLS_WRITE_BYTES, /* Operand-byte mode only: the write's suffix and operand widths. */
++  RAW_TLS_SLOTS
++};
++/* -protect_meter (flat mode only) adds a slot set by a failed inline store
++ * check, and the checkpoint identity test build one for each write's full
++ * address. */
++enum { RAW_TLS_VIOLATION = RAW_TLS_SLOTS, RAW_TLS_PROTECT_SLOTS };
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++enum { RAW_TLS_WRITE_PC = RAW_TLS_PROTECT_SLOTS, RAW_TLS_IDENTITY_SLOTS };
++#endif
++/* The segment-relative live clock (tls_live) keeps its countdown and the
++ * boundary routine's arguments and saved state in slots of their own, after
++ * every slot another mode or test build uses. An entry then reaches its whole
++ * state through the segment and needs neither R11 nor the state pointer. */
++enum {
++  RAW_TLS_ROOM = RAW_TLS_PROTECT_SLOTS + 1,
++  RAW_TLS_BOUNDARY_COUNT,
++  RAW_TLS_BOUNDARY_PC,
++  RAW_TLS_RESUME,
++  RAW_TLS_SAVED_RSP,
++  RAW_TLS_STACK_TOP,
++  RAW_TLS_ROUTINE,
++  RAW_TLS_LIVE_SLOTS
++};
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++_Static_assert((int)RAW_TLS_ROOM >= (int)RAW_TLS_IDENTITY_SLOTS, "live slots follow the identity slot");
++#endif
++/* The plain counter (no latency bound, operand bytes, meter protection or
++ * cache probe), with or without -live_work_v1, charges blocks through the
++ * segment-relative countdown entry; other flat modes keep their state in
++ * thread_data_t. Without a live page the countdown starts at the callback's
++ * largest room, so the callback runs only after replay, REP or a new thread. */
++static bool tls_live;
+ /* Without a live clock nothing is published between syscalls. Every block and
+  * store then uses flag-free inline accounting, including shared libraries and
+  * generated code. Restart validation moves from block entry to the callbacks
+@@ -160,6 +218,9 @@ static uint64_t total_rep_movs_bytes, total_rep_stos_bytes,
+     total_rep_movs_entries, total_rep_stos_entries;
+ static bool rep_bytes_enabled, accounting_error, app_exit_seen, report_written;
+ static bool deny_avx, deny_simd;
++/* -protect_meter: isolate the meter from the application (meter_protect.h). */
++static bool protect_meter;
++static uint64_t live_dev, live_ino;
+ static bool latency_bound_enabled, memory_operand_bytes_enabled;
+ static uint64_t total_latency_bound_x16, total_memory_operand_bytes;
+ static app_pc cpu_policy_exit_pc;
+@@ -183,7 +244,7 @@ static size_t file_bytes;
+ #endif
+ 
+ #ifdef DURANTE_L1D_PROBE
+-static bool probe_l1d;
++static bool probe_l1d, probe_outer_requested;
+ #endif
+ 
+ /* Only the original file-backed text of a static main executable is qualified
+@@ -307,6 +368,8 @@ static void open_live_work(const char *path) {
+   if (fd < 0 || fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) ||
+       st.st_nlink != 1 || st.st_size != (off_t)sizeof(*live_work))
+     fail("invalid live work file");
++  live_dev = st.st_dev;
++  live_ino = st.st_ino;
+   size_t size = sizeof(*live_work);
+   void *mapping = dr_map_file(fd, &size, 0, NULL, DR_MEMPROT_READ | DR_MEMPROT_WRITE, 0);
+   close(fd);
+@@ -343,15 +406,24 @@ enum { LIVE_WORK_BATCH = 4096 };
+ 
+ #define ENTRY_ROOM_CHARGED INT64_MIN
+ 
++/* The countdown flat live entries decrement: its raw TLS slot under tls_live
++ * (set_raw_accounting_state() runs before the first use), else the field. */
++SCALAR static inline int64_t *live_room(thread_data_t *d) {
++  return tls_live ? (int64_t *)(d->raw_tls_base + raw_tls_offset) + RAW_TLS_ROOM : &d->live_room;
++}
++
+ /* Add what flat live entries have charged since the count was last settled.
+  * Every fetch of a thread's state settles it (thread_state()), as does the
+  * only code that sets live_room, so callbacks always see the full count. */
+ SCALAR static void settle_live_count(thread_data_t *d) {
+-  if (d->live_room == d->room_settled)
++  if (tls_live && !d->raw_tls_base)
++    return; /* Not yet attached to this thread's segment: nothing was charged. */
++  int64_t room = *live_room(d);
++  if (room == d->room_settled)
+     return;
+-  uint64_t charged = (uint64_t)d->room_settled - (uint64_t)d->live_room;
+-  bool rose = d->live_room > d->room_settled; /* Entries only count down. */
+-  d->room_settled = d->live_room;
++  uint64_t charged = (uint64_t)d->room_settled - (uint64_t)room;
++  bool rose = room > d->room_settled; /* Entries only count down. */
++  d->room_settled = room;
+   if (rose || charged > UINT64_MAX - d->instructions) {
+     /* Sticky invalidity, as for a callback charge that would wrap. */
+     d->counter_overflows = 1;
+@@ -365,13 +437,16 @@ SCALAR static void settle_live_count(thread_data_t *d) {
+ SCALAR static void set_fast_until(thread_data_t *d, uint64_t until) {
+   settle_live_count(d);
+   d->fast_until = until;
++  int64_t room;
+   if (until <= d->instructions)
+-    d->live_room = -1;
++    room = -1;
+   else
+-    d->live_room = until - d->instructions - 1 > (uint64_t)LIVE_ROOM_MAX
+-                       ? LIVE_ROOM_MAX
+-                       : (int64_t)(until - d->instructions - 1);
+-  d->room_settled = d->live_room;
++    room = until - d->instructions - 1 > (uint64_t)LIVE_ROOM_MAX
++               ? LIVE_ROOM_MAX
++               : (int64_t)(until - d->instructions - 1);
++  d->room_settled = room;
++  if (!tls_live || d->raw_tls_base)
++    *live_room(d) = room;
+ }
+ 
+ /* A thread's state with its live count settled. */
+@@ -548,10 +623,11 @@ static void start_record(thread_data_t *d, const char *origin,
+               ",\"origin\":\"%s\",\"parent_pid\":%d,"
+               "\"parent_segment\":\"%s\",\"rep_bytes_enabled\":%s,"
+               "\"rep_breakdown_version\":1,\"sdk_"
+-              "version\":\"11.3.0\"%s%s%s%s",
++              "version\":\"11.3.0\"%s%s%s%s%s",
+               origin, (int)parent, parent_segment,
+               rep_bytes_enabled ? "true" : "false", policy_fields, cpuid_fields,
+-              latency_fields, memory_operand_bytes_enabled ? ",\"memory_operand_bytes_version\":1" : "");
++              latency_fields, memory_operand_bytes_enabled ? ",\"memory_operand_bytes_version\":1" : "",
++              protect_meter ? ",\"meter_protection_version\":1" : "");
+   route_event(d, "start", fields);
+ }
+ static void open_stream(const char *origin, process_id_t parent,
+@@ -717,36 +793,124 @@ static void set_raw_accounting_state(thread_data_t *d) {
+     byte *base = dr_get_dr_segment_base(raw_tls_register);
+     *(thread_data_t **)(base + raw_tls_offset + RAW_TLS_STATE * sizeof(void *)) = d;
+     d->raw_tls_base = base;
+-  }
++    /* A forked child's segment still holds its parent's countdown. */
++    if (tls_live)
++      *live_room(d) = d->room_settled;
++  }
++}
++
++/* Inline writes keep the checkpoint identity as one word in RAW_TLS_WRITE,
++ * stored with one move of a sign-extended 32-bit immediate and no scratch
++ * register: the low bits of the write's address, its length and its block
++ * suffix, with bit 31 clear so that the upper half is zero. Operand-byte mode
++ * first stores the write's suffix and operand widths in RAW_TLS_WRITE_BYTES.
++ * A flat block entry stores zero; the entry callback of operand-byte mode
++ * clears the word. Callbacks settle the word into the checkpoint fields before
++ * they read or replace them, and leave WRITE_WORD_SETTLED while the fields are
++ * current. A callback knows which write it expects (the REP instruction it
++ * observes, or the write the runtime replays): settling takes the address from
++ * it and keeps the checkpoint only if the low bits match. A packed word has a
++ * nonzero length, so it equals neither marker.
++ *
++ * The low bits identify the write because the word and the expected write
++ * belong to the block being executed. Every block entry clears the word,
++ * inline or in the callback that charges it, and so do before_write(),
++ * kernel transfers and fork. Each settling callback names a write of the
++ * current block: observe_rep() runs at its own REP instruction (one that does
++ * not write, such as REPE CMPS, finds the word of an earlier write of the
++ * block, which it rejects as the full address did), a retry names
++ * the write that faulted in it, and a completed write names the instruction
++ * after a write that just ran in it. Traces are disabled, so a fragment is one
++ * block entered at its top. For a client the runtime elides no direct jumps
++ * or calls by default, so a block is contiguous code of about -max_bb_instrs
++ * instructions; with -max_elide_jmp or -max_elide_call it can join distant
++ * code. Inline code therefore stores packed words only in blocks whose
++ * application code spans less than WRITE_WORD_PACKED_SPAN bytes
++ * (packed_checkpoints_fit()). Two addresses of
++ * such a block, or one of them and an expected address up to 15 bytes before
++ * it, differ by less than 2^WRITE_WORD_PC_BITS, so equal low bits mean equal
++ * addresses. Other blocks take the full checkpoint of before_write(). A test
++ * build (DURANTE_TEST_CHECKPOINT_IDENTITY) also stores each write's full
++ * address and checks every settled word against it. */
++enum {
++  WRITE_WORD_PC_BITS = 17,
++  WRITE_WORD_LENGTH_BITS = 4,
++  WRITE_WORD_SUFFIX_BITS = 10,
++  WRITE_WORD_SETTLED = 1
++};
++_Static_assert(WRITE_WORD_PC_BITS + WRITE_WORD_LENGTH_BITS + WRITE_WORD_SUFFIX_BITS == 31,
++               "a packed write word is a non-negative 32-bit immediate");
++#define WRITE_WORD_MAX_SUFFIX ((UINT64_C(1) << WRITE_WORD_SUFFIX_BITS) - 1)
++#define WRITE_WORD_PC_MASK ((UINT64_C(1) << WRITE_WORD_PC_BITS) - 1)
++#define WRITE_WORD_PACKED_SPAN \
++  ((UINT64_C(1) << WRITE_WORD_PC_BITS) - (UINT64_C(1) << WRITE_WORD_LENGTH_BITS))
++
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++static uint64_t identity_settled, identity_unnamed, identity_foreign, identity_packed_blocks,
++    identity_unfit_blocks;
++enum { IDENTITY_REP, IDENTITY_RETRY, IDENTITY_AFTER_WRITE, IDENTITY_OTHER, IDENTITY_KINDS };
++static uint64_t identity_kind[IDENTITY_KINDS];
++
++/* Count the packed words each kind of callback settles. */
++static void note_checkpoint_identity(const uint64_t *word, int kind) {
++  if (word && *word >> WRITE_WORD_PC_BITS != 0)
++    __atomic_fetch_add(&identity_kind[kind], 1, __ATOMIC_RELAXED);
++}
++
++/* The full checkpoint of the old layout would have kept this word exactly
++ * when the write that stored it is the expected write. */
++static void check_checkpoint_identity(const uint64_t *word, app_pc expected, bool kept) {
++  app_pc stored = (app_pc)(ptr_uint_t)word[RAW_TLS_WRITE_PC - RAW_TLS_WRITE];
++  __atomic_fetch_add(&identity_settled, 1, __ATOMIC_RELAXED);
++  if (expected == NULL)
++    __atomic_fetch_add(&identity_unnamed, 1, __ATOMIC_RELAXED);
++  else if (stored != expected)
++    __atomic_fetch_add(&identity_foreign, 1, __ATOMIC_RELAXED);
++  if (kept != (expected != NULL && stored == expected)) {
++    dr_fprintf(STDERR, "durante: packed checkpoint of %p settled as %p\n", stored, expected);
++    dr_abort();
++  }
++}
++
++static void report_checkpoint_identity(void) {
++  dr_fprintf(STDERR,
++             "durante-checkpoint-identity: pid=%d settled=%llu rep=%llu retry=%llu "
++             "after_write=%llu other=%llu unnamed=%llu foreign=%llu packed_blocks=%llu "
++             "unfit_blocks=%llu\n",
++             (int)dr_get_process_id(),
++             (unsigned long long)__atomic_load_n(&identity_settled, __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_kind[IDENTITY_REP], __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_kind[IDENTITY_RETRY], __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_kind[IDENTITY_AFTER_WRITE],
++                                                 __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_kind[IDENTITY_OTHER], __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_unnamed, __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_foreign, __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_packed_blocks, __ATOMIC_RELAXED),
++             (unsigned long long)__atomic_load_n(&identity_unfit_blocks, __ATOMIC_RELAXED));
+ }
+-
+-/* Flat inline code keeps the write checkpoint as one word in RAW_TLS_WRITE,
+- * stored with immediates and no scratch register: the write's address, its
+- * length and its block suffix. A block entry stores zero. Callbacks settle
+- * the word into the checkpoint fields before they read or replace them, and
+- * leave WRITE_WORD_SETTLED while the fields are current. A packed word has a
+- * nonzero length, so it equals neither marker. */
+-enum { WRITE_WORD_PC_BITS = 48, WRITE_WORD_LENGTH_BITS = 4, WRITE_WORD_SETTLED = 1 };
+-#define WRITE_WORD_MAX_SUFFIX \
+-  ((UINT64_C(1) << (64 - WRITE_WORD_PC_BITS - WRITE_WORD_LENGTH_BITS)) - 1)
++#endif
+ 
+ static bool pack_write_checkpoint(app_pc pc, app_pc next_pc, int suffix, uint64_t *word) {
+   uint64_t address = (uint64_t)(ptr_uint_t)pc, kept = suffix > 0 ? (uint64_t)suffix : 0;
+   if (!pc || next_pc <= pc || next_pc - pc >= 1 << WRITE_WORD_LENGTH_BITS ||
+-      address >> WRITE_WORD_PC_BITS || kept > WRITE_WORD_MAX_SUFFIX)
++      address >> 48 || kept > WRITE_WORD_MAX_SUFFIX)
+     return false;
+-  *word = address | (uint64_t)(next_pc - pc) << WRITE_WORD_PC_BITS |
++  *word = (address & WRITE_WORD_PC_MASK) | (uint64_t)(next_pc - pc) << WRITE_WORD_PC_BITS |
+           kept << (WRITE_WORD_PC_BITS + WRITE_WORD_LENGTH_BITS);
+   return true;
+ }
+ 
+ SCALAR static inline uint64_t *write_word(thread_data_t *d) {
+-  return flat_inline && d->raw_tls_base
++  return (flat_inline || packed_memory_writes) && d->raw_tls_base
+              ? (uint64_t *)(d->raw_tls_base + raw_tls_offset) + RAW_TLS_WRITE
+              : NULL;
+ }
+ 
+-static void settle_write_checkpoint(thread_data_t *d) {
++/* Settle a packed word stored by the write at expect_pc, or by the write that
++ * ends at expect_next when expect_pc is NULL. A word stored by any other write
++ * leaves no checkpoint, as a block entry after it does. */
++static void settle_write_checkpoint(thread_data_t *d, app_pc expect_pc, app_pc expect_next) {
+   uint64_t *word = write_word(d);
+   if (!word || *word == WRITE_WORD_SETTLED)
+     return;
+@@ -756,12 +920,26 @@ static void settle_write_checkpoint(thread_data_t *d) {
+     d->write_pc = NULL; /* A block was entered after the last checkpoint. */
+     return;
+   }
+-  app_pc pc = (app_pc)(ptr_uint_t)(packed & ((UINT64_C(1) << WRITE_WORD_PC_BITS) - 1));
++  uint length = (uint)(packed >> WRITE_WORD_PC_BITS & ((1 << WRITE_WORD_LENGTH_BITS) - 1));
++  app_pc pc = expect_pc ? expect_pc : expect_next ? expect_next - length : NULL;
++  bool kept = pc && ((ptr_uint_t)pc & WRITE_WORD_PC_MASK) == (packed & WRITE_WORD_PC_MASK);
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++  check_checkpoint_identity(word, pc, kept);
++#endif
++  if (!kept) {
++    d->write_pc = NULL;
++    return;
++  }
+   d->write_pc = pc;
+-  d->write_next_pc = pc + (packed >> WRITE_WORD_PC_BITS & ((1 << WRITE_WORD_LENGTH_BITS) - 1));
++  d->write_next_pc = pc + length;
+   d->write_suffix = packed >> (WRITE_WORD_PC_BITS + WRITE_WORD_LENGTH_BITS);
+   d->write_rep = false;
+-  /* An entry zeroes the word before it replaces the block fields, so a packed
++  if (packed_memory_writes) {
++    uint64_t widths = word[RAW_TLS_WRITE_BYTES - RAW_TLS_WRITE];
++    d->write_suffix_bytes = (uint32_t)widths;
++    d->write_operand_bytes = (uint32_t)(widths >> 32);
++  }
++  /* An entry discards the word before it replaces the block fields, so a packed
+    * word belongs to the block they describe, as at before_write(). */
+   d->write_block_instructions = d->block_instructions;
+   d->write_block_bound_x16 = d->block_bound_x16;
+@@ -778,6 +956,8 @@ SCALAR static void clear_write_checkpoint(thread_data_t *d) {
+ 
+ enum { BOUNDARY_STACK_BYTES = 16 * 1024 };
+ static void set_boundary_state(void *ctx, thread_data_t *d);
++static void protect_check_thread(thread_data_t *d);
++static void integrity_violation(void *ctx, const char *vector);
+ 
+ static void free_thread_state(void *ctx, thread_data_t *d) {
+   /* The runtime must stop reading boundary_pc before it is freed. */
+@@ -800,8 +980,10 @@ static void thread_init(void *ctx) {
+   d->child_file = -1;
+   if (!drmgr_set_tls_field(ctx, tls_index, d))
+     fail("TLS init failed");
++  d->protect_param = -1;
+   set_raw_accounting_state(d);
+   set_boundary_state(ctx, d);
++  protect_check_thread(d);
+   set_fast_until(d, 0);
+   process_id_t process = dr_get_process_id();
+   if (process != owner_pid) {
+@@ -818,6 +1000,7 @@ static void thread_init(void *ctx) {
+   ++threads_started;
+   dr_mutex_unlock(state_lock);
+ }
++static void protect_exit_robust_list(void *ctx, thread_data_t *d, bool terminate);
+ static void thread_exit(void *ctx) {
+   thread_data_t *d = thread_state(ctx);
+   /* In a forked child the runtime runs this event, before fork_init(), for
+@@ -833,6 +1016,10 @@ static void thread_exit(void *ctx) {
+     free_thread_state(ctx, d);
+     return;
+   }
++  /* A thread that did not reach exit itself (another thread's exit_group)
++   * dies here, as the kernel would mark its robust futexes. */
++  if (protect_meter && d && d->protect_robust_head)
++    protect_exit_robust_list(ctx, d, false);
+   /* A thread stopped by another thread's exit_group can be anywhere in a
+    * charged BB. Its terminal record counts that final prefix as it stands, so
+    * publish the same remainder; the live total then matches the record. */
+@@ -866,6 +1053,22 @@ static void thread_exit(void *ctx) {
+   }
+ }
+ 
++/* An emulation start label represents one logical instruction; its physical
++ * application instructions must not be counted a second time. */
++static bool consume_logical_instruction(instr_t *ins, bool *in_emulation) {
++  if (instr_is_label(ins)) {
++    if (drmgr_is_emulation_start(ins)) {
++      *in_emulation = true;
++      return true;
++    }
++    if (drmgr_is_emulation_end(ins)) {
++      *in_emulation = false;
++      return false;
++    }
++  }
++  return !*in_emulation && instr_is_app(ins);
++}
++
+ static dr_emit_flags_t analyze_block(void *drcontext, void *tag,
+                                      instrlist_t *bb, bool for_trace,
+                                      bool translating, void **user_data) {
+@@ -875,14 +1078,8 @@ static dr_emit_flags_t analyze_block(void *drcontext, void *tag,
+   bool in_emulation = false;
+   for (instr_t *ins = instrlist_first(bb); ins != NULL;
+        ins = instr_get_next(ins)) {
+-    if (drmgr_is_emulation_start(ins)) {
++    if (consume_logical_instruction(ins, &in_emulation))
+       ++count;
+-      in_emulation = true;
+-    } else if (drmgr_is_emulation_end(ins)) {
+-      in_emulation = false;
+-    } else if (!in_emulation && instr_is_app(ins)) {
+-      ++count;
+-    }
+   }
+   /* The low half carries the instruction count, the high half the optional
+    * latency bound (UINT32_MAX when the block cannot be analyzed). */
+@@ -954,7 +1151,10 @@ static void observe_rep(app_pc pc, int opcode, int bytes, int count_reg) {
+   if (data == NULL)
+     fail("REP observation without thread state");
+   settle_restart(data);
+-  settle_write_checkpoint(data);
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++  note_checkpoint_identity(write_word(data), IDENTITY_REP);
++#endif
++  settle_write_checkpoint(data, pc, NULL);
+   set_fast_until(data, 0);
+   uint64_t repeats = 0;
+   if (bytes != 0) {
+@@ -1056,6 +1256,8 @@ static void cpu_policy_exit(void) {
+  * the child's client running. Measurement-only mode preserves the instruction
+  * but invalidates the partial tree. CPU policy mode stops before execution. */
+ static void unsupported_syscall_abi(void) {
++  if (protect_meter)
++    integrity_violation(dr_get_current_drcontext(), "syscall_abi");
+   __atomic_store_n(&static_text_revoked, true, __ATOMIC_RELEASE);
+   invalidate_live_work();
+   if (deny_avx || deny_simd) {
+@@ -1156,6 +1358,8 @@ static opnd_t state_field(size_t offset) {
+   return opnd_create_base_disp(DR_REG_R11, DR_REG_NULL, 0, (int)offset, OPSZ_8);
+ }
+ 
++#include "meter_protect.h"
++
+ /* MOV, MOVZX, LEA and these branches preserve all arithmetic flags. The
+  * scratch registers are restored before the first application instruction.
+  * Both guard paths precede the charge store and the final RCX restore, so
+@@ -1482,6 +1686,42 @@ static void emit_boundary_routine(void *ctx, instrlist_t *ilist) {
+ #undef APPEND
+ }
+ 
++/* The tls_live routine keeps its arguments and saved state in raw TLS. It
++ * enters with the application's RCX spilled and RCX holding the end of the
++ * entry, and leaves with every register restored, directly at that end: the
++ * application code of the block. Its fragment therefore holds no code that
++ * runs after a callback charge (see restore_state()). */
++static void emit_tls_boundary_routine(void *ctx, instrlist_t *ilist) {
++  static const reg_id_t saved[] = {DR_REG_RAX, DR_REG_RCX, DR_REG_RDX, DR_REG_RSI, DR_REG_RDI,
++                                   DR_REG_R8,  DR_REG_R9,  DR_REG_R10, DR_REG_R11};
++  enum { SAVED = sizeof(saved) / sizeof(saved[0]) };
++  _Static_assert((SAVED + 1) % 2 == 0, "the boundary callback needs an aligned stack");
++#define APPEND(i) instrlist_meta_append(ilist, (i))
++  APPEND(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_RESUME), opnd_create_reg(DR_REG_RCX)));
++  APPEND(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_SAVED_RSP), opnd_create_reg(DR_REG_RSP)));
++  APPEND(INSTR_CREATE_mov_ld(ctx, opnd_create_reg(DR_REG_RSP), raw_slot(RAW_TLS_STACK_TOP)));
++  APPEND(INSTR_CREATE_pushf(ctx));
++  APPEND(INSTR_CREATE_push_imm(ctx, OPND_CREATE_INT8(0)));
++  APPEND(INSTR_CREATE_popf(ctx));
++  for (int i = 0; i < SAVED; ++i)
++    APPEND(INSTR_CREATE_push(ctx, opnd_create_reg(saved[i])));
++  APPEND(INSTR_CREATE_mov_ld(ctx, opnd_create_reg(DR_REG_RDI), raw_slot(RAW_TLS_STATE)));
++  opnd_t count = raw_slot(RAW_TLS_BOUNDARY_COUNT);
++  opnd_set_size(&count, OPSZ_4);
++  APPEND(INSTR_CREATE_mov_ld(ctx, opnd_create_reg(DR_REG_ESI), count));
++  APPEND(INSTR_CREATE_mov_ld(ctx, opnd_create_reg(DR_REG_RDX), raw_slot(RAW_TLS_BOUNDARY_PC)));
++  APPEND(INSTR_CREATE_mov_imm(ctx, opnd_create_reg(DR_REG_RAX),
++                              OPND_CREATE_INTPTR((ptr_int_t)(void *)charge_boundary_state)));
++  APPEND(INSTR_CREATE_call_ind(ctx, opnd_create_reg(DR_REG_RAX)));
++  for (int i = SAVED - 1; i >= 0; --i)
++    APPEND(INSTR_CREATE_pop(ctx, opnd_create_reg(saved[i])));
++  APPEND(INSTR_CREATE_popf(ctx));
++  APPEND(INSTR_CREATE_mov_ld(ctx, opnd_create_reg(DR_REG_RSP), raw_slot(RAW_TLS_SAVED_RSP)));
++  APPEND(INSTR_CREATE_mov_ld(ctx, opnd_create_reg(DR_REG_RCX), raw_slot(RAW_TLS_SPILL_RCX)));
++  APPEND(INSTR_CREATE_jmp_ind(ctx, raw_slot(RAW_TLS_RESUME)));
++#undef APPEND
++}
++
+ static byte *live_boundary_routine(void *ctx) {
+   byte *routine = __atomic_load_n(&boundary_routine, __ATOMIC_ACQUIRE);
+   if (routine)
+@@ -1491,7 +1731,10 @@ static byte *live_boundary_routine(void *ctx) {
+   if (!fresh)
+     fail("cannot allocate the live boundary routine");
+   instrlist_t *ilist = instrlist_create(ctx);
+-  emit_boundary_routine(ctx, ilist);
++  if (tls_live)
++    emit_tls_boundary_routine(ctx, ilist);
++  else
++    emit_boundary_routine(ctx, ilist);
+   byte *end = instrlist_encode_to_copy(ctx, ilist, fresh, fresh, fresh + size, true);
+   instrlist_clear_and_destroy(ctx, ilist);
+   if (!end || !dr_memory_protect(fresh, size, DR_MEMPROT_READ | DR_MEMPROT_EXEC))
+@@ -1505,7 +1748,7 @@ static byte *live_boundary_routine(void *ctx) {
+ 
+ /* Give a thread what its live entries need to reach the boundary callback. */
+ static void set_boundary_state(void *ctx, thread_data_t *d) {
+-  if (!flat_inline || !live_work)
++  if (!flat_inline || (!live_work && !tls_live))
+     return;
+   d->boundary_routine = live_boundary_routine(ctx);
+   if (!d->boundary_stack) {
+@@ -1519,7 +1762,15 @@ static void set_boundary_state(void *ctx, thread_data_t *d) {
+    * boundary_pc before it jumps to the routine. A signal that arrives in the
+    * routine or the callback then unlinks that block, so it is delivered when the
+    * thread leaves the block rather than when it next leaves the code cache. */
+-  dr_durante_set_return_tag(ctx, &d->boundary_pc);
++  if (tls_live) {
++    reg_t *slots = (reg_t *)(d->raw_tls_base + raw_tls_offset);
++    slots[RAW_TLS_ROUTINE] = (reg_t)d->boundary_routine;
++    slots[RAW_TLS_STACK_TOP] = (reg_t)d->boundary_stack_top;
++    slots[RAW_TLS_BOUNDARY_PC] = 0;
++    dr_durante_set_return_tag(ctx, (app_pc *)&slots[RAW_TLS_BOUNDARY_PC]);
++  } else {
++    dr_durante_set_return_tag(ctx, &d->boundary_pc);
++  }
+ }
+ 
+ /* Live clock: the flag-free entry also counts live_room down and takes the
+@@ -1539,8 +1790,70 @@ enum { ENTRY_PC_LOW, ENTRY_PC_HIGH, ENTRY_IMMEDIATES };
+ _Static_assert(ENTRY_IMMEDIATES + LATENCY_IMMEDIATES <= TEMPLATE_IMMEDIATES,
+                "live latency entry immediates");
+ 
++/* The tls_live entry. Only the segment register addresses its state, and the
++ * stores of the slow path never touch the slots restore_state() follows:
++ *
++ *   mov gs:SPILL_RCX, rcx         spilled
++ *   movzx ecx, byte gs:ROOM+7     countdown sign, before this entry
++ *   jecxz fast
++ *   mov dword gs:BOUNDARY_COUNT, count
++ *   mov dword gs:BOUNDARY_PC, pc low / high
++ *   lea rcx, [end]
++ *   jmp gs:ROUTINE                charges, restores RCX, returns to end
++ * fast:
++ *   mov rcx, gs:ROOM
++ *   lea rcx, [rcx - count]
++ *   mov gs:ROOM, rcx              charged
++ *   mov qword gs:WRITE, 0
++ *   mov rcx, gs:SPILL_RCX         complete
++ * end:
++ *
++ * The callback runs at the same entries as for the other live entries: those
++ * that find the countdown negative before they charge. */
++static void emit_tls_live_entry(void *ctx, instrlist_t *bb, instr_t *where, int count,
++                                app_pc first_pc, instr_t **imm) {
++#define INSERT(i) \
++  (where ? instrlist_meta_preinsert(bb, where, (i)) : instrlist_meta_append(bb, (i)))
++  opnd_t rcx = opnd_create_reg(DR_REG_RCX);
++  instr_t *fast = INSTR_CREATE_label(ctx), *end = INSTR_CREATE_label(ctx);
++  opnd_t sign = raw_slot(RAW_TLS_ROOM);
++  opnd_set_disp(&sign, opnd_get_disp(sign) + 7);
++  opnd_set_size(&sign, OPSZ_1);
++  INSERT(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_SPILL_RCX), rcx));
++  INSERT(INSTR_CREATE_movzx(ctx, opnd_create_reg(DR_REG_ECX), sign));
++  INSERT(INSTR_CREATE_jecxz(ctx, opnd_create_instr(fast)));
++  opnd_t arg = raw_slot(RAW_TLS_BOUNDARY_COUNT);
++  opnd_set_size(&arg, OPSZ_4);
++  INSERT(INSTR_CREATE_mov_st(ctx, arg, OPND_CREATE_INT32(count)));
++  for (int i = 0; i < ENTRY_IMMEDIATES; ++i) {
++    arg = raw_slot(RAW_TLS_BOUNDARY_PC);
++    opnd_set_disp(&arg, opnd_get_disp(arg) + 4 * i);
++    opnd_set_size(&arg, OPSZ_4);
++    instr_t *half = INSTR_CREATE_mov_st(
++        ctx, arg, OPND_CREATE_INT32((int)(uint32_t)((ptr_uint_t)first_pc >> (32 * i))));
++    INSERT(half);
++    if (imm)
++      imm[i] = half;
++  }
++  INSERT(INSTR_CREATE_lea(ctx, rcx, opnd_create_mem_instr(end, 0, OPSZ_lea)));
++  INSERT(INSTR_CREATE_jmp_ind(ctx, raw_slot(RAW_TLS_ROUTINE)));
++  INSERT(fast);
++  INSERT(INSTR_CREATE_mov_ld(ctx, rcx, raw_slot(RAW_TLS_ROOM)));
++  INSERT(INSTR_CREATE_lea(ctx, rcx,
++                          opnd_create_base_disp(DR_REG_RCX, DR_REG_NULL, 0, -count, OPSZ_lea)));
++  INSERT(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_ROOM), rcx));
++  INSERT(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_WRITE), OPND_CREATE_INT32(0)));
++  INSERT(INSTR_CREATE_mov_ld(ctx, rcx, raw_slot(RAW_TLS_SPILL_RCX)));
++  INSERT(end);
++#undef INSERT
++}
++
+ static void emit_live_entry(void *ctx, instrlist_t *bb, instr_t *where, int count,
+                             app_pc first_pc, bool latency, uint32_t bound, instr_t **imm) {
++  if (tls_live && !latency) {
++    emit_tls_live_entry(ctx, bb, where, count, first_pc, imm);
++    return;
++  }
+ #define INSERT(i) \
+   (where ? instrlist_meta_preinsert(bb, where, (i)) : instrlist_meta_append(bb, (i)))
+   instr_t *fast = INSTR_CREATE_label(ctx), *resume = INSTR_CREATE_label(ctx);
+@@ -1597,9 +1910,119 @@ static void insert_live_entry(void *ctx, instrlist_t *bb, instr_t *where, int co
+   insert_patched(ctx, bb, where, t, value, immediates);
+ }
+ 
++/* An application instruction that can neither fault, trap nor transfer
++ * control, nor access memory: integer moves and arithmetic on registers and
++ * immediates. */
++static bool entry_window_instruction(instr_t *in) {
++  if (!instr_is_app(in))
++    return false;
++  switch (instr_get_opcode(in)) {
++    case OP_mov_ld: case OP_mov_st: case OP_mov_imm: case OP_movzx: case OP_movsx:
++    case OP_movsxd: case OP_lea: case OP_add: case OP_sub: case OP_and: case OP_or:
++    case OP_xor: case OP_cmp: case OP_test: case OP_inc: case OP_dec: case OP_neg:
++    case OP_not: case OP_xchg: case OP_nop: case OP_bswap: case OP_cwde: case OP_cdq:
++      return !instr_reads_memory(in) && !instr_writes_memory(in);
++    default:
++      return false;
++  }
++}
++
++/* Whether a block's entry may overwrite the arithmetic flags unobserved:
++ * from the block's first instruction, every instruction is one of the above
++ * and reads no flag, up to one among the first four that overwrites all six
++ * (ADD, SUB, CMP, NEG, AND, OR, XOR or TEST). Nothing in between can fault or
++ * leave the block, so no handler, translation or successor sees the entry's
++ * flags. The logical operations leave AF architecturally undefined; they
++ * still write it (AMD Zen 2 and Zen 3 clear it), so no defined application
++ * result depends on the value the entry left there. */
++enum { ENTRY_WINDOW_LIMIT = 4 }; /* Instructions examined; most blocks decide sooner. */
++static bool entry_flags_dead(instrlist_t *bb) {
++  uint examined = 0;
++  for (instr_t *in = instrlist_first(bb); in != NULL && examined++ < ENTRY_WINDOW_LIMIT;
++       in = instr_get_next(in)) {
++    if (!entry_window_instruction(in))
++      return false;
++    uint flags = instr_get_arith_flags(in, DR_QUERY_INCLUDE_ALL);
++    if (flags & EFLAGS_READ_6)
++      return false;
++    int op = instr_get_opcode(in);
++    if ((op == OP_add || op == OP_sub || op == OP_cmp || op == OP_neg || op == OP_and ||
++         op == OP_or || op == OP_xor || op == OP_test) &&
++        (flags & EFLAGS_WRITE_6) == EFLAGS_WRITE_6)
++      return true;
++  }
++  return false;
++}
++
++/* The tls_live entry of a block whose flags are dead at entry:
++ *
++ *   cmp qword gs:ROOM, 0          countdown sign, before this entry
++ *   jns fast
++ *   mov gs:SPILL_RCX, rcx         slow path only
++ *   mov dword gs:BOUNDARY_COUNT, count
++ *   mov dword gs:BOUNDARY_PC, pc low / high
++ *   lea rcx, [end]
++ *   jmp gs:ROUTINE                charges, restores RCX, returns to end
++ * fast:
++ *   sub qword gs:ROOM, count      charged
++ *   mov qword gs:WRITE, 0         complete
++ * end:
++ *
++ * The callback runs at the same entries as on the flag-free entry. */
++static void emit_tls_dead_entry(void *ctx, instrlist_t *bb, instr_t *where, int count,
++                                app_pc first_pc, instr_t **imm) {
++#define INSERT(i) \
++  (where ? instrlist_meta_preinsert(bb, where, (i)) : instrlist_meta_append(bb, (i)))
++  opnd_t rcx = opnd_create_reg(DR_REG_RCX);
++  instr_t *fast = INSTR_CREATE_label(ctx), *end = INSTR_CREATE_label(ctx);
++  INSERT(INSTR_CREATE_cmp(ctx, raw_slot(RAW_TLS_ROOM), OPND_CREATE_INT8(0)));
++  INSERT(INSTR_CREATE_jcc(ctx, OP_jns_short, opnd_create_instr(fast)));
++  INSERT(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_SPILL_RCX), rcx));
++  opnd_t arg = raw_slot(RAW_TLS_BOUNDARY_COUNT);
++  opnd_set_size(&arg, OPSZ_4);
++  INSERT(INSTR_CREATE_mov_st(ctx, arg, OPND_CREATE_INT32(count)));
++  for (int i = 0; i < ENTRY_IMMEDIATES; ++i) {
++    arg = raw_slot(RAW_TLS_BOUNDARY_PC);
++    opnd_set_disp(&arg, opnd_get_disp(arg) + 4 * i);
++    opnd_set_size(&arg, OPSZ_4);
++    instr_t *half = INSTR_CREATE_mov_st(
++        ctx, arg, OPND_CREATE_INT32((int)(uint32_t)((ptr_uint_t)first_pc >> (32 * i))));
++    INSERT(half);
++    if (imm)
++      imm[i] = half;
++  }
++  INSERT(INSTR_CREATE_lea(ctx, rcx, opnd_create_mem_instr(end, 0, OPSZ_lea)));
++  INSERT(INSTR_CREATE_jmp_ind(ctx, raw_slot(RAW_TLS_ROUTINE)));
++  INSERT(fast);
++  INSERT(INSTR_CREATE_sub(ctx, raw_slot(RAW_TLS_ROOM), OPND_CREATE_INT32(count)));
++  INSERT(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_WRITE), OPND_CREATE_INT32(0)));
++  INSERT(end);
++#undef INSERT
++}
++
++static patched_template_t *flat_live_dead_entries[FLAT_ENTRY_CACHE + 1];
++
+ static void insert_flat_live_charge(void *ctx, instrlist_t *bb, instr_t *where, int count,
+-                                    app_pc first_pc) {
+-  insert_live_entry(ctx, bb, where, count, first_pc, false, 0);
++                                    app_pc first_pc, bool flags_dead) {
++  if (!tls_live || !flags_dead) {
++    insert_live_entry(ctx, bb, where, count, first_pc, false, 0);
++    return;
++  }
++  if (count <= 0 || count > FLAT_ENTRY_CACHE) {
++    emit_tls_dead_entry(ctx, bb, where, count, first_pc, NULL);
++    return;
++  }
++  const patched_template_t *t = __atomic_load_n(&flat_live_dead_entries[count], __ATOMIC_ACQUIRE);
++  if (!t) {
++    instrlist_t *ilist = instrlist_create(ctx);
++    instr_t *imm[ENTRY_IMMEDIATES];
++    emit_tls_dead_entry(ctx, ilist, NULL, count, NULL, imm);
++    t = publish_template(ctx, &flat_live_dead_entries[count], ilist, imm, ENTRY_IMMEDIATES,
++                         "cannot lay out the live entry");
++  }
++  const uint32_t value[ENTRY_IMMEDIATES] = {(uint32_t)(ptr_uint_t)first_pc,
++                                            (uint32_t)((ptr_uint_t)first_pc >> 32)};
++  insert_patched(ctx, bb, where, t, value, ENTRY_IMMEDIATES);
+ }
+ 
+ static bool is_raw_slot(opnd_t opnd, uint slot) {
+@@ -1616,6 +2039,82 @@ static bool is_reg(opnd_t opnd, reg_id_t reg) {
+   return opnd_is_reg(opnd) && opnd_get_reg(opnd) == reg;
+ }
+ 
++/* tls_live (see emit_tls_live_entry()): a stop after the entry spilled RCX
++ * restores it from its slot. A stop after the countdown store and before the
++ * final reload is charged by the inline body, which re-entry would charge
++ * again, so the count the body subtracted is returned. In the flag-dead entry
++ * (emit_tls_dead_entry()) the subtraction charges and the write-word clear
++ * completes it, and only its slow path spills RCX: the fast body continues
++ * from the state at the branch. A callback returns past either entry. */
++static bool restore_tls_live(void *drcontext, thread_data_t *d, bool restore_memory,
++                             dr_restore_state_info_t *info) {
++  byte *pc = info->fragment_info.cache_start_pc, *stop = info->raw_mcontext->pc;
++  bool spilled = false, charged = false, subtracted = false, spilled_at_branch = false;
++  int64_t count = 0;
++  instr_t ins;
++  instr_init(drcontext, &ins);
++  for (uint n = 0; pc != NULL && pc < stop && n < 4096; ++n) {
++    instr_reset(drcontext, &ins);
++    byte *next = decode(drcontext, pc, &ins);
++    if (next == NULL)
++      break;
++    int op = instr_get_opcode(&ins);
++    if (instr_num_dsts(&ins) == 1 && instr_num_srcs(&ins) == 1) {
++      opnd_t dst = instr_get_dst(&ins, 0), src = instr_get_src(&ins, 0);
++      if (op == OP_mov_st && is_raw_slot(dst, RAW_TLS_SPILL_RCX) && is_reg(src, DR_REG_RCX)) {
++        spilled = true;
++        charged = false;
++        count = 0;
++      } else if (op == OP_lea && spilled && is_reg(dst, DR_REG_RCX) && opnd_is_base_disp(src) &&
++                 opnd_get_base(src) == DR_REG_RCX && opnd_get_index(src) == DR_REG_NULL) {
++        count = -(int64_t)opnd_get_disp(src);
++      } else if (op == OP_mov_st && spilled && is_raw_slot(dst, RAW_TLS_ROOM) &&
++                 is_reg(src, DR_REG_RCX)) {
++        charged = true;
++      } else if (op == OP_mov_ld && is_raw_slot(src, RAW_TLS_SPILL_RCX) &&
++                 is_reg(dst, DR_REG_RCX)) {
++        spilled = charged = false; /* The entry is complete. */
++      } else if (op == OP_mov_st && subtracted && is_raw_slot(dst, RAW_TLS_WRITE) &&
++                 opnd_is_immed_int(src) && opnd_get_immed_int(src) == 0) {
++        charged = subtracted = false; /* The flag-dead entry is complete. */
++      }
++    } else if (op == OP_sub && instr_num_dsts(&ins) == 1 && instr_num_srcs(&ins) == 2 &&
++               is_raw_slot(instr_get_dst(&ins, 0), RAW_TLS_ROOM) &&
++               opnd_is_immed_int(instr_get_src(&ins, 0))) {
++      count = (int64_t)opnd_get_immed_int(instr_get_src(&ins, 0));
++      charged = subtracted = true;
++    }
++    /* The fast body follows the slow path's jump: its state is the branch's. */
++    if (instr_is_cbr(&ins))
++      spilled_at_branch = spilled;
++    else if (op == OP_jmp_ind && is_raw_slot(instr_get_target(&ins), RAW_TLS_ROUTINE))
++      spilled = spilled_at_branch;
++    pc = next;
++  }
++  instr_free(drcontext, &ins);
++  reg_t *slots = (reg_t *)(d->raw_tls_base + raw_tls_offset);
++  if (spilled)
++    info->mcontext->xcx = slots[RAW_TLS_SPILL_RCX];
++  if (!charged || !restore_memory || count <= 0)
++    return true;
++  settle_live_count(d);
++  if (d->undo_stop == stop && d->undo_instructions == d->instructions &&
++      *live_room(d) == d->undo_room)
++    return true; /* Already returned for this stop. */
++  if (d->instructions < (uint64_t)count) {
++    counter_error(&d->replay_error);
++    return true;
++  }
++  d->instructions -= (uint64_t)count;
++  if (d->restart_pc && d->restart_rep && d->instructions == d->restart_base)
++    d->restart_entered = false;
++  set_fast_until(d, 0);
++  d->undo_stop = stop;
++  d->undo_instructions = d->instructions;
++  d->undo_room = *live_room(d);
++  return true;
++}
++
+ /* The runtime can translate a thread stopped inside this client's inline
+  * sequences (synchronization, relocation). Recover rcx/r11 from the private
+  * spill slots. If a relocated thread will re-enter a flat block whose charge
+@@ -1629,6 +2128,8 @@ static bool restore_state(void *drcontext, bool restore_memory, dr_restore_state
+   thread_data_t *d = drmgr_get_tls_field(drcontext, tls_index);
+   if (!d || !d->raw_tls_base)
+     return true;
++  if (tls_live)
++    return restore_tls_live(drcontext, d, restore_memory, info);
+   byte *pc = info->fragment_info.cache_start_pc, *stop = info->raw_mcontext->pc;
+   bool spilled_rcx = false, spilled_r11 = false, checkpointed = false, live_entry = false;
+   bool latency_checkpointed = false;
+@@ -1762,8 +2263,9 @@ static void insert_charge(void *ctx, instrlist_t *bb, instr_t *where, int count,
+ /* The bound is charged at the same point as the count, so a block's bound is
+  * counted exactly when its instructions are. */
+ __attribute__((target("general-regs-only")))
+-static thread_data_t *count_block_latency(int instructions, app_pc first_pc, int bound_x16) {
+-  thread_data_t *data = charge_block(instructions, first_pc);
++static thread_data_t *charge_block_latency_state(thread_data_t *data, int instructions,
++                                                 app_pc first_pc, int bound_x16) {
++  data = charge_block_state(data, instructions, first_pc);
+   if (data == NULL)
+     return NULL;
+   data->block_instructions = (uint32_t)instructions;
+@@ -1777,12 +2279,21 @@ static thread_data_t *count_block_latency(int instructions, app_pc first_pc, int
+   return data;
+ }
+ 
++SCALAR static void count_block_latency(int instructions, app_pc first_pc, int bound_x16) {
++  charge_block_latency_state(accounting_thread_data(), instructions, first_pc, bound_x16);
++}
++
+ /* Keep the incremental charge scalar even if the compiler coalesces adjacent
+  * counters. The standard clean call also preserves application XMM/YMM/ZMM,
+  * including across helpers. save_fpstate is only needed for x87/MMX. */
+ __attribute__((target("general-regs-only")))
+-static void count_block_memory(int instructions, app_pc pc, int bound_x16, uint32_t bytes) {
+-  thread_data_t *d = count_block_latency(instructions, pc, bound_x16);
++static void count_block_memory(thread_data_t *d, int instructions, app_pc pc,
++                               int bound_x16, uint32_t bytes) {
++  if (d)
++    settle_live_count(d);
++  else
++    d = accounting_thread_data();
++  d = charge_block_latency_state(d, instructions, pc, bound_x16);
+   if (d != NULL) {
+     if (bytes == UINT32_MAX || UINT64_MAX - d->memory_operand_bytes < bytes)
+       counter_error(&d->latency_error);
+@@ -1854,10 +2365,12 @@ static const patched_template_t *write_checkpoint_template(void *ctx) {
+                           "cannot lay out the write checkpoint");
+ }
+ 
+-/* Flat write checkpoint: the two halves of the packed word, stored straight
+- * to the raw TLS slot. It needs no scratch register, so restore_state() has
+- * nothing to recover inside it. */
+-enum { PACKED_LOW, PACKED_HIGH, PACKED_IMMEDIATES };
++/* The packed checkpoint, stored straight to raw TLS by flag-neutral moves: in
++ * operand-byte mode the two widths, then the identity word, one move that
++ * sign-extends its 32-bit immediate. Every store completes before the
++ * application write, and none needs a scratch register, so restore_state()
++ * has nothing to recover inside it. */
++enum { PACKED_BYTE_WIDTHS = 2, PACKED_BYTE_IMMEDIATES = 3 };
+ static patched_template_t *packed_checkpoint_template;
+ 
+ static const patched_template_t *packed_write_template(void *ctx) {
+@@ -1865,30 +2378,74 @@ static const patched_template_t *packed_write_template(void *ctx) {
+   if (t)
+     return t;
+   instrlist_t *ilist = instrlist_create(ctx);
+-  instr_t *imm[PACKED_IMMEDIATES];
+-  for (int i = 0; i < PACKED_IMMEDIATES; ++i) {
+-    opnd_t half = raw_slot(RAW_TLS_WRITE);
+-    opnd_set_disp(&half, opnd_get_disp(half) + 4 * i);
+-    opnd_set_size(&half, OPSZ_4);
+-    imm[i] = INSTR_CREATE_mov_st(ctx, half, OPND_CREATE_INT32(0x7fffffff));
++  instr_t *imm[PACKED_BYTE_IMMEDIATES];
++  uint count = packed_memory_writes ? PACKED_BYTE_IMMEDIATES : 1;
++  for (uint i = 0; i < count; ++i) {
++    opnd_t slot;
++    if (i + 1 < count) {
++      slot = raw_slot(RAW_TLS_WRITE_BYTES);
++      opnd_set_disp(&slot, opnd_get_disp(slot) + 4 * (int)i);
++      opnd_set_size(&slot, OPSZ_4);
++    } else {
++      slot = raw_slot(RAW_TLS_WRITE);
++    }
++    imm[i] = INSTR_CREATE_mov_st(ctx, slot, OPND_CREATE_INT32(0x7fffffff));
+     instrlist_meta_append(ilist, imm[i]);
+   }
+-  return publish_template(ctx, &packed_checkpoint_template, ilist, imm, PACKED_IMMEDIATES,
++  return publish_template(ctx, &packed_checkpoint_template, ilist, imm, count,
+                           "cannot lay out the packed write checkpoint");
+ }
+ 
+-/* Returns false when this write needs the callback instead: flat code only
+- * stores checkpoints that fit the packed word. */
++/* Whether the low bits of a packed word identify each write of this block:
++ * its application code, as rewritten for the client, spans less than
++ * WRITE_WORD_PACKED_SPAN bytes (see the packed word above). */
++static bool packed_checkpoints_fit(void *ctx, instrlist_t *bb) {
++  app_pc low = NULL, high = NULL;
++  for (instr_t *ins = instrlist_first_app(bb); ins != NULL; ins = instr_get_next_app(ins)) {
++    app_pc pc = instr_get_app_pc(ins);
++    if (pc == NULL)
++      continue; /* Its write, if any, cannot be packed. */
++    app_pc end = pc + instr_length(ctx, ins);
++    if (low == NULL || pc < low)
++      low = pc;
++    if (high == NULL || end > high)
++      high = end;
++  }
++  return low == NULL || (uint64_t)(high - low) < WRITE_WORD_PACKED_SPAN;
++}
++
++/* Returns false when this write needs the callback instead: inline code only
++ * stores checkpoints that fit the packed word, in blocks where it fits. */
++static bool insert_packed_write(void *ctx, instrlist_t *bb, instr_t *where,
++                                app_pc pc, app_pc next_pc, int suffix, bool packed_fit,
++                                uint32_t suffix_bytes, uint32_t operand_bytes) {
++  uint64_t word;
++  if (!packed_fit || !pack_write_checkpoint(pc, next_pc, suffix, &word))
++    return false;
++  const uint32_t values[PACKED_BYTE_IMMEDIATES] = {suffix_bytes, operand_bytes, (uint32_t)word};
++  uint start = packed_memory_writes ? 0 : PACKED_BYTE_WIDTHS;
++  insert_patched(ctx, bb, where, packed_write_template(ctx), values + start,
++                 PACKED_BYTE_IMMEDIATES - start);
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++  for (int half = 0; half < 2; ++half)
++    instrlist_meta_preinsert(
++        bb, where,
++        INSTR_CREATE_mov_st(
++            ctx,
++            opnd_create_far_base_disp(raw_tls_register, DR_REG_NULL, DR_REG_NULL, 0,
++                                      (int)(raw_tls_offset + RAW_TLS_WRITE_PC * sizeof(void *) +
++                                            4 * half),
++                                      OPSZ_4),
++            OPND_CREATE_INT32((int)(uint32_t)((ptr_uint_t)pc >> (32 * half)))));
++#endif
++  return true;
++}
++
++/* Writes that do not fit a packed checkpoint retain the callback. */
+ static bool insert_write_checkpoint(void *ctx, instrlist_t *bb, instr_t *where,
+-                                    app_pc pc, app_pc next_pc, int suffix) {
+-  if (flat_inline) {
+-    uint64_t word;
+-    if (!pack_write_checkpoint(pc, next_pc, suffix, &word))
+-      return false;
+-    const uint32_t value[PACKED_IMMEDIATES] = {(uint32_t)word, (uint32_t)(word >> 32)};
+-    insert_patched(ctx, bb, where, packed_write_template(ctx), value, PACKED_IMMEDIATES);
+-    return true;
+-  }
++                                    app_pc pc, app_pc next_pc, int suffix, bool packed_fit) {
++  if (flat_inline)
++    return insert_packed_write(ctx, bb, where, pc, next_pc, suffix, packed_fit, 0, 0);
+   if (raw_tls_enabled) {
+     const uint32_t value[CHECKPOINT_IMMEDIATES] = {
+         (uint32_t)(ptr_uint_t)pc, (uint32_t)((ptr_uint_t)pc >> 32),
+@@ -1938,7 +2495,15 @@ static void code_replay(void *ctx, int reason, app_pc source_pc,
+   }
+   check_flat_counter(d);
+   settle_restart(d);
+-  settle_write_checkpoint(d);
++  /* A retry names the write; a completed write names where it continues. */
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++  note_checkpoint_identity(write_word(d), reason == DR_DURANTE_REPLAY_RETRY ? IDENTITY_RETRY
++                                          : reason == DR_DURANTE_REPLAY_AFTER_WRITE
++                                              ? IDENTITY_AFTER_WRITE
++                                              : IDENTITY_OTHER);
++#endif
++  settle_write_checkpoint(d, reason == DR_DURANTE_REPLAY_RETRY ? source_pc : NULL,
++                          reason == DR_DURANTE_REPLAY_AFTER_WRITE ? target_pc : NULL);
+   set_fast_until(d, 0);
+   if (reason == DR_DURANTE_REPLAY_ENTRY) {
+     /* Cache validation ran before client entry instrumentation. Nothing was
+@@ -2020,24 +2585,15 @@ static void kernel_xfer(void *ctx, const dr_kernel_xfer_info_t *info) {
+   }
+ }
+ 
+-static uint write_suffix(instrlist_t *bb, instr_t *where) {
+-  uint count = 0;
+-  bool reached = false, in_emulation = false;
+-  for (instr_t *ins = instrlist_first(bb); ins; ins = instr_get_next(ins)) {
+-    if (ins == where && in_emulation)
+-      return 0; /* No exact logical suffix for a physical emulation write. */
+-    reached = reached || ins == where;
+-    if (drmgr_is_emulation_start(ins)) {
+-      if (reached)
+-        ++count;
+-      in_emulation = true;
+-    } else if (drmgr_is_emulation_end(ins)) {
+-      in_emulation = false;
+-    } else if (reached && !in_emulation && instr_is_app(ins)) {
+-      ++count;
+-    }
+-  }
+-  return count;
++/* The analysis and insertion passes visit the same original instructions.
++ * Moving this cursor before inserting any metadata gives an inclusive suffix
++ * for every write without rescanning the instrumented prefix. Physical writes
++ * inside emulation have no exact logical suffix. */
++static uint next_write_suffix(instr_t *where, uint *remaining, bool *in_emulation) {
++  uint suffix = *in_emulation ? 0 : *remaining;
++  if (consume_logical_instruction(where, in_emulation))
++    --*remaining;
++  return suffix;
+ }
+ 
+ static void cpu_feature_violation(int feature) {
+@@ -2103,7 +2659,8 @@ static bool select_inline_block(void *ctx, instrlist_t *bb, bool translating,
+ static dr_emit_flags_t instrument_block(void *drcontext, void *tag,
+                                         instrlist_t *bb, instr_t *where,
+                                         bool first_in_block, bool translating,
+-                                        void *user_data) {
++                                        void *user_data, protect_block_t *protect,
++                                        bool packed_fit, uint suffix, bool flags_dead) {
+   (void)tag;
+   dr_emit_flags_t flags = DR_EMIT_DEFAULT;
+ #ifdef DURANTE_TEST_COUNT_LOCATIONS
+@@ -2133,7 +2690,8 @@ static dr_emit_flags_t instrument_block(void *drcontext, void *tag,
+     uint64_t packed = (uint64_t)(ptr_uint_t)user_data;
+     int count = (int)(uint32_t)packed;
+     if (memory_operand_bytes_enabled)
+-      dr_insert_clean_call(drcontext, bb, where, (void *)count_block_memory, false, 4,
++      dr_insert_clean_call(drcontext, bb, where, (void *)count_block_memory, false, 5,
++                           packed_memory_writes ? raw_slot(RAW_TLS_STATE) : OPND_CREATE_INTPTR(NULL),
+                            OPND_CREATE_INT32(count),
+                            OPND_CREATE_INTPTR(first ? instr_get_app_pc(first) : NULL),
+                            OPND_CREATE_INT32((int)(uint32_t)(packed >> 32)),
+@@ -2148,9 +2706,9 @@ static dr_emit_flags_t instrument_block(void *drcontext, void *tag,
+                            OPND_CREATE_INT32(count),
+                            OPND_CREATE_INTPTR(first ? instr_get_app_pc(first) : NULL),
+                            OPND_CREATE_INT32((int)(uint32_t)(packed >> 32)));
+-    else if (flat_inline && live_work)
++    else if (flat_inline && (live_work || tls_live))
+       insert_flat_live_charge(drcontext, bb, where, count,
+-                              first ? instr_get_app_pc(first) : NULL);
++                              first ? instr_get_app_pc(first) : NULL, flags_dead);
+     else if (flat_inline)
+       insert_flat_charge(drcontext, bb, where, count);
+     else if (inline_block) {
+@@ -2172,27 +2730,29 @@ static dr_emit_flags_t instrument_block(void *drcontext, void *tag,
+   }
+   bool checkpoint = instr_is_app(where) && instr_writes_memory(where);
+ #ifdef DURANTE_L1D_PROBE
+-  if (probe_l1d && probe_instrument(drcontext, bb, where, checkpoint) &&
++  if (probe_l1d && probe_instrument(drcontext, bb, where, checkpoint, first_in_block, suffix) &&
+       !memory_operand_bytes_enabled)
+     checkpoint = false;
+ #endif
+   if (checkpoint) {
+     app_pc pc = instr_get_app_pc(where);
+     app_pc next_pc = pc ? pc + instr_length(drcontext, where) : NULL;
+-    int suffix = (int)write_suffix(bb, where);
+     bool inline_write = cache_probe_enabled() || flat_inline;
+ #ifndef DURANTE_TEST_COUNT_LOCATIONS
+     if (!inline_write && !latency_bound_enabled && static_text_site(pc))
+       inline_write = select_inline_block(drcontext, bb, translating, &flags);
+ #endif
+     if (memory_operand_bytes_enabled) {
+-      dr_insert_clean_call(drcontext, bb, where, (void *)before_write_memory, false, 5,
+-                           OPND_CREATE_INTPTR(pc), OPND_CREATE_INTPTR(next_pc),
+-                           OPND_CREATE_INT32(suffix),
+-                           OPND_CREATE_INT32((int)suffix_memory_bytes(where)),
+-                           OPND_CREATE_INT32((int)instruction_memory_bytes(where)));
++      uint32_t suffix_bytes = suffix_memory_bytes(where);
++      uint32_t operand_bytes = instruction_memory_bytes(where);
++      if (!packed_memory_writes || !insert_packed_write(drcontext, bb, where, pc, next_pc, suffix,
++                                                        packed_fit, suffix_bytes, operand_bytes))
++        dr_insert_clean_call(drcontext, bb, where, (void *)before_write_memory, false, 5,
++                             OPND_CREATE_INTPTR(pc), OPND_CREATE_INTPTR(next_pc),
++                             OPND_CREATE_INT32(suffix), OPND_CREATE_INT32((int)suffix_bytes),
++                             OPND_CREATE_INT32((int)operand_bytes));
+     } else if ((!latency_bound_enabled || flat_inline) && inline_write &&
+-               insert_write_checkpoint(drcontext, bb, where, pc, next_pc, suffix)) {
++               insert_write_checkpoint(drcontext, bb, where, pc, next_pc, suffix, packed_fit)) {
+       /* A flat checkpoint takes its block's bound when it is settled. */
+       /* Flat layouts depend only on the block, so retranslation reproduces them. */
+       if (!cache_probe_enabled() && !flat_inline)
+@@ -2237,6 +2797,13 @@ static dr_emit_flags_t instrument_block(void *drcontext, void *tag,
+                               OPND_CREATE_INT32(DR_REG_NULL));
+     }
+   }
++  /* Last, so the store check is the final instrumentation before the store. */
++  if (protect_meter) {
++    if (instr_is_app(where))
++      protect_instrument(drcontext, bb, where, translating, protect);
++    else if (!instr_is_label(where))
++      protect_forget_all(protect);
++  }
+   return flags;
+ }
+ 
+@@ -2262,12 +2829,26 @@ static dr_emit_flags_t durante_bb_event(void *drcontext, void *tag, instrlist_t
+     flags |= durante_cpuid_app2app(drcontext, tag, bb, for_trace, translating);
+   void *user_data = NULL;
+   flags |= analyze_block(drcontext, tag, bb, for_trace, translating, &user_data);
++  protect_block_t protect;
++  protect_forget_all(&protect);
++  bool packed = flat_inline || packed_memory_writes;
++  bool packed_fit = packed && packed_checkpoints_fit(drcontext, bb);
++  /* Decided on the application code before any instrumentation is inserted. */
++  bool flags_dead = tls_live && entry_flags_dead(bb);
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++  if (packed && !translating)
++    __atomic_fetch_add(packed_fit ? &identity_packed_blocks : &identity_unfit_blocks, 1,
++                       __ATOMIC_RELAXED);
++#endif
++  uint remaining = (uint)(ptr_uint_t)user_data;
++  bool in_emulation = false;
+   instr_t *first = instrlist_first(bb), *next;
+   for (instr_t *where = first; where != NULL; where = next) {
+     next = instr_get_next(where);
++    uint suffix = next_write_suffix(where, &remaining, &in_emulation);
+     instrlist_set_auto_predicate(bb, instr_get_predicate(where));
+     flags |= instrument_block(drcontext, tag, bb, where, where == first, translating,
+-                              user_data);
++                              user_data, &protect, packed_fit, suffix, flags_dead);
+     instrlist_set_auto_predicate(bb, DR_PRED_NONE);
+   }
+   return flags;
+@@ -2287,13 +2868,13 @@ static bool lifecycle_syscall(int number) {
+ }
+ static bool filter_syscall(void *ctx, int number) {
+   (void)ctx;
+-  return live_work || lifecycle_syscall(number);
++  return protect_meter || live_work || lifecycle_syscall(number);
+ }
+ /* Only the ordinary static-image live clock initializes static_text_end. */
+ static bool static_input_syscall(int number) {
+   return static_text_end && (number == SYS_read || number == SYS_readv);
+ }
+-static bool pre_syscall(void *ctx, int number) {
++static bool pre_syscall_body(void *ctx, int number) {
+   if (static_text_end && !__atomic_load_n(&static_text_revoked, __ATOMIC_ACQUIRE) &&
+       (x32_syscall(number) || changes_static_text(ctx, number)))
+     __atomic_store_n(&static_text_revoked, true, __ATOMIC_RELEASE);
+@@ -2363,7 +2944,7 @@ static bool pre_syscall(void *ctx, int number) {
+ #endif
+   if (spawn && (flags & CLONE_FILES_FLAG))
+     unsupported = true;
+-  if ((deny_avx || deny_simd) && unsupported) {
++  if ((deny_avx || deny_simd || protect_meter) && unsupported) {
+     dr_syscall_set_result(ctx, (reg_t)-EPERM);
+     return false;
+   }
+@@ -2404,7 +2985,33 @@ static bool pre_syscall(void *ctx, int number) {
+   dr_mutex_unlock(state_lock);
+   return true;
+ }
++/* Meter protection validates (and may refuse) the call before the lifecycle
++ * bookkeeping, and replaces a parameter with its validated copy only once the
++ * call will run. */
++static bool pre_syscall(void *ctx, int number) {
++  thread_data_t *d = protect_meter ? thread_state(ctx) : NULL;
++  if (protect_meter) {
++    if (!d)
++      fail("syscall without TLS");
++    if (!protect_pre_syscall(ctx, number, d))
++      return false;
++  }
++  bool run = pre_syscall_body(ctx, number);
++  if (d) {
++    if (run)
++      protect_apply_rewrite(ctx, d);
++    else
++      d->protect_param = -1;
++  }
++  return run;
++}
+ static void post_syscall(void *ctx, int number) {
++  if (protect_meter) {
++    thread_data_t *protected_state = thread_state(ctx);
++    if (!protected_state)
++      fail("post syscall without TLS");
++    protect_post_syscall(ctx, protected_state);
++  }
+   bool ordinary = live_work && !lifecycle_syscall(number);
+   if (ordinary && !static_input_syscall(number))
+     return;
+@@ -2439,10 +3046,11 @@ static void post_syscall(void *ctx, int number) {
+   dr_mutex_unlock(state_lock);
+ }
+ static dr_signal_action_t signal_event(void *ctx, dr_siginfo_t *info) {
+-  (void)info;
+   if (live_work_require_eligible)
+     invalidate_live_work();
+   thread_data_t *d = thread_state(ctx);
++  if (protect_meter && d)
++    protect_signal(ctx, d, info);
+   if (!d || d->signals == UINT64_MAX)
+     fail("signal accounting overflow");
+   ++d->signals;
+@@ -2452,6 +3060,8 @@ static void fork_init(void *ctx) {
+   thread_data_t *inherited = thread_state(ctx);
+   if (inherited && (inherited->pending_clone_flags & CLONE_FILES_FLAG))
+     fail("shared-descriptor process clones are unsupported");
++  if (inherited)
++    inherited->protect_robust_head = 0; /* A new task has no robust list. */
+   process_id_t parent = owner_pid;
+   char previous[80];
+   memcpy(previous, segment, sizeof(previous));
+@@ -2478,6 +3088,8 @@ static void fork_init(void *ctx) {
+   byte *stack = d->boundary_stack; /* The child inherits the thread's allocations. */
+   memset(d, 0, sizeof(*d));
+   d->boundary_stack = stack;
++  d->protect_param = -1;
++  d->child_file = -1;
+   set_raw_accounting_state(d);
+   clear_write_checkpoint(d); /* The slot still holds the parent's word. */
+   set_boundary_state(ctx, d);
+@@ -2491,6 +3103,9 @@ static void pre_detach(void) {
+   dr_mutex_unlock(state_lock);
+ }
+ static void process_exit(void) {
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++  report_checkpoint_identity();
++#endif
+   if (dr_get_process_id() != owner_pid)
+     return;
+   dr_mutex_lock(state_lock);
+@@ -2517,7 +3132,7 @@ static void process_exit(void) {
+   dr_unregister_durante_code_replay_event(code_replay);
+   if (raw_tls_enabled) {
+     drmgr_unregister_restore_state_ex_event(restore_state);
+-    dr_raw_tls_cfree(raw_tls_offset, RAW_TLS_SLOTS);
++    dr_raw_tls_cfree(raw_tls_offset, raw_tls_slots);
+   }
+   drmgr_unregister_tls_field(tls_index);
+ #ifdef DURANTE_L1D_PROBE
+@@ -2541,6 +3156,8 @@ static void process_exit(void) {
+       dr_global_free(flat_latency_entries[i], sizeof(*flat_latency_entries[i]));
+     if (flat_live_latency_entries[i])
+       dr_global_free(flat_live_latency_entries[i], sizeof(*flat_live_latency_entries[i]));
++    if (flat_live_dead_entries[i])
++      dr_global_free(flat_live_dead_entries[i], sizeof(*flat_live_dead_entries[i]));
+   }
+   if (checkpoint_template)
+     dr_global_free(checkpoint_template, sizeof(*checkpoint_template));
+@@ -2566,7 +3183,7 @@ DR_EXPORT void dr_client_main(client_id_t id, int argc, const char *argv[]) {
+     fail("usage: -c libdurante.so -outdir NEW_PRIVATE_DIRECTORY [-rep_bytes] "
+          "[-disallow_cpu_feature avx|simd] [-cpuid_profile x86-64-v1|x86-64-v2] "
+          "[-latency_bound [-memory_operand_bytes]] "
+-         "[-live_work_v1 OWNER_FILE [-live_work_require_eligible]] -- program");
++         "[-live_work_v1 OWNER_FILE [-live_work_require_eligible]] [-protect_meter] -- program");
+   if (strlen(argv[2]) >= sizeof(outdir) || argv[2][0] != '/')
+     fail("report directory must be absolute");
+   memcpy(outdir, argv[2], strlen(argv[2]) + 1);
+@@ -2578,6 +3195,8 @@ DR_EXPORT void dr_client_main(client_id_t id, int argc, const char *argv[]) {
+ #ifdef DURANTE_L1D_PROBE
+     } else if (strcmp(argv[i], "-probe_l1d") == 0 && !probe_l1d) {
+       probe_l1d = true;
++    } else if (strcmp(argv[i], "-probe_outer") == 0 && !probe_outer_requested) {
++      probe_outer_requested = true;
+ #endif
+     } else if (strcmp(argv[i], "-live_work_v1") == 0 && !live_path && i + 1 < argc) {
+       live_path = argv[++i];
+@@ -2587,6 +3206,20 @@ DR_EXPORT void dr_client_main(client_id_t id, int argc, const char *argv[]) {
+       latency_bound_enabled = true;
+     } else if (strcmp(argv[i], "-memory_operand_bytes") == 0 && !memory_operand_bytes_enabled) {
+       memory_operand_bytes_enabled = true;
++    } else if (strcmp(argv[i], "-protect_meter") == 0 && !protect_meter) {
++      protect_meter = true;
++    } else if (strcmp(argv[i], "-protect_file") == 0 && i + 1 < argc &&
++               protect_files < PROTECT_MAX_FILES) {
++      char *end;
++      const char *text = argv[++i];
++      protect_file_dev[protect_files] = strtoull(text, &end, 10);
++      if (end == text || *end != ':')
++        fail("-protect_file takes DEV:INO");
++      text = end + 1;
++      protect_file_ino[protect_files] = strtoull(text, &end, 10);
++      if (end == text || *end)
++        fail("-protect_file takes DEV:INO");
++      ++protect_files;
+     } else if (strcmp(argv[i], "-disallow_cpu_feature") == 0 && i + 1 < argc) {
+       const char *feature = argv[++i];
+       if (strcmp(feature, "avx") == 0 && !deny_avx)
+@@ -2606,8 +3239,23 @@ DR_EXPORT void dr_client_main(client_id_t id, int argc, const char *argv[]) {
+   }
+   if (memory_operand_bytes_enabled && !latency_bound_enabled)
+     fail("memory operand bytes require -latency_bound");
++#ifdef DURANTE_L1D_PROBE
++#ifdef DURANTE_ML4_FIVE
++  if (!probe_l1d || !probe_outer_requested || !rep_bytes_enabled || !latency_bound_enabled)
++    fail("the five-feature probe requires -probe_l1d -probe_outer -rep_bytes -latency_bound");
++#endif
++  if (probe_outer_requested && (!probe_l1d || !probe_outer_init()))
++    fail("-probe_outer requires -probe_l1d and its storage");
++#endif
+   if (live_work_require_eligible && !live_path)
+     fail("-live_work_require_eligible requires -live_work_v1");
++  if (protect_files && !protect_meter)
++    fail("-protect_file requires -protect_meter");
++  if (protect_meter) {
++    if (memory_operand_bytes_enabled)
++      fail("-protect_meter is incompatible with -memory_operand_bytes");
++    protect_init();
++  }
+   if (live_path) {
+     if (!rep_bytes_enabled)
+       fail("live work requires -rep_bytes");
+@@ -2648,13 +3296,37 @@ DR_EXPORT void dr_client_main(client_id_t id, int argc, const char *argv[]) {
+   state_lock = dr_mutex_create();
+ #ifdef DURANTE_TEST_COUNT_LOCATIONS
+   const bool flat_candidate = false; /* The location profile needs entry callbacks. */
++#elif defined(DURANTE_TEST_FLAT_CACHE) && defined(DURANTE_L1D_PROBE)
++  const bool flat_candidate = !memory_operand_bytes_enabled;
++#elif defined(DURANTE_TEST_LATENCY_CALLBACK) && defined(DURANTE_L1D_PROBE)
++  /* Isolate the existing non-flat accounting path in the graph cost experiment. */
++  const bool flat_candidate = false;
+ #else
+-  /* Operand bytes keep their entry and write callbacks. */
++  /* Operand bytes still charge each block in the full entry callback. */
+   const bool flat_candidate = !memory_operand_bytes_enabled && !cache_probe_enabled();
+ #endif
+-  raw_tls_enabled = (static_text_end != 0 || flat_candidate) &&
+-                    dr_raw_tls_calloc(&raw_tls_register, &raw_tls_offset, RAW_TLS_SLOTS, 0);
++  bool memory_candidate = memory_operand_bytes_enabled && !cache_probe_enabled();
++  raw_tls_slots = memory_candidate ? RAW_TLS_SLOTS : RAW_TLS_WRITE_BYTES;
++  if (protect_meter)
++    raw_tls_slots = RAW_TLS_PROTECT_SLOTS;
++#ifdef DURANTE_TEST_CHECKPOINT_IDENTITY
++  raw_tls_slots = RAW_TLS_IDENTITY_SLOTS;
++#endif
++  const bool tls_live_candidate = flat_candidate && !latency_bound_enabled && !protect_meter &&
++                                  !cache_probe_enabled();
++  if (tls_live_candidate)
++    raw_tls_slots = RAW_TLS_LIVE_SLOTS;
++  raw_tls_enabled = (static_text_end != 0 || flat_candidate || memory_candidate) &&
++                    dr_raw_tls_calloc(&raw_tls_register, &raw_tls_offset, raw_tls_slots, 0);
+   flat_inline = flat_candidate && raw_tls_enabled;
++  tls_live = tls_live_candidate && flat_inline;
++  packed_memory_writes = memory_candidate && raw_tls_enabled;
++  if (protect_meter && !flat_inline)
++    fail("-protect_meter requires the flat inline client");
++#ifdef DURANTE_TEST_FLAT_CACHE
++  if (flat_candidate && cache_probe_enabled() && !flat_inline)
++    fail("flat cache experiment requires raw TLS");
++#endif
+   tls_index = drmgr_register_tls_field();
+   cpuid_rewrite = cpuid_profile != DURANTE_CPUID_NONE;
+   if (!state_lock || tls_index < 0 ||
+@@ -2673,6 +3345,8 @@ DR_EXPORT void dr_client_main(client_id_t id, int argc, const char *argv[]) {
+   dr_register_fork_init_event(fork_init);
+   dr_register_pre_detach_event(pre_detach);
+   dr_register_exit_event(process_exit);
++  if (protect_meter)
++    protect_audit_layout();
+   if (live_work)
+     __atomic_store_n(&live_work->ready, 1, __ATOMIC_RELEASE);
+ }
+diff --git a/client/meter_protect.h b/client/meter_protect.h
+new file mode 100644
+index 00000000..3337f326
+--- /dev/null
++++ b/client/meter_protect.h
+@@ -0,0 +1,1081 @@
++/* -protect_meter: software fault isolation of the meter inside the measured
++ * process. Included once by durante.c, after its accounting helpers; it uses
++ * that file's thread state, raw TLS slots, streams and locks.
++ *
++ * The prepared runtime (-durante_window, see toolkit/patches) reserves one
++ * 4GB-aligned window W PROT_NONE before the application is mapped and keeps
++ * every runtime and client allocation inside it: the core image and its data,
++ * the code cache, all heap (thread state, raw TLS, stacks), the client and its
++ * private libraries, and the live work mapping. Nothing outside W may be
++ * writable runtime memory, and nothing inside W belongs to the application.
++ * The client audits that layout before the first application instruction.
++ *
++ * Every application store is then checked before it executes: its effective
++ * address must not have the window's upper 32 bits. The inline check uses only
++ * LEA, MOV, BSWAP and JRCXZ and restores its one scratch register, so it never
++ * changes application registers or flags. The first and last 16MB of W stay
++ * PROT_NONE, so a store or a sequential (REP, XSAVE) write that starts outside W
++ * faults on a guard page before it can reach runtime memory. Within one block,
++ * a store [R + d] needs no check while R is unchanged since an earlier checked
++ * store [R + d0] with |d - d0| <= 1MB: both lie within the guard of each other.
++ * Segment-relative stores, register bit offsets and scatters take a checked
++ * callback; instructions that change FS/GS or cannot be decoded are refused.
++ *
++ * System calls are allow-listed. Output buffers, kernel-written user pointers,
++ * mapping changes and signal stacks must not touch W; arrays the kernel reads
++ * later are copied into the thread's state first. Descriptors of the client's
++ * records and the runtime are refused, and every opened file is checked by
++ * inode, path and file system after open.
++ *
++ * A detected attempt is an integrity violation: the live page is invalidated,
++ * an integrity_violation record names the vector, and the process exits with
++ * INTEGRITY_EXIT_CODE before the attempt takes effect. */
++
++#include <sys/resource.h>
++#include <sys/statfs.h>
++#include <sys/sysmacros.h>
++#include <sys/uio.h>
++#include <linux/futex.h>
++
++#define PROTECT_WINDOW_BYTES (UINT64_C(1) << 32)
++#define PROTECT_GUARD_BYTES (UINT64_C(16) << 20)
++#define PROTECT_ELIDE_RANGE (INT64_C(1) << 20)
++#define PROTECT_SIGNAL_MARGIN (UINT64_C(256) << 10)
++#define PROTECT_USER_TOP UINT64_C(0x800000000000)
++#define PROC_SUPER_MAGIC_VALUE 0x9fa0
++#define INTEGRITY_EXIT_CODE 125
++#ifndef O_PATH
++#define O_PATH 010000000
++#endif
++
++static ptr_uint_t protect_window;
++static uint32_t protect_window_key; /* bswap32 of the window's upper half */
++static int protect_min_dr_fd = INT32_MAX;
++static uint64_t protect_outdir_dev, protect_outdir_ino;
++/* Files the supervisor owns, such as the final report, given as device and
++ * inode by -protect_file. A descriptor for any of them is a violation. */
++enum { PROTECT_MAX_FILES = 4 };
++static uint64_t protect_file_dev[PROTECT_MAX_FILES], protect_file_ino[PROTECT_MAX_FILES];
++static unsigned protect_files;
++static size_t protect_outdir_length;
++
++static bool protect_overlaps(ptr_uint_t start, ptr_uint_t length) {
++  if (!length)
++    return false;
++  ptr_uint_t last = start + length - 1;
++  if (last < start)
++    last = UINTPTR_MAX;
++  return start < protect_window + PROTECT_WINDOW_BYTES && last >= protect_window;
++}
++
++static bool protect_contains(const void *start, size_t length) {
++  ptr_uint_t first = (ptr_uint_t)start;
++  return first >= protect_window && length <= PROTECT_WINDOW_BYTES &&
++         first - protect_window <= PROTECT_WINDOW_BYTES - length;
++}
++
++static uint64_t *protect_violation_slot(thread_data_t *d) {
++  return d && d->raw_tls_base ? (uint64_t *)(d->raw_tls_base + raw_tls_offset) + RAW_TLS_VIOLATION
++                              : NULL;
++}
++
++/* Records an integrity violation, which fails the measurement in either
++ * collector, and revokes the live clock. vector is one of the fixed names the
++ * collectors recognize. */
++static void record_integrity_violation(void *ctx, const char *vector) {
++  invalidate_live_work();
++  __atomic_store_n(&static_text_revoked, true, __ATOMIC_RELEASE);
++  thread_data_t *d = ctx ? drmgr_get_tls_field(ctx, tls_index) : NULL;
++  char fields[96];
++  dr_snprintf(fields, sizeof(fields), ",\"vector\":\"%s\"", vector);
++  dr_mutex_lock(state_lock);
++  route_event(d, "integrity_violation", fields);
++  dr_mutex_unlock(state_lock);
++  dr_fprintf(STDERR, "durante: integrity violation: %s\n", vector);
++}
++
++/* Records the violation and terminates the process. Never returns. */
++static void integrity_violation(void *ctx, const char *vector) {
++  record_integrity_violation(ctx, vector);
++  dr_abort_with_code(INTEGRITY_EXIT_CODE);
++}
++
++/* ------------------------------------------------------------------------ */
++/* Layout */
++
++static void protect_check_thread(thread_data_t *d) {
++  if (!protect_meter)
++    return;
++  if (!protect_contains(d, sizeof(*d)) || !d->raw_tls_base ||
++      !protect_contains(d->raw_tls_base + raw_tls_offset, RAW_TLS_PROTECT_SLOTS * sizeof(void *)) ||
++      (d->boundary_stack && !protect_contains(d->boundary_stack, BOUNDARY_STACK_BYTES)))
++    fail("meter protection: thread state outside the protected window");
++  *protect_violation_slot(d) = 0;
++}
++
++/* Before the first application instruction: every writable runtime or client
++ * mapping lies inside the window, and the window has no unreserved hole and no
++ * foreign mapping. Later changes inside the window can only come from the
++ * runtime: application mappings there are refused. */
++static void protect_audit_layout(void) {
++  if (!protect_contains(&protect_window, sizeof(protect_window)) ||
++      !protect_contains((void *)dr_get_current_drcontext, 1) ||
++      (live_work && !protect_contains(live_work, sizeof(*live_work))))
++    fail("meter protection: runtime or client outside the protected window");
++  byte *pc = NULL;
++  for (uint regions = 0; (ptr_uint_t)pc < PROTECT_USER_TOP; ++regions) {
++    dr_mem_info_t info;
++    if (regions > 1000000 || !dr_query_memory_ex(pc, &info))
++      fail("meter protection: cannot audit the address space");
++    ptr_uint_t start = (ptr_uint_t)info.base_pc, end = start + info.size;
++    if (end < start || end > PROTECT_USER_TOP)
++      end = PROTECT_USER_TOP;
++    if (end <= (ptr_uint_t)pc || start > (ptr_uint_t)pc)
++      fail("meter protection: inconsistent address-space audit");
++    if (protect_overlaps(start, info.size)) {
++      /* The runtime reserved the whole window before the application image was
++       * mapped and refuses application images inside it. */
++      if (info.type == DR_MEMTYPE_FREE || start < protect_window ||
++          end > protect_window + PROTECT_WINDOW_BYTES)
++        fail("meter protection: the protected window is not fully reserved");
++    } else if (info.type != DR_MEMTYPE_FREE && (info.prot & DR_MEMPROT_WRITE) &&
++               (dr_memory_is_dr_internal(info.base_pc) || dr_memory_is_in_client(info.base_pc))) {
++      fail("meter protection: writable runtime memory outside the protected window");
++    }
++    pc = (byte *)end;
++  }
++  /* The runtime keeps its descriptors at the top of the descriptor table. */
++  struct rlimit limit;
++  uint64 steal = 0;
++  if (getrlimit(RLIMIT_NOFILE, &limit) == 0 && dr_get_integer_option("steal_fds", &steal) &&
++      steal && limit.rlim_cur > steal && limit.rlim_cur <= INT32_MAX)
++    protect_min_dr_fd = (int)(limit.rlim_cur - steal);
++  struct stat st;
++  int dir = open(outdir, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
++  if (dir < 0 || fstat(dir, &st) != 0)
++    fail("meter protection: cannot identify the report directory");
++  close(dir);
++  protect_outdir_dev = st.st_dev;
++  protect_outdir_ino = st.st_ino;
++  protect_outdir_length = strlen(outdir);
++  while (protect_outdir_length > 1 && outdir[protect_outdir_length - 1] == '/')
++    --protect_outdir_length;
++}
++
++static void protect_init(void) {
++  uint64 window = 0;
++  if (!dr_get_integer_option("durante_window", &window) || !window ||
++      (window & (PROTECT_WINDOW_BYTES - 1)) || window > PROTECT_USER_TOP - PROTECT_WINDOW_BYTES)
++    fail("-protect_meter requires the prepared runtime with -durante_window");
++  protect_window = (ptr_uint_t)window;
++  protect_window_key = __builtin_bswap32((uint32_t)(window >> 32));
++}
++
++/* ------------------------------------------------------------------------ */
++/* Store checks */
++
++typedef struct {
++  bool valid[16];
++  int64_t disp0[16], delta[16];
++} protect_block_t;
++
++static int protect_gpr(reg_id_t reg) {
++  return reg >= DR_REG_RAX && reg <= DR_REG_R15 ? (int)(reg - DR_REG_RAX) : -1;
++}
++
++static void protect_forget_all(protect_block_t *pb) {
++  memset(pb, 0, sizeof(*pb));
++}
++
++#define PROTECT_INSERT(i) instrlist_meta_preinsert(bb, where, (i))
++
++/* A check of the address that `addr` (an LEA operand) computes. When seg is FS
++ * or GS, the application's segment base is added first; addr then names
++ * neither RCX as base nor as index. */
++static void protect_insert_check(void *ctx, instrlist_t *bb, instr_t *where, opnd_t addr,
++                                 reg_id_t seg) {
++  instr_t *violation = INSTR_CREATE_label(ctx), *done = INSTR_CREATE_label(ctx);
++  opnd_t rcx = opnd_create_reg(DR_REG_RCX);
++  PROTECT_INSERT(INSTR_CREATE_mov_st(ctx, raw_slot(RAW_TLS_SPILL_RCX), rcx));
++  if (seg != DR_REG_NULL) {
++    if (!dr_insert_get_seg_base(ctx, bb, where, seg, DR_REG_RCX))
++      fail("meter protection: cannot read an application segment base");
++    reg_id_t base = opnd_get_base(addr), index = opnd_get_index(addr);
++    if (index != DR_REG_NULL)
++      PROTECT_INSERT(INSTR_CREATE_lea(
++          ctx, rcx, opnd_create_base_disp(DR_REG_RCX, index, opnd_get_scale(addr), 0, OPSZ_lea)));
++    PROTECT_INSERT(INSTR_CREATE_lea(
++        ctx, rcx, opnd_create_base_disp(DR_REG_RCX, base, base == DR_REG_NULL ? 0 : 1,
++                                        opnd_get_disp(addr), OPSZ_lea)));
++  } else {
++    PROTECT_INSERT(INSTR_CREATE_lea(ctx, rcx, addr));
++  }
++  PROTECT_INSERT(INSTR_CREATE_bswap(ctx, rcx));
++  PROTECT_INSERT(INSTR_CREATE_mov_ld(ctx, opnd_create_reg(DR_REG_ECX), opnd_create_reg(DR_REG_ECX)));
++  PROTECT_INSERT(INSTR_CREATE_lea(
++      ctx, rcx, opnd_create_base_disp(DR_REG_RCX, DR_REG_NULL, 0, -(int)protect_window_key, OPSZ_lea)));
++  PROTECT_INSERT(INSTR_CREATE_jecxz(ctx, opnd_create_instr(violation)));
++  PROTECT_INSERT(INSTR_CREATE_mov_ld(ctx, rcx, raw_slot(RAW_TLS_SPILL_RCX)));
++  PROTECT_INSERT(INSTR_CREATE_jmp_short(ctx, opnd_create_instr(done)));
++  PROTECT_INSERT(violation);
++  opnd_t flag = raw_slot(RAW_TLS_VIOLATION);
++  opnd_set_size(&flag, OPSZ_1);
++  PROTECT_INSERT(INSTR_CREATE_mov_st(ctx, flag, OPND_CREATE_INT8(1)));
++  /* The trap reaches signal_event(), which finds the flag and fails closed. */
++  instr_t *trap = INSTR_CREATE_ud2(ctx);
++  instr_set_translation(trap, instr_get_app_pc(where));
++  PROTECT_INSERT(trap);
++  PROTECT_INSERT(done);
++}
++
++enum {
++  PROTECT_VECTOR_STATIC, PROTECT_VECTOR_UNDECODED, PROTECT_VECTOR_SEGMENT_REGISTER,
++  PROTECT_VECTOR_EXOTIC
++};
++
++static void protect_static_violation(int vector) {
++  static const char *const names[] = {"memory_store", "unsupported_instruction",
++                                      "segment_register", "unsupported_store"};
++  integrity_violation(dr_get_current_drcontext(),
++                      vector >= 0 && vector < (int)(sizeof(names) / sizeof(names[0]))
++                          ? names[vector]
++                          : "unsupported_instruction");
++}
++
++static void protect_insert_violation(void *ctx, instrlist_t *bb, instr_t *where, int vector) {
++  dr_insert_clean_call(ctx, bb, where, (void *)protect_static_violation, false, 1,
++                       OPND_CREATE_INT32(vector));
++}
++
++static bool protect_range_unsafe(app_pc start, size_t length) {
++  return protect_overlaps((ptr_uint_t)start, length ? length : 1);
++}
++
++static app_pc protect_operand_address(reg_id_t seg, reg_id_t base, reg_id_t index, int scale,
++                                      int disp, dr_mcontext_t *mc) {
++  opnd_t operand = seg == DR_REG_NULL
++                       ? opnd_create_base_disp(base, index, scale, disp, OPSZ_1)
++                       : opnd_create_far_base_disp(seg, base, index, scale, disp, OPSZ_1);
++  return opnd_compute_address(operand, mc);
++}
++
++/* A segment-relative store whose operand also uses RCX. */
++static void protect_check_far(uint regs, uint seg_scale, int disp, uint size) {
++  void *ctx = dr_get_current_drcontext();
++  dr_mcontext_t mc = {.size = sizeof(mc), .flags = DR_MC_INTEGER | DR_MC_CONTROL};
++  if (!dr_get_mcontext(ctx, &mc))
++    integrity_violation(ctx, "segment_store");
++  app_pc addr = protect_operand_address((reg_id_t)(seg_scale & 0xffff), (reg_id_t)(regs & 0xffff),
++                                        (reg_id_t)(regs >> 16), (int)(seg_scale >> 16), disp, &mc);
++  if (protect_range_unsafe(addr, size))
++    integrity_violation(ctx, "segment_store");
++}
++
++/* BTS/BTR/BTC with a register bit offset address OPERAND + floor(offset /
++ * bits) * bytes, which can be anywhere. */
++static void protect_check_bitop(uint regs, uint seg_scale, int disp, uint bit_reg_size) {
++  void *ctx = dr_get_current_drcontext();
++  dr_mcontext_t mc = {.size = sizeof(mc), .flags = DR_MC_INTEGER | DR_MC_CONTROL};
++  if (!dr_get_mcontext(ctx, &mc))
++    integrity_violation(ctx, "bit_store");
++  app_pc addr = protect_operand_address((reg_id_t)(seg_scale & 0xffff), (reg_id_t)(regs & 0xffff),
++                                        (reg_id_t)(regs >> 16), (int)(seg_scale >> 16), disp, &mc);
++  reg_id_t bit_reg = (reg_id_t)(bit_reg_size & 0xffff);
++  uint bytes = bit_reg_size >> 16;
++  reg_t raw = reg_get_value(bit_reg, &mc);
++  int64_t offset = bytes == 2 ? (int16_t)raw : bytes == 4 ? (int32_t)raw : (int64_t)raw;
++  int64_t bits = (int64_t)bytes * 8, unit = offset / bits;
++  if (offset % bits < 0)
++    --unit;
++  if (bytes != 2 && bytes != 4 && bytes != 8)
++    integrity_violation(ctx, "bit_store");
++  if (protect_range_unsafe(addr + unit * (int64_t)bytes, bytes))
++    integrity_violation(ctx, "bit_store");
++}
++
++/* A scatter's check carries its instruction in the call's immediates: its
++ * address, its encoding in two words and its length. The data lives in the
++ * fragment that calls the check and goes when the fragment does; building
++ * the call allocates nothing, and rebuilding the block to translate a fault
++ * produces the same call. */
++enum { PROTECT_SCATTER_BYTES = 16 };
++
++/* Encode the instruction the block executes, not a fresh copy of application
++ * memory, which could have changed since the runtime decoded it. */
++static bool protect_scatter_encoding(void *ctx, instr_t *where, uint64_t words[2], uint *length) {
++  byte bytes[PROTECT_SCATTER_BYTES + MAX_INSTR_LENGTH] = {0};
++  byte *end = instr_encode_to_copy(ctx, where, bytes, instr_get_app_pc(where));
++  if (end == NULL || end <= bytes || end - bytes > PROTECT_SCATTER_BYTES)
++    return false;
++  memset(end, 0, (size_t)(bytes + sizeof(bytes) - end));
++  memcpy(words, bytes, PROTECT_SCATTER_BYTES);
++  *length = (uint)(end - bytes);
++  return true;
++}
++
++/* Scatters address one element per vector lane. Every lane DR computes is
++ * checked, including lanes the mask may skip. */
++static void protect_check_scatter(app_pc pc, uint64_t low, uint64_t high, uint length) {
++  void *ctx = dr_get_current_drcontext();
++  dr_mcontext_t mc = {.size = sizeof(mc), .flags = DR_MC_ALL};
++  byte bytes[PROTECT_SCATTER_BYTES];
++  memcpy(bytes, &low, sizeof(low));
++  memcpy(bytes + sizeof(low), &high, sizeof(high));
++  instr_t instr;
++  instr_init(ctx, &instr);
++  if (length == 0 || length > PROTECT_SCATTER_BYTES || !dr_get_mcontext(ctx, &mc) ||
++      decode_from_copy(ctx, bytes, pc, &instr) != bytes + length)
++    integrity_violation(ctx, "scatter_store");
++  app_pc addr;
++  bool write;
++  uint position;
++  for (uint i = 0; instr_compute_address_ex_pos(&instr, &mc, i, &addr, &write, &position); ++i) {
++    if (!write)
++      continue;
++    opnd_t operand = instr_get_dst(&instr, position);
++    uint size = opnd_size_in_bytes(opnd_get_size(operand));
++    if (protect_range_unsafe(addr, size ? size : 64))
++      integrity_violation(ctx, "scatter_store");
++  }
++  instr_free(ctx, &instr);
++}
++
++static bool protect_segment(reg_id_t seg) {
++  return seg == DR_SEG_FS || seg == DR_SEG_GS;
++}
++
++static bool protect_writes_segment(instr_t *where) {
++  int op = instr_get_opcode(where);
++  if (op == OP_wrfsbase || op == OP_wrgsbase || op == OP_lfs || op == OP_lgs)
++    return true;
++  for (int i = 0; i < instr_num_dsts(where); ++i) {
++    opnd_t dst = instr_get_dst(where, i);
++    if (opnd_is_reg(dst) && protect_segment(opnd_get_reg(dst)))
++      return true;
++  }
++  return false;
++}
++
++static bool protect_exotic_store(int op) {
++  return op == OP_enqcmd || op == OP_enqcmds || op == OP_bndstx;
++}
++
++/* Track how each GPR moved since the store that last validated it. */
++static void protect_update_registers(instr_t *where, protect_block_t *pb) {
++  int op = instr_get_opcode(where);
++  int64_t adjust = 0;
++  bool known = false;
++  if (op == OP_push || op == OP_push_imm || op == OP_pushf) {
++    /* The stack slot written is the instruction's memory destination. */
++    for (int i = 0; i < instr_num_dsts(where) && !known; ++i) {
++      opnd_t dst = instr_get_dst(where, i);
++      if (opnd_is_memory_reference(dst)) {
++        adjust = -(int64_t)opnd_size_in_bytes(opnd_get_size(dst));
++        known = true;
++      }
++    }
++  } else if (op == OP_pop || op == OP_popf) {
++    /* The stack slot read is the RSP-based memory source. A POP into RSP
++     * itself (its first destination) loads an arbitrary value. */
++    opnd_t first = instr_num_dsts(where) > 0 ? instr_get_dst(where, 0) : opnd_create_null();
++    bool into_rsp = op == OP_pop && opnd_is_reg(first) && reg_overlap(opnd_get_reg(first), DR_REG_RSP);
++    for (int i = 0; i < instr_num_srcs(where) && !known && !into_rsp; ++i) {
++      opnd_t src = instr_get_src(where, i);
++      if (opnd_is_memory_reference(src) && opnd_is_base_disp(src) &&
++          opnd_get_base(src) == DR_REG_RSP) {
++        adjust = (int64_t)opnd_size_in_bytes(opnd_get_size(src));
++        known = true;
++      }
++    }
++  } else if ((op == OP_add || op == OP_sub) && instr_num_dsts(where) >= 1 &&
++             opnd_is_reg(instr_get_dst(where, 0)) &&
++             opnd_get_reg(instr_get_dst(where, 0)) == DR_REG_RSP &&
++             opnd_is_immed_int(instr_get_src(where, 0))) {
++    adjust = opnd_get_immed_int(instr_get_src(where, 0));
++    if (op == OP_sub)
++      adjust = -adjust;
++    known = true;
++  } else if (op == OP_lea && opnd_is_reg(instr_get_dst(where, 0)) &&
++             opnd_get_reg(instr_get_dst(where, 0)) == DR_REG_RSP) {
++    opnd_t src = instr_get_src(where, 0);
++    if (opnd_is_base_disp(src) && opnd_get_base(src) == DR_REG_RSP &&
++        opnd_get_index(src) == DR_REG_NULL && opnd_get_segment(src) == DR_REG_NULL) {
++      adjust = opnd_get_disp(src);
++      known = true;
++    }
++  }
++  for (reg_id_t reg = DR_REG_RAX; reg <= DR_REG_R15; ++reg) {
++    int g = protect_gpr(reg);
++    if (!instr_writes_to_reg(where, reg, DR_QUERY_INCLUDE_ALL))
++      continue;
++    if (reg == DR_REG_RSP && known && pb->valid[g]) {
++      pb->delta[g] += adjust;
++      if (pb->delta[g] > PROTECT_ELIDE_RANGE || pb->delta[g] < -PROTECT_ELIDE_RANGE)
++        pb->valid[g] = false;
++    } else {
++      pb->valid[g] = false;
++    }
++  }
++}
++
++/* Before each application instruction of a block, in order. */
++static void protect_instrument(void *ctx, instrlist_t *bb, instr_t *where, bool translating,
++                               protect_block_t *pb) {
++  (void)translating; /* Translation rebuilds the same checks, with no side effect. */
++  int op = instr_get_opcode(where);
++  if (op == OP_INVALID || op == OP_UNDECODED) {
++    protect_insert_violation(ctx, bb, where, PROTECT_VECTOR_UNDECODED);
++    protect_forget_all(pb);
++    return;
++  }
++  if (protect_writes_segment(where)) {
++    protect_insert_violation(ctx, bb, where, PROTECT_VECTOR_SEGMENT_REGISTER);
++    protect_forget_all(pb);
++    return;
++  }
++  if (instr_writes_memory(where) && protect_exotic_store(op)) {
++    protect_insert_violation(ctx, bb, where, PROTECT_VECTOR_EXOTIC);
++    protect_forget_all(pb);
++    return;
++  }
++  for (int i = 0; instr_writes_memory(where) && i < instr_num_dsts(where); ++i) {
++    opnd_t dst = instr_get_dst(where, i);
++    if (!opnd_is_memory_reference(dst))
++      continue;
++    reg_id_t seg = opnd_get_segment(dst);
++    if (!protect_segment(seg))
++      seg = DR_REG_NULL;
++    uint size = opnd_size_in_bytes(opnd_get_size(dst));
++    if (opnd_is_rel_addr(dst) || opnd_is_abs_addr(dst)) {
++      if (seg != DR_REG_NULL) {
++        /* An absolute segment offset, as for TLS: fs:[disp]. */
++        protect_insert_check(ctx, bb, where,
++                             opnd_create_base_disp(DR_REG_NULL, DR_REG_NULL, 0,
++                                                   (int)(ptr_int_t)opnd_get_addr(dst), OPSZ_lea),
++                             seg);
++      } else if (protect_range_unsafe(opnd_get_addr(dst), size ? size : PROTECT_GUARD_BYTES)) {
++        protect_insert_violation(ctx, bb, where, PROTECT_VECTOR_STATIC);
++      }
++      continue;
++    }
++    if (!opnd_is_base_disp(dst)) {
++      protect_insert_violation(ctx, bb, where, PROTECT_VECTOR_EXOTIC);
++      continue;
++    }
++    reg_id_t base = opnd_get_base(dst), index = opnd_get_index(dst);
++    int scale = opnd_get_scale(dst), disp = opnd_get_disp(dst);
++    if (index != DR_REG_NULL && !reg_is_gpr(index)) {
++      /* VSIB: one address per lane. */
++      uint64_t words[2];
++      uint length;
++      if (!protect_scatter_encoding(ctx, where, words, &length)) {
++        protect_insert_violation(ctx, bb, where, PROTECT_VECTOR_EXOTIC);
++        continue;
++      }
++      dr_insert_clean_call_ex(ctx, bb, where, (void *)protect_check_scatter,
++                              DR_CLEANCALL_READS_APP_CONTEXT, 4,
++                              OPND_CREATE_INTPTR(instr_get_app_pc(where)),
++                              OPND_CREATE_INTPTR((ptr_int_t)words[0]),
++                              OPND_CREATE_INTPTR((ptr_int_t)words[1]),
++                              OPND_CREATE_INT32((int)length));
++      continue;
++    }
++    uint regs = (uint)base | (uint)index << 16, seg_scale = (uint)seg | (uint)scale << 16;
++    if ((op == OP_bts || op == OP_btr || op == OP_btc) && instr_num_srcs(where) > 0 &&
++        opnd_is_reg(instr_get_src(where, 0))) {
++      dr_insert_clean_call_ex(ctx, bb, where, (void *)protect_check_bitop,
++                              DR_CLEANCALL_READS_APP_CONTEXT, 4, OPND_CREATE_INT32(regs),
++                              OPND_CREATE_INT32(seg_scale), OPND_CREATE_INT32(disp),
++                              OPND_CREATE_INT32((uint)opnd_get_reg(instr_get_src(where, 0)) |
++                                                size << 16));
++      continue;
++    }
++    if (op == OP_pop && base == DR_REG_RSP)
++      disp += (int)size; /* The address follows the pop's own RSP increment. */
++    if (seg != DR_REG_NULL) {
++      if (base == DR_REG_RCX || index == DR_REG_RCX || reg_overlap(base, DR_REG_RCX) ||
++          (index != DR_REG_NULL && reg_overlap(index, DR_REG_RCX)))
++        dr_insert_clean_call_ex(ctx, bb, where, (void *)protect_check_far,
++                                DR_CLEANCALL_READS_APP_CONTEXT, 4, OPND_CREATE_INT32(regs),
++                                OPND_CREATE_INT32(seg_scale), OPND_CREATE_INT32(disp),
++                                OPND_CREATE_INT32(size ? size : 64));
++      else
++        protect_insert_check(ctx, bb, where,
++                             opnd_create_base_disp(base, index, scale, disp, OPSZ_lea), seg);
++      continue;
++    }
++    int g = index == DR_REG_NULL && reg_is_64bit(base) ? protect_gpr(base) : -1;
++    if (g >= 0 && pb->valid[g]) {
++      int64_t moved = pb->delta[g] + disp - pb->disp0[g];
++      if (moved <= PROTECT_ELIDE_RANGE && moved >= -PROTECT_ELIDE_RANGE)
++        continue;
++    }
++    protect_insert_check(ctx, bb, where, opnd_create_base_disp(base, index, scale, disp, OPSZ_lea),
++                         DR_REG_NULL);
++    if (g >= 0) {
++      pb->valid[g] = true;
++      pb->disp0[g] = disp;
++      pb->delta[g] = 0;
++    }
++  }
++  protect_update_registers(where, pb);
++}
++
++#undef PROTECT_INSERT
++
++/* ------------------------------------------------------------------------ */
++/* Signals */
++
++static void protect_signal(void *ctx, thread_data_t *d, dr_siginfo_t *info) {
++  uint64_t *slot = protect_violation_slot(d);
++  if (slot && *slot)
++    integrity_violation(ctx, "memory_store");
++  /* The runtime writes a handler's frame below the interrupted stack pointer
++   * (or on the alternate stack, which sigaltstack keeps outside the window). */
++  if (info->mcontext &&
++      protect_overlaps(info->mcontext->xsp - PROTECT_SIGNAL_MARGIN, PROTECT_SIGNAL_MARGIN + 16))
++    integrity_violation(ctx, "signal_stack");
++}
++
++/* ------------------------------------------------------------------------ */
++/* System calls */
++
++enum { PROTECT_MAX_IOV = 64 };
++
++static bool protect_fd(thread_data_t *d, reg_t value) {
++  int fd = (int)value;
++  return (int64_t)value == fd && fd >= 0 &&
++         (fd == report_file || (d && d->child_file >= 0 && fd == d->child_file) ||
++          fd >= protect_min_dr_fd);
++}
++
++static reg_t protect_param(void *ctx, int i) {
++  return dr_syscall_get_param(ctx, i);
++}
++
++#define PROTECT_OUT(ptr, length)                                                         \
++  do {                                                                                   \
++    if (protect_overlaps((ptr_uint_t)(ptr), (ptr_uint_t)(length)))                        \
++      integrity_violation(ctx, "syscall_output");                                        \
++  } while (0)
++#define PROTECT_OUT_PARAM(i, length)                                                      \
++  do {                                                                                   \
++    reg_t p_ = protect_param(ctx, i);                                                    \
++    if (p_)                                                                              \
++      PROTECT_OUT(p_, length);                                                           \
++  } while (0)
++#define PROTECT_FD(i)                                                                     \
++  do {                                                                                   \
++    if (protect_fd(d, protect_param(ctx, i)))                                            \
++      integrity_violation(ctx, "protected_fd");                                          \
++  } while (0)
++#define PROTECT_MAP(start, length)                                                        \
++  do {                                                                                   \
++    if (protect_overlaps((ptr_uint_t)(start), (ptr_uint_t)(length) ? (length) : 1))      \
++      integrity_violation(ctx, "memory_map");                                            \
++  } while (0)
++
++/* Replace parameter i, for this syscall only, with a copy in the thread's state. */
++static void protect_rewrite(thread_data_t *d, int i, void *copy) {
++  d->protect_param = i;
++  d->protect_param_value = (reg_t)copy;
++}
++
++static bool protect_deny(void *ctx, int error) {
++  dr_syscall_set_result(ctx, (reg_t)-error);
++  return false;
++}
++
++/* A best-effort report for path operations that are refused anyway. */
++static void protect_check_path(void *ctx, reg_t pointer) {
++  char path[sizeof(outdir)];
++  size_t got = 0;
++  if (!pointer || !dr_safe_read((void *)pointer, sizeof(path) - 1, path, &got)) {
++    if (!pointer || !got)
++      return;
++  }
++  path[got < sizeof(path) ? got : sizeof(path) - 1] = '\0';
++  if (protect_outdir_length && strncmp(path, outdir, protect_outdir_length) == 0 &&
++      (path[protect_outdir_length] == '/' || path[protect_outdir_length] == '\0'))
++    integrity_violation(ctx, "protected_file");
++}
++
++static bool protect_readv(void *ctx, thread_data_t *d, int iov_param, int count_param) {
++  reg_t count = protect_param(ctx, count_param);
++  if (count > PROTECT_MAX_IOV)
++    return protect_deny(ctx, EINVAL);
++  size_t bytes = (size_t)count * sizeof(struct iovec);
++  if (count && !dr_safe_read((void *)protect_param(ctx, iov_param), bytes, d->protect_iov, NULL))
++    return protect_deny(ctx, EFAULT);
++  for (reg_t i = 0; i < count; ++i)
++    PROTECT_OUT(d->protect_iov[i].iov_base, d->protect_iov[i].iov_len);
++  protect_rewrite(d, iov_param, d->protect_iov);
++  return true;
++}
++
++static bool protect_clone_flags(void *ctx, uint64_t flags, reg_t ptid, reg_t ctid) {
++  if (flags & (CLONE_VM_FLAG)) {
++    if (!(flags & CLONE_THREAD_FLAG))
++      return protect_deny(ctx, EPERM); /* No shared-VM processes (vfork, posix_spawn). */
++  }
++  if (flags & (UINT64_C(0x00100000) /* PARENT_SETTID */ | UINT64_C(0x00001000) /* PIDFD */))
++    PROTECT_OUT(ptid, sizeof(int));
++  if (flags & (UINT64_C(0x01000000) /* CHILD_SETTID */ | UINT64_C(0x00200000) /* CHILD_CLEARTID */))
++    PROTECT_OUT(ctid, sizeof(int));
++  return true;
++}
++
++static bool protect_prctl(void *ctx) {
++  reg_t option = protect_param(ctx, 0);
++  switch (option) {
++    case 1: case 3: case 15: case 23: case 21: case 29: case 30: case 38: case 39: case 41:
++    case 42: case 0x53564d41:
++      return true;
++    case 2: PROTECT_OUT_PARAM(1, sizeof(int)); return true;
++    case 16: PROTECT_OUT_PARAM(1, 16); return true;
++    case 40: PROTECT_OUT_PARAM(1, sizeof(void *)); return true;
++    case 22: integrity_violation(ctx, "seccomp"); return false;
++    default: return protect_deny(ctx, EINVAL);
++  }
++}
++
++static bool protect_fcntl(void *ctx, thread_data_t *d) {
++  PROTECT_FD(0);
++  switch (protect_param(ctx, 1)) {
++    case 0: case 1: case 2: case 3: case 4: case 6: case 7: case 37: case 38: case 1030:
++    case 1031: case 1032: case 1033: case 1034:
++      return true;
++    case 5: case 36: PROTECT_OUT_PARAM(2, 32); return true;
++    default: return protect_deny(ctx, EINVAL);
++  }
++}
++
++static bool protect_ioctl(void *ctx, thread_data_t *d) {
++  PROTECT_FD(0);
++  switch (protect_param(ctx, 1)) {
++    case 0x5401: PROTECT_OUT_PARAM(2, 64); return true;       /* TCGETS */
++    case 0x5413: PROTECT_OUT_PARAM(2, 8); return true;        /* TIOCGWINSZ */
++    case 0x541B: case 0x540F: PROTECT_OUT_PARAM(2, 4); return true; /* FIONREAD, TIOCGPGRP */
++    case 0x5421: case 0x5450: case 0x5451: return true;       /* FIONBIO, FIONCLEX, FIOCLEX */
++    default: return protect_deny(ctx, ENOTTY);
++  }
++}
++
++static bool protect_futex(void *ctx) {
++  reg_t op = protect_param(ctx, 1) & ~(reg_t)(128 | 256);
++  PROTECT_OUT_PARAM(0, sizeof(int));
++  if (op == 3 || op == 4 || op == 5 || op == 11 || op == 12)
++    PROTECT_OUT_PARAM(4, sizeof(int));
++  return op <= 13 ? true : protect_deny(ctx, ENOSYS);
++}
++
++static bool protect_select(void *ctx, bool pselect) {
++  reg_t nfds = protect_param(ctx, 0);
++  if (nfds > 1024 * 1024)
++    return protect_deny(ctx, EINVAL);
++  size_t bytes = (size_t)((nfds + 63) / 64) * 8;
++  for (int i = 1; i <= 3; ++i)
++    PROTECT_OUT_PARAM(i, bytes);
++  (void)pselect; /* struct timeval and struct timespec are both 16 bytes. */
++  PROTECT_OUT_PARAM(4, 16);
++  return true;
++}
++
++/* Robust futex lists. When a thread exits, the kernel walks the list the
++ * thread registered with set_robust_list() and marks each futex the thread
++ * still owns as owner-dead, writing words that the list, which the program can
++ * change at any time, names. Protection records the list instead of
++ * registering it, and walks it here as the kernel's exit_robust_list() and
++ * handle_futex_death() do (kernel/futex/core.c): the same reads, marks,
++ * wake-ups and limits, but never a write inside the window. */
++enum { PROTECT_ROBUST_HEAD_BYTES = 24, PROTECT_ROBUST_LIST_LIMIT = 2048,
++       PROTECT_FUTEX_RETRIES = 1024 };
++
++static bool protect_robust_entry(ptr_uint_t at, ptr_uint_t *entry, bool *pi) {
++  ptr_uint_t value;
++  if (!dr_safe_read((void *)at, sizeof(value), &value, NULL))
++    return false;
++  *entry = value & ~(ptr_uint_t)1;
++  *pi = (value & 1) != 0;
++  return true;
++}
++
++/* The kernel wakes one waiter on the shared futex key, which is why glibc's
++ * robust mutexes always wait shared. */
++static void protect_futex_wake(ptr_uint_t word) {
++  syscall(SYS_futex, (void *)word, FUTEX_WAKE, 1, NULL, NULL, 0);
++}
++
++/* handle_futex_death(): false where the kernel returns an error and stops. A
++ * word inside the window is never written: it is an integrity violation, which
++ * terminates the process at the thread's own exit call and is only recorded
++ * for a thread stopped by another thread's exit_group, which the runtime is
++ * already ending. */
++static bool protect_futex_death(void *ctx, ptr_uint_t word, uint32_t tid, bool pi,
++                                bool pending, bool terminate) {
++  if (word % sizeof(uint32_t))
++    return false;
++  if (protect_overlaps(word, sizeof(uint32_t))) {
++    if (terminate)
++      integrity_violation(ctx, "kernel_pointer");
++    record_integrity_violation(ctx, "kernel_pointer");
++    return false;
++  }
++  void *self = dr_get_current_drcontext();
++  for (int attempt = 0; attempt < PROTECT_FUTEX_RETRIES; ++attempt) {
++    uint32_t value;
++    if (!dr_safe_read((void *)word, sizeof(value), &value, NULL))
++      return false;
++    uint32_t owner = value & FUTEX_TID_MASK;
++    if (pending && !pi && !owner) {
++      protect_futex_wake(word);
++      return true;
++    }
++    if (owner != tid)
++      return true;
++    uint32_t mark = (value & FUTEX_WAITERS) | FUTEX_OWNER_DIED;
++    volatile bool swapped = false, faulted = false;
++    DR_TRY_EXCEPT(self, {
++      uint32_t expected = value;
++      swapped = __atomic_compare_exchange_n((uint32_t *)word, &expected, mark, false,
++                                            __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
++    }, { faulted = true; });
++    if (faulted)
++      return false;
++    if (!swapped)
++      continue; /* A waiter changed the word: read it again. */
++    if (!pi && (value & FUTEX_WAITERS))
++      protect_futex_wake(word); /* The kernel wakes PI waiters itself at exit. */
++    return true;
++  }
++  return false;
++}
++
++/* exit_robust_list() for the list d recorded; it runs once per thread. */
++static void protect_exit_robust_list(void *ctx, thread_data_t *d, bool terminate) {
++  ptr_uint_t head = d->protect_robust_head, entry, offset, pending, next;
++  d->protect_robust_head = 0;
++  uint32_t tid = (uint32_t)dr_get_thread_id(ctx);
++  bool pi, pending_pi, next_pi;
++  if (!head || !protect_robust_entry(head, &entry, &pi) ||
++      !dr_safe_read((void *)(head + sizeof(ptr_uint_t)), sizeof(offset), &offset, NULL) ||
++      !protect_robust_entry(head + 2 * sizeof(ptr_uint_t), &pending, &pending_pi))
++    return;
++  for (unsigned limit = PROTECT_ROBUST_LIST_LIMIT; entry != head;) {
++    bool fetched = protect_robust_entry(entry, &next, &next_pi);
++    /* A pending entry may already be on the list: it is handled once, below. */
++    if (entry != pending && !protect_futex_death(ctx, entry + offset, tid, pi, false, terminate))
++      return;
++    if (!fetched)
++      return;
++    entry = next;
++    pi = next_pi;
++    if (!--limit)
++      break; /* A long or circular list. */
++  }
++  if (pending)
++    protect_futex_death(ctx, pending + offset, tid, pending_pi, true, terminate);
++}
++
++/* Returns false when the syscall must not run: denied with an error number,
++ * or emulated. A violation does not return. */
++static bool protect_pre_syscall(void *ctx, int number, thread_data_t *d) {
++  d->protect_param = -1;
++  d->protect_open = false;
++  d->protect_map = false;
++  if (x32_syscall(number))
++    integrity_violation(ctx, "syscall_abi");
++  switch (number) {
++    /* No pointer arguments the kernel writes. */
++    case SYS_sched_yield: case SYS_getpid: case SYS_gettid: case SYS_getuid: case SYS_getgid:
++    case SYS_geteuid: case SYS_getegid: case SYS_getppid: case SYS_getpgrp: case SYS_getpgid:
++    case SYS_getsid: case SYS_umask: case SYS_kill: case SYS_tkill: case SYS_tgkill:
++    case SYS_rt_sigreturn: case SYS_rt_sigsuspend:
++    case SYS_pause: case SYS_alarm: case SYS_getpriority: case SYS_setpriority:
++    case SYS_sched_getscheduler: case SYS_sched_setscheduler: case SYS_sched_setaffinity:
++    case SYS_sched_get_priority_max: case SYS_sched_get_priority_min: case SYS_setrlimit:
++    case SYS_access: case SYS_faccessat: case SYS_brk: case SYS_close: case SYS_fork:
++#ifdef SYS_faccessat2
++    case SYS_faccessat2:
++#endif
++      return true;
++    case SYS_lseek: case SYS_fsync: case SYS_fdatasync:
++      PROTECT_FD(0);
++      return true;
++    case SYS_write: case SYS_pwrite64: case SYS_writev: case SYS_pwritev:
++#ifdef SYS_pwritev2
++    case SYS_pwritev2:
++#endif
++      PROTECT_FD(0);
++      return true;
++    case SYS_read: case SYS_pread64:
++      PROTECT_OUT_PARAM(1, protect_param(ctx, 2));
++      return true;
++    case SYS_readv: case SYS_preadv:
++#ifdef SYS_preadv2
++    case SYS_preadv2:
++#endif
++      return protect_readv(ctx, d, 1, 2);
++    case SYS_getdents: case SYS_getdents64: PROTECT_OUT_PARAM(1, protect_param(ctx, 2)); return true;
++    case SYS_getrandom: case SYS_getcwd: PROTECT_OUT_PARAM(0, protect_param(ctx, 1)); return true;
++    case SYS_readlink: PROTECT_OUT_PARAM(1, protect_param(ctx, 2)); return true;
++    case SYS_readlinkat: PROTECT_OUT_PARAM(2, protect_param(ctx, 3)); return true;
++    case SYS_fstat: PROTECT_OUT_PARAM(1, sizeof(struct stat)); return true;
++    case SYS_stat: case SYS_lstat: PROTECT_OUT_PARAM(1, sizeof(struct stat)); return true;
++    case SYS_newfstatat: PROTECT_OUT_PARAM(2, sizeof(struct stat)); return true;
++#ifdef SYS_statx
++    case SYS_statx: PROTECT_OUT_PARAM(4, 256); return true;
++#endif
++    case SYS_statfs: case SYS_fstatfs: PROTECT_OUT_PARAM(1, sizeof(struct statfs)); return true;
++    case SYS_poll: PROTECT_OUT_PARAM(0, protect_param(ctx, 1) * 8); return true;
++    case SYS_ppoll:
++      PROTECT_OUT_PARAM(0, protect_param(ctx, 1) * 8);
++      PROTECT_OUT_PARAM(2, 16);
++      return true;
++    case SYS_select: return protect_select(ctx, false);
++    case SYS_pselect6: return protect_select(ctx, true);
++    case SYS_pipe: case SYS_pipe2: PROTECT_OUT_PARAM(0, 2 * sizeof(int)); return true;
++    case SYS_dup: case SYS_dup2: case SYS_dup3: PROTECT_FD(0); return true;
++    case SYS_fcntl: return protect_fcntl(ctx, d);
++    case SYS_ioctl: return protect_ioctl(ctx, d);
++    case SYS_open: case SYS_creat: case SYS_openat:
++      d->protect_open = true;
++      d->protect_open_flags =
++          (int)protect_param(ctx, number == SYS_openat ? 2 : 1) | (number == SYS_creat ? O_WRONLY : 0);
++      return true;
++    case SYS_mmap:
++      if (!(protect_param(ctx, 3) & 0x20 /* MAP_ANONYMOUS */))
++        PROTECT_FD(4);
++      if (protect_param(ctx, 3) & (MAP_FIXED | 0x100000 /* MAP_FIXED_NOREPLACE */))
++        PROTECT_MAP(protect_param(ctx, 0), protect_param(ctx, 1));
++      d->protect_map = true;
++      return true;
++    case SYS_munmap: case SYS_mprotect: case SYS_madvise:
++#ifdef SYS_pkey_mprotect
++    case SYS_pkey_mprotect:
++#endif
++      PROTECT_MAP(protect_param(ctx, 0), protect_param(ctx, 1));
++      return true;
++    case SYS_mremap:
++      PROTECT_MAP(protect_param(ctx, 0), protect_param(ctx, 1));
++      if (protect_param(ctx, 3) & 2 /* MREMAP_FIXED */)
++        PROTECT_MAP(protect_param(ctx, 4), protect_param(ctx, 2));
++      d->protect_map = true;
++      return true;
++    case SYS_rt_sigaction: PROTECT_OUT_PARAM(2, 32); return true;
++    case SYS_rt_sigprocmask: PROTECT_OUT_PARAM(2, protect_param(ctx, 3)); return true;
++    case SYS_rt_sigpending: PROTECT_OUT_PARAM(0, protect_param(ctx, 1)); return true;
++    case SYS_rt_sigtimedwait: PROTECT_OUT_PARAM(1, 128); return true;
++    case SYS_sigaltstack: {
++      reg_t ss = protect_param(ctx, 0);
++      PROTECT_OUT_PARAM(1, sizeof(stack_t));
++      if (!ss)
++        return true;
++      if (!dr_safe_read((void *)ss, sizeof(stack_t), &d->protect_stack, NULL))
++        return protect_deny(ctx, EFAULT);
++      if (!(d->protect_stack.ss_flags & SS_DISABLE) &&
++          protect_overlaps((ptr_uint_t)d->protect_stack.ss_sp - PROTECT_SIGNAL_MARGIN,
++                           d->protect_stack.ss_size + PROTECT_SIGNAL_MARGIN + 16))
++        integrity_violation(ctx, "signal_stack");
++      protect_rewrite(d, 0, &d->protect_stack);
++      return true;
++    }
++    case SYS_nanosleep: PROTECT_OUT_PARAM(1, 16); return true;
++    case SYS_clock_nanosleep: PROTECT_OUT_PARAM(3, 16); return true;
++    case SYS_clock_gettime: case SYS_clock_getres: PROTECT_OUT_PARAM(1, 16); return true;
++    case SYS_gettimeofday: PROTECT_OUT_PARAM(0, 16); PROTECT_OUT_PARAM(1, 8); return true;
++    case SYS_time: PROTECT_OUT_PARAM(0, 8); return true;
++    case SYS_times: PROTECT_OUT_PARAM(0, 32); return true;
++    case SYS_getrusage: PROTECT_OUT_PARAM(1, 144); return true;
++    case SYS_getrlimit: PROTECT_OUT_PARAM(1, 16); return true;
++    case SYS_prlimit64: PROTECT_OUT_PARAM(3, 16); return true;
++    case SYS_sysinfo: PROTECT_OUT_PARAM(0, 112); return true;
++    case SYS_uname: PROTECT_OUT_PARAM(0, 390); return true;
++    case SYS_getgroups: PROTECT_OUT_PARAM(1, protect_param(ctx, 0) * 4); return true;
++    case SYS_sched_getaffinity: PROTECT_OUT_PARAM(2, protect_param(ctx, 1)); return true;
++    case SYS_sched_getparam: PROTECT_OUT_PARAM(1, 4); return true;
++    case SYS_sched_rr_get_interval: PROTECT_OUT_PARAM(1, 16); return true;
++    case SYS_getcpu: PROTECT_OUT_PARAM(0, 4); PROTECT_OUT_PARAM(1, 4); return true;
++    case SYS_getitimer: PROTECT_OUT_PARAM(1, 32); return true;
++    case SYS_setitimer: PROTECT_OUT_PARAM(2, 32); return true;
++    case SYS_wait4: PROTECT_OUT_PARAM(1, 4); PROTECT_OUT_PARAM(3, 144); return true;
++    case SYS_waitid: PROTECT_OUT_PARAM(2, 128); PROTECT_OUT_PARAM(4, 144); return true;
++    case SYS_futex: return protect_futex(ctx);
++    case SYS_set_tid_address:
++      if (protect_overlaps(protect_param(ctx, 0), sizeof(int)))
++        integrity_violation(ctx, "kernel_pointer");
++      return true;
++#ifdef SYS_rseq
++    case SYS_rseq:
++      if (protect_overlaps(protect_param(ctx, 0), protect_param(ctx, 1) ? protect_param(ctx, 1) : 32))
++        integrity_violation(ctx, "kernel_pointer");
++      return true;
++#endif
++    case SYS_exit: case SYS_exit_group:
++      /* The exiting thread's robust futexes, before it dies. */
++      protect_exit_robust_list(ctx, d, true);
++      return true;
++    case SYS_set_robust_list:
++      /* Recorded, not registered: protect_exit_robust_list() walks it. */
++      if (protect_param(ctx, 1) != PROTECT_ROBUST_HEAD_BYTES)
++        return protect_deny(ctx, EINVAL);
++      if (protect_overlaps(protect_param(ctx, 0), PROTECT_ROBUST_HEAD_BYTES))
++        integrity_violation(ctx, "kernel_pointer");
++      d->protect_robust_head = protect_param(ctx, 0);
++      dr_syscall_set_result(ctx, 0);
++      return false;
++    case SYS_arch_prctl:
++      switch (protect_param(ctx, 0)) {
++        case 0x1001: case 0x1002: case 0x1011: return true;
++        case 0x1003: case 0x1004: case 0x1021: case 0x1022: PROTECT_OUT_PARAM(1, 8); return true;
++        default: return protect_deny(ctx, EINVAL);
++      }
++    case SYS_prctl: return protect_prctl(ctx);
++    case SYS_clone:
++      return protect_clone_flags(ctx, protect_param(ctx, 0), protect_param(ctx, 2),
++                                 protect_param(ctx, 3));
++#ifdef SYS_clone3
++    case SYS_clone3: {
++      reg_t size = protect_param(ctx, 1);
++      if (size < 64 || size > sizeof(d->protect_clone_args))
++        return protect_deny(ctx, size < 64 ? EINVAL : E2BIG);
++      memset(d->protect_clone_args, 0, sizeof(d->protect_clone_args));
++      if (!dr_safe_read((void *)protect_param(ctx, 0), size, d->protect_clone_args, NULL))
++        return protect_deny(ctx, EFAULT);
++      const uint64_t *args = d->protect_clone_args;
++      if (!protect_clone_flags(ctx, args[0], args[3], args[2]))
++        return false;
++      if (args[0] & UINT64_C(0x00001000))
++        PROTECT_OUT(args[1], sizeof(int));
++      if (args[5] && protect_overlaps(args[5], args[6] ? args[6] : 1))
++        integrity_violation(ctx, "kernel_pointer");
++      protect_rewrite(d, 0, d->protect_clone_args);
++      return true;
++    }
++#endif
++    case SYS_ptrace: integrity_violation(ctx, "ptrace"); return false;
++    case SYS_process_vm_writev: integrity_violation(ctx, "process_vm_writev"); return false;
++    case SYS_userfaultfd: integrity_violation(ctx, "userfaultfd"); return false;
++    case SYS_perf_event_open: integrity_violation(ctx, "perf_event_open"); return false;
++    case SYS_bpf: integrity_violation(ctx, "bpf"); return false;
++    case SYS_seccomp: integrity_violation(ctx, "seccomp"); return false;
++    case SYS_modify_ldt: case SYS_set_thread_area:
++      integrity_violation(ctx, "segment_register");
++      return false;
++#ifdef SYS_io_uring_setup
++    case SYS_io_uring_setup: case SYS_io_uring_enter: case SYS_io_uring_register:
++      integrity_violation(ctx, "io_uring");
++      return false;
++#endif
++    case SYS_shmat:
++      if (protect_overlaps(protect_param(ctx, 1), 1) || (protect_param(ctx, 2) & SHM_REMAP))
++        integrity_violation(ctx, "memory_map");
++      return protect_deny(ctx, EPERM);
++    case SYS_unlink: case SYS_rmdir: case SYS_truncate: case SYS_mkdir: case SYS_chmod:
++    case SYS_chown: case SYS_lchown: case SYS_mknod: case SYS_utime: case SYS_utimes:
++    case SYS_rename: case SYS_link: case SYS_symlink:
++      protect_check_path(ctx, protect_param(ctx, 0));
++      if (number == SYS_rename || number == SYS_link || number == SYS_symlink)
++        protect_check_path(ctx, protect_param(ctx, 1));
++      return protect_deny(ctx, EPERM);
++    case SYS_unlinkat: case SYS_mkdirat: case SYS_fchmodat: case SYS_fchownat: case SYS_mknodat:
++    case SYS_utimensat: case SYS_renameat: case SYS_linkat: case SYS_symlinkat:
++#ifdef SYS_renameat2
++    case SYS_renameat2:
++#endif
++      protect_check_path(ctx, protect_param(ctx, 1));
++      if (number == SYS_renameat || number == SYS_linkat
++#ifdef SYS_renameat2
++          || number == SYS_renameat2
++#endif
++      )
++        protect_check_path(ctx, protect_param(ctx, 3));
++      if (number == SYS_symlinkat)
++        protect_check_path(ctx, protect_param(ctx, 2));
++      return protect_deny(ctx, EPERM);
++    case SYS_ftruncate: case SYS_fallocate: case SYS_fchmod: case SYS_fchown: case SYS_flock:
++      PROTECT_FD(0);
++      return protect_deny(ctx, EPERM);
++    case SYS_sendfile: case SYS_splice: case SYS_tee: case SYS_copy_file_range:
++    case SYS_vmsplice:
++      PROTECT_FD(number == SYS_splice ? 2 : 0);
++      return protect_deny(ctx, EPERM);
++    default:
++      return protect_deny(ctx, EPERM);
++  }
++}
++
++/* An opened descriptor must not reach the records, the live page, process
++ * memory through procfs, or raw devices. */
++static void protect_check_opened(void *ctx, int fd, int flags) {
++  struct stat st;
++  if (fstat(fd, &st) != 0) {
++    close(fd);
++    integrity_violation(ctx, "protected_file");
++  }
++  const char *vector = NULL;
++  if (S_ISBLK(st.st_mode) ||
++      (S_ISCHR(st.st_mode) && major(st.st_rdev) == 1 && minor(st.st_rdev) != 3 &&
++       minor(st.st_rdev) != 5 && minor(st.st_rdev) != 7 && minor(st.st_rdev) != 8 &&
++       minor(st.st_rdev) != 9))
++    vector = "device";
++  if (live_work && st.st_dev == live_dev && st.st_ino == live_ino)
++    vector = "protected_file";
++  for (unsigned i = 0; !vector && i < protect_files; ++i)
++    if ((uint64_t)st.st_dev == protect_file_dev[i] && (uint64_t)st.st_ino == protect_file_ino[i])
++      vector = "protected_file";
++  if (!vector && (uint64_t)st.st_dev == protect_outdir_dev) {
++    char link[64], path[sizeof(outdir) + 8];
++    dr_snprintf(link, sizeof(link), "/proc/self/fd/%d", fd);
++    ssize_t length = readlink(link, path, sizeof(path) - 1);
++    if (length < 0)
++      vector = "protected_file";
++    else {
++      path[length] = '\0';
++      if ((size_t)length > protect_outdir_length &&
++          strncmp(path, outdir, protect_outdir_length) == 0 && path[protect_outdir_length] == '/')
++        vector = "protected_file";
++    }
++  }
++  if (!vector) {
++    struct statfs fs;
++    if (fstatfs(fd, &fs) != 0)
++      vector = "protected_file";
++    else if (fs.f_type == PROC_SUPER_MAGIC_VALUE && (flags & O_ACCMODE) != O_RDONLY &&
++             !(flags & O_PATH))
++      vector = "proc_write";
++  }
++  if (vector) {
++    close(fd);
++    integrity_violation(ctx, vector);
++  }
++}
++
++static void protect_post_syscall(void *ctx, thread_data_t *d) {
++  ptr_int_t result = (ptr_int_t)dr_syscall_get_result(ctx);
++  if (d->protect_param >= 0) {
++    static const reg_id_t params[] = {DR_REG_RDI, DR_REG_RSI, DR_REG_RDX,
++                                      DR_REG_R10, DR_REG_R8,  DR_REG_R9};
++    dr_mcontext_t mc = {.size = sizeof(mc), .flags = DR_MC_INTEGER};
++    if (!dr_get_mcontext(ctx, &mc))
++      fail("meter protection: cannot restore a syscall parameter");
++    reg_set_value(params[d->protect_param], &mc, d->protect_param_saved);
++    if (!dr_set_mcontext(ctx, &mc))
++      fail("meter protection: cannot restore a syscall parameter");
++    d->protect_param = -1;
++  }
++  if (d->protect_open && result >= 0)
++    protect_check_opened(ctx, (int)result, d->protect_open_flags);
++  if (d->protect_map && result > 0 && (ptr_uint_t)result < PROTECT_USER_TOP &&
++      protect_overlaps((ptr_uint_t)result, 1))
++    integrity_violation(ctx, "memory_map");
++  d->protect_open = d->protect_map = false;
++}
++
++/* Apply a validated parameter copy once every other pre-syscall check passed. */
++static void protect_apply_rewrite(void *ctx, thread_data_t *d) {
++  if (d->protect_param < 0)
++    return;
++  d->protect_param_saved = dr_syscall_get_param(ctx, d->protect_param);
++  dr_syscall_set_param(ctx, d->protect_param, d->protect_param_value);
++}
+diff --git a/docs/LATENCY_BOUND.md b/docs/LATENCY_BOUND.md
+index 29884fd6..8d95bc80 100644
+--- a/docs/LATENCY_BOUND.md
++++ b/docs/LATENCY_BOUND.md
+@@ -55,11 +55,30 @@ instructions, the next entry latches a wrap of the 64-bit counter, and the
+ wrap makes the measurement unavailable. An unanalyzable block still takes a
+ callback that sets its error.
+ 
+-`--memory-operand-bytes` keeps the block-entry and write callbacks for every
+-counter, so it costs far more than the bound alone. (The 0.86% marginal cost
+-in the Rust comparison below was measured when the bound used those callbacks
+-too.) The inline entries and the callbacks count the same instructions and
+-bound; the equality checks under Evidence compare them.
++`--memory-operand-bytes` charges instructions, the bound and operand bytes
++together in the block-entry callback. When the client can store packed byte
++checkpoints, it also passes the current thread's accounting pointer directly
++to this callback. Other configurations look up the state through DynamoRIO.
++Each encodable write stores its packed checkpoint and two byte widths
++directly in thread-local slots using
++flag-neutral moves. A write uses the original callback if the checkpoint
++cannot be packed or the client cannot reserve the slots. The Rust comparison
++below measured an earlier client that used both block and write callbacks.
++The equality checks under Evidence compare inline and callback accounting.
++
++On six CPU-pinned dynamic-connectivity workloads, passing the state directly
++reduced byte-mode CPU time by 18.39% relative to the packed-write client.
++All 40 paired executions across the three instrumented modes agreed on their
++requested counters. [Paired timings and scope](../experiments/operand_state_cost/README.md)
++
++In a direct comparison with the original byte client on twelve C++ solver/input
++pairs, both optimizations together reduced aggregate CPU by 37.79%. The final
++client still used 63.03 times native CPU. On six cases from three other problems,
++the published connectivity clock fell within 20% of native time once. Across
++four cases, even changing all five nonnegative counter prices and the fixed
++intercept leaves at least 25.0% error on one case within the observed ranges.
++[Timing evidence](../experiments/operand_state_cost/direct/README.md) ·
++[Clock forecasts and error bound](../experiments/operand_state_cost/direct/clock_transfer.md)
+ 
+ ## Records and aggregate
+ 
+@@ -118,7 +137,7 @@ checkpoint invalidates the measurement.
+ ## Evidence
+ 
+ The hand-counted fixture in `tests/latency_bound/memory_operand_bytes.S`
+-must report exactly 623 bytes. Across its block and store callbacks it
++must report exactly 623 bytes. Across its instrumented blocks and stores it
+ checks an application XMM register against a sentinel. The fixture covers
+ scalar, SIMD and stack operands, read-modify-write, address-only instructions,
+ fixed and variable save areas, and REP with zero and nonzero repeat counts.
+@@ -150,6 +169,8 @@ With `--engine-debug` the same comparison also runs on the debug core.
+ one whose bound always used callbacks. Every fixture must then match it too,
+ including the fork and vfork fixtures, which observe SIGCHLD, and a fault
+ handler that reads registers its block's entry spilled.
++With an operand-byte-capable reference client, `--reference-operand-bytes`
++also compares aggregate, process and image bytes in both live-clock modes.
+ `tests/live_work_client.py --latency-bound` repeats the live page checks with
+ the bound, including a signal at each point of the boundary routine with
+ `--gdb`. `tests/jit_stress.py --latency-bound`, optionally with
+diff --git a/docs/PROTOCOL.md b/docs/PROTOCOL.md
+index 78c44702..1a71fe83 100644
+--- a/docs/PROTOCOL.md
++++ b/docs/PROTOCOL.md
+@@ -228,7 +228,12 @@ unchanged. They describe semantics, not an attestation. A target can forge a
+ structurally complete stream. `valid` and `complete` only report structural and
+ lifecycle consistency; they never imply tamper resistance, exact retired
+ instructions or an eligible trusted verdict. Successful containment also leaves
+-the contract unchanged. Unknown or absent contracts must not acquire trust by
++the contract unchanged, and so does `--protect-meter`: a protected run keeps
++this contract, `authority: diagnostic_only` and `trusted_verdict_eligible:
++false`. Its receipt fields (`meter_protection_version` in raw start records,
++`meter_protection` in the collected measurement and, after validation, at the
++top level with `security.counter_integrity`) and their scope are listed in
++[SECURITY.md](../SECURITY.md#optional-in-process-meter-isolation). Unknown or absent contracts must not acquire trust by
+ default. A caller must not derive TLE, billing or a security decision from these
+ counts even when all validation fields indicate success. Signal interruption can
+ charge the unexecuted tail of an entered basic block. SIMD width and active lanes
+diff --git a/toolkit/fetch_sdk.py b/toolkit/fetch_sdk.py
+index c11cb6ca..e8fbb42f 100644
+--- a/toolkit/fetch_sdk.py
++++ b/toolkit/fetch_sdk.py
+@@ -1,14 +1,13 @@
+ #!/usr/bin/env python3
+ """Fetch the pinned SDK and build its corrected process-lifetime runtime."""
+ import argparse
+-import hashlib
+ import json
+ from pathlib import Path
+ import posixpath
+ import re
+-import shutil
+ import tarfile
+-import urllib.request
++
++from sdk_archive import ensure_archive
+ 
+ ROOT = Path(__file__).resolve().parent
+ TAG = "release_11.3.0-1"
+@@ -24,24 +23,7 @@ def main():
+                         help="extract the unpatched runtime for diagnostic comparisons only")
+     args = parser.parse_args()
+     archive = ROOT / NAME
+-    if not archive.exists():
+-        if shutil.disk_usage(ROOT).free < 3 * 1024**3:
+-            raise SystemExit("Need at least 3 GiB free for the SDK download/extraction")
+-        partial = archive.with_suffix(archive.suffix + ".part")
+-        with urllib.request.urlopen(URL, timeout=120) as response, partial.open("wb") as out:
+-            shutil.copyfileobj(response, out, length=1024 * 1024)
+-        partial.rename(archive)
+-    if archive.stat().st_size != EXPECTED_BYTES:
+-        raise SystemExit("SDK asset size does not match the pinned GitHub release")
+-    # Runtime-image builders include Ubuntu 22.04's Python 3.10. Keep archive
+-    # verification bounded without relying on Python 3.11's file_digest API.
+-    checksum = hashlib.sha256()
+-    with archive.open("rb") as stream:
+-        for block in iter(lambda: stream.read(1024 * 1024), b""):
+-            checksum.update(block)
+-    digest = checksum.hexdigest()
+-    if digest != EXPECTED_SHA256:
+-        raise SystemExit("SDK SHA-256 mismatch")
++    digest = ensure_archive(archive, URL, EXPECTED_BYTES, EXPECTED_SHA256)
+     selected = ("bin64/", "lib64/", "include/", "cmake/", "ext/lib64/",
+                 "ext/include/", "samples/")
+     # drrun validates both architectures even when only its 64-bit frontend is
+diff --git a/toolkit/patches/dynamorio-code-replay.patch b/toolkit/patches/dynamorio-code-replay.patch
+index a3622241..0714a75a 100644
+--- a/toolkit/patches/dynamorio-code-replay.patch
++++ b/toolkit/patches/dynamorio-code-replay.patch
+@@ -11,6 +11,11 @@ returns to, so a signal there is delivered as promptly as in a clean callee.
+ Leave a clean callee's signal alone while DR flushes for it: the flush
+ completion callback and fragment deletion events run with DR's locks held.
+ 
++Track code in writable memory one page at a time (-page_granular_writable_code,
++on here).  DR otherwise made a whole writable OS region read-only once code ran
++from it and merged its executable areas, so a write to any page of a JIT's code
++cache flushed every block built from the cache.
++
+ --- a/core/arch/x86/mangle.c
+ +++ b/core/arch/x86/mangle.c
+ @@ -3111,9 +3111,35 @@
+@@ -515,3 +520,455 @@ diff --git a/core/arch/clean_call_opt_shared.c b/core/arch/clean_call_opt_shared
+          return;
+      if (is_on_dstack(dcontext, xsp)) {
+          /* Only a clean callee runs on the dstack while control is still in the
++diff --git a/core/heap.c b/core/heap.c
++--- a/core/heap.c
+++++ b/core/heap.c
++@@ -793,11 +793,39 @@ report_w_xor_x_fatal_error_and_exit(void)
++     ASSERT_NOT_REACHED();
++ }
++ 
+++bool
+++vmcode_reservation_ready(void)
+++{
+++    return heapmgt != NULL && heapmgt->vmcode.start_addr != NULL &&
+++        heapmgt->vmcode.blocks != NULL;
+++}
+++
++ static void
++ vmm_place_vmcode(vm_heap_t *vmh, /*INOUT*/ size_t *size, heap_error_code_t *error_code)
++ {
++     ptr_uint_t preferred = 0;
++ #ifdef X64
+++    if (DYNAMO_OPTION(durante_window) != 0) {
+++        /* Durante: the code cache and, with -reachable_heap, all heap live at a fixed
+++         * slot of the window.  There is no fallback outside it.
+++         */
+++        if (!REACHABLE_HEAP() || DYNAMO_OPTION(satisfy_w_xor_x) ||
+++            *size > DURANTE_WINDOW_VMCODE_MAX ||
+++            !ALIGNED(DURANTE_WINDOW_VMCODE_OFFSET, DYNAMO_OPTION(vmm_block_size))) {
+++            vmh->alloc_start = vmh->start_addr = NULL;
+++            *error_code = HEAP_ERROR_NOT_AT_PREFERRED;
+++            return;
+++        }
+++        vmh->alloc_start = durante_window_reserve_slot(DURANTE_WINDOW_VMCODE_OFFSET, *size);
+++        vmh->alloc_size = *size;
+++        vmh->start_addr = vmh->alloc_start;
+++        if (vmh->start_addr == NULL) {
+++            *error_code = HEAP_ERROR_NOT_AT_PREFERRED;
+++            return;
+++        }
+++        request_region_be_heap_reachable(vmh->start_addr, *size);
+++        return;
+++    }
++     LOG(GLOBAL, LOG_HEAP, 1, "%s: vm heap allowed range " PFX "-" PFX "\n", __FUNCTION__,
++         heap_allowable_region_start, heap_allowable_region_end);
++     /* -heap_in_lower_4GB takes top priority and has already set heap_allowable_region_*.
++@@ -1604,6 +1632,8 @@ vmm_heap_reserve(size_t size, heap_error_code_t *error_code, bool executable,
++                 /* FIXME - for our testing would be nice to have some release build
++                  * notification of this ... */
++             });
+++            if (DYNAMO_OPTION(durante_window) != 0)
+++                report_low_on_memory(which, OOM_RESERVE, HEAP_ERROR_NOT_AT_PREFERRED);
++             reached_beyond_vmm(which);
++ #ifdef X64
++             if (TEST(VMM_REACHABLE, which) || REACHABLE_HEAP()) {
++@@ -1690,6 +1720,10 @@ vmm_heap_reserve(size_t size, heap_error_code_t *error_code, bool executable,
++         });
++     }
++     /* if we fail to allocate from our reservation we fall back to the OS */
+++    if (DYNAMO_OPTION(durante_window) != 0) {
+++        /* Durante: memory outside the window would be writable by the application. */
+++        report_low_on_memory(which, OOM_RESERVE, HEAP_ERROR_NOT_AT_PREFERRED);
+++    }
++     reached_beyond_vmm(which);
++ #ifdef X64
++     if (TEST(VMM_REACHABLE, which) || REACHABLE_HEAP()) {
++@@ -1938,6 +1972,9 @@ vmm_heap_init()
++ #endif
++     if (DYNAMO_OPTION(vm_reserve)) {
++         vmm_heap_unit_init(&heapmgt->vmcode, DYNAMO_OPTION(vm_size), true, "vmcode");
+++        if (DYNAMO_OPTION(durante_window) != 0 && !REACHABLE_HEAP())
+++            vmm_heap_unit_init_failed(&heapmgt->vmheap, HEAP_ERROR_NOT_AT_PREFERRED,
+++                                      "vmheap");
++         if (!REACHABLE_HEAP()) {
++             vmm_heap_unit_init(
++                 &heapmgt->vmheap,
++@@ -3098,6 +3135,10 @@ heap_mmap_reserve_post_stack(dcontext_t *dcontext, size_t reserve_size,
++     if (vmm_is_reserved_unit(vmh, stack_reserve_end, reserve_size)) {
++         /* Memory is already reserved with OS */
++         p = stack_reserve_end;
+++    } else if (DYNAMO_OPTION(durante_window) != 0) {
+++        /* Durante: never reserve outside the window. */
+++        dynamo_vm_areas_unlock();
+++        return heap_mmap_reserve(reserve_size, commit_size, prot, which);
++     } else {
++         p = os_heap_reserve(stack_reserve_end, reserve_size, &error_code, true /*+x*/);
++ #ifdef X64
++diff --git a/core/heap.h b/core/heap.h
++--- a/core/heap.h
+++++ b/core/heap.h
++@@ -234,6 +234,12 @@ heap_reserve_for_external_mapping(byte *preferred, size_t size, which_vmm_t whic
++ bool
++ heap_unreserve_for_external_mapping(byte *p, size_t size, which_vmm_t which);
++ 
+++/* Durante: whether the vmcode reservation (which then holds every runtime
+++ * mapping inside -durante_window) has been placed.
+++ */
+++bool
+++vmcode_reservation_ready(void);
+++
++ /* updates dynamo_areas and calls the os_ versions */
++ byte *
++ d_r_map_file(file_t f, size_t *size DR_PARAM_INOUT, uint64 offs, app_pc addr, uint prot,
++diff --git a/core/optionsx.h b/core/optionsx.h
++--- a/core/optionsx.h
+++++ b/core/optionsx.h
++@@ -1658,6 +1658,13 @@ OPTION_DEFAULT(bool, vm_allow_not_at_base, true,
++ OPTION_DEFAULT(bool, vm_allow_smaller, true,
++                "if we can't allocate vm heap of "
++                "requested size, try smaller sizes instead of dying")
+++/* Durante: a 4GB-aligned window that holds every writable DynamoRIO and client
+++ * allocation (the core image, the code cache and all heap), reserved PROT_NONE in full
+++ * before the application is mapped.  Requires early injection and -reachable_heap.
+++ * Out-of-window fallbacks are fatal while it is set.
+++ */
+++OPTION_DEFAULT(uint_addr, durante_window, 0,
+++               "Durante: base of the private 4GB window holding all runtime memory")
++ OPTION_DEFAULT(bool, vm_base_near_app, true,
++                "allocate vm region near the app if possible (if not, if "
++                "-vm_allow_not_at_base, will try elsewhere)")
++diff --git a/core/unix/loader.c b/core/unix/loader.c
++--- a/core/unix/loader.c
+++++ b/core/unix/loader.c
++@@ -476,6 +476,12 @@ static void
++ privload_check_new_map_bounds(elf_loader_t *elf, byte *map_base, byte *map_end)
++ {
++     /* This is only called for MAP_FIXED. */
+++    if (durante_window_overlaps(map_base, map_end - map_base)) {
+++        /* Durante: nothing of the application may live in the protected window. */
+++        external_error(__FILE__, __LINE__,
+++                       "fixed application mapping overlaps the Durante window");
+++        ASSERT_NOT_REACHED();
+++    }
++     if (get_dynamorio_dll_start() < map_end && get_dynamorio_dll_end() > map_base) {
++         FATAL_USAGE_ERROR(FIXED_MAP_OVERLAPS_DR, 3, get_application_name(),
++                           get_application_pid(), elf->filename);
++@@ -2024,6 +2030,21 @@ relocate_dynamorio(byte *dr_map, size_t dr_size, byte *sp)
++     os_page_size_init(env, true);
++ }
++ 
+++/* Durante: the fixed base for the reloaded core inside the reserved window. */
+++static byte *durante_reload_base;
+++
+++static byte *
+++durante_reload_map(file_t f, size_t *size DR_PARAM_INOUT, uint64 offs, app_pc addr,
+++                   uint prot, map_flags_t map_flags)
+++{
+++    /* The loader's first mapping reserves the whole image; place it at the slot. */
+++    if (durante_reload_base != NULL && !TEST(MAP_FILE_FIXED, map_flags)) {
+++        addr = durante_reload_base;
+++        map_flags |= MAP_FILE_FIXED;
+++    }
+++    return os_map_file(f, size, offs, addr, prot, map_flags);
+++}
+++
++ /* i#1227: on a conflict with the app we reload ourselves.
++  * Does not return.
++  */
++@@ -2053,7 +2074,8 @@ reload_dynamorio(void **init_sp, app_pc conflict_start, app_pc conflict_end)
++      * the kernel picking an address, so we have to block out the conflicting
++      * region first, avoiding any existing mappings (like vvar+vdso: i#2641).
++      */
++-    if (memquery_iterator_start(&iter, NULL, false /*no heap*/)) {
+++    if (durante_reload_base == NULL &&
+++        memquery_iterator_start(&iter, NULL, false /*no heap*/)) {
++         /* Strategy: track the leading edge ("tocover_start") of the conflict region.
++          * Find the next block beyond that edge so we know the safe endpoint for a
++          * temp mmap.
++@@ -2091,11 +2113,18 @@ reload_dynamorio(void **init_sp, app_pc conflict_start, app_pc conflict_end)
++     }
++ 
++     /* Now load the 2nd libdynamorio.so */
++-    dr_map = elf_loader_map_phdrs(&dr_ld, false /*!fixed*/, os_map_file, os_unmap_file,
+++    dr_map = elf_loader_map_phdrs(&dr_ld, false /*!fixed*/,
+++                                  durante_reload_base != NULL ? durante_reload_map
+++                                                              : os_map_file,
+++                                  os_unmap_file,
++                                   os_set_protection, privload_check_new_map_bounds,
++                                   memset, privload_map_flags(0 /*!reachable*/));
++     ASSERT(dr_map != NULL);
++     ASSERT(is_elf_so_header(dr_map, 0));
+++    if (durante_reload_base != NULL && dr_map != durante_reload_base) {
+++        external_error(__FILE__, __LINE__, "cannot place the core in the Durante window");
+++        ASSERT_NOT_REACHED();
+++    }
++ 
++     /* Relocate it */
++     memset(&opd, 0, sizeof(opd));
++@@ -2221,9 +2250,46 @@ privload_early_inject(void **sp, byte *old_libdr_base, size_t old_libdr_size)
++      */
++     dynamorio_app_init_part_one_options();
++ 
+++    if (DYNAMO_OPTION(durante_window) != 0) {
+++        /* Durante: reserve the whole window before anything of the application is
+++         * mapped, then run the core from its fixed slot inside it.  A core image
+++         * inside the window can only come from that reload.
+++         */
+++        byte *window = (byte *)DYNAMO_OPTION(durante_window);
+++        if (!ALIGNED(window, DURANTE_WINDOW_SIZE) ||
+++            (ptr_uint_t)window + DURANTE_WINDOW_SIZE - 1 > 0x7fffffffffffULL) {
+++            external_error(__FILE__, __LINE__, "invalid Durante window");
+++            ASSERT_NOT_REACHED();
+++        }
+++        size_t image = get_dynamorio_dll_end() - get_dynamorio_dll_start();
+++        if (get_dynamorio_dll_start() >= window &&
+++            get_dynamorio_dll_end() <= window + DURANTE_WINDOW_SIZE) {
+++            if (get_dynamorio_dll_start() != window + DURANTE_WINDOW_IMAGE_OFFSET) {
+++                external_error(__FILE__, __LINE__, "unexpected core placement");
+++                ASSERT_NOT_REACHED();
+++            }
+++            durante_window_ready = true;
+++        } else {
+++            if (!durante_window_reserve_all() ||
+++                image > DURANTE_WINDOW_VMCODE_OFFSET - DURANTE_WINDOW_IMAGE_OFFSET) {
+++                external_error(__FILE__, __LINE__, "cannot reserve the Durante window");
+++                ASSERT_NOT_REACHED();
+++            }
+++            elf_loader_destroy(&exe_ld);
+++            durante_reload_base = window + DURANTE_WINDOW_IMAGE_OFFSET;
+++            reload_dynamorio(sp, NULL, NULL);
+++            ASSERT_NOT_REACHED();
+++        }
+++    }
+++
++     /* Find range of app */
++     exe_map = module_vaddr_from_prog_header((app_pc)exe_ld.phdrs, exe_ld.ehdr->e_phnum,
++                                             NULL, &exe_end);
+++    /* Durante: the application image and its brk room stay outside the window. */
+++    if (durante_window_overlaps(exe_map, exe_end + APP_BRK_GAP - exe_map)) {
+++        external_error(__FILE__, __LINE__, "application image overlaps the Durante window");
+++        ASSERT_NOT_REACHED();
+++    }
++     /* i#1227: on a conflict with the app (+ room for the brk): reload ourselves */
++     if (get_dynamorio_dll_start() < exe_end + APP_BRK_GAP &&
++         get_dynamorio_dll_end() > exe_map) {
++@@ -2238,6 +2304,10 @@ privload_early_inject(void **sp, byte *old_libdr_base, size_t old_libdr_size)
++      * very often.
++      */
++     if (!dynamorio_lib_gap_empty()) {
+++        if (DYNAMO_OPTION(durante_window) != 0) {
+++            external_error(__FILE__, __LINE__, "unexpected mapping inside the core");
+++            ASSERT_NOT_REACHED();
+++        }
++         elf_loader_destroy(&exe_ld);
++         reload_dynamorio(sp, get_dynamorio_dll_start(), get_dynamorio_dll_end());
++         ASSERT_NOT_REACHED();
++diff --git a/core/unix/os.c b/core/unix/os.c
++--- a/core/unix/os.c
+++++ b/core/unix/os.c
++@@ -4587,6 +4587,50 @@ os_write(file_t f, const void *buf, size_t count)
++     return write_syscall(f, buf, count);
++ }
++ 
+++/* Set once this core instance runs inside the reserved -durante_window. */
+++bool durante_window_ready;
+++
+++bool
+++durante_window_overlaps(const byte *start, size_t size)
+++{
+++    ptr_uint_t base = DYNAMO_OPTION(durante_window);
+++    if (base == 0 || size == 0)
+++        return false;
+++    ptr_uint_t first = (ptr_uint_t)start;
+++    ptr_uint_t last = first + size - 1;
+++    if (last < first)
+++        last = POINTER_MAX; /* A wrapping range reaches the top of the address space. */
+++    return first < base + DURANTE_WINDOW_SIZE && last >= base;
+++}
+++
+++bool
+++durante_window_reserve_all(void)
+++{
+++    byte *window = (byte *)DYNAMO_OPTION(durante_window);
+++    byte *map = mmap_syscall(window, DURANTE_WINDOW_SIZE, PROT_NONE,
+++                             MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE |
+++                                 MAP_FIXED_NOREPLACE,
+++                             -1, 0);
+++    if (map == window)
+++        return true;
+++    if (mmap_syscall_succeeded(map))
+++        munmap_syscall(map, DURANTE_WINDOW_SIZE);
+++    return false;
+++}
+++
+++byte *
+++durante_window_reserve_slot(ptr_uint_t offset, size_t size)
+++{
+++    ptr_uint_t base = DYNAMO_OPTION(durante_window);
+++    if (base == 0 || !durante_window_ready || offset < DURANTE_WINDOW_GUARD ||
+++        size > DURANTE_WINDOW_SIZE - DURANTE_WINDOW_GUARD - offset)
+++        return NULL;
+++    byte *slot = (byte *)(base + offset);
+++    byte *map = mmap_syscall(slot, size, PROT_NONE,
+++                             MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE | MAP_FIXED, -1, 0);
+++    return map == slot ? slot : NULL;
+++}
+++
++ /* There are enough differences vs the shared drlibc_os.c version that we override
++  * it here.  We use a loop to ensure reachability for the core.
++  */
++@@ -4627,6 +4671,28 @@ os_map_file(file_t f, size_t *size DR_PARAM_INOUT, uint64 offs, app_pc addr, uin
++     if (TEST(MAP_FILE_FIXED, map_flags))
++         flags |= MAP_FIXED;
++ #if defined(X64)
+++    /* Durante: once the vmcode reservation exists inside the window, every runtime
+++     * mapping that is neither the application's nor placed at a fixed address goes
+++     * inside it.  Nothing falls back to a kernel-chosen address outside the window.
+++     */
+++    bool in_window = DYNAMO_OPTION(durante_window) != 0 && durante_window_ready &&
+++        vmcode_reservation_ready() && !TESTANY(MAP_FILE_FIXED | MAP_FILE_APP, map_flags);
+++    if (in_window) {
+++        map = heap_reserve_for_external_mapping(NULL, *size,
+++                                                VMM_SPECIAL_MMAP | VMM_REACHABLE);
+++        if (map == NULL)
+++            return NULL;
+++        byte *placed = mmap_syscall(map, *size, memprot_to_osprot(prot), flags | MAP_FIXED,
+++                                    f, offs);
+++        if (!mmap_syscall_succeeded(placed) || placed != map) {
+++            mmap_syscall(map, *size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED,
+++                         -1, 0);
+++            heap_unreserve_for_external_mapping(map, *size,
+++                                                VMM_SPECIAL_MMAP | VMM_REACHABLE);
+++            return NULL;
+++        }
+++        return placed;
+++    }
++     if (!TEST(MAP_32BIT, flags) && TEST(MAP_FILE_REACHABLE, map_flags)) {
++         vmcode_get_reachable_region(&region_start, &region_end);
++         /* addr need not be NULL: we'll use it if it's in the region */
++diff --git a/core/unix/os_exports.h b/core/unix/os_exports.h
++--- a/core/unix/os_exports.h
+++++ b/core/unix/os_exports.h
++@@ -669,4 +669,25 @@ rseq_insert_start_label(dcontext_t *dcontext, app_pc tag, instrlist_t *ilist);
++ 
++ #endif
++ 
+++/* Durante protected window (-durante_window).  Every writable runtime and client
+++ * allocation lies inside [base, base + DURANTE_WINDOW_SIZE); the first and last
+++ * DURANTE_WINDOW_GUARD bytes are never mapped accessible.
+++ */
+++#define DURANTE_WINDOW_SIZE (((ptr_uint_t)1) << 32)
+++#define DURANTE_WINDOW_GUARD (((ptr_uint_t)16) << 20)
+++#define DURANTE_WINDOW_IMAGE_OFFSET ((ptr_uint_t)0x10000000)
+++#define DURANTE_WINDOW_VMCODE_OFFSET ((ptr_uint_t)0x20000000)
+++#define DURANTE_WINDOW_VMCODE_MAX ((ptr_uint_t)0x80000000)
+++bool
+++durante_window_overlaps(const byte *start, size_t size);
+++/* Reserves the whole window PROT_NONE without replacing anything; false on failure. */
+++bool
+++durante_window_reserve_all(void);
+++/* Replaces part of the window's PROT_NONE reservation with a fresh PROT_NONE
+++ * reservation of its own; returns NULL on failure.
+++ */
+++byte *
+++durante_window_reserve_slot(ptr_uint_t offset, size_t size);
+++extern bool durante_window_ready;
+++
++ #endif /* _OS_EXPORTS_H_ */
++diff --git a/core/unix/signal.c b/core/unix/signal.c
++--- a/core/unix/signal.c
+++++ b/core/unix/signal.c
++@@ -3988,6 +3988,15 @@ copy_frame_to_stack(dcontext_t *dcontext, thread_sig_info_t *info, int sig,
++ 
++     LOG(THREAD, LOG_ASYNCH, 3, "copy_frame_to_stack: rt=%d, src=" PFX ", sp=" PFX "\n",
++         rtframe, frame, sp);
+++    if (durante_window_overlaps(sp, size)) {
+++        /* Durante: the runtime itself must never write an application signal frame
+++         * into the protected window.  This is an integrity violation: stop the
+++         * process before writing anything.
+++         */
+++        SYSLOG_INTERNAL_ERROR("signal frame overlaps the Durante window");
+++        os_terminate_with_code(dcontext, TERMINATE_PROCESS, 125);
+++        ASSERT_NOT_REACHED();
+++    }
++     fixup_siginfo(dcontext, sig, frame);
++ 
++     /* We avoid querying memory as it incurs global contended locks. */
++diff --git a/core/optionsx.h b/core/optionsx.h
++--- a/core/optionsx.h
+++++ b/core/optionsx.h
++@@ -1501,6 +1501,12 @@ OPTION_DEFAULT(uint, ro2sandbox_threshold, 10,
++ OPTION_DEFAULT(
++     uint, sandbox2ro_threshold, 20,
++     "#executions in a sandboxed region before switching to page prot, 0 to disable")
+++/* Durante: on by default; JIT code caches otherwise lose all their blocks on
+++ * every write to any of their pages.
+++ */
+++OPTION_DEFAULT(bool, page_granular_writable_code, true,
+++               "track code in writable memory one page at a time, so that a write "
+++               "flushes only the fragments of the pages it writes")
++ 
++ OPTION_COMMAND(
++     bool, sandbox_writable, false, "sandbox_writable",
++diff --git a/core/vmareas.c b/core/vmareas.c
++--- a/core/vmareas.c
+++++ b/core/vmareas.c
++@@ -948,6 +948,12 @@ add_vm_area(vm_area_vector_t *v, app_pc start, app_pc end, uint vm_flags, uint f
++              /* never merge coarse-grain */
++              !TEST(FRAG_COARSE_GRAIN, v->buf[i].frag_flags) &&
++              !TEST(VECTOR_NEVER_MERGE_ADJACENT, v->flags) &&
+++             /* With -page_granular_writable_code, a merged area would be flushed
+++              * whole when any of its pages is written.
+++              */
+++             !(DYNAMO_OPTION(page_granular_writable_code) &&
+++               TEST(VM_WRITABLE, vm_flags) &&
+++               (v == executable_areas || TEST(VECTOR_FRAGMENT_LIST, v->flags))) &&
++              (v->should_merge_func == NULL ||
++               v->should_merge_func(true /*adjacent*/, data, v->buf[i].custom.client)))) {
++             ASSERT(!(start < v->buf[i].end && end > v->buf[i].start) ||
++@@ -7558,6 +7564,27 @@ allow_xfer_for_frag_flags(dcontext_t *dcontext, app_pc pc, uint src_flags, uint
++     return allow;
++ }
++ 
+++/* With -page_granular_writable_code, a new executable area in writable memory
+++ * covers only the page holding pc, and such areas are not merged (see
+++ * add_vm_area()).  A write fault then flushes only the fragments of the pages
+++ * it writes, rather than every fragment from the enclosing OS region: a JIT
+++ * that writes new code next to code it is running keeps the rest.
+++ */
+++static void
+++clip_writable_code_to_page(app_pc pc, app_pc *base_pc, size_t *size)
+++{
+++    app_pc start = (app_pc)PAGE_START(pc), end = start + PAGE_SIZE;
+++    if (!DYNAMO_OPTION(page_granular_writable_code))
+++        return;
+++    if (start < *base_pc)
+++        start = *base_pc;
+++    if (end > *base_pc + *size)
+++        end = *base_pc + *size;
+++    ASSERT(start <= pc && pc < end);
+++    *base_pc = start;
+++    *size = end - start;
+++}
+++
++ /* check origins of code for several purposes:
++  * 1) we need list of areas where this thread's fragments come
++  *    from, for faster flushing on munmaps
++@@ -8175,6 +8202,9 @@ check_thread_vm_area(dcontext_t *dcontext, app_pc pc, app_pc tag, void **vmlist,
++             STATS_INC(num_ro2sandbox_other_sub);
++     }
++ 
+++    if (area == NULL && TEST(MEMPROT_WRITE, prot))
+++        clip_writable_code_to_page(pc, &base_pc, &size);
+++
++     /* now that we know about new area, decide whether it's compatible to be
++      * in the same bb as previous areas, as dictated by old flags
++      * N.B.: we only care about FRAG_ flags here, not VM_ flags
++@@ -8333,6 +8363,7 @@ check_thread_vm_area(dcontext_t *dcontext, app_pc pc, app_pc tag, void **vmlist,
++                     prot |= (cur_prot & MEMPROT_WRITE);
++             }
++             if (TEST(MEMPROT_WRITE, prot) || becoming_writable) {
+++                clip_writable_code_to_page(pc, &base_pc, &size);
++                 vm_flags |= VM_WRITABLE;
++                 STATS_INC(num_writable_code_regions);
++                 /* Now that new area bounds are finalized, see if it should be
+diff --git a/toolkit/sdk_archive.py b/toolkit/sdk_archive.py
+new file mode 100644
+index 00000000..542516ee
+--- /dev/null
++++ b/toolkit/sdk_archive.py
+@@ -0,0 +1,89 @@
++"""Download and verify the pinned SDK release archive (Python 3.10+)."""
++import errno
++import hashlib
++import http.client
++import os
++from pathlib import Path
++import shutil
++import socket
++import ssl
++import sys
++import tempfile
++import time
++import urllib.error
++import urllib.request
++
++RETRY_DELAYS = (1, 2, 4)
++
++
++def _verify_stream(source, expected_bytes, expected_sha256, output=None, *, promised_length=False):
++    # The runtime image also uses Python 3.10, which lacks hashlib.file_digest.
++    checksum = hashlib.sha256()
++    size = 0
++    while block := source.read(1024 * 1024):
++        size += len(block)
++        if size > expected_bytes:
++            raise SystemExit("SDK asset size does not match the pinned GitHub release")
++        checksum.update(block)
++        if output is not None:
++            output.write(block)
++    if size != expected_bytes:
++        if promised_length:
++            # HTTPResponse.read(n) can return EOF without raising IncompleteRead.
++            raise http.client.IncompleteRead(b"", expected_bytes - size)
++        raise SystemExit("SDK asset size does not match the pinned GitHub release")
++    digest = checksum.hexdigest()
++    if digest != expected_sha256:
++        raise SystemExit("SDK SHA-256 mismatch")
++    return digest
++
++
++def _transient(error):
++    if isinstance(error, urllib.error.HTTPError):
++        return error.code in (408, 429, 500, 502, 503, 504)
++    if isinstance(error, urllib.error.URLError):
++        error = error.reason
++    if isinstance(error, socket.gaierror):
++        return error.errno == socket.EAI_AGAIN
++    return (isinstance(error, (TimeoutError, ConnectionError, ssl.SSLEOFError, http.client.IncompleteRead))
++            or isinstance(error, OSError) and error.errno in (errno.ENETUNREACH, errno.EHOSTUNREACH))
++
++
++def _download_archive(archive, url, expected_bytes, expected_sha256):
++    with urllib.request.urlopen(url, timeout=120) as response:
++        length = response.headers.get("Content-Length")
++        if length is not None and length.strip() != str(expected_bytes):
++            raise SystemExit("SDK asset size does not match the pinned GitHub release")
++        descriptor, name = tempfile.mkstemp(prefix=archive.name + ".", suffix=".part", dir=archive.parent)
++        temporary = Path(name)
++        try:
++            with os.fdopen(descriptor, "wb") as output:
++                digest = _verify_stream(response, expected_bytes, expected_sha256, output,
++                                        promised_length=length is not None)
++            temporary.replace(archive)
++            return digest
++        finally:
++            temporary.unlink(missing_ok=True)
++
++
++def ensure_archive(path: Path, url: str, expected_bytes: int, expected_sha256: str) -> str:
++    """Use a verified cache entry or atomically publish the validated release asset."""
++    archive = Path(path)
++    if archive.exists():
++        if archive.stat().st_size != expected_bytes:
++            raise SystemExit("SDK asset size does not match the pinned GitHub release")
++        with archive.open("rb") as source:
++            return _verify_stream(source, expected_bytes, expected_sha256)
++    if shutil.disk_usage(archive.parent).free < 3 * 1024**3:
++        raise SystemExit("Need at least 3 GiB free for the SDK download/extraction")
++    for attempt in range(len(RETRY_DELAYS) + 1):
++        try:
++            return _download_archive(archive, url, expected_bytes, expected_sha256)
++        except (OSError, http.client.IncompleteRead) as error:
++            if isinstance(error, urllib.error.HTTPError):
++                error.close()
++            if not _transient(error) or attempt == len(RETRY_DELAYS):
++                raise
++            delay = RETRY_DELAYS[attempt]
++            print(f"Transient SDK download failure ({error}); retrying in {delay}s", file=sys.stderr, flush=True)
++            time.sleep(delay)

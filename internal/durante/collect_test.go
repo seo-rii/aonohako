@@ -181,7 +181,7 @@ func TestCollectorRejectsUnsafeOrMalformedFiles(t *testing.T) {
 func TestCollectorMatchesPinnedProtocolVectors(t *testing.T) {
 	vectorsPath := "../../third_party/durante/tests/protocol_vectors.json"
 	if supportsMemoryOperandBytes(EngineProfile) {
-		version := map[string]string{engineProfileV11: "v11", engineProfileV12: "v12", engineProfileV13: "v13"}[EngineProfile]
+		version := map[string]string{engineProfileV11: "v11", engineProfileV12: "v12", engineProfileV13: "v13", engineProfileV14: "v14"}[EngineProfile]
 		source := filepath.Join(t.TempDir(), "upstream")
 		cmd := exec.Command("python3", "../../scripts/verify_durante_vendor.py", "--version", version, "--output", source)
 		if output, err := cmd.CombinedOutput(); err != nil {

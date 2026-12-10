@@ -327,7 +327,8 @@ func (r *Report) ValidLatencyBound() bool {
 }
 
 func supportsMemoryOperandBytes(profile string) bool {
-	return profile == engineProfileV11 || profile == engineProfileV12 || profile == engineProfileV13
+	return profile == engineProfileV11 || profile == engineProfileV12 || profile == engineProfileV13 ||
+		profile == engineProfileV14
 }
 
 // ValidMemoryOperandBytes checks the counter's requirements for a published worker report.

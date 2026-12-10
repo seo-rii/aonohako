@@ -18,7 +18,7 @@ func TestMemoryOperandBytesReceipt(t *testing.T) {
 	if err := json.Unmarshal([]byte(raw), &report); err != nil || !report.ValidMemoryOperandBytes() || report.MemoryOperandBytes == nil || *report.MemoryOperandBytes != (MemoryOperandBytes{Version: 1}) {
 		t.Fatalf("measured zero: %+v %v", report, err)
 	}
-	for _, profile := range []string{engineProfileV12, engineProfileV13} {
+	for _, profile := range []string{engineProfileV12, engineProfileV13, engineProfileV14} {
 		wire := strings.Replace(raw, engineProfileV11, profile, 1)
 		if err := json.Unmarshal([]byte(wire), &report); err != nil || !report.ValidMemoryOperandBytes() {
 			t.Fatalf("%s memory receipt: %+v %v", profile, report, err)
