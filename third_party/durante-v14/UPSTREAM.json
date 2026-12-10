@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/seo-rii/durante",
+  "commit": "15d41bd3aebf155174dc8a94175871ea7726f61f",
+  "files": {
+    "LICENSE": "11eac69fd9d6761dc41879298d5a6ad81cb8726a8dffafd79986ba4cca8d7d07",
+    "README.md": "2176ba297fe687ad3f4ae1de946886e9339d2a644ec9a699ec814968387d1a43",
+    "client/.gitignore": "3daaedab6c734d94f59f49c386d73036235def367aa9e28bcc032f414cc79ff9",
+    "client/CMakeLists.txt": "be7cd5bc0fa7e726170d4383d78bdbd59c1be2aa7da3b545a5262dadcae6fcaf",
+    "client/README.md": "a723b552a3260acebb171f3604fa465beed2e09ad2324486646702aa8101a4b0",
+    "client/cpu_policy.h": "b53e1987b92ab82aa303723fbda68d26aaf6b826172ab0e4b9be6e4c337bd363",
+    "client/cpuid_emulation.h": "d51034590c5aba01a32ff09043cd531b31cd4a155a5bd2abb332fd8248baaa56",
+    "client/cpuid_profile.h": "75cda24c23e45ea450b2d47265928335fc0780cc09ceebeddd13a20136edc216",
+    "client/durante.c": "7cf05f3269133eb621a7ac216710e0427bb7fb34746094229d8b092387238bdf",
+    "client/durante_runtime.h": "04e568a34321c8a378b7c0bcc90fc6da0308a8999e243cd2ad9f0bac1a45d9f2",
+    "client/latency_bound.h": "51ea8177b786753196b24e80de74141af62df27395258cc94ab95b6eba4cfed5",
+    "client/meter_protect.h": "cb0fc72f71489749e558e2f24736b76a1c92c7961d61cee9180fe8dc6416c3d5",
+    "docs/CPUID_PROFILE.md": "841abc28b4a3b889bab2c1e259e9efae3123759332ac65828e5f9260d294b242",
+    "docs/CPU_FEATURE_POLICY.md": "b6276cfb807c973f2caa46aa7f8666a492fb417ead58e3d93945b3fbc40551e3",
+    "docs/LATENCY_BOUND.md": "ebe13a930ceb914cb147b0f23811881c33d7e7dc080b4eae940dab8e0b6db10f",
+    "docs/ONLINE_WORK_BUDGET.md": "2082ca618bc511f27c3d57447875d79466949b29951b5f84f7c0d170f7d215f9",
+    "docs/PROTOCOL.md": "f5baab71d2c821cc05a5b86888094ef3c26355e45f9e5f9b8c79ece2aaaf6913",
+    "tests/protocol_vectors.json": "6a6a783609841ac5f3c4b82ecda67107ea4132563a818bd248765da43aef7ec9",
+    "toolkit/.gitignore": "31085c6019d1701b65db0f964f5b16915ef8ac9235c549ec4cada702331814dc",
+    "toolkit/build_runtime.py": "ebec47f78d54f1e0f11df9d0ae37368d44f0f496b0c9d8776d8e9b1ace144e6b",
+    "toolkit/fetch_sdk.py": "82734d53f87fd693f88767de97f64a96aff87207b1bf9b8889379c56632ca11d",
+    "toolkit/patches/LICENSE.DynamoRIO": "b359f10e0e5e6f4f8a68b0ad49a2a14904ebc753a26ad8ea2b96a7b16985d73b",
+    "toolkit/patches/dynamorio-code-replay.patch": "3f4ba63903ba7fa008ef6e31bbff7cb3f6033b153e7131e35f7ab73b254b44d7",
+    "toolkit/patches/dynamorio-vfork-lifetime.patch": "bc899631e407d25e36bccdee29cf9a8451f479ea925a0f5d3d59781f9cf0e159",
+    "toolkit/sdk.lock.json": "476f0dd4a0b28db93d4eb4f9206d5765d2cb53313b179513339947fbddacdd66",
+    "toolkit/sdk_archive.py": "06495ad58172458c8317323777ed0badf12fa7dac2a109435f7a0de1e52aea4e"
+  },
+  "scope": "Pinned source for native Linux x86-64 CPU feature restrictions, fixed CPUID profiles and opt-in diagnostic measurement; SDK fetched separately with its pinned SHA-256."
+}

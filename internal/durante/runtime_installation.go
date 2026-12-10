@@ -22,6 +22,7 @@ const legacyRuntimeCodeReplayPatchSHA256 = "391cd6f5e35dcbda372cab5dd98fa40a5b2a
 const v12RuntimePatchSHA256 = "8b82ea0b82b3bfdfa3cf92a5fb46e4a9cc457fc4e52747412adfbcbf18b70251"
 const v13RuntimePatchSHA256 = "bc899631e407d25e36bccdee29cf9a8451f479ea925a0f5d3d59781f9cf0e159"
 const v12RuntimeCodeReplayPatchSHA256 = "aad0137aadca8a0932ca22f67ea95260880eb6bb93a229fd540c01241dc80d9d"
+const v14RuntimeCodeReplayPatchSHA256 = "3f4ba63903ba7fa008ef6e31bbff7cb3f6033b153e7131e35f7ab73b254b44d7"
 const archivedV5V6CodeReplayPatchSHA256 = "aad9b561fb89e09d52d7a765124226659b8dbd8b886da61bc73d15fde28b5b72"
 const stockReleaseSHA256 = "9181f594aeeed921f44d572aebf429069f5f1e33a01f95b4ae32a100bf48788c"
 const releaseCore = "lib64/release/libdynamorio.so"
@@ -41,6 +42,8 @@ const (
 	sourceCommitV12  = "b43685c76b94a365886031359b032899b009cd1b"
 	engineProfileV13 = "dynamorio-11.3-durante-v13-vm32m"
 	sourceCommitV13  = "6b4d74f248235f8f616aa5b8e151ca0db5a029de"
+	engineProfileV14 = "dynamorio-11.3-durante-v14-vm32m"
+	sourceCommitV14  = "15d41bd3aebf155174dc8a94175871ea7726f61f"
 )
 
 // InstallationIdentity is reproducibility metadata from the trusted runner.
@@ -100,6 +103,8 @@ func (r *Report) ValidShadowInstallationIdentity() bool {
 		return false
 	}
 	switch r.EngineProfile {
+	case engineProfileV14:
+		return r.Installation.validForSource(sourceCommitV14, v13RuntimePatchSHA256, v14RuntimeCodeReplayPatchSHA256)
 	case engineProfileV13:
 		return r.Installation.validForSource(sourceCommitV13, v13RuntimePatchSHA256, v12RuntimeCodeReplayPatchSHA256)
 	case engineProfileV12:
