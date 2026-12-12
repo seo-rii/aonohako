@@ -2,7 +2,7 @@
 # Explicit opt-in overlay. Supply a reviewed immutable execution-image digest.
 ARG RUNTIME_IMAGE
 ARG DURANTE_VERSION=v7
-ARG GO_IMAGE=golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0
+ARG GO_IMAGE=golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff
 ARG BUILD_IMAGE=debian:trixie-slim@sha256:28de0877c2189802884ccd20f15ee41c203573bd87bb6b883f5f46362d24c5c2
 
 # Lightweight CI compiler image. This stage does not rebuild the pinned SDK;
