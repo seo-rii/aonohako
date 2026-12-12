@@ -112,6 +112,9 @@ func (s *Service) Run(parent context.Context, req *model.CompileRequest) model.C
 	if len(req.DisallowedCPUFeatures) != 0 && (runtime.GOOS != "linux" || runtime.GOARCH != "amd64") {
 		return model.CompileResponse{Status: model.CompileStatusInvalid, Reason: "disallowed_cpu_features requires a Linux x86-64 compiler worker"}
 	}
+	if err := ValidateGCCBundleRequest(req.Lang, req.GCCBundleManifestSHA256, req.DisallowedCPUFeatures); err != nil {
+		return model.CompileResponse{Status: model.CompileStatusInvalid, Reason: err.Error()}
+	}
 	if err := rustpolicy.ValidateOptionalCrateMode(req.RustCrateMode); err != nil {
 		return model.CompileResponse{Status: model.CompileStatusInvalid, Reason: "invalid rust_crate_mode: " + err.Error()}
 	}

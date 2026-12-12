@@ -246,10 +246,32 @@ func (s *Server) capabilities(w http.ResponseWriter, r *http.Request) {
 	if entrySupported {
 		body["entry"] = map[string]any{"engine_version": "4.0.23", "grader_version": entrypolicy.Capability, "modes": []string{"stdio", "state"}}
 	}
+	if gccBundle, ok := s.gccBundleToolchain(); ok {
+		// A control plane compares manifest_sha256 with the bundle its
+		// browsers load before it sends gcc_bundle_manifest_sha256.
+		body["capabilities"] = append(capabilities, compile.GCCBundleCapability)
+		body["gcc_bundle"] = map[string]any{
+			"manifest_sha256":  gccBundle.ManifestSHA256,
+			"compiler_version": gccBundle.CompilerVersion,
+			"binutils_version": gccBundle.BinutilsVersion,
+			"sysroot_sha256":   gccBundle.SysrootSHA256,
+		}
+	}
 	if pipelineSupported {
 		body["pipeline"] = runvalidation.PipelineV1Contract()
 	}
 	_ = json.NewEncoder(w).Encode(body)
+}
+
+var loadGCCBundleToolchain = compile.LoadGCCBundleToolchain
+
+// Only a server that compiles locally can speak for an installed toolchain.
+func (s *Server) gccBundleToolchain() (compile.GCCBundleToolchain, bool) {
+	if !s.isEmbeddedHelper() {
+		return compile.GCCBundleToolchain{}, false
+	}
+	toolchain, err := loadGCCBundleToolchain()
+	return toolchain, err == nil
 }
 
 func (s *Server) supportsEntryV1() bool {
@@ -345,6 +367,10 @@ func (s *Server) compileHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := compile.ValidateDisallowedCPUFeatures(req.Lang, req.DisallowedCPUFeatures); err != nil {
 		writeJSONErrorMessage(w, http.StatusBadRequest, "invalid_disallowed_cpu_features", err.Error())
+		return
+	}
+	if err := compile.ValidateGCCBundleRequest(req.Lang, req.GCCBundleManifestSHA256, req.DisallowedCPUFeatures); err != nil {
+		writeJSONErrorMessage(w, http.StatusBadRequest, "invalid_gcc_bundle_manifest_sha256", err.Error())
 		return
 	}
 	if len(req.Sources) == 0 {

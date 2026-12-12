@@ -984,6 +984,9 @@ func verifyCompileExecuteLanguages(baseURL, rawLanguages string) error {
 	if err := runAgdaWorkspaceRegression(baseURL, rawLanguages); err != nil {
 		return err
 	}
+	if err := runGCCBundleTwinRegression(baseURL); err != nil {
+		return err
+	}
 
 	cases := compileExecuteCases()
 	semanticCases := languageSemanticCases()

@@ -91,6 +91,7 @@ ARG PYTHON_EXTERNAL_LIBRARY_GID=65530
 RUN --mount=type=bind,source=go-modules,target=/tmp/aonohako-go-modules,ro \
     --mount=type=bind,source=rust-crates,target=/tmp/aonohako-rust-crates,ro \
     --mount=type=bind,source=scripts/isolate_python_libraries.sh,target=/tmp/aonohako-isolate-python-libraries.sh,ro \
+    --mount=type=bind,source=scripts/install_gcc_bundle_twin.sh,target=/tmp/aonohako-install-gcc-bundle-twin.sh,ro \
     if [[ -n "${PIP_PACKAGES}" ]]; then \
       python3 -m pip install --break-system-packages --no-cache-dir ${PIP_PACKAGES}; \
     fi && \

@@ -1,0 +1,39 @@
+{
+	"manifestSha256": "b241298ff39c2d8b9fa572062b5f4c21863f6ff7bbd2b6b61809c2e2748cc5f3",
+	"wasmIdleRevision": "d74d191936ce4dd1b221f3caa6b8fadd1196f042",
+	"cases": [
+		{
+			"name": "cpp17-single",
+			"lang": "CPP17",
+			"standard": "c++17",
+			"sources": [
+				"Main.cpp"
+			],
+			"elfSha256": "0415c22135df520f33017e9cd16fc8c064d62e4b34e17c26537ccbb4bb22955b",
+			"elfBytes": 2480936
+		},
+		{
+			"name": "c11-single",
+			"lang": "C11",
+			"standard": "c11",
+			"sources": [
+				"Main.c"
+			],
+			"elfSha256": "20a381305283d92cda633859faf0819d66446a7b9b39d710b1385c871cd68b74",
+			"elfBytes": 838176
+		},
+		{
+			"name": "cpp20-multi",
+			"lang": "CPP20",
+			"standard": "c++20",
+			"entryPoint": "Main.cpp",
+			"sources": [
+				"grader.cpp",
+				"lib/util.h",
+				"Main.cpp"
+			],
+			"elfSha256": "c644456d0c1f737d7277710124ab2f3c3dd13d0343032ebdee141d17f8907652",
+			"elfBytes": 1063800
+		}
+	]
+}

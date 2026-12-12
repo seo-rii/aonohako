@@ -5573,7 +5573,21 @@ profiles:
       - swift
   type-i:
     base_image: debian:trixie-slim@sha256:28de0877c2189802884ccd20f15ee41c203573bd87bb6b883f5f46362d24c5c2
-    install: *gcc16_profile
+    # GCC 16 as in the other profiles, followed by the native twin of the
+    # browser GCC bundle so that a /compile request naming that bundle yields
+    # the browser's executable byte for byte. See docs/gcc-bundle-compile.md.
+    install:
+      script:
+        - echo 'deb http://deb.debian.org/debian sid main' > /etc/apt/sources.list.d/aonohako-gcc16-sid.list
+        - apt-get update
+        - DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends -t sid gcc-16 g++-16
+        - apt-get clean
+        - rm -rf /var/lib/apt/lists/*
+        - ln -sfn /usr/bin/gcc-16 /usr/local/bin/gcc
+        - ln -sfn /usr/bin/g++-16 /usr/local/bin/g++
+        - ln -sfn /usr/bin/gcc-16 /usr/local/bin/cc
+        - ln -sfn /usr/bin/g++-16 /usr/local/bin/c++
+        - bash /tmp/aonohako-install-gcc-bundle-twin.sh
     languages:
       - c
       - cpp

@@ -32,7 +32,10 @@ type CompileRequest struct {
 	RustCrateMode         rustpolicy.CrateMode      `json:"rust_crate_mode,omitempty"`
 	PythonArtifactMode    pythonpolicy.ArtifactMode `json:"python_artifact_mode,omitempty"`
 	DisallowedCPUFeatures []cpupolicy.Feature       `json:"disallowed_cpu_features,omitempty"`
-	EmitLogs              *bool                     `json:"emit_logs,omitempty"`
+	// GCCBundleManifestSHA256 selects the installed twin of a browser GCC
+	// bundle instead of the image's compiler driver. See docs/gcc-bundle-compile.md.
+	GCCBundleManifestSHA256 string `json:"gcc_bundle_manifest_sha256,omitempty"`
+	EmitLogs                *bool  `json:"emit_logs,omitempty"`
 }
 
 type CompileResponse struct {

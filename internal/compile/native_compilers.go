@@ -26,6 +26,9 @@ func (c nativeCompiler) Compile(ctx context.Context, job CompileJob) model.Compi
 	if job.Request == nil {
 		return model.CompileResponse{Status: model.CompileStatusInvalid, Reason: "nil request"}
 	}
+	if job.Request.GCCBundleManifestSHA256 != "" {
+		return c.compileWithGCCBundle(ctx, job)
+	}
 	srcRel := gatherByExt(job.Request.Sources, c.exts...)
 	if len(srcRel) == 0 {
 		return model.CompileResponse{Status: model.CompileStatusInvalid, Reason: "no compilable sources"}

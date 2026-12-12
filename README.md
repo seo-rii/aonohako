@@ -22,6 +22,10 @@ mode preserves code and source locations but changes source inspection and
 - symlink-safe output capture for file outputs and sidecar artifacts
 - optional [SIMD and AVX restrictions](docs/cpu-feature-policy.md) for C/C++
   compilation and instruction-checked execution of native x86-64 binaries
+- optional [GCC bundle compile](docs/gcc-bundle-compile.md) for C/C++: the
+  `type-i` image carries a native twin of the `@wasm-idle/gcc` browser
+  toolchain, so `/compile` can return the same executable bytes a browser
+  produces for the same sources
 - SPJ and interactive IO judging support for problems that need custom verdict
   logic or bidirectional contestant/interactor communication
 - [Entry block judging](docs/entry-judging.md) with selectable standard I/O or
@@ -705,6 +709,13 @@ contract:
   entry only when `AONOHAKO_ALLOW_REQUEST_RUNTIME_PROFILE=true`. Public entry
   points should keep this disabled and let a trusted control plane attach the
   profile after applying problem policy.
+- `gcc_bundle_manifest_sha256`
+  An optional `/compile` field for C/C++. It names a browser GCC bundle by the
+  SHA-256 of its manifest; a worker with that bundle's native twin installed
+  (the `type-i` image) runs the bundle's own compile stages and returns the
+  executable the browser produces for the same sources, byte for byte. Workers
+  advertise `gcc-bundle-v1` in `GET /capabilities`. See
+  [GCC bundle compile](docs/gcc-bundle-compile.md).
 - `disallowed_cpu_features`
   An optional `"avx"` / `"simd"` list on both `/compile` and `/execute`.
   Compilation checks C/C++ objects before linking. Execution uses the packaged

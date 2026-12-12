@@ -22,6 +22,7 @@ The canonical numeric request and capture limits are generated from code in
   "go_module_mode": "stdlib",                // optional Go imports: "stdlib" | "installed"
   "rust_crate_mode": "stdlib",               // optional Rust imports: "stdlib" | "installed"
   "disallowed_cpu_features": ["avx"],         // optional C/C++ object-code restrictions: "avx" | "simd"
+  "gcc_bundle_manifest_sha256": "<sha256>",  // optional C/C++ build with the installed twin of a browser GCC bundle
   "emit_logs": true                          // optional compiler stdout/stderr log SSE events; defaults to true
 }
 ```
@@ -69,6 +70,20 @@ not automatically attach a policy to the resulting artifacts. To enforce the
 restriction while executing them, also supply `disallowed_cpu_features` in
 the `/execute` request. See [CPU feature policy](cpu-feature-policy.md) for
 examples, diagnostics, and the different compile and execution scopes.
+
+`gcc_bundle_manifest_sha256` selects, for C and C++ only, the native twin of a
+browser GCC bundle instead of the image's compiler driver. The value is the
+lowercase SHA-256 of the bundle's manifest. The worker then runs the bundle's
+own compile stages against the bundle's sysroot and returns the executable a
+browser running that bundle produces for the same sources, byte for byte. The
+field cannot be combined with `disallowed_cpu_features`. A malformed value or
+another language is rejected with HTTP 400
+`invalid_gcc_bundle_manifest_sha256`; a worker without that bundle's twin
+answers `Invalid Request` with `reason_code: "gcc_bundle_unavailable"` rather
+than compiling differently. Workers that can serve the field advertise
+`gcc-bundle-v1` and the installed manifest hash in `GET /capabilities`. See
+[GCC bundle compile](gcc-bundle-compile.md) for the request mapping, the
+toolchain, and its limits.
 
 `version` is optional and currently applies to C, C++, Java, Kotlin/JVM, and
 Rust compile profiles. C/C++ values select the language standard (`"c99"`,
