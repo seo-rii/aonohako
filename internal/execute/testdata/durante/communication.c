@@ -107,7 +107,15 @@ static int write_result(int fd, int version) {
 static int manager(int argc, char **argv, const char *mode) {
   if ((argc != 9 && argc != 10) || strcmp(argv[4], "2") || getuid() != 65531U) return fail(31);
   int version = argc == 10 ? 2 : 1;
-  if (version == 2 && (strlen(argv[9]) != 64 || argv[9][0] != '3')) return fail(32);
+  if (version == 2) {
+    /* The seed arrives through an inherited descriptor, never in argv. */
+    char seed[64];
+    int seed_fd = pipe_fd(argv[9]);
+    if (seed_fd < 0 || !read_all(seed_fd, seed, sizeof(seed)) || !read_eof(seed_fd)) return fail(32);
+    for (size_t i = 0; i < sizeof(seed); ++i) {
+      if (seed[i] != '3') return fail(32);
+    }
+  }
   int result_fd = pipe_fd(argv[3]);
   if (result_fd < 0) return fail(33);
   if (!strcmp(mode, "error")) return 29;
