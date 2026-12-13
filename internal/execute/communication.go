@@ -462,16 +462,29 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 	}
 	defer resultRead.Close()
 	managerFiles = append(managerFiles, resultWrite)
-
 	resultFD := 6 + len(managerFiles) - 1
+
+	seedFD := -1
+	if competitive {
+		// Participants run beside the manager and can read its argv through
+		// procfs, so the seed travels in a descriptor only the manager holds.
+		seedFile, seedErr := newCommunicationSeedFile(req.Communication.MatchSeed, int(security.CommunicationManagerUID), int(security.CommunicationManagerGID))
+		if seedErr != nil {
+			slog.Warn("communication match seed setup failed", "err", seedErr)
+			return communicationFailure("manager match seed setup failed", "communication:seed", 0)
+		}
+		managerFiles = append(managerFiles, seedFile)
+		seedFD = 6 + len(managerFiles) - 1
+	}
+
 	manager.args = append(manager.args, inputPath, answerPath, "/proc/self/fd/"+strconv.Itoa(resultFD), strconv.Itoa(len(participants)))
 	for i := range participants {
 		readFD := 6 + i*2
 		writeFD := readFD + 1
 		manager.args = append(manager.args, "/proc/self/fd/"+strconv.Itoa(readFD), "/proc/self/fd/"+strconv.Itoa(writeFD))
 	}
-	if competitive {
-		manager.args = append(manager.args, req.Communication.MatchSeed)
+	if seedFD >= 0 {
+		manager.args = append(manager.args, "/proc/self/fd/"+strconv.Itoa(seedFD))
 	}
 
 	managerResultCh := make(chan communicationManagerProtocol, 1)

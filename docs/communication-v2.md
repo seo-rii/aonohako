@@ -77,8 +77,10 @@ the actual resident identity, including on a mismatch; the caller's claimed
 fingerprint is not used as an attestation.
 
 `match_seed` is optional and, when present, must be 64 lowercase hexadecimal
-characters. It is sent only to the manager. The runner echoes the seed in the
-match response. Tournament replay must use the same snapshot and seed.
+characters. It is sent only to the manager, through an inherited descriptor
+rather than `argv`: participants run beside the manager and can read its
+command line through procfs. The runner echoes the seed in the match response.
+Tournament replay must use the same snapshot and seed.
 
 ## Trusted manager arguments and result
 
@@ -95,7 +97,13 @@ The native manager receives this exact `argv` layout:
 | 6 | Seat 0 participant stdin pipe path |
 | 7 | Seat 1 participant stdout pipe path |
 | 8 | Seat 1 participant stdin pipe path |
-| 9 | Match seed, or empty string |
+| 9 | Match seed descriptor path |
+
+The seed descriptor refers to an unlinked regular file with mode `0400`,
+owned by the manager identity and positioned at offset zero. It holds exactly
+the 64 seed characters, or no bytes when the request has no `match_seed`. The
+manager may read the descriptor directly or open the path, and must not expect
+the seed itself in `argv`.
 
 Each participant receives only its executable path and seat number `0` or `1`.
 Opponent artifacts, source provenance, input/answer paths, and the match seed
