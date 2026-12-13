@@ -53,17 +53,18 @@ func compileRustCargo(ctx context.Context, job CompileJob) model.CompileResponse
 
 	cargoHome := filepath.Join(job.WorkDir, ".cargo-home")
 	targetDir := filepath.Join(job.WorkDir, ".cargo-target")
-	for _, dir := range []string{cargoHome, targetDir} {
-		if err := os.MkdirAll(dir, 0o700); err != nil {
+	if os.Geteuid() == 0 {
+		if err := prepareScopedWorkspaceDirs(job.WorkDir, []string{".cargo-home", ".cargo-target"}, 65532, 65532); err != nil {
 			return model.CompileResponse{Status: model.CompileStatusInternal, Reason: "Cargo workspace preparation failed: " + err.Error()}
 		}
-		if os.Geteuid() == 0 {
-			if err := os.Chown(dir, 65532, 65532); err != nil {
+	} else {
+		for _, dir := range []string{cargoHome, targetDir} {
+			if err := os.MkdirAll(dir, 0o700); err != nil {
 				return model.CompileResponse{Status: model.CompileStatusInternal, Reason: "Cargo workspace preparation failed: " + err.Error()}
 			}
-		}
-		if err := os.Chmod(dir, 0o700); err != nil {
-			return model.CompileResponse{Status: model.CompileStatusInternal, Reason: "Cargo workspace preparation failed: " + err.Error()}
+			if err := os.Chmod(dir, 0o700); err != nil {
+				return model.CompileResponse{Status: model.CompileStatusInternal, Reason: "Cargo workspace preparation failed: " + err.Error()}
+			}
 		}
 	}
 	env := []string{
