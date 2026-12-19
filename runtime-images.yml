@@ -2732,6 +2732,58 @@ languages:
           output="$(./Main)"
           test "${output}" = 'ok'
 
+  rattle:
+    install:
+      apt:
+        - curl
+      script:
+        - |
+          (
+            set -euo pipefail
+            # Upstream ships source only. Pin both the community archive and
+            # the unmodified compiler produced by Anthropic's bootstrap.sh.
+            work="$(mktemp -d)"
+            trap 'rm -rf "$work"' EXIT
+            cd "$work"
+            curl --fail --location --retry 5 --output rattle.tar.gz \
+              'https://github.com/oh-meh/rattle-unofficial-build/releases/download/3237c14-1/rattle-3237c14-x86_64-linux.tar.gz'
+            echo '4d1c2af7b9edb14b70ed5a2db8db6e2b75b8c9723425e0686201b0b14277f7ad  rattle.tar.gz' | sha256sum -c -
+            mkdir -p /opt/rattle
+            tar -xzf rattle.tar.gz --strip-components=1 --no-same-owner -C /opt/rattle
+            echo 'f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  /opt/rattle/bin/rattle' | sha256sum -c -
+            echo '3237c1496bb7566637d2bacf51c67d8c984d4e56' > /opt/rattle/REVISION
+            ln -s /opt/rattle/bin/rattle /usr/local/bin/rattle
+          )
+    smoke:
+      command:
+        - bash
+        - -lc
+        - |
+          set -euo pipefail
+          libraries=()
+          for name in core os access heap global alloc std; do
+            libraries+=("$name=/opt/rattle/lib/$name.rti")
+          done
+          build_rattle() {
+            rattle build --unproved --threads 1 --crate-name submission --output "$2" \
+              --library-crates core,os,access,heap,global,alloc,std \
+              "${libraries[@]}" "submission=$1,core,std"
+          }
+          cat >main.rt <<'EOF'
+          #[unconfined]
+          fn main() {
+              let mut line = String::new();
+              std::io::stdin().read_line(&mut line).unwrap();
+              println!("answer={}", line.trim());
+          }
+          EOF
+          build_rattle main.rt Main
+          result="$(printf '42\n' | ./Main)"
+          test "$result" = 'answer=42'
+          echo 'fn main() { let n: i32 = "oops"; }' >broken.rt
+          if build_rattle broken.rt Broken; then exit 1; fi
+          test ! -e Broken
+
   rust:
     install:
       apt:
@@ -5537,6 +5589,7 @@ profiles:
       - odin
       - pascal
       - qbasic
+      - rattle
       - rust
       - vala
       - vlang

@@ -323,6 +323,10 @@ if has_language "go"; then
     report_once "Go" go version
 fi
 
+if has_language "rattle"; then
+    report_once "Rattle" cat /opt/rattle/REVISION
+fi
+
 if has_language "rust"; then
     report_once "Rust" rustc --version
 fi
@@ -780,6 +784,7 @@ report_compile_option "objective-c" "clang -x objective-c -O2 -pipe -DONLINE_JUD
 report_compile_option "objective-cpp" "clang++ -x objective-c++ -O2 -pipe -DONLINE_JUDGE=1 -lobjc"
 report_compile_option "lisette" 'lis build main.lis --go-flags "-trimpath -buildvcs=false -tags=online_judge,ONLINE_JUDGE" -o Main'
 report_compile_option "go" "go build -tags=online_judge,ONLINE_JUDGE -o <target>"
+report_compile_option "rattle" "rattle build --unproved --threads 1 --crate-name submission --output <target> --library-crates core,os,access,heap,global,alloc,std <installed .rti files> submission=<source.rt>,core,std"
 report_compile_option "rust" "rustc --edition 2018 -O --cfg ONLINE_JUDGE -o <target>"
 report_compile_option "zig" "zig build-exe -O ReleaseSafe -femit-bin=<target>"
 report_compile_option "pascal" "fpc -O2 -Xs -dONLINE_JUDGE"
