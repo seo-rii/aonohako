@@ -15,6 +15,26 @@ func languageSemanticCases() map[string][]languageSemanticCase {
 		expectedStdout: "text artifact content\n",
 		sources:        []model.Source{{Name: "Main.txt", DataB64: encodeScript("text artifact content\n")}},
 	}}
+	cases["purescript"] = []languageSemanticCase{{
+		name:           "single-file Judge input preserves the UTF-8 line and remaining text",
+		stdin:          "-17\t+59\r\n정답\r\nfoo\nbar",
+		expectedStdout: "정답 42\nfoo\nbar\n",
+		sources: []model.Source{{Name: "Main.purs", DataB64: encodeScript(`module Main where
+
+import Prelude
+import Effect (Effect)
+import Effect.Console (log)
+import Judge (readInt, readLine, readAll)
+
+main :: Effect Unit
+main = do
+  a <- readInt
+  b <- readInt
+  label <- readLine
+  log (label <> " " <> show (a + b))
+  readAll >>= log
+`)}},
+	}}
 	cases["haskell"] = []languageSemanticCase{{
 		name:           "Text and Map executable fits the artifact limit",
 		stdin:          "지민\nalice\n지민\nbob\nend\n",
