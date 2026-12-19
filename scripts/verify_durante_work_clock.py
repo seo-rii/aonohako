@@ -11,6 +11,16 @@ import urllib.error
 from verify_durante_observation import RESOURCE_POLICY, check_clock_receipt, compile_cpp, post, require, server
 
 
+V15_PROFILE = "dynamorio-11.3-durante-v15-vm32m"
+PROTECTION_FIELDS = {"meter_protection", "meter_protection_requested", "meter_protection_version", "vector"}
+SAMPLE_FIELDS = {
+    "locality": {"version", "serial_pairs", "serial_far", "parallel_pairs", "parallel_far"},
+    "activity": {"version", "blocks", "branch_pairs", "changes", "divides", "indirect",
+                 "excess_x4", "addresses", "regions", "pressure_x128"},
+    "rep_locality": {"version", "movs_wide_bytes", "movs_stream_bytes", "stos_wide_bytes", "stos_stream_bytes"},
+}
+
+
 PROGRAM = """#include <csignal>
 #include <cstdio>
 #include <sys/time.h>
@@ -41,6 +51,62 @@ int main() {
 """
 
 
+def check_v15_samples(result, latency_bound, name):
+    """Check this packaged v15 fixture, including its ordinary raw TLS path."""
+    report = result.get("work_measurement")
+    require(isinstance(report, dict) and report.get("engine_profile") == V15_PROFILE,
+            f"{name}: missing v15 measurement")
+    execution = result["work_measurement_execution"]
+    progress = execution.get("clock", {}).get("progress", {})
+    require(isinstance(progress, dict) and SAMPLE_FIELDS.keys().isdisjoint(progress),
+            f"{name}: invalid live progress or leaked samples")
+    require(PROTECTION_FIELDS.isdisjoint(key.casefold() for obj in (result, report, progress) for key in obj),
+            f"{name}: worker does not support meter protection")
+    # A crossing first detected at natural exit has verified terminal totals.
+    final = execution["state"] == "budget_exceeded" and execution["termination_source"] == "durante_work_clock_final"
+    if execution["state"] != "complete" and not final:
+        totals = {"instructions", "rep_bytes", "rep_entries", "unsupported_rep_entries", "rep_breakdown",
+                  "latency_bound", "memory_operand_bytes", *SAMPLE_FIELDS}
+        require(report.get("complete") is False and totals.isdisjoint(report) and
+                all(report.get(key, 0) == 0 for key in ("images", "processes", "signals_observed")),
+                f"{name}: interrupted measurement exposed terminal totals")
+        return
+    require(report.get("complete") is True, f"{name}: missing terminal totals")
+    if latency_bound:
+        require(SAMPLE_FIELDS.keys().isdisjoint(report), f"{name}: latency mode exposed plain samples")
+        return
+    require("latency_bound" not in report and "memory_operand_bytes" not in report,
+            f"{name}: ordinary measurement exposed latency or operand bytes")
+    for key, fields in SAMPLE_FIELDS.items():
+        counts = report.get(key)
+        version = 2 if key == "activity" and isinstance(counts, dict) and counts.get("version") == 2 else 1
+        if version == 2:
+            fields = fields | {"periodic_changes", "write_evictions", "load_delay_x4",
+                               "overlapped_divides", "bounded_hops"}
+        require(isinstance(counts, dict) and counts.keys() == fields and counts["version"] == version and
+                all(type(value) is int and 0 <= value < 2**64 for value in counts.values()),
+                f"{name}: missing or invalid {key} counters")
+    # Short programs can legitimately have no samples of a particular kind.
+    loc, a = report["locality"], report["activity"]
+    require(loc["serial_far"] <= loc["serial_pairs"] and loc["parallel_far"] <= loc["parallel_pairs"],
+            f"{name}: invalid locality samples")
+    require(a.get("periodic_changes", 0) <= a["changes"] <= a["branch_pairs"] <= a["blocks"] and
+            a["regions"] <= a["addresses"] <= a["blocks"] and
+            a.get("write_evictions", 0) <= a["blocks"] - a["addresses"] and
+            a.get("overlapped_divides", 0) <= a["divides"] and
+            a.get("bounded_hops", 0) <= min(a["blocks"], loc["serial_far"]) and
+            max(a["divides"], a["indirect"]) <= 3 * a["blocks"] and a["excess_x4"] <= 127 * a["blocks"] and
+            max(a["pressure_x128"], a.get("load_delay_x4", 0)) <= 2048 * a["blocks"],
+            f"{name}: invalid activity samples")
+    rep, spans = report.get("rep_breakdown"), report["rep_locality"]
+    require(isinstance(rep, dict) and type(rep.get("version")) is int and rep["version"] == 1,
+            f"{name}: missing REP breakdown")
+    for op in ("movs", "stos"):
+        total = rep.get(op + "_bytes")
+        require(type(total) is int and spans[op + "_stream_bytes"] <= spans[op + "_wide_bytes"] <= total < 2**64,
+                f"{name}: invalid {op} span counts")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server", type=Path, required=True)
@@ -59,6 +125,8 @@ def main():
         response, _ = post(compiler, "/execute", template)
         report = response["work_measurement"]
         check_clock_receipt(report, args.latency_bound, "initial measurement")
+        if report["engine_profile"] == V15_PROFILE:
+            check_v15_samples(response, args.latency_bound, "initial measurement")
     with tempfile.TemporaryDirectory() as folder:
         reqfile = Path(folder) / "request.json"
         reqfile.write_text(json.dumps(template))
@@ -90,12 +158,18 @@ def main():
     def with_limits(maximum):
         return {**operator, "AONOHAKO_DURANTE_RESOURCE_POLICY": json.dumps({**RESOURCE_POLICY, "max_limits": maximum})}
 
+    def measure(url, request):
+        result, _ = post(url, "/execute", request)
+        if report["engine_profile"] == V15_PROFILE:
+            check_v15_samples(result, args.latency_bound, request["stdin"])
+        return result
+
     def run(url, mode, status, state, raw, *, omitted=False):
         request = {**template, "stdin": mode, "work_measurement_judge": True,
                    "work_measurement_time": True, "work_measurement_limits": raw}
         if omitted:
             del request["work_measurement_limits"]
-        result, _ = post(url, "/execute", request)
+        result = measure(url, request)
         print(json.dumps({"case": mode, "url": url, "result": result}), flush=True)
         require(result.get("status") == status and result["work_measurement_judgment"]["state"] == state,
                 f"{mode}: {result.get('reason')}")
@@ -123,7 +197,7 @@ def main():
         # event occurred and that the remaining work crosses the test budget.
         budget = 3_000_000
         raw = {**event, "work_measurement_clock": {"version": 1, "budget": 1_000_000_000}}
-        natural, _ = post(url, "/execute", raw)
+        natural = measure(url, raw)
         measured = natural["work_measurement"]
         envelope = natural["work_measurement_execution"]
         require(envelope["state"] == "complete" and measured["complete"] and measured[quality_field] > 0,
@@ -133,7 +207,7 @@ def main():
         require(budget < work_ns < 500_000_000, f"{mode}: workload outside test budgets")
 
         raw["work_measurement_clock"]["budget"] = budget
-        crossing, _ = post(url, "/execute", raw)
+        crossing = measure(url, raw)
         envelope = crossing["work_measurement_execution"]
         require(envelope["state"] == "budget_exceeded" and envelope["termination_source"] in
                 ("durante_work_clock", "durante_work_clock_final") and envelope["clock"]["state"] == "observed",
@@ -141,7 +215,7 @@ def main():
         judged = {**event, "work_measurement_judge": True, "work_measurement_time": True}
         for limit_ms in (3, 500):
             limits = {**template["limits"], "time_ms": limit_ms, "wall_time_ms": max(50, limit_ms)}
-            weighted, _ = post(url, "/execute", {**judged, "limits": limits})
+            weighted = measure(url, {**judged, "limits": limits})
             envelope = weighted["work_measurement_execution"]
             require(weighted["status"] == "Container Initialization Failed" and weighted.get("exit_code") == 0 and
                     envelope["termination_source"] == "durante_work_clock_final_unavailable" and
@@ -150,8 +224,8 @@ def main():
                     not envelope.get("time_estimate") and weighted.get("score") is None,
                     f"{mode}: unexpected weighted result at {limit_ms} ms: {weighted}")
 
-        waiting, _ = post(url, "/execute", {**judged, "stdin": mode + "w",
-                            "work_measurement_limits": {**hard, "wall_time_ms": 2000, "cpu_time_ms": 1500}})
+        waiting = measure(url, {**judged, "stdin": mode + "w",
+                                "work_measurement_limits": {**hard, "wall_time_ms": 2000, "cpu_time_ms": 1500}})
         envelope = waiting["work_measurement_execution"]
         require(waiting["status"] == "Container Initialization Failed" and envelope["state"] == "resource_exhausted"
                 and "wall" in envelope["termination_source"] and envelope["clock"]["state"] == "unavailable"
@@ -169,7 +243,8 @@ def main():
                 run(url, "w", "Container Initialization Failed", "resource_exhausted",
                     {**hard, "cpu_time_ms": 1000, "wall_time_ms": 1000})
                 if report["engine_profile"] in ("dynamorio-11.3-durante-v12-vm32m", "dynamorio-11.3-durante-v13-vm32m",
-                                                "dynamorio-11.3-durante-v14-vm32m", "dynamorio-11.3-durante-v14r1-vm32m"):
+                                                "dynamorio-11.3-durante-v14-vm32m", "dynamorio-11.3-durante-v14r1-vm32m",
+                                                V15_PROFILE):
                     for mode, quality_field in (("s", "signals_observed"), ("c", "unsupported_rep_entries")):
                         check_eligibility(url, mode, quality_field)
                 for omitted in (True, False):
