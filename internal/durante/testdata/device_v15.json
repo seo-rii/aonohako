@@ -1,0 +1,162 @@
+{
+  "jumps/90000/0/1/deque": {
+    "activity": {
+      "addresses": 1310,
+      "blocks": 4062,
+      "bounded_hops": 0,
+      "branch_pairs": 3518,
+      "changes": 613,
+      "divides": 1,
+      "excess_x4": 0,
+      "indirect": 574,
+      "load_delay_x4": 0,
+      "overlapped_divides": 0,
+      "periodic_changes": 139,
+      "pressure_x128": 294299,
+      "regions": 273,
+      "version": 2,
+      "write_evictions": 0
+    },
+    "authority": "diagnostic_only",
+    "client_version": 1,
+    "complete": true,
+    "dispatch_profile": "default",
+    "engine_profile": "dynamorio-11.3-durante-v15-vm32m",
+    "family": "native",
+    "images": 1,
+    "installation": {
+      "client_sha256": "646c37af4b04f3a82091aa32be9c06f624bd7a615fa8d5330c7040d67672860f",
+      "launcher_sha256": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b",
+      "release_core_sha256": "4d8ace41c6fb799a2260d2a9684dab15db947b174694400d6d7ceb284a10f1c7",
+      "runtime_code_replay_patch_sha256": "3f4ba63903ba7fa008ef6e31bbff7cb3f6033b153e7131e35f7ab73b254b44d7",
+      "runtime_patch_sha256": "bc899631e407d25e36bccdee29cf9a8451f479ea925a0f5d3d59781f9cf0e159",
+      "runtime_source_commit": "6847bb210bea0ca11d1bf47704383d6a075da490",
+      "source_commit": "5d64073ea5b93b946d93f528f6c0e0e454d5f05c",
+      "unchanged_before_after": true
+    },
+    "instructions": 16607899,
+    "integrity_verified": false,
+    "locality": {
+      "parallel_far": 0,
+      "parallel_pairs": 0,
+      "serial_far": 0,
+      "serial_pairs": 0,
+      "version": 1
+    },
+    "measurement_contract": {
+      "backend": "dynamorio",
+      "counter_integrity": "application_mutable",
+      "cpu_time_conversion": null,
+      "instruction_semantics": "basic_block_entry",
+      "simd_weighting": "one_per_instruction",
+      "trusted_verdict_eligible": false,
+      "version": 1
+    },
+    "metric": "bb_entry_app_instructions",
+    "processes": 1,
+    "quality": "uninterrupted",
+    "rep_breakdown": {
+      "movs_bytes": 0,
+      "movs_entries": 0,
+      "stos_bytes": 3624,
+      "stos_entries": 4,
+      "version": 1
+    },
+    "rep_bytes": 3624,
+    "rep_bytes_enabled": true,
+    "rep_entries": 4,
+    "rep_locality": {
+      "movs_stream_bytes": 0,
+      "movs_wide_bytes": 0,
+      "stos_stream_bytes": 2992,
+      "stos_wide_bytes": 2992,
+      "version": 1
+    },
+    "rep_telemetry_status": "movs_stos_only",
+    "schema": 1,
+    "scope": "process_tree_user_code",
+    "signals_observed": 0,
+    "target_libc_attested": false,
+    "unsupported_rep_entries": 0
+  },
+  "median/192000/1/0/two_multisets": {
+    "activity": {
+      "addresses": 25444,
+      "blocks": 56278,
+      "bounded_hops": 628,
+      "branch_pairs": 41507,
+      "changes": 3628,
+      "divides": 593,
+      "excess_x4": 86852,
+      "indirect": 9252,
+      "load_delay_x4": 88617,
+      "overlapped_divides": 0,
+      "periodic_changes": 0,
+      "pressure_x128": 10379464,
+      "regions": 478,
+      "version": 2,
+      "write_evictions": 0
+    },
+    "authority": "diagnostic_only",
+    "client_version": 1,
+    "complete": true,
+    "dispatch_profile": "default",
+    "engine_profile": "dynamorio-11.3-durante-v15-vm32m",
+    "family": "cpp",
+    "images": 1,
+    "installation": {
+      "client_sha256": "646c37af4b04f3a82091aa32be9c06f624bd7a615fa8d5330c7040d67672860f",
+      "launcher_sha256": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b",
+      "release_core_sha256": "4d8ace41c6fb799a2260d2a9684dab15db947b174694400d6d7ceb284a10f1c7",
+      "runtime_code_replay_patch_sha256": "3f4ba63903ba7fa008ef6e31bbff7cb3f6033b153e7131e35f7ab73b254b44d7",
+      "runtime_patch_sha256": "bc899631e407d25e36bccdee29cf9a8451f479ea925a0f5d3d59781f9cf0e159",
+      "runtime_source_commit": "6847bb210bea0ca11d1bf47704383d6a075da490",
+      "source_commit": "5d64073ea5b93b946d93f528f6c0e0e454d5f05c",
+      "unchanged_before_after": true
+    },
+    "instructions": 230486382,
+    "integrity_verified": false,
+    "locality": {
+      "parallel_far": 0,
+      "parallel_pairs": 0,
+      "serial_far": 737,
+      "serial_pairs": 792,
+      "version": 1
+    },
+    "measurement_contract": {
+      "backend": "dynamorio",
+      "counter_integrity": "application_mutable",
+      "cpu_time_conversion": null,
+      "instruction_semantics": "basic_block_entry",
+      "simd_weighting": "one_per_instruction",
+      "trusted_verdict_eligible": false,
+      "version": 1
+    },
+    "metric": "bb_entry_app_instructions",
+    "processes": 1,
+    "quality": "uninterrupted",
+    "rep_breakdown": {
+      "movs_bytes": 0,
+      "movs_entries": 0,
+      "stos_bytes": 1984,
+      "stos_entries": 6,
+      "version": 1
+    },
+    "rep_bytes": 1984,
+    "rep_bytes_enabled": true,
+    "rep_entries": 6,
+    "rep_locality": {
+      "movs_stream_bytes": 0,
+      "movs_wide_bytes": 0,
+      "stos_stream_bytes": 0,
+      "stos_wide_bytes": 0,
+      "version": 1
+    },
+    "rep_telemetry_status": "movs_stos_only",
+    "schema": 1,
+    "scope": "process_tree_user_code",
+    "signals_observed": 0,
+    "target_libc_attested": false,
+    "unsupported_rep_entries": 0
+  }
+}
