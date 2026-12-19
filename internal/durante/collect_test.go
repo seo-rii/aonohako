@@ -505,12 +505,24 @@ func TestCollectorRejectsUnsafeOrMalformedFiles(t *testing.T) {
 	}
 }
 
+func protocolVendorVersion() string {
+	return map[string]string{
+		engineProfileV11:   "v11",
+		engineProfileV12:   "v12",
+		engineProfileV13:   "v13",
+		engineProfileV14:   "v14",
+		engineProfileV14R1: "v14r1",
+		engineProfileV15:   "v15",
+		engineProfileV15R1: "v15r1",
+	}[EngineProfile]
+}
+
 // Shared vectors are pinned with the client source so the Go and reference
 // collectors must agree on lifecycle closure, child sums and strict field types.
 func TestCollectorMatchesPinnedProtocolVectors(t *testing.T) {
 	vectorsPath := "../../third_party/durante/tests/protocol_vectors.json"
 	if supportsMemoryOperandBytes(EngineProfile) {
-		version := map[string]string{engineProfileV11: "v11", engineProfileV12: "v12", engineProfileV13: "v13", engineProfileV14: "v14", engineProfileV14R1: "v14r1", engineProfileV15: "v15"}[EngineProfile]
+		version := protocolVendorVersion()
 		source := filepath.Join(t.TempDir(), "upstream")
 		cmd := exec.Command("python3", "../../scripts/verify_durante_vendor.py", "--version", version, "--output", source)
 		if output, err := cmd.CombinedOutput(); err != nil {

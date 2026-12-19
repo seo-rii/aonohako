@@ -1,4 +1,4 @@
-//go:build durante_v15
+//go:build durante_v15 || durante_v15r1
 
 package durante
 
@@ -25,7 +25,7 @@ func TestCollectorDifferentialReplay(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer file.Close()
-	manifest, err := os.ReadFile("../../third_party/durante-v15/UPSTREAM.json")
+	manifest, err := os.ReadFile("../../third_party/durante-" + protocolVendorVersion() + "/UPSTREAM.json")
 	if err != nil {
 		t.Fatal(err)
 	}

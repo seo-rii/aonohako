@@ -51,6 +51,9 @@ const (
 
 	engineProfileV15 = "dynamorio-11.3-durante-v15-vm32m"
 	sourceCommitV15  = "5d64073ea5b93b946d93f528f6c0e0e454d5f05c"
+
+	engineProfileV15R1 = "dynamorio-11.3-durante-v15r1-vm32m"
+	sourceCommitV15R1  = "cd71462ab02c2a8e50475dce5c98bd3a624fe526"
 )
 
 // InstallationIdentity is reproducibility metadata from the trusted runner.
@@ -110,6 +113,8 @@ func (r *Report) ValidShadowInstallationIdentity() bool {
 		return false
 	}
 	switch r.EngineProfile {
+	case engineProfileV15R1:
+		return r.Installation.validForSource(sourceCommitV15R1, v13RuntimePatchSHA256, v14r1RuntimeCodeReplayPatchSHA256)
 	case engineProfileV15:
 		return r.Installation.validForSource(sourceCommitV15, v13RuntimePatchSHA256, v14RuntimeCodeReplayPatchSHA256)
 	case engineProfileV14R1:

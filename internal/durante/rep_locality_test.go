@@ -208,7 +208,7 @@ func TestREPLocalityDoesNotChangeWork(t *testing.T) {
 	r := repTimeReport(100, 17, 5)
 	r.Locality, r.Activity = &Locality{Version: 1}, &Activity{Version: 1}
 	r.REPLocality = &REPLocality{Version: 1, MOVSWideBytes: 17, MOVSStreamBytes: 17, STOSWideBytes: 5, STOSStreamBytes: 5}
-	if EngineProfile != engineProfileV15 {
+	if EngineProfile != engineProfileV15 && EngineProfile != engineProfileV15R1 {
 		if r.ValidSampleCounters() {
 			t.Fatal("older worker accepted REP locality")
 		}

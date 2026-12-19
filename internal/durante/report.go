@@ -494,13 +494,19 @@ func (r *Report) ValidLatencyBound() bool {
 	return r != nil && (r.LatencyBound == nil || (r.Complete && r.Instructions != nil && r.LatencyBound.validFor(*r.Instructions)))
 }
 
+// Both v15 revisions use the same sample fields. The installation identity
+// distinguishes the client that collected them and the runtime it ran on.
+func supportsSampleCounters(profile string) bool {
+	return profile == engineProfileV15 || profile == engineProfileV15R1
+}
+
 // ValidSampleCounters checks the plain-counter diagnostics. Older clients may
 // omit newer groups. Raw streams acquire their profile from the worker.
 func (r *Report) ValidSampleCounters() bool {
 	if r == nil || r.Locality == nil {
 		return r != nil && r.Activity == nil && r.REPLocality == nil
 	}
-	return r.EngineProfile == engineProfileV15 && r.Complete && r.Instructions != nil && *r.Instructions != 0 &&
+	return supportsSampleCounters(r.EngineProfile) && r.Complete && r.Instructions != nil && *r.Instructions != 0 &&
 		r.LatencyBound == nil && r.MemoryOperandBytes == nil && r.MeterProtection == nil && r.Locality.valid() &&
 		(r.Activity == nil || r.Activity.validFor(r.Locality.SerialFar)) &&
 		(r.REPLocality == nil || (r.Activity != nil && r.REPEnabled && r.ValidREPTelemetry() && r.REPLocality.validFor(r.REPBreakdown)))
@@ -508,7 +514,7 @@ func (r *Report) ValidSampleCounters() bool {
 
 func supportsMemoryOperandBytes(profile string) bool {
 	return profile == engineProfileV11 || profile == engineProfileV12 || profile == engineProfileV13 ||
-		profile == engineProfileV14 || profile == engineProfileV14R1 || profile == engineProfileV15
+		profile == engineProfileV14 || profile == engineProfileV14R1 || supportsSampleCounters(profile)
 }
 
 // ValidMemoryOperandBytes checks the counter's requirements for a published worker report.

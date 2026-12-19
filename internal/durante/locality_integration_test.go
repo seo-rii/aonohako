@@ -1,4 +1,4 @@
-//go:build durante_v15 && linux && amd64
+//go:build (durante_v15 || durante_v15r1) && linux && amd64
 
 package durante
 
@@ -82,6 +82,36 @@ func TestPackagedLocality(t *testing.T) {
 	}
 }
 
+// Only the first instruction of each three-instruction iteration is an
+// indirect jump. Its destination is constant, so a sampled jump in v15r1
+// adds three cycles of target latency. The original v15 adds none.
+func TestPackagedLocalityIndirectDispatch(t *testing.T) {
+	report := collectPackagedLocality(t, `
+        .global _start
+        .text
+    _start:
+        lea next(%rip), %rax
+        mov $65536, %ecx
+        jmp dispatch
+    dispatch:
+        jmp *%rax
+    next:
+        dec %ecx
+        jne dispatch
+        xor %edi, %edi
+        mov $60, %eax
+        syscall
+`, 6+3*65536)
+	var want uint64
+	if EngineProfile == engineProfileV15R1 {
+		want = 3 * 16 * packagedWindowSamples(3, 3, 1)
+	}
+	if a := report.Activity; a.Addresses != 0 || *a.LoadDelayX4 != want {
+		t.Fatalf("unexpected dispatch on %s: addresses=%d, delay=%d, want delay=%d",
+			EngineProfile, a.Addresses, *a.LoadDelayX4, want)
+	}
+}
+
 // Only the copy reaches the next load. The subsequent AND depends on the
 // loop index but its result is discarded. In the second loop, clearing DX
 // leaves the upper half of EDX dependent on the preceding remainder.
@@ -119,16 +149,22 @@ func TestPackagedLocalityRegisterFlow(t *testing.T) {
         .zero 124
         .long 0
 `
-	// A load takes five cycles. Short loops can rename one full-width
-	// copy to a different register. Each dependent divide takes ten
-	// cycles. The issue floor already covers a quarter cycle per instruction.
+	// A load takes five cycles and a dependent divide takes ten. Both
+	// revisions rename one copy below three issue cycles. At exactly
+	// 12 instructions (three cycles), v15 stops renaming and the MOV
+	// adds one cycle to the load chain. v15r1 allows one rename per
+	// full issue cycle, so the MOV adds no latency at this boundary.
+	boundaryCycles := uint64(6)
+	if EngineProfile == engineProfileV15R1 {
+		boundaryCycles = 5
+	}
 	for _, tc := range []struct {
 		name, copy     string
 		length, cycles uint64
 	}{
 		{"rename", "mov %r10d, %ecx", 5, 5},
 		{"two copies", "mov %r10d, %r11d\n        mov %r11d, %ecx", 6, 6},
-		{"issue boundary", "mov %r10d, %ecx\n        .rept 7\n        nop\n        .endr", 12, 6},
+		{"issue boundary", "mov %r10d, %ecx\n        .rept 7\n        nop\n        .endr", 12, boundaryCycles},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			report := collectPackagedLocality(t, strings.Replace(source, "COPY", tc.copy, 1), 10+(tc.length+5)*65536)
@@ -653,9 +689,13 @@ func TestPackagedLocalityREPThresholds(t *testing.T) {
 
 func collectPackagedLocality(t *testing.T, assembly string, instructions uint64) Report {
 	t.Helper()
-	installation := os.Getenv("AONOHAKO_TEST_DURANTE_V15")
+	key := "AONOHAKO_TEST_DURANTE_V15"
+	if EngineProfile == engineProfileV15R1 {
+		key = "AONOHAKO_TEST_DURANTE_V15R1"
+	}
+	installation := os.Getenv(key)
 	if installation == "" {
-		t.Skip("set AONOHAKO_TEST_DURANTE_V15 to the v15 installation directory")
+		t.Skipf("set %s to the %s installation directory", key, EngineProfile)
 	}
 	root := t.TempDir()
 	binary := filepath.Join(root, "chains")

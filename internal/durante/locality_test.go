@@ -85,7 +85,7 @@ func TestLocalityHasNoTimeWeight(t *testing.T) {
 		t.Fatal(err)
 	}
 	r.Locality = &Locality{Version: 1, SerialPairs: 10, SerialFar: 10, ParallelPairs: 12, ParallelFar: 1}
-	if EngineProfile != engineProfileV15 {
+	if EngineProfile != engineProfileV15 && EngineProfile != engineProfileV15R1 {
 		if _, err := p.Estimate(p.RuntimeID, r); err == nil {
 			t.Fatal("older worker accepted locality")
 		}
@@ -135,8 +135,8 @@ func TestSessionLocalityRequiresV15(t *testing.T) {
 		t.Fatal(err)
 	}
 	report := session.Collect(10)
-	if EngineProfile == engineProfileV15 {
-		if !report.Complete || report.Locality == nil || !report.ValidSampleCounters() {
+	if EngineProfile == engineProfileV15 || EngineProfile == engineProfileV15R1 {
+		if !report.Complete || report.Locality == nil || !report.ValidSampleCounters() || !report.ValidInstallationIdentity() {
 			t.Fatalf("v15 lost its locality observation: %+v", report)
 		}
 	} else if !report.ValidUnavailableResult() {
@@ -831,7 +831,7 @@ func TestLocalityDoesNotChangeTime(t *testing.T) {
 	if !r.Complete || !r.ValidSampleCounters() || r.Locality == nil || r.Activity == nil || r.TimeConversionEligibility(TimeMethod).Eligible {
 		t.Fatalf("signal should keep diagnostics but disqualify time: %+v", r)
 	}
-	if EngineProfile == engineProfileV15 {
+	if EngineProfile == engineProfileV15 || EngineProfile == engineProfileV15R1 {
 		p := timePolicyFixture()
 		report := timeReportFixture(100, 7)
 		report.Locality = r.Locality

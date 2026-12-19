@@ -1,4 +1,4 @@
-//go:build durante_v15
+//go:build durante_v15 || durante_v15r1
 
 package execute
 
@@ -80,6 +80,23 @@ func TestRemoteLocalityTime(t *testing.T) {
 				t.Fatalf("SSE changed the measured response: local=%+v remote=%+v", local, got)
 			}
 		})
+	}
+}
+
+func TestRemoteLocalityRejectsDifferentRevision(t *testing.T) {
+	const original = "dynamorio-11.3-durante-v15-vm32m"
+	const revision = "dynamorio-11.3-durante-v15r1-vm32m"
+	req, cfg := timeMeasurementRequest(), timeMeasurementConfig()
+	report := localityEnvelopeReport()
+	report.Activity = largeActivity(2)
+	wire := finishWorkMeasurementTime(req, timeMeasurementDiagnostic(req, model.RunStatusAccepted, report), cfg)
+	wire.WorkMeasurement.EngineProfile = original
+	if durante.EngineProfile == original {
+		wire.WorkMeasurement.EngineProfile = revision
+	}
+	got := exchangeTimeMeasurementResult(t, req, wire, cfg)
+	if got.Status != model.RunStatusInitFail || got.WorkMeasurement != nil || got.WorkMeasurementExecution != nil {
+		t.Fatalf("accepted counters attributed to another revision: %+v", got)
 	}
 }
 
