@@ -17,7 +17,7 @@ func TestAutomaticObservationRemotePreservesNativeResult(t *testing.T) {
 		ResourcePolicy: &durante.ResourcePolicy{MaxLimits: *r.WorkMeasurementLimits}}
 	r.WorkMeasurement, r.IgnoreTLE, r.WorkMeasurementLimits = false, false, nil
 	zero := 0
-	primary := model.RunResponse{Status: model.RunStatusWA, ExitCode: &zero, VerdictSource: "stdout", CPUTimeMs: 7,
+	primary := model.RunResponse{Status: model.RunStatusWA, ExitCode: &zero, VerdictSource: "stdout", CPUTimeMs: 8,
 		TimeMs: 9, WallTimeMs: 9, CPUTimeNs: 7001000, MemoryKB: 1900, Stdout: "unchanged"}
 	report := completeEnvelopeReport()
 	report.CPUIDProfile = cfg.CPUIDProfile
@@ -28,6 +28,14 @@ func TestAutomaticObservationRemotePreservesNativeResult(t *testing.T) {
 		state  string
 	}{
 		{"current", func(resp *model.RunResponse) {}, "complete"},
+		{"AC rounded up", func(resp *model.RunResponse) {
+			resp.Status, resp.CPUTimeNs = model.RunStatusAccepted, 7_000_001
+		}, "complete"},
+		{"AC rounded down", func(resp *model.RunResponse) {
+			resp.Status, resp.CPUTimeMs = model.RunStatusAccepted, 7
+		}, "unavailable"},
+		{"WA inconsistent units", func(resp *model.RunResponse) { resp.CPUTimeMs = 9 }, "unavailable"},
+		{"WA milliseconds only", func(resp *model.RunResponse) { resp.CPUTimeNs = 0 }, "complete"},
 		{"older runner", func(resp *model.RunResponse) { resp.WorkMeasurementObservation = nil }, "unavailable"},
 		{"unknown counter version", func(resp *model.RunResponse) {
 			resp.WorkMeasurementObservation.Report.LatencyBound = &durante.LatencyBound{Version: 8, CyclesX16: 9000}
@@ -46,8 +54,8 @@ func TestAutomaticObservationRemotePreservesNativeResult(t *testing.T) {
 			if side == nil || side.State != tc.state || (side.Report != nil) != (tc.state == "complete") {
 				t.Fatalf("unexpected observation: %+v", side)
 			}
-			got.WorkMeasurementObservation = nil
-			if !reflect.DeepEqual(got, primary) {
+			got.WorkMeasurementObservation, wire.WorkMeasurementObservation = nil, nil
+			if !reflect.DeepEqual(got, wire) {
 				t.Fatalf("native result changed: %+v", got)
 			}
 		})
@@ -72,6 +80,7 @@ func TestAutomaticObservationRemotePreservesNativeResult(t *testing.T) {
 	r.ExpectedStdout = "expected"
 	tle := primary
 	tle.Status, tle.VerdictSource, tle.ExitCode = model.RunStatusTLE, "cpu_time_final", nil
+	tle.CPUTimeNs, tle.CPUTimeMs, tle.TimeMs, tle.WallTimeMs = 10_000_001, 11, 12, 12
 	observation.StdinSHA256 = ""
 	raw, _ = json.Marshal(observation)
 	if remoteObservation(r, tle, cfg, raw).State != "unavailable" {
@@ -81,6 +90,18 @@ func TestAutomaticObservationRemotePreservesNativeResult(t *testing.T) {
 	raw, _ = json.Marshal(observation)
 	if remoteObservation(r, tle, cfg, raw).State != "complete" {
 		t.Fatal("rejected an answer-checked replay after a native CPU timeout")
+	}
+	atLimit := tle
+	atLimit.CPUTimeNs, atLimit.CPUTimeMs = 10_000_000, 10
+	wire := atLimit
+	wire.WorkMeasurementObservation = &observation
+	got := exchangeTimeMeasurementResult(t, r, wire, cfg)
+	if obs := got.WorkMeasurementObservation; obs == nil || obs.State != "unavailable" || obs.Report != nil || obs.OutputCheck != "" {
+		t.Fatalf("accepted CPU timeout at equality: %+v", obs)
+	}
+	got.WorkMeasurementObservation = nil
+	if !reflect.DeepEqual(got, atLimit) {
+		t.Fatalf("native timeout changed: %+v", got)
 	}
 	tle.VerdictSource = "wall_time"
 	if remoteObservation(r, tle, cfg, raw).State != "unavailable" {
@@ -96,7 +117,7 @@ func TestRemoteObservationCPUFeaturePolicy(t *testing.T) {
 	cfg := observerConfig()
 	req := observerRequest()
 	zero := 0
-	primary := model.RunResponse{Status: model.RunStatusAccepted, ExitCode: &zero, VerdictSource: "stdout", CPUTimeNs: 7001000, CPUTimeMs: 7}
+	primary := model.RunResponse{Status: model.RunStatusAccepted, ExitCode: &zero, VerdictSource: "stdout", CPUTimeNs: 7001000, CPUTimeMs: 8}
 	for _, tc := range []struct {
 		name                string
 		requested, reported []cpupolicy.Feature

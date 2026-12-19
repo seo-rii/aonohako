@@ -10,7 +10,6 @@ import (
 	"aonohako/internal/durante"
 	"aonohako/internal/model"
 	"aonohako/internal/runvalidation"
-	"aonohako/internal/timing"
 )
 
 // A missing or newer diagnostic payload can only affect the optional replay.
@@ -142,14 +141,9 @@ func standaloneInteractiveAccountingMatches(req *model.RunRequest, primary model
 	if !interactiveRoleCPUWithinLimits(contestant.CPUTimeMs, judge.CPUTimeMs, req) || primary.TimeMs != primary.WallTimeMs {
 		return false
 	}
-	var calibration timing.CPUNormalizer
-	if norm := primary.CPUTimeNormalization; norm != nil {
-		var err error
-		calibration, err = timing.NewCPUNormalizer(norm.Method, norm.ReferenceTimeNs, norm.ObservedTimeNs)
-		info, _ := calibration.Info()
-		if err != nil || norm.Method != timing.CPUNormalizationMethod || norm.ScalePPM != info.ScalePPM {
-			return false
-		}
+	calibration, ok := observationCPUNormalizer(primary)
+	if !ok {
+		return false
 	}
 	for _, role := range primary.Steps {
 		// Both normally exited peers have exact samples. Native accounting
@@ -206,7 +200,7 @@ func remotePipelineObservation(req *model.RunRequest, primary model.RunResponse,
 			return unavailable
 		}
 		batch := pipelineObservationRequest(req, step)
-		eligible := native.Status == model.RunStatusAccepted && native.ExitCode != nil && *native.ExitCode == 0 && !native.StdoutTruncated && !artifactFailure
+		var eligible bool
 		check := "native_output"
 		if strings.EqualFold(strings.TrimSpace(step.Executor.Kind), "interactive") {
 			check = "interactive_transcript"
@@ -215,6 +209,10 @@ func remotePipelineObservation(req *model.RunRequest, primary model.RunResponse,
 				roles.Interactor.ProgramID == strings.TrimSpace(step.Executor.InteractorProgramID) &&
 				interactiveRoleCPUWithinLimits(roles.Contestant.CPUTimeMs, roles.Interactor.CPUTimeMs,
 					&model.RunRequest{Limits: step.Limits, Interactor: &model.InteractorSpec{Limits: step.Executor.InteractorLimits}})
+		} else {
+			// Batch CPU rounds once per step. Interactive totals sum separately rounded roles.
+			eligible = native.Status == model.RunStatusAccepted && native.ExitCode != nil && *native.ExitCode == 0 &&
+				!native.StdoutTruncated && !artifactFailure && roleCPUMillisecondsMatch(native.CPUTimeMs, native.CPUTimeNs)
 		}
 		verifyRemoteStepObservation(row, batch, cfg, eligible, check)
 	}
@@ -285,7 +283,8 @@ func remoteLegacyObservation(req *model.RunRequest, primary model.RunResponse, c
 		if final && (primary.Status != native.Status || primary.VerdictSource != prefixStepVerdictSource(step.ID, native.VerdictSource)) {
 			return unavailable
 		}
-		eligible := single != nil && !handoffFailed && legacyNativeStepOutput(single, native, final)
+		eligible := single != nil && !handoffFailed && legacyNativeStepOutput(single, native, final) &&
+			roleCPUMillisecondsMatch(native.CPUTimeMs, native.CPUTimeNs)
 		verifyRemoteStepObservation(row, single, cfg, eligible, "native_output")
 	}
 	return block

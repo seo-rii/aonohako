@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"io"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
@@ -13,6 +14,7 @@ import (
 
 	"aonohako/internal/durante"
 	"aonohako/internal/model"
+	"aonohako/internal/timing"
 )
 
 func observerConfig() durante.Config {
@@ -124,7 +126,7 @@ func TestAutomaticObservationOnlyPublishesEquivalentContestantWork(t *testing.T)
 			}
 			exit, raw, score := 0, uint64(19_000_000), 0.25
 			primary := model.RunResponse{Status: tc.status, VerdictSource: tc.source, ExitCode: &exit, Stdout: "primary bytes", Score: &score,
-				CPUTimeNs: 17_000_000, RawCPUTimeNs: &raw, MemoryKB: 4096, WallTimeMs: 21, CPUTimeSampling: &model.CPUTimeSampling{Method: "short-case-median-v1"}}
+				CPUTimeNs: 17_000_000, CPUTimeMs: 17, RawCPUTimeNs: &raw, MemoryKB: 4096, WallTimeMs: 21, CPUTimeSampling: &model.CPUTimeSampling{Method: "short-case-median-v1"}}
 			report := completeEnvelopeReport()
 			report.CPUIDProfile = cfg.CPUIDProfile
 			var calls int
@@ -183,6 +185,45 @@ func TestAutomaticObservationOnlyPublishesEquivalentContestantWork(t *testing.T)
 	}
 }
 
+func TestAutomaticObservationPreservesNativeGoResultAfterReplayExitFailure(t *testing.T) {
+	cfg, req := observerConfig(), observerRequest()
+	cfg.Families, cfg.CPUIDProfile = []string{"native"}, ""
+	req.Lang, req.ExpectedStdout = "GO", "14200\n"
+	service := Service{workMeasurement: cfg}
+	zero, failed := 0, 40
+	primary := model.RunResponse{
+		Status: model.RunStatusAccepted, VerdictSource: "stdout", ExitCode: &zero,
+		Stdout: req.ExpectedStdout, CPUTimeNs: 8_500_000, CPUTimeMs: 9, WallTimeMs: 10,
+	}
+	calls := 0
+	got := service.runWithObservation(context.Background(), req, Hooks{},
+		func(ctx context.Context, stage *model.RunRequest, _ Hooks) model.RunResponse {
+			calls++
+			// Both runs wrote the right bytes before the replay failed at shutdown.
+			ctx.Value(observationOutputKey{}).(*observationOutput).record([]byte(req.ExpectedStdout))
+			if calls == 1 {
+				return primary
+			}
+			if stage.Lang != "GO" || !stage.WorkMeasurement || stage.WorkMeasurementLimits == nil {
+				t.Fatal("missing Go diagnostic replay")
+			}
+			report := completeEnvelopeReport().WithoutTotals("process has no completed final image")
+			report.Family = "native"
+			return finishWorkMeasurementDiagnostic(ctx, stage, model.RunResponse{
+				Status: model.RunStatusRE, VerdictSource: "exit_code", ExitCode: &failed,
+				Stdout: req.ExpectedStdout, Stderr: "Failed to synchronize with all threads when detaching.",
+				WorkMeasurement: report, CPUTimeNs: 95_000_000, CPUTimeMs: 95, WallTimeMs: 102,
+			})
+		})
+	want := primary
+	want.WorkMeasurementObservation = &model.WorkMeasurementObservation{
+		Version: 1, Authority: durante.Authority, State: "unavailable", Reason: "measurement execution failed",
+	}
+	if calls != 2 || !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %d executions, result %+v, observation %+v", calls, got, got.WorkMeasurementObservation)
+	}
+}
+
 func TestAutomaticObservationReusesNativeURLBytes(t *testing.T) {
 	shortCaseTestWorkRoot(t)
 	var calls atomic.Int32
@@ -228,12 +269,13 @@ func TestAutomaticObservationCPULimitRequiresIndependentExpectedStdout(t *testin
 	for _, tc := range []struct {
 		name, primarySource, oracle, replaySource string
 		match                                     *bool
-		checker, file, attempt, complete          bool
+		checker, file, atLimit, attempt, complete bool
 	}{
 		{name: "partial native output", primarySource: "cpu_time", oracle: "42\n", replaySource: "stdout", match: &matches, attempt: true, complete: true},
 		{name: "cgroup polled", primarySource: "cpu_time_cgroup", oracle: "42", replaySource: "stdout", match: &matches, attempt: true, complete: true},
 		{name: "final target CPU", primarySource: "cpu_time_final", oracle: "42", replaySource: "stdout", match: &matches, attempt: true, complete: true},
 		{name: "final cgroup CPU", primarySource: "cpu_time_cgroup_final", oracle: "42", replaySource: "stdout", match: &matches, attempt: true, complete: true},
+		{name: "no overrun", primarySource: "cpu_time", oracle: "42", atLimit: true},
 		{name: "wrong output", primarySource: "cpu_time", oracle: "42", replaySource: "stdout", match: &wrong, attempt: true},
 		{name: "missing match", primarySource: "cpu_time", oracle: "42", replaySource: "stdout", attempt: true},
 		{name: "different replay verdict source", primarySource: "cpu_time", oracle: "42", replaySource: "file_output", match: &matches, attempt: true},
@@ -253,7 +295,10 @@ func TestAutomaticObservationCPULimitRequiresIndependentExpectedStdout(t *testin
 			if tc.file {
 				req.FileOutputs = []model.OutputFile{{Path: "answer"}}
 			}
-			primary := model.RunResponse{Status: model.RunStatusTLE, VerdictSource: tc.primarySource, CPUTimeNs: 1_500_000}
+			primary := model.RunResponse{Status: model.RunStatusTLE, VerdictSource: tc.primarySource, CPUTimeNs: 10_000_001, CPUTimeMs: 11}
+			if tc.atLimit {
+				primary.CPUTimeNs, primary.CPUTimeMs = 10_000_000, 10
+			}
 			report := completeEnvelopeReport()
 			report.CPUIDProfile = cfg.CPUIDProfile
 			service := Service{workMeasurement: cfg}
@@ -292,6 +337,106 @@ func TestAutomaticObservationCPULimitRequiresIndependentExpectedStdout(t *testin
 			got.WorkMeasurementObservation = nil
 			if !reflect.DeepEqual(got, primary) {
 				t.Fatal("CPU-limited native result changed")
+			}
+		})
+	}
+}
+
+func TestObservationCPUTimeoutEvidence(t *testing.T) {
+	req := observerRequest()
+	req.ExpectedStdout = "42"
+	for _, tc := range []struct {
+		name     string
+		limit    int
+		ns       uint64
+		ms       int64
+		eligible bool
+	}{
+		{"below limit", 10, 1_500_000, 2, false},
+		{"at limit", 10, 10_000_000, 10, false},
+		{"one ns over", 10, 10_000_001, 11, true},
+		{"missing ns", 10, 0, 11, false},
+		{"contradictory ms", 10, 10_000_000, 11, false},
+		{"rounded down", 10, 10_000_001, 10, false},
+		{"sandbox minimum", 0, 1_000_000, 1, false},
+		{"over minimum", 0, 1_000_001, 2, true},
+		{"no limit multiplication wrap", math.MaxInt, math.MaxUint, ceilCPUMilliseconds(math.MaxUint), false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req.Limits.TimeMs = tc.limit
+			primary := model.RunResponse{Status: model.RunStatusTLE, VerdictSource: "cpu_time_final", CPUTimeNs: tc.ns, CPUTimeMs: tc.ms}
+			if check := observationOutputCheck(req, primary); (check == "expected_output") != tc.eligible {
+				t.Fatalf("CPU %d ns (%d ms), limit %d ms: check=%q", tc.ns, tc.ms, tc.limit, check)
+			}
+		})
+	}
+}
+
+func TestObservationCPUTimeoutNormalizedRepeats(t *testing.T) {
+	req := observerRequest()
+	req.ExpectedStdout = "42"
+	calibration, err := timing.NewCPUNormalizer(timing.CPUNormalizationMethod, 60_000_000, 40_000_000)
+	if err != nil {
+		t.Fatal(err)
+	}
+	service := Service{cpuNormalizer: calibration}
+	sample := func(raw uint64, status string) model.RunResponse {
+		res := execResult{CPUTimeNs: raw, CPUTimeMs: ceilCPUMilliseconds(raw), CPUAccounting: &model.CPUAccounting{}}
+		normalizeExecResultCPU(&res, calibration)
+		return model.RunResponse{Status: status, CPUTimeNs: res.CPUTimeNs, CPUTimeMs: res.CPUTimeMs,
+			RawCPUTimeNs: res.RawCPUTimeNs, RawCPUTimeMs: res.RawCPUTimeMs}
+	}
+	// A 10 ms nominal limit allows 6,666,666 raw ns. Both sides of the
+	// boundary round up to 7 raw ms. A failed repeat selects no median.
+	timeout := sample(6_666_667, model.RunStatusTLE)
+	timeout.VerdictSource = "cpu_time"
+	accepted := sample(6_666_666, model.RunStatusAccepted)
+	repeat := func(count int) model.RunResponse {
+		if count == 1 {
+			return service.decorateCPUTimeNormalization(timeout)
+		}
+		return service.decorateCPUTimeNormalization(runShortCaseMedian(context.Background(), accepted, func(context.Context) model.RunResponse {
+			count--
+			if count == 1 {
+				return timeout
+			}
+			return accepted
+		}))
+	}
+	for _, tc := range []struct {
+		name       string
+		count      int
+		invalidate func(*model.RunResponse)
+	}{
+		{"single normalized run", 1, nil},
+		{"second run timed out", 2, nil},
+		{"third run timed out", 3, nil},
+		{"raw time at limit", 1, func(r *model.RunResponse) { r.RawCPUTimeNs = accepted.RawCPUTimeNs }},
+		{"missing raw time", 1, func(r *model.RunResponse) { r.RawCPUTimeNs = nil }},
+		{"wrong raw ms", 1, func(r *model.RunResponse) { r.RawCPUTimeMs = new(int64) }},
+		{"saturated scaling", 1, func(r *model.RunResponse) {
+			*r = service.decorateCPUTimeNormalization(sample(math.MaxUint64, model.RunStatusTLE))
+			r.VerdictSource = "cpu_time_final"
+		}},
+		{"wrong scale", 2, func(r *model.RunResponse) { r.CPUTimeNormalization.ScalePPM++ }},
+		{"missing calibration", 2, func(r *model.RunResponse) { r.CPUTimeNormalization = nil }},
+		{"selected median", 2, func(r *model.RunResponse) { r.CPUTimeSampling.SelectedSample = 1 }},
+		{"missing samples", 2, func(r *model.RunResponse) { r.CPUTimeSampling.Samples = nil }},
+		{"accepted overrun", 2, func(r *model.RunResponse) {
+			rows := r.CPUTimeSampling.Samples
+			rows[0] = rows[1]
+			rows[0].Status = model.RunStatusAccepted
+		}},
+		{"timeout before last", 3, func(r *model.RunResponse) { r.CPUTimeSampling.Samples[1].Status = model.RunStatusTLE }},
+		{"different failing sample", 2, func(r *model.RunResponse) { r.CPUTimeSampling.Samples[1].CPUTimeNs++ }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			primary := repeat(tc.count)
+			if tc.invalidate != nil {
+				tc.invalidate(&primary)
+			}
+			if check := observationOutputCheck(req, primary); (check == "expected_output") != (tc.invalidate == nil) {
+				t.Fatalf("unexpected output check %q", check)
 			}
 		})
 	}

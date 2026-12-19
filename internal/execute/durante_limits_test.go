@@ -79,6 +79,76 @@ func TestWorkMeasurementFinishNeverGrantsVerdict(t *testing.T) {
 	}
 }
 
+func TestDiagnosticRawLimitsApplyBeforeOutputOrClock(t *testing.T) {
+	req := envelopeRequest()
+	raw := req.WorkMeasurementLimits
+	zero := 0
+	atLimit := model.RunResponse{
+		Status: model.RunStatusAccepted, VerdictSource: "stdout", ExitCode: &zero,
+		CPUTimeNs: uint64(raw.CPUTimeMs) * 1_000_000, CPUTimeMs: int64(raw.CPUTimeMs),
+		MemoryKB: int64(raw.MemoryMB) * 1024, WallTimeMs: int64(raw.WallTimeMs),
+	}
+	for _, tc := range []struct {
+		name   string
+		state  string
+		change func(*model.RunResponse)
+	}{
+		{"exact", "", nil},
+		{"one nanosecond", "resource_exhausted", func(r *model.RunResponse) { r.CPUTimeNs++; r.CPUTimeMs++ }},
+		{"reported CPU only", "resource_exhausted", func(r *model.RunResponse) { r.CPUTimeNs = 0; r.CPUTimeMs++ }},
+		{"rounded up to limit", "", func(r *model.RunResponse) { r.CPUTimeNs -= 999_999 }},
+		{"milliseconds only", "", func(r *model.RunResponse) { r.CPUTimeNs = 0 }},
+		{"rounded down", "incomplete", func(r *model.RunResponse) {
+			r.CPUTimeNs, r.CPUTimeMs = 7_000_001, 7
+			r.RawCPUTimeNs, r.RawCPUTimeMs = &r.CPUTimeNs, &r.CPUTimeMs
+		}},
+		{"excess milliseconds", "incomplete", func(r *model.RunResponse) { r.CPUTimeNs, r.CPUTimeMs = 7_000_000, 8 }},
+		{"elapsed", "resource_exhausted", func(r *model.RunResponse) { r.WallTimeMs++ }},
+		{"peak", "resource_exhausted", func(r *model.RunResponse) { r.MemoryKB++ }},
+		{"raw CPU mismatch", "incomplete", func(r *model.RunResponse) { n := r.CPUTimeNs - 1; r.RawCPUTimeNs = &n }},
+		{"negative memory", "incomplete", func(r *model.RunResponse) { r.MemoryKB = -1 }},
+		{"negative CPU", "incomplete", func(r *model.RunResponse) { r.CPUTimeMs = -1 }},
+		{"negative elapsed", "incomplete", func(r *model.RunResponse) { r.WallTimeMs = -1 }},
+	} {
+		for _, status := range []string{model.RunStatusAccepted, model.RunStatusWA, model.RunStatusTLE} {
+			t.Run(tc.name+"/"+status, func(t *testing.T) {
+				run := atLimit
+				run.Status = status
+				run.WorkMeasurement = completeEnvelopeReport()
+				run.WorkMeasurement.REPBreakdown = &durante.REPBreakdown{Version: 1}
+				want := "complete"
+				req.WorkMeasurementClock = nil
+				if status == model.RunStatusTLE {
+					req.WorkMeasurementClock = &durante.WorkClockRequest{Version: 1, Budget: 1233}
+					run.VerdictSource, run.ExitCode = "durante_work_clock", nil
+					want = "budget_exceeded"
+				}
+				if tc.change != nil {
+					tc.change(&run)
+					if tc.state != "" {
+						want = tc.state
+					}
+				}
+				got := finishWorkMeasurementDiagnostic(context.Background(), req, run)
+				if plan := req.WorkMeasurementClock; plan != nil {
+					got = finishWorkClock(req, plan, got, &durante.WorkClockProgress{Instructions: 1234})
+				}
+				d := got.WorkMeasurementExecution
+				if d.State != want || got.WorkMeasurement.Complete != (want == "complete") ||
+					(d.OutputMatches != nil) != (want == "complete") {
+					t.Fatalf("got %+v, want %s", d, want)
+				}
+				if err := validateRemoteWorkMeasurement(req, got); err != nil {
+					t.Fatal(err)
+				}
+				if err := validateRemoteWorkClock(req, got, req.WorkMeasurementClock); err != nil {
+					t.Fatal(err)
+				}
+			})
+		}
+	}
+}
+
 func TestOrdinaryRemoteObservationPreservesVerdictAndRejectsPromotedReports(t *testing.T) {
 	req := &model.RunRequest{Lang: "CPP20", WorkMeasurement: true}
 	good := model.RunResponse{Status: model.RunStatusAccepted, WorkMeasurement: completeEnvelopeReport()}
@@ -120,6 +190,7 @@ func TestWorkMeasurementRemoteRejectsLegacyAndInconsistentResults(t *testing.T) 
 		func(r *model.RunResponse) { r.Status = model.RunStatusAccepted },
 		func(r *model.RunResponse) { v := 1.; r.Score = &v },
 		func(r *model.RunResponse) { r.CPUTimeNormalization = &model.CPUTimeNormalization{ScalePPM: 1000000} },
+		func(r *model.RunResponse) { r.CPUTimeNs, r.CPUTimeMs = 7_000_001, 7 },
 		func(r *model.RunResponse) { r.WorkMeasurementExecution.RawLimits.MemoryMB++ },
 		func(r *model.RunResponse) { r.WorkMeasurementExecution.NominalLimits.TimeMs++ },
 		func(r *model.RunResponse) { r.WorkMeasurementExecution.State = "future" },
@@ -177,6 +248,7 @@ func TestWorkMeasurementRejectsMalformedCompleteReports(t *testing.T) {
 		"unknown contract":     func(r *durante.Report) { r.MeasurementContract.Version++ },
 		"claimed eligibility":  func(r *durante.Report) { v := true; r.MeasurementContract.TrustedVerdictEligible = &v },
 		"missing coverage":     func(r *durante.Report) { r.REPTelemetryStatus = "" },
+		"invalid locality":     func(r *durante.Report) { r.Locality = &durante.Locality{Version: 1, SerialFar: 1} },
 		"false full coverage":  func(r *durante.Report) { v := uint64(1); r.UnsupportedREPEntries = &v },
 		"missing installation": func(r *durante.Report) { r.Installation = nil },
 		"changed installation": func(r *durante.Report) { r.Installation.Unchanged = false },

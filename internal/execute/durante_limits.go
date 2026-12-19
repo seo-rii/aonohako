@@ -83,6 +83,21 @@ func finishWorkMeasurementDiagnostic(ctx context.Context, req *model.RunRequest,
 			diagnostic.State = "incomplete"
 		}
 	}
+	// A target can finish between watchdog checks. Recheck the same raw
+	// limits as the controller before accepting an output or a clock stop.
+	clockStop := diagnostic.State == "resource_exhausted" && diagnostic.TerminationSource == "durante_work_clock"
+	if (diagnostic.State == "complete" || clockStop) && !withinRawMeasurementLimits(response, diagnostic.RawLimits) {
+		diagnostic.OutputMatches = nil
+		if validRawMeasurementAccounting(response) {
+			diagnostic.State = "resource_exhausted"
+			diagnostic.TerminationSource = "raw_measurement_limits"
+			response.Reason = "instrumented execution exceeded a raw limit"
+		} else {
+			diagnostic.State = "incomplete"
+			diagnostic.TerminationSource = "raw_measurement_accounting"
+			response.Reason = "invalid raw resource counters"
+		}
+	}
 	response.WorkMeasurementExecution = diagnostic
 	if diagnostic.State != "complete" {
 		response.WorkMeasurement = response.WorkMeasurement.WithoutTotals("diagnostic execution " + diagnostic.State)
@@ -112,7 +127,8 @@ func validDiagnosticWorkReport(language string, report *durante.Report) bool {
 	}
 	return report != nil && report.Schema == 1 && report.ClientVersion == 1 &&
 		report.Complete && report.Reason == "" && report.Authority == durante.Authority &&
-		report.ValidDiagnosticContract() && report.ValidREPTelemetry() && report.ValidLatencyBound() && report.ValidMemoryOperandBytes() && report.ValidInstallationIdentity() &&
+		report.ValidDiagnosticContract() && report.ValidREPTelemetry() && report.ValidLatencyBound() &&
+		report.ValidMemoryOperandBytes() && report.ValidSampleCounters() && report.ValidInstallationIdentity() &&
 		((report.SignalsObserved == 0 && report.Quality == "uninterrupted") || (report.SignalsObserved > 0 && report.Quality == "signals_observed")) &&
 		report.EngineProfile == durante.EngineProfile && report.Family == family &&
 		(report.DispatchProfile == durante.DispatchDefault || (family == "cpp" && report.DispatchProfile == durante.DispatchGLIBC241 && report.HostLibc == "2.41")) &&
@@ -122,14 +138,25 @@ func validDiagnosticWorkReport(language string, report *durante.Report) bool {
 		report.UnsupportedREPEntries != nil && report.REPEnabled && report.Processes > 0 && report.Images >= report.Processes
 }
 
+// Batch runs report a single selected CPU time. Older workers can omit
+// nanoseconds. Multi-role totals round each role separately and do not use this check.
+func consistentBatchCPUTime(response model.RunResponse) bool {
+	return response.CPUTimeMs >= 0 &&
+		(response.CPUTimeNs == 0 || response.CPUTimeMs == ceilCPUMilliseconds(response.CPUTimeNs))
+}
+
+func validRawMeasurementAccounting(response model.RunResponse) bool {
+	return response.MemoryKB >= 0 && consistentBatchCPUTime(response) && response.WallTimeMs >= 0 &&
+		(response.RawCPUTimeNs == nil || *response.RawCPUTimeNs == response.CPUTimeNs) &&
+		(response.RawCPUTimeMs == nil || *response.RawCPUTimeMs == response.CPUTimeMs)
+}
+
 // The nominal clock and the instrumented run's hard resource envelope have
 // independent units. A deciding result must satisfy every supplied raw limit.
 func withinRawMeasurementLimits(response model.RunResponse, raw durante.ResourceLimits) bool {
-	return response.MemoryKB <= int64(raw.MemoryMB)*1024 &&
+	return validRawMeasurementAccounting(response) && response.MemoryKB <= int64(raw.MemoryMB)*1024 &&
 		response.CPUTimeNs <= uint64(raw.CPUTimeMs)*1_000_000 &&
-		response.CPUTimeMs <= int64(raw.CPUTimeMs) && response.WallTimeMs <= int64(raw.WallTimeMs) &&
-		(response.RawCPUTimeNs == nil || *response.RawCPUTimeNs == response.CPUTimeNs) &&
-		(response.RawCPUTimeMs == nil || *response.RawCPUTimeMs == response.CPUTimeMs)
+		response.CPUTimeMs <= int64(raw.CPUTimeMs) && response.WallTimeMs <= int64(raw.WallTimeMs)
 }
 
 // Complete observations from the downstream runner must match the counter

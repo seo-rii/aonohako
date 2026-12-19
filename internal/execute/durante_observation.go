@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"math"
 	"slices"
 	"strings"
 
@@ -11,6 +12,7 @@ import (
 	"aonohako/internal/model"
 	"aonohako/internal/profiles"
 	"aonohako/internal/runvalidation"
+	"aonohako/internal/timing"
 )
 
 func automaticObservationRequested(req *model.RunRequest, cfg durante.Config) bool {
@@ -70,6 +72,64 @@ func observationEligible(req *model.RunRequest, cfg durante.Config) string {
 	return ""
 }
 
+// Missing metadata denotes an uncalibrated run. Validate the whole
+// calibration receipt before using its ratio to check raw counters.
+func observationCPUNormalizer(primary model.RunResponse) (timing.CPUNormalizer, bool) {
+	norm := primary.CPUTimeNormalization
+	if norm == nil {
+		return timing.CPUNormalizer{}, true
+	}
+	calibration, err := timing.NewCPUNormalizer(norm.Method, norm.ReferenceTimeNs, norm.ObservedTimeNs)
+	info, ok := calibration.Info()
+	return calibration, err == nil && ok && norm.Method == timing.CPUNormalizationMethod && norm.ScalePPM == info.ScalePPM
+}
+
+// A timeout can stop at a poll or after the final sample. The accounting
+// source that won at exit need not be the one that triggered the stop.
+func observationCPUOverrun(limitMs int, primary model.RunResponse) bool {
+	calibration, ok := observationCPUNormalizer(primary)
+	if !ok {
+		return false
+	}
+	validCPU := func(ns uint64, ms int64, rawNs *uint64, rawMs *int64) bool {
+		if ms != ceilCPUMilliseconds(ns) {
+			return false
+		}
+		if !calibration.Enabled() {
+			return rawNs == nil && rawMs == nil
+		}
+		// NormalizeNanoseconds saturates on overflow. A saturated sample
+		// cannot establish the exact time of a native execution.
+		return rawNs != nil && rawMs != nil && *rawMs == ceilCPUMilliseconds(*rawNs) &&
+			ns != math.MaxUint64 && calibration.NormalizeNanoseconds(*rawNs) == ns
+	}
+	// The sandbox uses at least 1 ms. After checking the rounded-up value,
+	// comparing whole ms is exact and avoids overflowing limitMs * 1e6.
+	limit := int64(max(1, limitMs))
+	if primary.CPUTimeMs <= limit || !validCPU(primary.CPUTimeNs, primary.CPUTimeMs, primary.RawCPUTimeNs, primary.RawCPUTimeMs) {
+		return false
+	}
+	sampling := primary.CPUTimeSampling
+	if sampling == nil {
+		return true
+	}
+	// runShortCaseMedian stops at the first failure and selects no median.
+	rows := sampling.Samples
+	if !calibration.Enabled() || sampling.Method != "short-case-median-v1" || sampling.SelectedSample != 0 ||
+		len(rows) < 2 || len(rows) > 3 || rows[0].CPUTimeNs > shortCaseRepeatThresholdNs {
+		return false
+	}
+	for _, row := range rows[:len(rows)-1] {
+		if row.Status != model.RunStatusAccepted || row.CPUTimeMs > limit ||
+			!validCPU(row.CPUTimeNs, row.CPUTimeMs, row.RawCPUTimeNs, row.RawCPUTimeMs) {
+			return false
+		}
+	}
+	last := rows[len(rows)-1]
+	return last.Status == model.RunStatusTLE && last.CPUTimeNs == primary.CPUTimeNs && last.CPUTimeMs == primary.CPUTimeMs &&
+		equalPipelineCounter(last.RawCPUTimeNs, primary.RawCPUTimeNs) && equalPipelineCounter(last.RawCPUTimeMs, primary.RawCPUTimeMs)
+}
+
 // observationOutputCheck identifies which output evidence is available for
 // this primary. A program stopped by its CPU budget may have written nothing.
 func observationOutputCheck(req *model.RunRequest, primary model.RunResponse) string {
@@ -81,12 +141,14 @@ func observationOutputCheck(req *model.RunRequest, primary model.RunResponse) st
 		// cancelled executions, and a signal alone do not establish that.
 		switch primary.VerdictSource {
 		case "cpu_time", "cpu_time_cgroup", "cpu_time_final", "cpu_time_cgroup_final":
-			return "expected_output"
+			if observationCPUOverrun(req.Limits.TimeMs, primary) {
+				return "expected_output"
+			}
 		}
 		return ""
 	}
 	if (primary.Status != model.RunStatusAccepted && primary.Status != model.RunStatusWA) ||
-		primary.ExitCode == nil || *primary.ExitCode != 0 {
+		primary.ExitCode == nil || *primary.ExitCode != 0 || !consistentBatchCPUTime(primary) {
 		return ""
 	}
 	source := "stdout"
