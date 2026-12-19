@@ -772,6 +772,21 @@ sets in both default and `durante_v15` builds. Native timing rows
 never enter the counter stream.
 See `experiments/locality/WRITEBACK.md` in the Durante checkout.
 
+For the [copied row experiment](https://github.com/seo-rii/durante/blob/8ed5ad39d6ae9ebae43704a1802d464731b574cf/experiments/locality/ROWS.md),
+replace `writeback` in the command above with `rows` and select
+`-tags durante_v15r1`. The export includes 15,136 reports from 61
+problems and 48 from six assembly controls. Both `rows/` and
+`dispatch/` records must carry the expected worker projection as
+well as the original estimate. The test verifies both in nanoseconds
+and checks the simulated decisions at the neighboring millisecond
+limits. Neither direct client has a worker installation receipt.
+
+Following a row number through a register copy raised the estimate
+for the Rust trie on 262,144 wide keys from about 21 ms to 31 ms.
+Both direct clients still missed the 64 ms timeout. The packaged
+v15r1 client stays at the revision listed above. Keep native verdicts
+for grading.
+
 On the 480 executable and input combinations above, the Address experiment
 picked the faster method on both cores in 221/234 agreed comparisons.
 It detected all 65 twofold slowdowns and 17/24 fourfold slowdowns.
