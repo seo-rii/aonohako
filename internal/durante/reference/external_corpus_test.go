@@ -41,6 +41,29 @@ func TestLoadValidationCorpusBindsExactFileAndKeepsPrivateSnapshot(t *testing.T)
 	}
 }
 
+func TestManifestFieldNullAfterBufferRefill(t *testing.T) {
+	// Null must be rejected even where encoding/json leaves the zero
+	// value untouched. Quoted text and nested nulls are different values.
+	for _, test := range []struct {
+		value string
+		dst   any
+		valid bool
+	}{
+		{"null", new(bool), false},
+		{"null", new(uint64), false},
+		{"null", new(string), false},
+		{"null", new(json.RawMessage), false},
+		{`"null"`, new(string), true},
+		{`{"k":null}`, new(json.RawMessage), true},
+	} {
+		data := []byte(`{"padding":"` + strings.Repeat("x", 2048) + `", "field": ` + test.value + " \n\t }")
+		err := manifestFields(data, map[string]any{"padding": new(string), "field": test.dst})
+		if (err == nil) != test.valid {
+			t.Errorf("field %s as %T: %v", test.value, test.dst, err)
+		}
+	}
+}
+
 func TestExternalManifestRejectsAmbiguousOrUnboundedInputs(t *testing.T) {
 	bad := map[string]string{
 		"language":           strings.Replace(exampleValidationManifest, "CPP20", "PYTHON3", 1),

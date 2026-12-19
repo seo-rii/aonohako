@@ -5,10 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"regexp"
-	"strconv"
 	"strings"
-	"unicode/utf16"
-	"unicode/utf8"
+
+	"aonohako/internal/durante"
 )
 
 const (
@@ -61,7 +60,7 @@ func LoadValidationCorpus(path string) (*ValidationCorpus, error) {
 }
 
 func decodeValidationCorpus(data []byte) (*ValidationCorpus, error) {
-	if !utf8.Valid(data) || !json.Valid(data) || !validManifestEscapes(data) {
+	if !durante.ValidJSONText(data) {
 		return nil, fmt.Errorf("validation corpus requires a UTF-8 JSON document")
 	}
 	var schema int
@@ -115,35 +114,6 @@ func decodeValidationCorpus(data []byte) (*ValidationCorpus, error) {
 	return result, nil
 }
 
-// encoding/json replaces unpaired UTF-16 surrogate escapes with U+FFFD.
-// Reject those escapes so the submitted source and data retain their exact text.
-// The caller has checked JSON syntax, including escape length and hex digits.
-func validManifestEscapes(data []byte) bool {
-	for i := 0; i < len(data); i++ {
-		if data[i] != '\\' {
-			continue
-		}
-		i++
-		if data[i] != 'u' {
-			continue
-		}
-		first, _ := strconv.ParseUint(string(data[i+1:i+5]), 16, 16)
-		i += 4
-		if !utf16.IsSurrogate(rune(first)) {
-			continue
-		}
-		if i+6 >= len(data) || !bytes.HasPrefix(data[i+1:], []byte(`\u`)) {
-			return false
-		}
-		second, _ := strconv.ParseUint(string(data[i+3:i+7]), 16, 16)
-		if utf16.DecodeRune(rune(first), rune(second)) == utf8.RuneError {
-			return false
-		}
-		i += 6
-	}
-	return true
-}
-
 func manifestFields(raw []byte, fields map[string]any) error {
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	if tok, err := dec.Token(); err != nil || tok != json.Delim('{') {
@@ -157,15 +127,13 @@ func manifestFields(raw []byte, fields map[string]any) error {
 			return fmt.Errorf("unknown or duplicate validation manifest field %q", key)
 		}
 		delete(fields, key)
-		var value json.RawMessage
-		if err := dec.Decode(&value); err != nil {
-			return err
-		}
-		if bytes.Equal(value, []byte("null")) {
-			return fmt.Errorf("null validation manifest field %q", key)
-		}
-		if err := json.Unmarshal(value, dst); err != nil {
+		if err := dec.Decode(dst); err != nil {
 			return fmt.Errorf("invalid validation manifest field %q: %w", key, err)
+		}
+		// Decode accepts null for scalars. InputOffset points just past
+		// the value, and only the literal null can end in null.
+		if bytes.HasSuffix(raw[:dec.InputOffset()], []byte("null")) {
+			return fmt.Errorf("null validation manifest field %q", key)
 		}
 	}
 	if len(fields) != 0 {
