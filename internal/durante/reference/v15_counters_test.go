@@ -41,7 +41,7 @@ func checkV15Counters(in io.Reader) (int, error) {
 			return len(seen), fmt.Errorf("invalid counter row %d", len(seen)+1)
 		}
 		name := header.Case
-		dispatch := strings.HasPrefix(name, "dispatch/")
+		checkWorker := strings.HasPrefix(name, "dispatch/") || strings.HasPrefix(name, "rows/")
 		var want, wantWorker, unsupported uint64
 		b := durante.REPBreakdown{Version: 1}
 		r := durante.Report{
@@ -55,11 +55,11 @@ func checkV15Counters(in io.Reader) (int, error) {
 			"movs_bytes": &b.MOVSBytes, "stos_bytes": &b.STOSBytes,
 			"movs_entries": &b.MOVSEntries, "stos_entries": &b.STOSEntries,
 		}
-		if dispatch {
+		if checkWorker {
 			fields["expected_worker_ns"] = &wantWorker
 		}
 		if manifestFields(raw, fields) != nil || strings.TrimSpace(name) == "" || seen[name] ||
-			want == 0 || dispatch && wantWorker == 0 {
+			want == 0 || checkWorker && wantWorker == 0 {
 			return len(seen), fmt.Errorf("invalid or repeated counter row %d", len(seen)+1)
 		}
 		// ValidREPTelemetry checks both sums for overflow.
@@ -67,7 +67,7 @@ func checkV15Counters(in io.Reader) (int, error) {
 		r.REPBytes, r.REPEntries = &size, &entries
 		ms, workerMS := ceilMS(want), ceilMS(wantWorker)
 		limits := []uint64{ms, ms - 1}
-		if dispatch && workerMS != ms {
+		if checkWorker && workerMS != ms {
 			limits = append(limits, workerMS, workerMS-1)
 		}
 		for _, limit := range limits {
@@ -87,7 +87,7 @@ func checkV15Counters(in io.Reader) (int, error) {
 					name, limit, want, ms, got.EstimatedCPUNS, got.EstimatedCPUMSCeil)
 			}
 			p := got.WorkerProjection
-			if dispatch && (p.EstimatedCPUNS != wantWorker || p.EstimatedCPUMSCeil != workerMS ||
+			if checkWorker && (p.EstimatedCPUNS != wantWorker || p.EstimatedCPUMSCeil != workerMS ||
 				p.SimulatedOverLimit == nil || *p.SimulatedOverLimit != (limit < workerMS)) {
 				return len(seen), fmt.Errorf("%s at %d ms: expected worker %d ns (%d ms), got %d ns (%d ms) or wrong threshold",
 					name, limit, wantWorker, workerMS, p.EstimatedCPUNS, p.EstimatedCPUMSCeil)
@@ -126,7 +126,9 @@ func TestV15CounterStream(t *testing.T) {
 	line := string(raw)
 	dispatch := strings.Replace(line, name, "dispatch/unseen/"+name, 1)
 	projected := `{"expected_worker_ns":6087497,` + dispatch[1:]
-	if count, err := checkV15Counters(strings.NewReader(line + "\n" + projected)); err != nil || count != 2 {
+	rows := strings.Replace(projected, "dispatch/", "rows/", 1)
+	mixed := strings.Join([]string{line, projected, rows}, "\n")
+	if count, err := checkV15Counters(strings.NewReader(mixed)); err != nil || count != 3 {
 		t.Fatalf("replayed %d mixed counters: %v", count, err)
 	}
 	for _, bad := range []string{
@@ -139,6 +141,9 @@ func TestV15CounterStream(t *testing.T) {
 		strings.Replace(projected, "6087497", "null", 1),
 		strings.Replace(projected, "6087497", "0", 1),
 		strings.Replace(projected, "expected_worker_ns", "EXPECTED_WORKER_NS", 1),
+		strings.Replace(dispatch, "dispatch/", "rows/", 1),
+		strings.Replace(rows, "6087497", "6087498", 1),
+		strings.Replace(rows, "rows/", "rows-old/", 1),
 	} {
 		if _, err := checkV15Counters(strings.NewReader(bad)); err == nil {
 			t.Fatal("accepted invalid or mispriced counters")
