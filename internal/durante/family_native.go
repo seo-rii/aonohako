@@ -4,6 +4,7 @@ func init() {
 	registerFamily(familySpec{
 		ID: "native",
 		SourceLanguages: []string{
+			"RATTLE",
 			"RUST",
 			"RUST2015",
 			"RUST2018",

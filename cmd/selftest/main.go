@@ -4656,6 +4656,23 @@ for(i=1,#v,c=v[i];if(c==45,sgn=-1,if(c>=48&&c<=57,n=n*10+c-48;active=1,if(active
 if(active,listput(values,sgn*n));
 print(values[1]+values[2]);`)},
 		},
+		"rattle": {
+			compileLang: "RATTLE",
+			judgeIO:     standardABJudgeIO,
+			limits:      model.Limits{TimeMs: 6000, MemoryMB: 64},
+			sources: []model.Source{source("main.rt", `use std::io::{self, Read};
+
+#[unconfined]
+fn main() {
+    let mut input = String::new();
+    io::stdin().read_to_string(&mut input).unwrap();
+    let mut words = input.split_whitespace();
+    let a = words.next().unwrap().parse::<i64>().unwrap();
+    let b = words.next().unwrap().parse::<i64>().unwrap();
+    println!("{}", a + b);
+}
+`)},
+		},
 		"lisette": {
 			compileLang: "LISETTE",
 			judgeIO:     standardABJudgeIO,

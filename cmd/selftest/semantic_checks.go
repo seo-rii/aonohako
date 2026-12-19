@@ -86,6 +86,11 @@ System.print(fiber.call() + fiber.call())
 			expectedStdout: "42\n",
 		},
 	}
+	cases["rattle"] = []languageSemanticCase{{
+		name:                  "reject a mismatched type before executing",
+		sources:               []model.Source{{Name: "main.rt", DataB64: encodeScript(`fn main() { let n: i32 = "oops"; }`)}},
+		expectedCompileStatus: model.CompileStatusCompileError,
+	}}
 	cases["lisette"] = []languageSemanticCase{{
 		name:                  "reject a type mismatch",
 		sources:               []model.Source{{Name: "main.lis", DataB64: encodeScript(`fn main() { let x: int = "wrong" }`)}},

@@ -503,6 +503,8 @@ func TestToolchainVersionReportScriptCoversNewRuntimesAndPythonLibraries(t *test
 		`report_once "Nim" nim --version`,
 		`report_once "Picat" picat --version`,
 		`report_once "Lisette" lis version`,
+		`report_once "Rattle" cat /opt/rattle/REVISION`,
+		`report_compile_option "rattle" "rattle build --unproved --threads 1`,
 		`report_once "Nimony" nimony --version`,
 		`report_once "Clojure" clojure -e "(println (clojure-version))"`,
 		`report_once "Racket" racket --version`,

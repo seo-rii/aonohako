@@ -48,6 +48,7 @@ var profiles = map[string]Profile{
 	"CPP20":         {SourceLang: "CPP20", Extension: "cpp", DefaultTarget: "Main", CompileKind: "cpp", CompileStd: "c++20", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1},
 	"CPP23":         {SourceLang: "CPP23", Extension: "cpp", DefaultTarget: "Main", CompileKind: "cpp", CompileStd: "c++23", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1},
 	"CPP26":         {SourceLang: "CPP26", Extension: "cpp", DefaultTarget: "Main", CompileKind: "cpp", CompileStd: "c++26", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1},
+	"RATTLE":        {SourceLang: "RATTLE", Extension: "rt", DefaultTarget: "Main", CompileKind: "rattle", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1, MemoryOffsetMB: 16},
 	"RUST":          {SourceLang: "RUST", Extension: "rs", DefaultTarget: "Main", CompileKind: "rust", RustEdition: "2018", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1, MemoryOffsetMB: 16},
 	"RUST2015":      {SourceLang: "RUST2015", Extension: "rs", DefaultTarget: "Main", CompileKind: "rust", RustEdition: "2015", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1, MemoryOffsetMB: 16},
 	"RUST2018":      {SourceLang: "RUST2018", Extension: "rs", DefaultTarget: "Main", CompileKind: "rust", RustEdition: "2018", RunLang: "binary", TimeMultiplier: 1, MemoryMultiplier: 1, MemoryOffsetMB: 16},
