@@ -1,0 +1,72 @@
+{
+  "schema": 2,
+  "authority": "diagnostic_only",
+  "source_commit": "44b3a129722676b2c69ee4418e6f2196c56f1a75",
+  "engine": {
+    "client": "e69a011bf237c92b22e20a74e1f988e38405625e10be03453445519e2564932b",
+    "drrun": "0d059cb874edc7cfea3036c65dc975c1b0504464182980036a062df7d9bc206b",
+    "core": "4d8ace41c6fb799a2260d2a9684dab15db947b174694400d6d7ceb284a10f1c7",
+    "v14": "c2d4e207785e1db69c2dc9e1fe8574afc0b590a09f36f276e755aa368452dac2"
+  },
+  "training": {
+    "rows": 984,
+    "problems": 74,
+    "walks": 8,
+    "basis_sha256": "3afa105b8d19c3fa10b66beb79b3f4e11e2dec261fc7cb694334020a04df1c13",
+    "counters_and_reference_sha256": "d131f95c76b1cf7671972967ce63e0a1662411a1dfa194bf72219b2f84302036",
+    "p95_error_factor_x1000": 1911,
+    "maxima": {
+      "launch": 1,
+      "instructions": 22930614522,
+      "movs_bytes": 18872,
+      "stos_bytes": 32320,
+      "changes": 152299,
+      "divides": 67806,
+      "excess_x4": 4295648,
+      "indirect": 1097008,
+      "regions": 53121,
+      "serial_pairs": 26117,
+      "parallel_pairs": 26117,
+      "region_fill_x1024": 1028745,
+      "change_excess_min": 8672,
+      "pressure_x128": 366929673,
+      "serial_far_regions_256": 6685952,
+      "parallel_far_regions_256": 6685952,
+      "serial_far_regions_4096": 106740179,
+      "parallel_far_regions_4096": 106792413
+    },
+    "walk_only": [
+      "parallel_pairs",
+      "parallel_far_regions_256",
+      "parallel_far_regions_4096"
+    ]
+  },
+  "ridge": 0.3,
+  "ticks_per_ns": 1000000000,
+  "prices": {
+    "launch": 1195703495000000,
+    "instructions": 35473527,
+    "movs_bytes": 10006673,
+    "stos_bytes": 18007051,
+    "changes": 1550859597000,
+    "divides": 471692407500,
+    "excess_x4": 17168180550,
+    "indirect": 124095194700,
+    "regions": 811809748000,
+    "serial_pairs": 104079198500,
+    "parallel_pairs": 0,
+    "region_fill_x1024": 5324933725,
+    "change_excess_min": 998739999900,
+    "pressure_x128": 1889290147,
+    "serial_far_regions_256": 29088300910,
+    "parallel_far_regions_256": 14625682020,
+    "serial_far_regions_4096": 11348715670,
+    "parallel_far_regions_4096": 1464850083
+  },
+  "rep_prices": {
+    "movs_wide_bytes": 26007429,
+    "movs_stream_bytes": 36014102,
+    "stos_wide_bytes": 0,
+    "stos_stream_bytes": 18007051
+  }
+}
