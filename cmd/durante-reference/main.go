@@ -33,14 +33,19 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
+	ctx := context.Background()
+	// A simulation may be blocked on stdin. Let signals interrupt the read.
+	if len(os.Args) < 2 || os.Args[1] != "simulate" {
+		var stop context.CancelFunc
+		ctx, stop = signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
+		defer stop()
+	}
 	os.Exit(run(ctx, os.Args[1:], os.Stdout, os.Stderr))
 }
 
 func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
-		fmt.Fprintln(stderr, "usage: durante-reference collect|fit|validate|describe-runtime-options|replay-input-deadline [options]")
+		fmt.Fprintln(stderr, "usage: durante-reference collect|fit|validate|simulate|describe-runtime-options|replay-input-deadline [options]")
 		return 1
 	}
 	switch args[0] {
@@ -50,12 +55,14 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		return fit(ctx, args[1:], stdout, stderr)
 	case "validate":
 		return validateFrozen(ctx, args[1:], stdout, stderr)
+	case "simulate":
+		return simulate(args[1:], os.Stdin, stdout, stderr)
 	case "replay-input-deadline":
 		return replayInputDeadline(args[1:], stdout, stderr)
 	case "describe-runtime-options":
 		return describeRuntimeOptions(ctx, args[1:], stdout, stderr)
 	default:
-		fmt.Fprintln(stderr, "expected collect, fit, validate, describe-runtime-options or replay-input-deadline")
+		fmt.Fprintln(stderr, "expected collect, fit, validate, simulate, describe-runtime-options or replay-input-deadline")
 		return 1
 	}
 }
