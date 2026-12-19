@@ -76,7 +76,7 @@ language-specific commands keep their declared order.
   `torch`, `torchvision`, `jax[cpu]`, and related dependencies), optional
   custom Python packages supplied at image build time, PyPy, Java/Kotlin/JVM languages,
   Scala 3, Node/Deno/Bun/QuickJS/TypeScript/CoffeeScript/Elm/ReScript/PureScript, AssemblyScript/WASI, .NET languages and PowerShell, Ruby, PHP, Lua/LuaJIT, Perl,
-  Elixir/Erlang/Gleam, Haskell, Idris2, Standard ML with MLton and SML/NJ, OCaml, SQLite/DuckDB, Go, Lisette, Rust, Zig, Nim,
+  Elixir/Erlang/Gleam, Haskell, Idris2, Standard ML with MLton and SML/NJ, OCaml, SQLite/DuckDB, Go, Lisette, Rattle, Rust, Zig, Nim,
   Nimony, Pascal, Delphi, Object Pascal, Ada, GNU assembly, NASM, Objective-C/C++, C3, Crystal, D, Hare, Vala,
   Mojo, MoonBit, Fennel, Factor, Chapel, ALGOL 68, Koka, Pony, Bash/POSIX/Zsh/Fish shell, Zerolang, Odin, V, FreeBASIC/QBasic, Julia, Swift, R, Racket/Chibi Scheme/Chez Scheme/GNU Guile/Chicken Scheme, Mercury, SWI Prolog/GNU Prolog, Picat,
   Lisp/PicoLisp/Smalltalk/GolfScript/Wren, APECode, Befunge, Brainfuck, Malbolge, LOLCODE, Whitespace, Shakespeare, Piet, Unlambda, Lazy K, INTERCAL, WASM, Coq/Rocq, Lean, Agda,
@@ -115,6 +115,15 @@ language-specific commands keep their declared order.
   evaluating them; syntax and import errors are reported during execution.
   Use `import "io" for Stdin` for input and relative imports such as
   `import "./addition" for Addition` for submitted helper modules.
+- `RATTLE` compiles a `.rt` crate (default entry `main.rt`) in `type-c` and
+  returns a native `Main` executable for `binary`. Both hosts need x86-64-v3
+  Linux (including AVX2). The image pins a [community build](https://github.com/oh-meh/rattle-unofficial-build/releases/tag/3237c14-1)
+  of [Anthropic's research preview](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56)
+  with its matching standard library. The judge uses `rattle build --unproved`
+  offline and checks program output only. No contracts or proofs are checked.
+  Upstream cautions against using this unaudited compiler with untrusted code.
+  Keep compilation and execution isolated. Test the image with `ci-rattle`
+  before enabling the language for a problem.
 - `LISETTE` builds a single `.lis` script with Lisette 0.13.1 in `type-c`.
   The compiler uses the installed Go toolchain, Go standard library and pinned
   Lisette prelude offline. Execute the returned `Main` artifact as `go-binary`.

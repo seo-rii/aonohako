@@ -60,6 +60,7 @@ var compileRegistry = map[string]Compiler{
 	}},
 	"smlnj":   passThroughCompiler{exts: []string{".sml"}, noSourceReason: "no sml/nj sources"},
 	"idris2":  idris2Compiler{},
+	"rattle":  rattleCompiler{},
 	"rust":    rustCompiler{},
 	"go":      goCompiler{},
 	"java":    javaCompiler{},

@@ -55,11 +55,15 @@ func (c singleSourceExecutableCompiler) Compile(ctx context.Context, job Compile
 		return model.CompileResponse{Status: model.CompileStatusInvalid, Reason: c.noSourceReason}
 	}
 
+	return runExecutableCompiler(ctx, job, c.bin, c.args(job, rootSource), c.env)
+}
+
+func runExecutableCompiler(ctx context.Context, job CompileJob, bin string, args, env []string) model.CompileResponse {
 	runner := job.Runner
 	if runner == nil {
 		runner = sandboxCommandRunner{}
 	}
-	result := runner.Run(ctx, job.WorkDir, c.bin, c.args(job, rootSource), c.env)
+	result := runner.Run(ctx, job.WorkDir, bin, args, env)
 	if result.Status != model.CompileStatusOK {
 		return model.CompileResponse{Status: result.Status, Stdout: result.Stdout, Stderr: result.Stderr, Reason: result.Reason}
 	}
