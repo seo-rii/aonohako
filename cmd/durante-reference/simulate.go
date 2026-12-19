@@ -17,7 +17,7 @@ const maxSimulationReport = 1 << 20
 func simulate(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	flags := flag.NewFlagSet("simulate", flag.ContinueOnError)
 	flags.SetOutput(stderr)
-	path := flags.String("report", "-", "ordinary v15 work_measurement JSON object, up to 1 MiB (- for stdin)")
+	path := flags.String("report", "-", "ordinary v15 or v15r1 work_measurement JSON object, up to 1 MiB (- for stdin)")
 	lines := flags.Bool("jsonl", false, "read one report per line and emit each diagnostic estimate as JSON")
 	var limitMS uint64
 	flags.Func("limit-ms", "also compare with a positive CPU limit in milliseconds", func(value string) error {

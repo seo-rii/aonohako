@@ -16,7 +16,7 @@ import (
 )
 
 // The unchanged experiments/locality/model.json from Durante. Its historical
-// training identity and the two current v15 client builds are different pins.
+// training identity is independent of the installations accepted for replay.
 //
 //go:embed v15_model.json
 var v15ModelJSON []byte
@@ -93,7 +93,7 @@ type V15Estimate struct {
 }
 
 // SimulateV15 reads exactly the work_measurement object from a completed
-// default v15 C++ or native run. A zero limit omits the deadline comparison.
+// default v15 or v15r1 C++ or native run. A zero limit omits the deadline comparison.
 // No output or native CPU evidence is consumed, so it never returns a verdict.
 func SimulateV15(report []byte, limitMS uint64) (V15Estimate, error) {
 	return new(V15Decoder).Simulate(report, limitMS)
@@ -162,11 +162,7 @@ func (d *V15Decoder) Simulate(report []byte, limitMS uint64) (V15Estimate, error
 		r.Processes < 1 || r.Images < r.Processes {
 		return V15Estimate{}, fmt.Errorf("incompatible ordinary measurement")
 	}
-	const client = "646c37af4b04f3a82091aa32be9c06f624bd7a615fa8d5330c7040d67672860f"
-	const hostClient = "fe77bd9687eab6dbf24e17661c38fbc44ee9fb5c034c5d885a3d4efc0077b91e"
-	i := r.Installation
-	if !r.ValidShadowInstallationIdentity() || i.LauncherSHA256 != m.Engine.Launcher ||
-		i.CoreSHA256 != m.Engine.Core || i.ClientSHA256 != client && i.ClientSHA256 != hostClient {
+	if !m.matchesInstallation(&r) {
 		return V15Estimate{}, fmt.Errorf("incompatible v15 installation")
 	}
 	result, err := m.estimate(&r, limitMS)
@@ -174,6 +170,29 @@ func (d *V15Decoder) Simulate(report []byte, limitMS uint64) (V15Estimate, error
 		result.InstallationMatched = true
 	}
 	return result, err
+}
+
+func (m *v15Model) matchesInstallation(r *durante.Report) bool {
+	// The worker binds the source and both runtime patches to the profile.
+	// Both revisions use the original launcher. Keep their stamped client
+	// builds paired with the release core that collected their measurements.
+	i := r.Installation
+	if !r.ValidShadowInstallationIdentity() || i.LauncherSHA256 != m.Engine.Launcher {
+		return false
+	}
+	switch r.EngineProfile {
+	case "dynamorio-11.3-durante-v15-vm32m":
+		const client = "646c37af4b04f3a82091aa32be9c06f624bd7a615fa8d5330c7040d67672860f"
+		const hostClient = "fe77bd9687eab6dbf24e17661c38fbc44ee9fb5c034c5d885a3d4efc0077b91e"
+		return i.CoreSHA256 == m.Engine.Core && (i.ClientSHA256 == client || i.ClientSHA256 == hostClient)
+	case "dynamorio-11.3-durante-v15r1-vm32m":
+		const core = "ce086de134cab6a52a80bceb1271eee53f602f61d64b5671112a84a1790e56dc"
+		const client = "8287dcfe51e017fc442cf0bfcccdd0020500d9c40557726ece1102cd72f90ecf"
+		const hostClient = "48fafa69c4334a556915abe74ff5402af8a50da3bb2cb776993c3d40a5bb1417"
+		return i.CoreSHA256 == core && (i.ClientSHA256 == client || i.ClientSHA256 == hostClient)
+	default:
+		return false
+	}
 }
 
 // Each unmarked entry fits in one span. Positive coverage consumes at
