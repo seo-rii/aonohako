@@ -141,6 +141,15 @@ func TestCPUFeaturePolicySessionRequiresPreparedTrustedInstallation(t *testing.T
 	if err != nil {
 		t.Fatal(err)
 	}
+	if err := os.Chmod(launcher, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := PrepareCPUFeaturePolicy(context.Background(), dir, cfg, os.Geteuid(), os.Getegid()); err == nil || !strings.Contains(err.Error(), "not executable") {
+		t.Fatalf("launcher without execute permission: %v", err)
+	}
+	if err := os.Chmod(launcher, 0755); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.Chmod(client, 0666); err != nil {
 		t.Fatal(err)
 	}
