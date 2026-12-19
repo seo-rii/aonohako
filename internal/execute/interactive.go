@@ -62,6 +62,21 @@ func (w *interactivePipeWriter) Write(p []byte) (int, error) {
 	return n, err
 }
 
+// Keep draining the interactor's stdout after the contestant closes stdin.
+// Returning a peer-close error to os/exec closes the read end and a second
+// part of the final reply can then raise SIGPIPE before the meter flushes.
+// The pipe retains the error for reconciliation once both exit codes are
+// known. The capture limit and failed transcript still apply.
+type interactorReplyWriter struct{ to *interactivePipeWriter }
+
+func (w interactorReplyWriter) Write(p []byte) (int, error) {
+	n, err := w.to.Write(p)
+	if err != nil && isExpectedPostExitStdinRelayError(err) {
+		return len(p), nil
+	}
+	return n, err
+}
+
 func (w *interactivePipeWriter) Close() {
 	if w == nil || w.w == nil {
 		return
@@ -296,7 +311,7 @@ func (s *Service) runInteractiveExecution(ctx context.Context, req *model.RunReq
 			interactorReq,
 			sandboxStreamConfig{
 				stdinFile:      interactorInR,
-				stdout:         contestantIn,
+				stdout:         interactorReplyWriter{contestantIn},
 				onStdoutDone:   contestantIn.Close,
 				onTargetReady:  func() { timers.targetReady(1) },
 				targetRelease:  timers.release,

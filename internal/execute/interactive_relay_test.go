@@ -35,6 +35,49 @@ func TestExpectedPostExitStdinRelayError(t *testing.T) {
 	}
 }
 
+func TestDrainSplitInteractorReply(t *testing.T) {
+	for _, closed := range []error{syscall.EPIPE, io.ErrClosedPipe, os.ErrClosed} {
+		t.Run(closed.Error(), func(t *testing.T) {
+			var trace interactiveTranscript
+			pipe := &interactivePipeWriter{w: transcriptFaultWriter{err: closed}, transcript: &trace}
+			capture := cappedBuffer{limit: 6}
+			out := teeCaptureWriter{capture: &capture, forward: interactorReplyWriter{pipe}}
+			for _, chunk := range []string{"wrong", "\n"} {
+				if n, err := out.Write([]byte(chunk)); n != len(chunk) || err != nil {
+					t.Fatalf("copy interrupted after %d bytes with %v", n, err)
+				}
+			}
+			if !errors.Is(pipe.Err(), closed) || !trace.failed {
+				t.Fatal("lost relay failure or treated undelivered data as replayable")
+			}
+			if string(capture.Bytes()) != "wrong\n" || capture.Truncated() {
+				t.Fatalf("incomplete capture %q", capture.Bytes())
+			}
+			if _, err := out.Write([]byte("excess")); err != nil || !capture.Truncated() || len(capture.Bytes()) != 6 {
+				t.Fatalf("lost output limit, err=%v", err)
+			}
+			ok, failed := 0, 1
+			for _, contestant := range []execResult{
+				{Status: "OK", ExitCode: &failed},
+				{Status: model.RunStatusTLE},
+			} {
+				// The stdout copy completed normally. Only the pipe carries
+				// the failure that must still prevent an accepted verdict.
+				interactor := execResult{Status: "OK", ExitCode: &ok}
+				reconcileInteractiveRelayResults(&contestant, &interactor, nil, pipe.Err())
+				if interactor.Status != model.RunStatusRE || interactor.VerdictSource != "stream_io" {
+					t.Fatalf("missing relay failure for %+v, interactor=%+v", contestant, interactor)
+				}
+			}
+		})
+	}
+	pipe := &interactivePipeWriter{w: transcriptFaultWriter{err: io.ErrUnexpectedEOF}}
+	out := interactorReplyWriter{pipe}
+	if n, err := out.Write([]byte("wrong")); n != 4 || !errors.Is(err, io.ErrUnexpectedEOF) {
+		t.Fatalf("unexpected relay result %d, %v", n, err)
+	}
+}
+
 func TestReconcileInteractiveRelayResults(t *testing.T) {
 	ok, wrong := 0, 1
 	closedRelay := func(code *int, err error) execResult {

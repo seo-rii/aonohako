@@ -49,8 +49,13 @@ static int interactor(const char *input_path) {
     // a wrong verdict or a final reply causes peer cancellation/relay EPIPE.
     usleep(200000);
     if (!strcmp(mode, "interactor_burn")) burn();
-    if (!strcmp(mode, "final_accept")) puts("correct");
-    if (!strcmp(mode, "final_wrong")) puts("wrong");
+    if (!strcmp(mode, "final_accept") || !strcmp(mode, "final_wrong")) {
+        // The relay may already have seen EPIPE before the second write.
+        // It must still drain our stdout so we can finish and flush the clock.
+        if (fputs(!strcmp(mode, "final_accept") ? "correct" : "wrong", stdout) == EOF) return 3;
+        usleep(50000);
+        if (putchar('\n') == EOF) return 3;
+    }
     return !strcmp(mode, "wrong") || !strcmp(mode, "final_wrong") ? 1 : 0;
 }
 
