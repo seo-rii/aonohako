@@ -13,7 +13,7 @@ The catalog checks had a second weakness: shell sequences and pipelines often di
 - All 120 A+B languages reuse the same compiled artifacts for different inputs, including zero, independent operands and decimal carry. Single-byte assembly/WASM fixtures use their explicitly bounded one-digit sum domain. Brainfuck and Uiua use two-digit operands; Brainfuck now handles carry and sums through 198. Befunge uses integer output instead of a two-character result.
 - Every baseline source profile executes an intentionally incorrect expected output and must return `Wrong Answer`. Successful compilation must return artifacts. HTTP regression tests reject old-input-only runtimes, unconditional `Accepted`, empty artifacts, and unconditional compile success.
 - Every A+B exception has additional conformance cases. Proof/definition checkers must reject invalid proofs or definitions; special runtimes exercise arithmetic, source selection, transformations or explicit rejection. GolfScript also checks compact `~+`, signed/tab-separated input and `+` stack underflow.
-- Gleam, PureScript and Kotlin perform arithmetic in the submitted language while retaining the existing FFI/mixed-source checks.
+- Gleam, PureScript and Kotlin perform arithmetic in the submitted language while retaining the existing FFI/mixed-source checks. PureScript also exercises all three `Judge` input functions in a single source file.
 - Shell smokes preserve exit status and compare complete solution stdout. Actual catalog scripts are tested with failing and noisy toolchain stand-ins.
 - Inventory tests derive required source profiles from `profiles.All()` and require every A+B exception to have conformance fixtures. `TEXT` is executed explicitly in the `plain` image.
 
@@ -153,7 +153,7 @@ TLA has an additional valid two-state invariant case. Both TLA source profiles a
 | `quickjs` | `JAVASCRIPT_QUICKJS` | token input: 7 | 0 |
 | `elm` | `ELM` | token input: 7 | 0 |
 | `rescript` | `RESCRIPT` | token input: 7 | 0 |
-| `purescript` | `PURESCRIPT` | token input: 7 | 0 |
+| `purescript` | `PURESCRIPT` | token input: 7 | 1 |
 | `kotlin-jvm` | `KOTLIN_JVM`, `KOTLIN_JVM8`, `KOTLIN_JVM11`, `KOTLIN_JVM17`, `KOTLIN_JVM21`, `KOTLIN_JAVA`, `KOTLIN_JAVA8`, `KOTLIN_JAVA11`, `KOTLIN_JAVA17`, `KOTLIN_JAVA21` | token input: 7 | 0 |
 | `duckdb` | `DUCKDB` | SQL input row: 7 | 0 |
 | `bqn` | `BQN` | line input: 7 | 0 |

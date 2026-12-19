@@ -1589,6 +1589,12 @@ func TestPureScriptCompilerWritesSpagoProjectAndCollectsOutput(t *testing.T) {
 			if _, err := os.Stat(filepath.Join(workDir, "src", "Main.purs")); err != nil {
 				t.Fatalf("Main.purs was not copied into src: %v", err)
 			}
+			for name, want := range map[string][]byte{"Judge.purs": pureScriptJudgeSource, "Judge.js": pureScriptJudgeFFI} {
+				got, err := os.ReadFile(filepath.Join(workDir, "src", name))
+				if err != nil || string(got) != string(want) {
+					t.Fatalf("default project missing %s: %v", name, err)
+				}
+			}
 			outDir := filepath.Join(workDir, "output", "Main")
 			if err := os.MkdirAll(outDir, 0o755); err != nil {
 				t.Fatal(err)

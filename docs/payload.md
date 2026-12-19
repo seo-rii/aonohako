@@ -730,7 +730,7 @@ The interactor is invoked as:
 | JAVASCRIPT | `javascript` | `node --check` |
 | COFFEESCRIPT | `coffeescript` | `coffee --compile --bare` |
 | RESCRIPT | `rescript` | `rescript build` |
-| PURESCRIPT | `purescript` | `spago build` plus a Node wrapper for `Main.main` |
+| PURESCRIPT | `purescript` | `spago build` plus a Node wrapper for `Main.main`. The default project includes [Judge input](#purescript-input). |
 | TYPESCRIPT | `typescript` | `tsc` |
 | DENO, JAVASCRIPT_DENO, TYPESCRIPT_DENO | `deno` | offline `deno check --no-config --no-lock --no-npm --no-remote --node-modules-dir=none --v8-flags=--max-old-space-size=...` (`DENO` remains a TypeScript-compatible alias) |
 | JAVASCRIPT_BUN, TYPESCRIPT_BUN | `bun` | `bun --no-install --no-env-file --no-macros --config=/dev/null build --target=bun --no-bundle --outfile=.cache/aonohako-bun-check-<n>.js <source>`; generated validation files are excluded from artifacts |
@@ -829,6 +829,38 @@ The interactor is invoked as:
 | WASM | `wasm` | `wat2wasm` or `wasm-validate` |
 | AHEUI | `aheui` | Pass-through artifacts |
 | UHMLANG, TEXT | `none` | Pass-through |
+
+#### PureScript input
+
+The default Spago project includes an optional `Judge` module. A single
+`Main.purs` can read signed integers without a JavaScript companion file.
+
+```purescript
+module Main where
+
+import Prelude
+import Effect (Effect)
+import Effect.Console (logShow)
+import Judge (readInt)
+
+main :: Effect Unit
+main = do
+  a <- readInt
+  b <- readInt
+  logShow (a + b)
+```
+
+The following effects read from the same UTF-8 stream.
+
+- `readInt :: Effect Int` skips ASCII whitespace and reads a signed decimal
+  32-bit integer. It consumes one trailing separator (CRLF counts as one).
+  Invalid input, overflow and unexpected EOF raise a runtime error.
+- `readLine :: Effect String` removes a trailing LF or CRLF and returns
+  the empty string at EOF.
+- `readAll :: Effect String` returns all remaining text including newlines.
+
+Submitting `spago.yaml`, `Judge.purs` or `Judge.js` disables the built-in
+module. Other submitted JavaScript foreign modules continue to work.
 
 ### Runtime languages
 
