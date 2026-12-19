@@ -296,6 +296,17 @@ reproduced the same failure on two additional CPUs. Use native
 decisions for grading. The `v14r1` build has a separate installation
 identity and cannot supply the v15 counters required here.
 
+The [v15r1 comparison](https://github.com/seo-rii/durante/blob/ec629ab2eba91268c4a9a9fb9fa0e4b6aa33207a/experiments/locality/V15R1.md)
+uses the same cases, native votes, prices and 24 held-out batches.
+On both CPUs 1,077 cases were within a factor of 1.30. Each CPU
+missed 86 timeouts and added 128, for 214 errors out of 12,894.
+The exact set of passing builds matched in 51 of 71 split decisions,
+up from 29 with v15. First native runs matched 68 and 64. The byte
+reader estimate rose to 84.27 ms. A Rust trie still ran for 186.08 ms
+against a 19.73 ms estimate. Two other CPUs reproduced the large
+underestimate. Collecting the reports used 5.77 times the CPU of
+the matching native runs on this shared host.
+
 On three new problems, the #342 v15 server produced 288 ordinary
 reports and 3,456 native decisions on the same 72 cases. The worker
 projection reduced the installed estimate's deadline errors from
@@ -314,13 +325,16 @@ The first native runs disagreed four and five times. The projected
 time was within a factor of 1.30 on **both** CPUs for 65 cases with
 v15r1 and 61 with the archived v15 reports. Changing the native
 reference matters. Against the earlier v15 votes both revisions had
-14 errors on each CPU and 57 cases within that factor. The two v15r1
-metered passes used 11.62 times the CPU of the matching native runs.
+14 errors on each CPU and 57 cases within that factor. For the 550
+deadlines with the same settled result on both servers, both versions
+matched 540 decisions per CPU. The two v15r1 metered passes used
+11.62 times the CPU of the matching native runs.
 Keep these shared-host results separate from production performance.
 
-On all 6,640 historical reports Go and Python produced identical
-JSONL bytes without a deadline, at the powers of two from 1 through
-2,048 ms and at the maximum unsigned 64-bit millisecond limit.
+On all 6,640 historical v15 reports and 6,928 v15r1 reports, Go and
+Python produced identical JSONL bytes without a deadline, at the
+powers of two from 1 through 2,048 ms and at the maximum unsigned
+64-bit millisecond limit.
 
 Each JSONL stream can reuse the last decoded installation, contract,
 locality, REP breakdown and REP locality objects. Reuse requires an
@@ -328,7 +342,7 @@ exact byte match for the individual object. The decoder still checks
 counter relationships, installation compatibility and the requested
 limit on every report. A new process starts with an empty cache.
 
-We replayed the 6,640 reports at 16 ms with three prebuilt commands
+We replayed the 6,640 v15 reports at 16 ms with three prebuilt commands
 on one logical CPU. After a warm-up, each of the six possible orders
 ran three times. The first two commands reused only installation and
 contract objects. All three preserved the original estimate fields.
