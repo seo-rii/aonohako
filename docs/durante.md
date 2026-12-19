@@ -39,8 +39,8 @@ v4 profile. The client and patched runtime share a private replay callback ABI;
 update both from the pinned snapshot rather than reusing an older runtime core.
 
 `docker/durante.Dockerfile` builds a Linux x86-64 worker on a reviewed
-execution image. The default build selects v7. To build an opt-in v8 through v15
-worker (including v14r1), set `RUNTIME_IMAGE` to the immutable digest reference
+execution image. The default build selects v7. To build an opt-in v8 through v15r1
+worker, set `RUNTIME_IMAGE` to the immutable digest reference
 of your language image. This example selects v12.
 
 ```sh
@@ -63,6 +63,7 @@ go build -tags "durante_${DURANTE_VERSION}" ./cmd/durante-reference
 | v14 | `dynamorio-11.3-durante-v14-vm32m` | `15d41bd3aebf155174dc8a94175871ea7726f61f` |
 | v14r1 | `dynamorio-11.3-durante-v14r1-vm32m` | `9cdb2c3155a4dc311f546da4d97bc26c97b726ed` |
 | v15 | `dynamorio-11.3-durante-v15-vm32m` | `5d64073ea5b93b946d93f528f6c0e0e454d5f05c` |
+| v15r1 | `dynamorio-11.3-durante-v15r1-vm32m` | `cd71462ab02c2a8e50475dce5c98bd3a624fe526` |
 
 The build verifies each version's source manifest and pairs the worker with its
 client under `/opt/durante`. V8 enables inline work counting in the original
@@ -146,6 +147,16 @@ v14 runtime patches. With raw thread-local storage, the ordinary instruction
 and REP counter also samples load chains and block activity. The raw work
 clock still counts instructions plus requested MOVS and STOS bytes.
 
+Select `DURANTE_VERSION=v15r1` and `-tags durante_v15r1` for the
+[revised client](../third_party/durante-v15r1/changes.patch). This
+build combines the Linux replay fixes from v14r1 with the
+[guarded load and control-flow sampler](https://github.com/seo-rii/durante/blob/cd71462ab02c2a8e50475dce5c98bd3a624fe526/docs/GUARDED_CHAINS.md).
+It follows dependencies across short blocks and records changes in
+indirect jump and call targets in the existing `load_delay_x4` term.
+The build selects the sampler for all requests. Both revisions share
+the ordinary report fields and a single price table. Qualify the
+installation separately for each revision.
+
 The offline model estimates **uninstrumented CPU time on GCE AMD Milan**
 from a single completed report. One price table applies across problems,
 input sizes, solvers and languages. The client shares the contestant's
@@ -182,26 +193,29 @@ time credit, confirmation or verdicts.
 
 The collector checks versions, completeness, consistency across images,
 integer bounds and overflow before returning totals. Older records remain
-readable. For the pinned v15 worker, the offline estimator requires all
+readable. For both pinned workers, the offline estimator requires all
 three objects at the versions above. The [pinned source patch](../third_party/durante-v15/changes.patch)
 includes the detailed protocol, sampling rules and limits.
 
 `/healthz` and `/readyz` report service readiness. Verify the installed
-client separately by setting `AONOHAKO_TEST_DURANTE_V15` to its installation
-root and running the following test from this repository.
+client separately. Set the matching variable to its installation root and
+run the corresponding test from this repository.
 
 ```sh
-go test -count=1 -tags durante_v15 ./internal/durante -run '^TestPackagedLocality'
+AONOHAKO_TEST_DURANTE_V15=/opt/durante-v15 \
+  go test -count=1 -tags durante_v15 ./internal/durante -run '^TestPackagedLocality'
+AONOHAKO_TEST_DURANTE_V15R1=/opt/durante-v15r1 \
+  go test -count=1 -tags durante_v15r1 ./internal/durante -run '^TestPackagedLocality'
 ```
 
-This exercises ordinary and live execution, register flow, byte loads,
+This exercises ordinary and live execution, indirect jumps, register flow, byte loads,
 successor addresses, load delays, overlapping divides, bounded hops,
 indexed updates, periodic branches, write evictions, REP spans and worker
 serialization on fixed assembly inputs. Each version needs its own qualification.
 
 #### Simulate a reference time offline
 
-Use the v15 worker with `AONOHAKO_DURANTE_FAMILIES=cpp,native` for CPP20
+Use the v15 or v15r1 worker with `AONOHAKO_DURANTE_FAMILIES=cpp,native` for CPP20
 and RUST2024. Keep `AONOHAKO_DURANTE_DISPATCH_PROFILE=default`, leave
 `AONOHAKO_DURANTE_CPUID_PROFILE` empty for host CPUID, and leave latency
 and operand-byte counters off. The estimator excludes reports with CPU
@@ -248,10 +262,15 @@ for k in sorted(samples):
     go run ./cmd/durante-reference simulate -jsonl -limit-ms 32
 ```
 
-Use the ordinary v15 wire format, including zero-valued counters,
+Use the ordinary v15 or v15r1 wire format, including zero-valued counters,
 the installation receipt and the diagnostic contract. Preserve integers
 exactly when extracting an object. The Go command accepts only the
-standalone `work_measurement` emitted by the default profile. It reports
+standalone `work_measurement` emitted by the default profile. Its
+[installation check](../internal/durante/reference/v15.go) binds each
+profile to its source, replay patch, launcher, release core and one of
+two measured client builds. A host or container build with a different
+digest needs separate qualification. Mixed JSONL streams are supported,
+with the installation checked on every line. The command reports
 `estimated_cpu_ns` and the ceiling in milliseconds. An optional positive
 `-limit-ms` adds `simulated_over_limit`. Equality fits.
 The nested `worker_projection` has the same time fields and its own
@@ -286,6 +305,18 @@ the later votes five and seven times. Collecting the installed
 reports used 10.06 times the CPU of the matching native executions.
 See `experiments/locality/PR_RUNTIME.md` in Durante for the paired
 comparison and the effect of changing which deadlines are settled.
+
+We repeated those 72 cases on the v15r1 server with the same executable,
+input and output hashes and eight fixed deadlines. Four later native
+votes agreed on 562 of 576 decisions. Against those targets the first
+v15r1 projection on each CPU missed eight timeouts and added four.
+The first native runs disagreed four and five times. The projected
+time was within a factor of 1.30 on **both** CPUs for 65 cases with
+v15r1 and 61 with the archived v15 reports. Changing the native
+reference matters. Against the earlier v15 votes both revisions had
+14 errors on each CPU and 57 cases within that factor. The two v15r1
+metered passes used 11.62 times the CPU of the matching native runs.
+Keep these shared-host results separate from production performance.
 
 On all 6,640 historical reports Go and Python produced identical
 JSONL bytes without a deadline, at the powers of two from 1 through
@@ -824,14 +855,15 @@ Qualify time models against the final immutable worker image, engine profile,
 and runtime options, including the selected CPUID profile. Build the reference
 tool, worker and any control plane that forwards work measurements,
 optional observations or model-bound requests with the same version tag.
-Even plain reports must match the engine profile and source commit of
+Forwarded reports must match the engine profile and source commit of
 the receiving build. Each qualification belongs to its recorded image
-and profile.
+and profile. The offline `simulate` command can verify either measured
+v15 revision without starting a worker.
 
 All builds fix `-disable_traces -vm_size 32M -vmheap_size 32M`. Before
 launch, the worker checks the runtime manifest's source, process-lifetime
 patch, code-replay patch and actual release-core digest. Clients from v8 through
-v15, including v14r1, also carry their source commit in the ELF file. A matching
+v15r1 also carry their source commit in the ELF file. A matching
 worker requires that marker on the selected client, including when the operator
 overrides its path. Missing or mismatched provenance refuses measurement.
 Reports record the source commit, pinned runtime source/patch identities and the
@@ -871,7 +903,7 @@ qualification, and request bodies cannot override these engine options.
 | `AONOHAKO_DURANTE_RUNTIME_IMAGE` | Actual immutable Durante overlay image identity, in `sha256:<64 lowercase hex digits>` form, supplied by the operator from deployment metadata. Required with either time setting, independently of the model's profile bindings. |
 | `AONOHAKO_DURANTE_CPUID_PROFILE` | Empty (default) exposes host CPUID. `x86-64-v1` or `x86-64-v2` makes the client report one fixed virtual processor to every application CPUID/XGETBV, so library and runtime dispatch, and therefore counts, do not follow the Cloud Run instance's processor. Complete reports carry the client's `cpuid_profile` receipt; a missing or different receipt makes the observation unavailable. Requires an enabled family. See [CPUID profiles](https://github.com/seo-rii/durante/blob/main/docs/CPUID_PROFILE.md). |
 | `AONOHAKO_DURANTE_LATENCY_BOUND` | `v1` enables the static block latency counter for measured executions. Empty or `off` disables it. A complete report from an enabled run carries `latency_bound: {"version":1,"cycles_x16":...}` for the process tree. The unit is one sixteenth of a modeled cycle. |
-| `AONOHAKO_DURANTE_MEMORY_OPERAND_BYTES` | Set to `v1` on v11 through v15 (including v14r1) with an enabled measurement family and `AONOHAKO_DURANTE_LATENCY_BOUND=v1`. Empty or `off` omits the counter. A complete enabled report includes `memory_operand_bytes` with version 1 and the exact nominal byte total, including an observed zero. |
+| `AONOHAKO_DURANTE_MEMORY_OPERAND_BYTES` | Set to `v1` on v11 through v15r1 with an enabled measurement family and `AONOHAKO_DURANTE_LATENCY_BOUND=v1`. Empty or `off` omits the counter. A complete enabled report includes `memory_operand_bytes` with version 1 and the exact nominal byte total, including an observed zero. |
 | `AONOHAKO_DURANTE_RUNTIME_DETERMINISM` | Empty or `off` (default) runs every launcher unchanged. `v1` pins runtime-internal nondeterminism of measured executions only: Node (`JAVASCRIPT`, and sources that run as JavaScript) gets `--predictable`, and CPython gets hash seed 0 (`-I` is replaced by `-s -P` and every `PYTHON*` variable except `PYTHONHASHSEED=0` is removed, because isolated mode ignores `PYTHONHASHSEED`); PyPy gets `PYTHONHASHSEED=0`, which it reads even under `-I`. Native targets and other launchers are unchanged. The options are part of the effective runtime-options descriptor, complete reports for a pinned launcher carry `runtime_determinism`, and an estimate requires the report to match the configuration. Schema 1 time models cannot bind a pinned launcher; use schema 2. Required by judge mode for `cpython`, `pypy` and `javascript-wasm`. Requires an enabled family. See [Runtime determinism](durante-runtime-options.md#runtime-determinism). |
 | `AONOHAKO_DURANTE_JUDGE_MODE` | `on` enables work-based judging (virtual-millisecond verdicts) and shadow comparisons; `shadow` enables only non-deciding `work_measurement_shadow` comparisons; empty or `off` disables both. See [work-based judging](durante-judging.md). |
 | `AONOHAKO_DURANTE_JUDGE_FAMILIES` | Comma-separated families a judge-mode request may ask to judge. Each must be an enabled, qualified measurement family. |
