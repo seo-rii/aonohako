@@ -2,6 +2,7 @@ package compile
 
 import (
 	"context"
+	_ "embed"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -316,6 +317,28 @@ func (reScriptCompiler) Compile(ctx context.Context, job CompileJob) model.Compi
 
 type pureScriptCompiler struct{}
 
+//go:embed purescript/Judge.purs
+var pureScriptJudgeSource []byte
+
+//go:embed purescript/Judge.js
+var pureScriptJudgeFFI []byte
+
+// Only the synthesized project supplies Judge. Keep a submission's own module
+// and FFI together, including when they live below a nested source directory.
+func installPureScriptJudge(workDir string, sources []model.Source) error {
+	for _, src := range sources {
+		switch filepath.Base(src.Name) {
+		case "Judge.purs", "Judge.js":
+			return nil
+		}
+	}
+	dir := filepath.Join(workDir, "src")
+	if err := os.WriteFile(filepath.Join(dir, "Judge.purs"), pureScriptJudgeSource, 0o644); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "Judge.js"), pureScriptJudgeFFI, 0o644)
+}
+
 func (pureScriptCompiler) Compile(ctx context.Context, job CompileJob) model.CompileResponse {
 	if job.Request == nil {
 		return model.CompileResponse{Status: model.CompileStatusInvalid, Reason: "nil request"}
@@ -369,6 +392,9 @@ workspace:
 			if err := os.WriteFile(dest, data, 0o644); err != nil {
 				return model.CompileResponse{Status: model.CompileStatusInternal, Reason: err.Error()}
 			}
+		}
+		if err := installPureScriptJudge(job.WorkDir, job.Request.Sources); err != nil {
+			return model.CompileResponse{Status: model.CompileStatusInternal, Reason: err.Error()}
 		}
 	}
 	runner := job.Runner
