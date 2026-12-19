@@ -12,6 +12,7 @@ from verify_durante_observation import RESOURCE_POLICY, check_clock_receipt, com
 
 
 V15_PROFILE = "dynamorio-11.3-durante-v15-vm32m"
+V15_PROFILES = (V15_PROFILE, "dynamorio-11.3-durante-v15r1-vm32m")
 PROTECTION_FIELDS = {"meter_protection", "meter_protection_requested", "meter_protection_version", "vector"}
 SAMPLE_FIELDS = {
     "locality": {"version", "serial_pairs", "serial_far", "parallel_pairs", "parallel_far"},
@@ -51,11 +52,11 @@ int main() {
 """
 
 
-def check_v15_samples(result, latency_bound, name):
+def check_v15_samples(result, latency_bound, name, profile=V15_PROFILE):
     """Check this packaged v15 fixture, including its ordinary raw TLS path."""
     report = result.get("work_measurement")
-    require(isinstance(report, dict) and report.get("engine_profile") == V15_PROFILE,
-            f"{name}: missing v15 measurement")
+    require(profile in V15_PROFILES and isinstance(report, dict) and report.get("engine_profile") == profile,
+            f"{name}: missing or mismatched v15 measurement")
     execution = result["work_measurement_execution"]
     progress = execution.get("clock", {}).get("progress", {})
     require(isinstance(progress, dict) and SAMPLE_FIELDS.keys().isdisjoint(progress),
@@ -125,8 +126,9 @@ def main():
         response, _ = post(compiler, "/execute", template)
         report = response["work_measurement"]
         check_clock_receipt(report, args.latency_bound, "initial measurement")
-        if report["engine_profile"] == V15_PROFILE:
-            check_v15_samples(response, args.latency_bound, "initial measurement")
+        profile = report["engine_profile"]
+        if profile in V15_PROFILES:
+            check_v15_samples(response, args.latency_bound, "initial measurement", profile)
     with tempfile.TemporaryDirectory() as folder:
         reqfile = Path(folder) / "request.json"
         reqfile.write_text(json.dumps(template))
@@ -160,8 +162,8 @@ def main():
 
     def measure(url, request):
         result, _ = post(url, "/execute", request)
-        if report["engine_profile"] == V15_PROFILE:
-            check_v15_samples(result, args.latency_bound, request["stdin"])
+        if profile in V15_PROFILES:
+            check_v15_samples(result, args.latency_bound, request["stdin"], profile)
         return result
 
     def run(url, mode, status, state, raw, *, omitted=False):
@@ -242,9 +244,9 @@ def main():
                 run(url, "f", "Accepted", "complete", hard)
                 run(url, "w", "Container Initialization Failed", "resource_exhausted",
                     {**hard, "cpu_time_ms": 1000, "wall_time_ms": 1000})
-                if report["engine_profile"] in ("dynamorio-11.3-durante-v12-vm32m", "dynamorio-11.3-durante-v13-vm32m",
-                                                "dynamorio-11.3-durante-v14-vm32m", "dynamorio-11.3-durante-v14r1-vm32m",
-                                                V15_PROFILE):
+                if profile in ("dynamorio-11.3-durante-v12-vm32m", "dynamorio-11.3-durante-v13-vm32m",
+                                "dynamorio-11.3-durante-v14-vm32m", "dynamorio-11.3-durante-v14r1-vm32m",
+                                *V15_PROFILES):
                     for mode, quality_field in (("s", "signals_observed"), ("c", "unsupported_rep_entries")):
                         check_eligibility(url, mode, quality_field)
                 for omitted in (True, False):

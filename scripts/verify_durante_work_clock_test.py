@@ -14,12 +14,28 @@ def completed():
                               excess_x4=254, addresses=1, regions=0, pressure_x128=4096))
 
 
-def check(report, *, state="complete", source="natural", progress=None, latency=False):
+def check(report, *, state="complete", source="natural", progress=None, latency=False, profile=V15_PROFILE):
     execution = dict(state=state, termination_source=source, clock=dict(progress=progress or {}))
-    check_v15_samples(dict(work_measurement=report, work_measurement_execution=execution), latency, "test")
+    check_v15_samples(dict(work_measurement=report, work_measurement_execution=execution), latency, "test", profile)
 
 
 class Samples(unittest.TestCase):
+    def test_revision_must_match_initial_measurement(self):
+        revised = "dynamorio-11.3-durante-v15r1-vm32m"
+        report = completed() | {"engine_profile": revised}
+        report["activity"].update(version=2, periodic_changes=0, write_evictions=0,
+                                  load_delay_x4=4096, overlapped_divides=0, bounded_hops=0)
+        check(report, profile=revised)
+        check(dict(engine_profile=revised, complete=False), state="budget_exceeded", source="watchdog",
+              profile=revised)
+        with self.assertRaises(RuntimeError):
+            check(report)
+        with self.assertRaises(RuntimeError):
+            check(completed(), profile=revised)
+        older = "dynamorio-11.3-durante-v14r1-vm32m"
+        with self.assertRaises(RuntimeError):
+            check(report | {"engine_profile": older}, profile=older)
+
     def test_complete_including_exit_time_crossing(self):
         check(completed())
         check(completed(), state="budget_exceeded", source="durante_work_clock_final")
