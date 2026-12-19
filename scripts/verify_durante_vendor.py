@@ -23,6 +23,7 @@ COMMITS = {
     'v14': '15d41bd3aebf155174dc8a94175871ea7726f61f',
     'v14r1': '9cdb2c3155a4dc311f546da4d97bc26c97b726ed',
     'v15': '5d64073ea5b93b946d93f528f6c0e0e454d5f05c',
+    'v15r1': 'cd71462ab02c2a8e50475dce5c98bd3a624fe526',
 }
 
 
@@ -65,7 +66,7 @@ def materialize(root, version, output):
         tree = Path(temporary) / 'durante'
         shutil.copytree(root, tree)
         for profile in COMMITS:
-            # The v14 backport is a side branch. Later mainline profiles build on v14.
+            # v15 builds on v14. Its v15r1 overlay includes the replay backport.
             if profile == 'v14r1' and version != profile:
                 continue
             if profile != 'v7':

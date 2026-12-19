@@ -4,4 +4,4 @@
 
 # Nested upstream patch context contains literal single-space lines.
 third_party/durante-v1[23]/changes.patch whitespace=-blank-at-eol
-third_party/durante-v14r1/changes.patch whitespace=-blank-at-eol
+third_party/durante-v1[45]r1/changes.patch whitespace=-blank-at-eol
