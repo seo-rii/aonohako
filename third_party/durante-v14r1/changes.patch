@@ -1,0 +1,1070 @@
+diff --git a/README.md b/README.md
+index 9dbb6958..2992a699 100644
+--- a/README.md
++++ b/README.md
+@@ -82,6 +82,12 @@ a thread-synchronization correction originally reported by the AArch64
+ `api.detach_state` test. Durante's Java comparison is documented separately in
+ [isolated runtime qualification](docs/ISOLATED_RUNTIMES.md#upstream-runtime-correction).
+ 
++When a fixed-address ELF executable spans more than the address-space limit,
++early injection can reserve its individual load segments without reserving the
++gaps. Run `python3 tests/sparse_exe.py --sdk toolkit/sdk/DynamoRIO-Linux-11.3.0-1
++--output-dir .results/sparse-exe` to check distant file-backed and BSS segments
++under a 1 GiB limit. Add `--engine-debug` for the debug core.
++
+ The counter requires Durante's private replay ABI 1 in the prepared runtime.
+ Rebuild the SDK, client and CLI together when updating: an old/stock core cannot
+ load this client, and isolate rejects a missing or different replay-patch digest.
+@@ -352,12 +358,14 @@ python3 tests/close_range.py \
+   --runner-bin target/release/durante --output-dir .results/close-range
+ ```
+ 
+-Additional blocking-read diagnostics reproduce two existing signal limitations
+-with both stock and patched runtimes: an ignored signal can expose `EINTR`, and
+-`sigpending()` can omit a signal held in DynamoRIO's pending queue. A separate
+-plain-fork diagnostic also trips the debug runtime's child memory-leak check.
+-These paths remain unqualified; complete work records alone do not establish
+-application signal-semantics compatibility.
++The signal cases compare separate and duplicated `signalfd` readers, mask
++updates and thread-local range closes. They also check that `sigpending` sees
++blocked signals held by the runtime on the calling thread, that `sigtimedwait`
++consumes already queued signals in order for a given signal number, and that an
++ignored signal leaves a blocking read intact with live accounting enabled.
++This coverage excludes cross-thread waits and partially overlapping signal
++masks. A separate plain-fork diagnostic still needs qualification for the
++debug runtime's child memory-leak check.
+ 
+ Observed signals are reported as `quality: signals_observed`. A whole basic block
+ is charged at entry, so signal delivery can charge an unexecuted tail. This is
+diff --git a/toolkit/patches/dynamorio-code-replay.patch b/toolkit/patches/dynamorio-code-replay.patch
+index 0714a75a..1cd1455f 100644
+--- a/toolkit/patches/dynamorio-code-replay.patch
++++ b/toolkit/patches/dynamorio-code-replay.patch
+@@ -972,3 +972,1027 @@ diff --git a/core/vmareas.c b/core/vmareas.c
+                  vm_flags |= VM_WRITABLE;
+                  STATS_INC(num_writable_code_regions);
+                  /* Now that new area bounds are finalized, see if it should be
++
++Linux x86-64 fixes backported from seo-rii/dynamorio after the replay changes.
++Keep signal and descriptor bookkeeping in sync with the application, retain
++clean-call and block continuations, load sparse fixed executables, and
++separate pending protection changes for overlapping code pages.
++
++--- a/core/arch/interp.c
+++++ b/core/arch/interp.c
++@@ -211,6 +211,7 @@
++     bool full_decode;   /* decode every instruction into a separate instr_t? */
++     bool follow_direct; /* elide unconditional branches? */
++     bool check_vm_area; /* whether to call check_thread_vm_area() */
+++    bool stopped_at_vm_area; /* a transfer or fall-through was rejected */
++     uint num_elide_jmp;
++     uint num_elide_call;
++     app_pc last_page;
++@@ -764,6 +765,7 @@
++                                    * flags.
++                                    */
++                                   !is_first_instr /*xfer*/)) {
+++            bb->stopped_at_vm_area = true;
++             return false;
++         }
++     }
++@@ -822,8 +824,10 @@
++     /* need to check this even if an intra-page jmp b/c we allow sub-page vm regions */
++     if (!check_thread_vm_area(dcontext, new_pc, bb->start_pc,
++                               (bb->record_vmlist ? &bb->vmlist : NULL), &bb->flags,
++-                              &bb->checked_end, true /*xfer*/))
+++                              &bb->checked_end, true /*xfer*/)) {
+++        bb->stopped_at_vm_area = true;
++         return false;
+++    }
++     if (bb->overlap_info != NULL)
++         update_overlap_info(dcontext, bb, new_pc, true /*jmp*/);
++     bb->flags |= FRAG_HAS_DIRECT_CTI;
++@@ -4111,6 +4115,16 @@
++             if (!bb_process_interrupt(dcontext, bb))
++                 break;
++         }
+++#ifdef X86
+++        /* A scatter has a separate address for each active lane. End this
+++         * block at the scatter so that a write to any following instruction
+++         * is detected by the next block's entry check.
+++         */
+++        else if (TEST(FRAG_SELFMOD_SANDBOXED, bb->flags) &&
+++                 INTERNAL_OPTION(sandbox_writes) && instr_is_scatter(bb->instr)) {
+++            break;
+++        }
+++#endif
++ #ifdef AARCH64
++         /* OP_isb, when mangled, has a potential side exit. */
++         else if (instr_get_opcode(bb->instr) == OP_isb)
++@@ -4264,7 +4278,18 @@
++
++     STATS_TRACK_MAX(max_instrs_in_a_bb, total_instrs);
++
++-    if (stop_bb_on_fallthrough && TEST(FRAG_HAS_DIRECT_CTI, bb->flags)) {
+++    /* A flushed fragment is reconstructed without VM checks. If a rejected
+++     * transfer determined this block's end, preserve its translations now
+++     * and keep it out of traces that would lose that boundary. Sandboxed
+++     * blocks already have a bounded copy of the original instructions.
+++     */
+++    bool save_boundary = bb->for_cache && bb->stopped_at_vm_area &&
+++        !TESTANY(FRAG_SELFMOD_SANDBOXED | FRAG_COARSE_GRAIN, bb->flags);
+++    if (save_boundary)
+++        bb->flags |= FRAG_HAS_TRANSLATION_INFO | FRAG_CANNOT_BE_TRACE;
+++    bool stop_elision = stop_bb_on_fallthrough && TESTANY(FRAG_HAS_DIRECT_CTI, bb->flags);
+++    if (stop_elision ||
+++        (save_boundary && (!bb->record_translation || !bb->full_decode))) {
++         /* If we followed a direct cti to an instruction straddling a vmarea
++          * boundary, we can't actually do the elision.  See the
++          * sandbox_last_byte() test case in security-common/sandbox.c.  Restart
++@@ -4276,10 +4301,8 @@
++          * earlier and is marked as selfmod.  hotp_num_frag_direct_cti will
++          * track this for now.
++          */
++-        ASSERT(bb->follow_direct); /* else, infinite loop possible */
++-        BBPRINT(bb, 2,
++-                "*** must rebuild bb to avoid following direct cti to "
++-                "incompatible vmarea\n");
+++        ASSERT(!stop_elision || bb->follow_direct);
+++        BBPRINT(bb, 2, "*** must rebuild bb at incompatible vmarea\n");
++         STATS_INC(num_bb_end_early);
++         instrlist_clear_and_destroy(dcontext, bb->ilist);
++         if (bb->vmlist != NULL) {
++@@ -4291,7 +4314,10 @@
++          * incompatible flags.
++          */
++         bb->flags &= ~FRAG_HAS_DIRECT_CTI;
++-        bb->follow_direct = false;
+++        if (stop_elision)
+++            bb->follow_direct = false;
+++        bb->num_elide_jmp = bb->num_elide_call = 0;
+++        bb->checked_start_vmarea = false;
++         bb->exit_type = 0;      /* i#577 */
++         bb->exit_target = NULL; /* i#928 */
++         /* overlap info will be reset by check_new_page_start */
++--- a/core/arch/x86/mangle.c
+++++ b/core/arch/x86/mangle.c
++@@ -3858,6 +3858,11 @@
++                 instrlist_set_translation_target(ilist, instr_get_translation(instr));
++             }
++
+++            /* The block builder ends a sandboxed block at a scatter. Its
+++             * vector index cannot be used in sandbox_write's scalar LEA.
+++             */
+++            if (instr_is_scatter(instr))
+++                continue;
++             if (opcode == OP_rep_ins || opcode == OP_rep_movs || opcode == OP_rep_stos) {
++                 sandbox_rep_instr(dcontext, ilist, instr, next, start_pc, end_pc, flags);
++                 continue;
++--- a/core/drlibc/drlibc_module_elf.c
+++++ b/core/drlibc/drlibc_module_elf.c
++@@ -417,11 +417,21 @@
++                                ((fixed && map_base != NULL) ? MAP_FILE_FIXED : 0) |
++                                (TEST(MODLOAD_REACHABLE, flags) ? MAP_FILE_REACHABLE : 0) |
++                                (TEST(MODLOAD_IS_APP, flags) ? MAP_FILE_APP : 0));
++-    if (lib_base == NULL)
++-        return NULL;
++-    LOG(GLOBAL, LOG_LOADER, 3,
++-        "%s: initial reservation " PFX "-" PFX " vs preferred " PFX "\n", __FUNCTION__,
++-        lib_base, lib_base + initial_map_size, map_base);
+++    /* Linux can load an ET_EXEC even when the gaps between PT_LOADs are
+++     * larger than RLIMIT_AS. In early injection a fixed main executable
+++     * needs no relocation, so we can retry with per-segment reservations.
+++     * Keep the full image span for computing the break. Mapping failure
+++     * here is fatal to startup, unlike a failure to load a private library.
+++     */
+++    bool reserve_segments = lib_base == NULL;
+++    if (reserve_segments) {
+++        if (!fixed || map_base == NULL || elf_hdr->e_type != ET_EXEC ||
+++            !TEST(MODLOAD_IS_APP, flags))
+++            return NULL;
+++        lib_base = map_base;
+++    }
+++    LOG(GLOBAL, LOG_LOADER, 3, "%s: image span " PFX "-" PFX " vs preferred " PFX "\n",
+++        __FUNCTION__, lib_base, lib_base + initial_map_size, map_base);
++     if (TEST(MODLOAD_SEPARATE_BSS, flags) && initial_map_size > elf->image_size)
++         elf->image_size = initial_map_size - PAGE_SIZE;
++     else
++@@ -464,7 +474,23 @@
++                 (app_pc)ALIGN_FORWARD(prog_hdr->p_vaddr + prog_hdr->p_memsz, PAGE_SIZE) +
++                 delta;
++             seg_size = seg_end - seg_base;
++-            if (seg_base != last_end) {
+++            if (reserve_segments) {
+++                /* Reserve the file-backed pages and anonymous BSS, without
+++                 * touching a page shared with the previous segment. Keep
+++                 * the optional guard page after the last segment.
+++                 */
+++                app_pc start = MAX(last_end, seg_base);
+++                app_pc end = mem_end;
+++                if (mem_end == lib_end && TESTANY(MODLOAD_SEPARATE_BSS, flags))
+++                    end += PAGE_SIZE;
+++                if (end > start) {
+++                    size_t size = end - start;
+++                    if ((*map_func)(-1, &size, 0, start, MEMPROT_NONE,
+++                                    MAP_FILE_COPY_ON_WRITE | MAP_FILE_IMAGE |
+++                                        MAP_FILE_FIXED | MAP_FILE_APP) == NULL)
+++                        return NULL;
+++                }
+++            } else if (seg_base != last_end) {
++                 /* XXX: a hole, I reserve this space instead of unmap it */
++                 size_t hole_size = seg_base - last_end;
++                 (*prot_func)(last_end, hole_size, MEMPROT_NONE);
++@@ -500,6 +526,11 @@
++                             MAP_FILE_IMAGE |
++                             /* we don't need MAP_FILE_REACHABLE b/c we're fixed */
++                             MAP_FILE_FIXED);
+++                    /* A per-segment reservation does not guarantee that the
+++                     * file mapping will succeed. Do not zero an unmapped tail.
+++                     */
+++                    if (reserve_segments && map == NULL)
+++                        return NULL;
++                     ASSERT(map != NULL);
++                     /* fill zeros at extend size */
++                     file_end = (app_pc)prog_hdr->p_vaddr + prog_hdr->p_filesz;
++@@ -516,8 +547,11 @@
++                 (app_pc)ALIGN_FORWARD(prog_hdr->p_vaddr + prog_hdr->p_memsz, PAGE_SIZE) +
++                 delta;
++             seg_size = seg_end - seg_base;
++-            if (seg_size > 0 && do_mmap)
++-                (*prot_func)(seg_base, seg_size, seg_prot);
+++            if (seg_size > 0 && do_mmap) {
+++                bool prot_ok = (*prot_func)(seg_base, seg_size, seg_prot);
+++                if (reserve_segments && !prot_ok)
+++                    return NULL;
+++            }
++             last_end = seg_end;
++         }
++     }
++--- a/core/lib/instrument.c
+++++ b/core/lib/instrument.c
++@@ -6689,8 +6689,20 @@
++ #    endif
++     }
++ #endif
+++#if defined(X86) && defined(UNIX)
+++    /* The clean call's saved pc is private to the signal handler. In particular,
+++     * dr_get_mcontext() returns NULL here, which a client can pass right back.
+++     * Preserve the continuation even if a later context field fails validation.
+++     */
+++    app_pc continuation = state->pc;
+++    bool copied = dr_mcontext_to_priv_mcontext(state, context);
+++    state->pc = continuation;
+++    if (!copied)
+++        return false;
+++#else
++     if (!dr_mcontext_to_priv_mcontext(state, context))
++         return false;
+++#endif
++ #if defined(AARCHXX) || defined(RISCV64)
++     if (TEST(DR_MC_INTEGER, context->flags)) {
++         /* restore the reg val on the stack clobbered by the copy above */
++--- a/core/unix/loader.c
+++++ b/core/unix/loader.c
++@@ -1844,11 +1844,11 @@
++ map_exe_file_and_brk(file_t f, size_t *size DR_PARAM_INOUT, uint64 offs, app_pc addr,
++                      uint prot, map_flags_t map_flags)
++ {
++-    /* A little hacky: we assume the MEMPROT_NONE is the overall mmap for the whole
++-     * region, where our goal is to push it back for top-down PIE filling to leave
++-     * room for a reasonable brk.
++-     */
++-    if (prot == MEMPROT_NONE && offs == 0) {
+++    /* Leave room for the brk when the kernel selects a PIE's base.
+++     * A fixed image cannot move. In particular, do not map and unmap a
+++     * brk-sized range after each segment of a sparse executable.
+++     */
+++    if (prot == MEMPROT_NONE && offs == 0 && !TESTANY(MAP_FILE_FIXED, map_flags)) {
++         size_t sz_with_brk = *size + APP_BRK_GAP;
++         byte *res = os_map_file(f, &sz_with_brk, offs, addr, prot, map_flags);
++         if (res != NULL)
++@@ -2323,8 +2323,8 @@
++                                    privload_check_new_map_bounds, memset,
++                                    privload_map_flags(MODLOAD_IS_APP /*!reachable*/));
++     apicheck(exe_map != NULL,
++-             "Failed to load application.  "
++-             "Check path and architecture.");
+++             "Failed to map application segments.  Check the address space limit "
+++             "and requested load addresses.");
++     ASSERT(is_elf_so_header(exe_map, 0));
++
++     /* i#1660: the app may have passed a relative path or a symlink to execve,
++--- a/core/unix/memquery.c
+++++ b/core/unix/memquery.c
++@@ -257,10 +257,11 @@
++             /* Found a .bss section. Check current mapping (note might only be
++              * part of the mapping (due to os region merging? FIXME investigate).
++              */
++-            ASSERT_CURIOSITY(iter.vm_start == cur_end /* no gaps, FIXME might there be
++-                                                       * a gap if the file has large
++-                                                       * alignment and no data section?
++-                                                       * curiosity for now*/);
+++            /* A BSS-only PT_LOAD can be separated from file-backed pages
+++             * by an unmapped gap in a fixed executable.
+++             */
+++            ASSERT_CURIOSITY(iter.vm_start >= cur_end &&
+++                             iter.vm_start < mod_start + image_size);
++             ASSERT_CURIOSITY(iter.inode == 0); /* .bss is anonymous */
++             /* should be big enough */
++             ASSERT_CURIOSITY(iter.vm_end - mod_start >= image_size);
++--- a/core/unix/os.c
+++++ b/core/unix/os.c
++@@ -5414,6 +5414,9 @@
++     case SYS_close_range:
++ #endif
++     case SYS_close:
+++#ifdef LINUX
+++    case SYS_dup:
+++#endif
++ #ifdef SYS_dup2
++     case SYS_dup2:
++ #endif
++@@ -7955,6 +7958,29 @@
++         handle_pre_alarm(dcontext, (unsigned int)dcontext->sys_param0);
++         break;
++ #endif
+++#ifdef LINUX
+++    case SYS_rt_sigpending:
+++        dcontext->sys_param0 = sys_param(dcontext, 0);
+++        dcontext->sys_param1 = sys_param(dcontext, 1);
+++        break;
+++#    ifdef SYS_rt_sigtimedwait_time64
+++    case SYS_rt_sigtimedwait_time64:
+++#    endif
+++    case SYS_rt_sigtimedwait: {
+++        int res = handle_pre_sigtimedwait(
+++            dcontext, (const kernel_sigset_t *)sys_param(dcontext, 0),
+++            (kernel_siginfo_t *)sys_param(dcontext, 1),
+++            (const void *)sys_param(dcontext, 2), (size_t)sys_param(dcontext, 3));
+++        if (res != 0) {
+++            execute_syscall = false;
+++            if (res > 0)
+++                set_success_return_val(dcontext, res);
+++            else
+++                set_failure_return_val(dcontext, -res);
+++        }
+++        break;
+++    }
+++#endif
++ #if 0
++ #    ifndef X64
++     case SYS_signal: {         /* 48 */
++@@ -7980,7 +8006,7 @@
++     }
++ #    endif
++ #else
++-        /* until we've implemented them, keep down here to get warning: */
+++    /* until we've implemented them, keep down here to get warning: */
++ #    if defined(LINUX) && !defined(X64)
++ #        ifndef ARM
++     case SYS_signal:
++@@ -7998,14 +8024,12 @@
++ #    endif
++ #endif
++ #ifdef LINUX
++-#    ifdef SYS_rt_sigtimedwait_time64
++-    case SYS_rt_sigtimedwait_time64: /* 421 */
++-#    endif
++-    case SYS_rt_sigtimedwait: /* 177 */
++     case SYS_rt_sigqueueinfo: /* 178 */
++     case SYS_rt_tgsigqueueinfo:
++-#endif
++-    case IF_MACOS_ELSE(SYS_sigpending, SYS_rt_sigpending): { /* 176 */
+++#else
+++    case SYS_sigpending:
+++#endif
+++    {
++         /* FIXME i#92: handle all of these syscalls! */
++         LOG(THREAD, LOG_ASYNCH | LOG_SYSCALLS, 1,
++             "WARNING: unhandled signal system call %d\n", dcontext->sys_num);
++@@ -8170,6 +8194,7 @@
++                     handle_close_generic_pre(dcontext, STDOUT, false);
++                 if (first_fd <= STDERR && last_fd >= STDERR)
++                     handle_close_generic_pre(dcontext, STDERR, false);
+++                IF_LINUX(signal_begin_close_range());
++             }
++             /* Work is bounded by the number of private descriptors, not the
++              * numeric size of the range (which is commonly [3, UINT_MAX]).
++@@ -8201,8 +8226,10 @@
++             /* Releasing a signalfd can close its protected backing pipes, so
++              * this must run after releasing fd_table (lock order).
++              */
++-            if (!is_cloexec && closed_end > first_fd)
++-                signal_handle_close_range(dcontext, first_fd, (uint)(closed_end - 1));
+++            if (!is_cloexec)
+++                signal_end_close_range(
+++                    dcontext, first_fd, closed_end,
+++                    TESTANY(CLOSE_RANGE_UNSHARE, (uint)sys_param(dcontext, 2)));
++ #    endif
++         }
++         if (ret != 0) {
++@@ -8222,6 +8249,9 @@
++ #endif
++         break;
++     }
+++#ifdef LINUX
+++    case SYS_dup: dcontext->sys_param0 = sys_param(dcontext, 0); break;
+++#endif
++ #if defined(SYS_dup2) || defined(SYS_dup3)
++ #    ifdef SYS_dup3
++     case SYS_dup3:
++@@ -8231,6 +8261,7 @@
++ #    endif
++     {
++         file_t newfd = (file_t)sys_param(dcontext, 1);
+++        dcontext->sys_param0 = sys_param(dcontext, 0);
++         if (fd_is_dr_owned(newfd) || fd_is_in_private_range(newfd)) {
++             SYSLOG_INTERNAL_WARNING_ONCE("app trying to dup-close DR file(s)");
++             LOG(THREAD, LOG_TOP | LOG_SYSCALLS, 1,
++@@ -9483,6 +9514,12 @@
++     }
++ #endif
++ #ifdef LINUX
+++    case SYS_rt_sigpending:
+++        if (success &&
+++            !handle_post_sigpending(dcontext, (kernel_sigset_t *)dcontext->sys_param0,
+++                                    (size_t)dcontext->sys_param1))
+++            set_failure_return_val(dcontext, EFAULT);
+++        break;
++ #    ifdef SYS_ppoll_time64
++     case SYS_ppoll_time64:
++ #    endif
++@@ -9523,16 +9560,19 @@
++     /****************************************************************************/
++     /* FILES */
++
++-#ifdef SYS_dup2
++-    case SYS_dup2: IF_LINUX(case SYS_dup3:) {
+++#ifdef LINUX
+++    case SYS_dup:
+++    case SYS_dup3:
+++#endif
+++#if defined(SYS_dup2) || defined(LINUX)
+++#    ifdef SYS_dup2
+++    case SYS_dup2:
+++#    endif
++ #    ifdef LINUX
++-            if (success) {
++-                signal_handle_dup(dcontext, (file_t)sys_param(dcontext, 1),
++-                                  (file_t)result);
++-            }
+++        if (success)
+++            signal_handle_dup(dcontext, (file_t)dcontext->sys_param0, (file_t)result);
++ #    endif
++-            break;
++-        }
+++        break;
++ #endif
++
++ #ifdef MACOS
++--- a/core/unix/os_private.h
+++++ b/core/unix/os_private.h
++@@ -354,6 +354,13 @@
++
++ #ifdef LINUX
++ bool
+++handle_post_sigpending(dcontext_t *dcontext, kernel_sigset_t *set, size_t size);
+++
+++int
+++handle_pre_sigtimedwait(dcontext_t *dcontext, const kernel_sigset_t *set,
+++                        kernel_siginfo_t *result, const void *timeout, size_t size);
+++
+++bool
++ handle_pre_extended_syscall_sigmasks(dcontext_t *dcontext, kernel_sigset_t *sigmask,
++                                      size_t sizemask, bool *pending);
++
++@@ -386,7 +393,9 @@
++ signal_handle_close(dcontext_t *dcontext, file_t fd);
++
++ void
++-signal_handle_close_range(dcontext_t *dcontext, uint first, uint last);
+++signal_begin_close_range(void);
+++void
+++signal_end_close_range(dcontext_t *dcontext, uint first, uint64 end, bool unshared);
++ #endif
++
++ void
++--- a/core/unix/signal.c
+++++ b/core/unix/signal.c
++@@ -4776,8 +4776,11 @@
++          */
++         return false;
++     }
++-    /* Don't restart if the app's handler says not to */
+++    /* When a client observes SIG_IGN we queue it for the client, but no
+++     * application handler runs to interrupt the syscall.
+++     */
++     if (info->sighand->action[sig] != NULL &&
+++        info->sighand->action[sig]->handler != (handler_t)SIG_IGN &&
++         !TEST(SA_RESTART, info->sighand->action[sig]->flags)) {
++         return false;
++     }
++@@ -4996,8 +4999,11 @@
++     if (pc == NULL || !in_fcache(pc) ||
++         !d_r_safe_read(pc - sizeof(call), sizeof(call), call))
++         return false;
+++    int displacement;
+++    memcpy(&displacement, &call[1], sizeof(displacement));
++     return call[0] == RAW_OPCODE_call &&
++-        pc + *(int *)&call[1] == get_clean_call_save(dcontext _IF_X64(GENCODE_X64));
+++        (ptr_uint_t)pc + displacement ==
+++        (ptr_uint_t)get_clean_call_save(dcontext _IF_X64(GENCODE_X64));
++ #else
++     return false;
++ #endif
++@@ -5123,7 +5129,10 @@
++     if (get_at_syscall(dcontext))
++         syslen = syscall_instr_length(dr_get_isa_mode(dcontext));
++
++-    if (info->sighand->action[sig] != NULL &&
+++    /* Linux keeps ignored signals pending while blocked. They are visible
+++     * to sigpending and can be consumed by sigtimedwait.
+++     */
+++    if (IF_LINUX(!blocked &&) info->sighand->action[sig] != NULL &&
++         info->sighand->action[sig]->handler == (handler_t)SIG_IGN
++         /* If a client registered a handler, put this in the queue.
++          * Races between registering, queueing, and delivering are fine.
++@@ -6522,8 +6531,14 @@
++             return execute_handler_from_cache(dcontext, SIGSEGV, our_frame, sc_orig, f,
++                                               NULL);
++         }
++-        if (execute_default_from_cache(dcontext, SIGSEGV, our_frame, sc_orig, false))
++-            *get_sigcontext_from_rt_frame(our_frame) = *sc_orig;
+++        /* The SIGSEGV came from building the signal frame. Re-executing
+++         * the original instruction could raise a different signal instead.
+++         * Unlike a signal forged from dispatch, we are still in the cache.
+++         */
+++        KSTOP_NOT_MATCHING_NOT_PROPAGATED(fcache_default);
+++        execute_default_from_cache(dcontext, SIGSEGV, our_frame, sc_orig,
+++                                   true /*forged*/);
+++        ASSERT_NOT_REACHED();
++         return false;
++     }
++     LOG(THREAD, LOG_ASYNCH, 3, "\tcopied frame from " PFX " to " PFX "\n", our_frame,
++--- a/core/unix/signal_linux.c
+++++ b/core/unix/signal_linux.c
++@@ -253,6 +253,92 @@
++         sysnum == SYS_io_getevents);
++ }
++
+++/* i#2563: The kernel only reports signals blocked in its own mask. Include
+++ * signals DR is holding on behalf of this thread as well. Linux permits
+++ * callers to request just the first few bytes of the mask.
+++ */
+++bool
+++handle_post_sigpending(dcontext_t *dcontext, kernel_sigset_t *set, size_t size)
+++{
+++    thread_sig_info_t *info = (thread_sig_info_t *)dcontext->signal_field;
+++    kernel_sigset_t pending;
+++    if (info->num_pending == 0 || size == 0)
+++        return true;
+++    kernel_sigemptyset(&pending);
+++    if (size > sizeof(pending) || !d_r_safe_read(set, size, &pending))
+++        return false;
+++    for (int sig = 1; sig <= MAX_SIGNUM; ++sig) {
+++        if (info->sigpending[sig] != NULL &&
+++            kernel_sigismember(&info->app_sigblocked, sig))
+++            kernel_sigaddset(&pending, sig);
+++    }
+++    return safe_write_ex(set, size, &pending, NULL);
+++}
+++
+++/* i#1188: Consume an already pending, app-blocked signal before entering the
+++ * kernel. Return 0 to let the kernel handle waits for future signals, and
+++ * invalid arguments that must fail before consuming anything.
+++ */
+++int
+++handle_pre_sigtimedwait(dcontext_t *dcontext, const kernel_sigset_t *set,
+++                        kernel_siginfo_t *result, const void *timeout, size_t size)
+++{
+++    thread_sig_info_t *info = (thread_sig_info_t *)dcontext->signal_field;
+++    kernel_sigset_t waitset;
+++    if (info->num_pending == 0 || size != sizeof(waitset) ||
+++        !d_r_safe_read(set, sizeof(waitset), &waitset))
+++        return 0;
+++    if (timeout != NULL) {
+++        /* Use the kernel ABI even if libc uses 64-bit time on a 32-bit target. */
+++#ifdef SYS_rt_sigtimedwait_time64
+++        if (dcontext->sys_num == SYS_rt_sigtimedwait_time64) {
+++            int64 ts[2];
+++            if (!d_r_safe_read(timeout, sizeof(ts), ts) || ts[0] < 0 ||
+++                (uint)ts[1] >= 1000000000)
+++                return 0;
+++        } else
+++#endif
+++        {
+++            long ts[2];
+++            if (!d_r_safe_read(timeout, sizeof(ts), ts) || ts[0] < 0 || ts[1] < 0 ||
+++                ts[1] >= 1000000000)
+++                return 0;
+++        }
+++    }
+++
+++    for (int sig = 1; sig <= MAX_SIGNUM; ++sig) {
+++        if (!kernel_sigismember(&waitset, sig) ||
+++            !kernel_sigismember(&info->app_sigblocked, sig) ||
+++            info->sigpending[sig] == NULL)
+++            continue;
+++        /* record_pending_signal() prepends new arrivals. Remove the oldest
+++         * entry so multiple realtime signals of one number are read FIFO.
+++         * Keep signal handlers away from the list and the special heap while
+++         * unlinking, and restore the kernel mask before touching app memory.
+++         */
+++        kernel_sigset_t block, old_mask;
+++        kernel_sigfillset(&block);
+++        kernel_sigdelset(&block, SIGSEGV);
+++        kernel_sigdelset(&block, SIGBUS);
+++        if (sigprocmask_syscall(SIG_BLOCK, &block, &old_mask, sizeof(block)) != 0)
+++            return 0;
+++        sigpending_t **link = &info->sigpending[sig];
+++        while ((*link)->next != NULL)
+++            link = &(*link)->next;
+++        sigpending_t *pending = *link;
+++        kernel_siginfo_t value = pending->rt_frame.info;
+++        *link = NULL;
+++        special_heap_free(info->sigheap, pending);
+++        --info->num_pending;
+++        sigprocmask_syscall(SIG_SETMASK, &old_mask, NULL, sizeof(old_mask));
+++        /* As on Linux a failed copy-out still consumes the signal. */
+++        if (result != NULL && !safe_write_ex(result, sizeof(value), &value, NULL))
+++            return -EFAULT;
+++        return sig;
+++    }
+++    return 0;
+++}
+++
++ /***************************************************************************
++  * SIGNALFD
++  */
++@@ -340,11 +426,17 @@
++     /* We don't free the pipe until the app closes its fd's but we need to
++      * update the dcontext in the global data
++      */
++-    int sig;
+++    int iter = 0;
+++    void *payload;
++     TABLE_RWLOCK(sigfd_table, write, lock);
++-    for (sig = 1; sig <= MAX_SIGNUM; sig++) {
++-        if (info->signalfd[sig] != NULL)
++-            info->signalfd[sig]->dcontext = NULL;
+++    /* Empty masks have no entry in info->signalfd but can still be closed
+++     * by another thread after this owner's dcontext has gone away.
+++     */
+++    while ((iter = generic_hash_iterate_next(GLOBAL_DCONTEXT, sigfd_table, iter, NULL,
+++                                             &payload)) >= 0) {
+++        sigfd_pipe_t *pipe = (sigfd_pipe_t *)payload;
+++        if (pipe->dcontext == dcontext)
+++            pipe->dcontext = NULL;
++     }
++     TABLE_RWLOCK(sigfd_table, write, unlock);
++ }
++@@ -395,23 +487,23 @@
++     thread_sig_info_t *info = (thread_sig_info_t *)dcontext->signal_field;
++     int sig;
++     kernel_sigset_t local_set;
++-    kernel_sigset_t *set;
+++    kernel_sigset_t *set = &local_set;
++     ptr_int_t retval = -1;
++     sigfd_pipe_t *pipe = NULL;
++     LOG(THREAD, LOG_ASYNCH, 2, "%s: fd=%d, flags=0x%x\n", __FUNCTION__, fd, flags);
++-    if (sizemask == sizeof(sigset_t)) {
++-        copy_sigset_to_kernel_sigset((sigset_t *)mask, &local_set);
++-        set = &local_set;
++-    } else {
++-        ASSERT(sizemask == sizeof(kernel_sigset_t));
++-        set = mask;
++-    }
+++    if (sizemask != sizeof(local_set) || TESTANY(~(SFD_CLOEXEC | SFD_NONBLOCK), flags))
+++        return -EINVAL;
+++    /* Read the entire mask once before taking the table lock. */
+++    if (!d_r_safe_read(mask, sizeof(local_set), set))
+++        return -EFAULT;
+++    TABLE_RWLOCK(sigfd_table, write, lock);
++     if (fd != -1) {
++-        TABLE_RWLOCK(sigfd_table, read, lock);
++         pipe = (sigfd_pipe_t *)generic_hash_lookup(GLOBAL_DCONTEXT, sigfd_table, fd);
++-        TABLE_RWLOCK(sigfd_table, read, unlock);
++-        if (pipe == NULL)
+++        if (pipe == NULL) {
+++            TABLE_RWLOCK(sigfd_table, write, unlock);
++             return -EINVAL;
+++        }
+++        retval = fd;
++     } else {
++         /* FIXME i#1189: currently we do not properly handle two signalfds with
++          * different but overlapping signal masks, as we do not monitor the
++@@ -424,7 +516,25 @@
++                 continue;
++             if (kernel_sigismember(set, sig) && info->signalfd[sig] != NULL) {
++                 pipe = info->signalfd[sig];
++-                retval = dup_syscall(pipe->read_fd);
+++                /* Reopen the pipe to give a new signalfd its own open file
+++                 * description. A dup would share O_NONBLOCK and subsequent
+++                 * F_SETFL changes with the first signalfd.
+++                 */
+++                char path[64];
+++                snprintf(path, sizeof(path), "/proc/self/fd/%d", pipe->read_fd);
+++                retval = open_syscall(path, O_RDONLY | flags, 0);
+++                if (retval == -ENOENT || retval == -EACCES) {
+++                    /* Retain the previous best-effort behavior without procfs. */
+++                    retval = dynamorio_syscall(
+++                        SYS_fcntl, 3, pipe->read_fd,
+++                        TESTANY(SFD_CLOEXEC, flags) ? F_DUPFD_CLOEXEC : F_DUPFD, 0);
+++                }
+++                if (retval < 0) {
+++                    TABLE_RWLOCK(sigfd_table, write, unlock);
+++                    return retval;
+++                }
+++                pipe->refcount++;
+++                generic_hash_add(GLOBAL_DCONTEXT, sigfd_table, retval, (void *)pipe);
++                 break;
++             }
++         }
++@@ -436,28 +546,40 @@
++          * O_NONBLOCK, SFD_CLOEXEC == O_CLOEXEC) are accepted by pipe.
++          */
++         ptr_int_t res = dynamorio_syscall(SYS_pipe2, 2, fds, flags);
++-        if (res < 0)
+++        if (res < 0) {
+++            TABLE_RWLOCK(sigfd_table, write, unlock);
++             return res;
+++        }
+++        /* As in os_open_protected(), retain an ordinary descriptor when
+++         * the private range is disabled or full. Never register a failed dup.
+++         */
+++        file_t write_fd = fd_priv_dup(fds[1]);
+++        if (write_fd >= 0)
+++            os_close(fds[1]);
+++        else
+++            write_fd = fds[1];
+++        file_t read_fd = fd_priv_dup(fds[0]);
+++        if (read_fd < 0)
+++            read_fd = dup_syscall(fds[0]);
+++        if (read_fd < 0) {
+++            os_close(fds[0]);
+++            os_close(write_fd);
+++            TABLE_RWLOCK(sigfd_table, write, unlock);
+++            return read_fd;
+++        }
++         pipe = HEAP_TYPE_ALLOC(GLOBAL_DCONTEXT, sigfd_pipe_t, ACCT_OTHER, PROTECTED);
++         pipe->dcontext = dcontext;
++         pipe->refcount = 1;
++-
++-        /* Keep our write fd in the private fd space */
++-        pipe->write_fd = fd_priv_dup(fds[1]);
++-        os_close(fds[1]);
++-        if (TEST(SFD_CLOEXEC, flags))
+++        pipe->write_fd = write_fd;
+++        pipe->read_fd = read_fd;
+++        if (TESTANY(SFD_CLOEXEC, flags)) {
++             fd_mark_close_on_exec(pipe->write_fd);
+++            fd_mark_close_on_exec(pipe->read_fd);
+++        }
++         fd_table_add(pipe->write_fd, 0 /*keep across fork*/);
++-
++-        /* We need an un-closable copy of the read fd in case we need to dup it */
++-        pipe->read_fd = fd_priv_dup(fds[0]);
++-        if (TEST(SFD_CLOEXEC, flags))
++-            fd_mark_close_on_exec(pipe->read_fd);
++         fd_table_add(pipe->read_fd, 0 /*keep across fork*/);
++
++-        TABLE_RWLOCK(sigfd_table, write, lock);
++         generic_hash_add(GLOBAL_DCONTEXT, sigfd_table, fds[0], (void *)pipe);
++-        TABLE_RWLOCK(sigfd_table, write, unlock);
++
++         LOG(THREAD, LOG_ASYNCH, 2, "created signalfd pipe app r=%d DR r=%d w=%d\n",
++             fds[0], pipe->read_fd, pipe->write_fd);
++@@ -473,12 +595,13 @@
++                 ASSERT(info->signalfd[sig] == pipe);
++             LOG(THREAD, LOG_ASYNCH, 2, "adding signalfd pipe %d for signal %d\n",
++                 pipe->write_fd, sig);
++-        } else if (info->signalfd[sig] != NULL) {
+++        } else if (info->signalfd[sig] == pipe) {
++             info->signalfd[sig] = NULL;
++             LOG(THREAD, LOG_ASYNCH, 2, "removing signalfd pipe=%d for signal %d\n",
++                 pipe->write_fd, sig);
++         }
++     }
+++    TABLE_RWLOCK(sigfd_table, write, unlock);
++     return retval;
++ }
++
++@@ -531,12 +654,11 @@
++ signal_handle_dup(dcontext_t *dcontext, file_t src, file_t dst)
++ {
++     sigfd_pipe_t *pipe;
++-    TABLE_RWLOCK(sigfd_table, read, lock);
++-    pipe = (sigfd_pipe_t *)generic_hash_lookup(GLOBAL_DCONTEXT, sigfd_table, src);
++-    TABLE_RWLOCK(sigfd_table, read, unlock);
++-    if (pipe == NULL)
+++    if (src == dst)
++         return;
++     TABLE_RWLOCK(sigfd_table, write, lock);
+++    /* dup2 and dup3 atomically close dst, even for an ordinary source fd. */
+++    generic_hash_remove(GLOBAL_DCONTEXT, sigfd_table, dst);
++     pipe = (sigfd_pipe_t *)generic_hash_lookup(GLOBAL_DCONTEXT, sigfd_table, src);
++     if (pipe != NULL) {
++         pipe->refcount++;
++@@ -563,14 +685,31 @@
++     TABLE_RWLOCK(sigfd_table, write, unlock);
++ }
++
++-/* Remove only tracked signalfds, rather than walking every integer in a
++- * potentially UINT_MAX-sized close_range request. The table owns pipe refs.
+++/* Serialize the kernel close and removal of its registrations with pipe
+++ * creation. An fd number can be reused as soon as the kernel closes it.
+++ * Acquire this lock before fd_table, as in sigfd_pipe_free().
++  */
++ void
++-signal_handle_close_range(dcontext_t *dcontext, uint first, uint last)
+++signal_begin_close_range(void)
++ {
++     TABLE_RWLOCK(sigfd_table, write, lock);
++-    generic_hash_range_remove(GLOBAL_DCONTEXT, sigfd_table, first,
++-                              (ptr_uint_t)last + 1);
+++}
+++
+++void
+++signal_end_close_range(dcontext_t *dcontext, uint first, uint64 end, bool unshared)
+++{
+++    /* CLOSE_RANGE_UNSHARE closes only the caller's copies. A signalfd
+++     * registered by another thread still has its reader in the original
+++     * descriptor table. Keep its signal routing and backing pipe alive.
+++     */
+++    int iter = 0;
+++    ptr_uint_t key;
+++    void *payload;
+++    while ((iter = generic_hash_iterate_next(GLOBAL_DCONTEXT, sigfd_table, iter, &key,
+++                                             &payload)) >= 0) {
+++        sigfd_pipe_t *pipe = (sigfd_pipe_t *)payload;
+++        if (key >= first && key < end && (!unshared || pipe->dcontext == dcontext))
+++            iter = generic_hash_iterate_remove(GLOBAL_DCONTEXT, sigfd_table, iter, key);
+++    }
++     TABLE_RWLOCK(sigfd_table, write, unlock);
++ }
++--- a/core/vmareas.c
+++++ b/core/vmareas.c
++@@ -279,11 +279,25 @@
++ /* used for DYNAMO_OPTION(patch_proof_list) areas to watch */
++ vm_area_vector_t *patch_proof_areas;
++
++-/* Code ranges whose protection a thread is changing, from before the system call
++- * until after it (see app_memory_protection_change_start()).  The data of each
++- * entry is the new MEMPROT_ protection.  Protected by the executable_areas lock.
++- */
+++/* Index by the calling dcontext, not by the affected range: two threads
+++ * can change overlapping or identical ranges with different protections.
+++ * Each dcontext has one pending system call. Protected by executable_areas.
+++ */
+++typedef struct {
+++    app_pc start;
+++    app_pc end;
+++    uint prot;
+++} pending_change_t;
++ static vm_area_vector_t *pending_protection_changes;
+++
+++static bool
+++pending_protection_change(app_pc start, app_pc end, bool *to_writable);
+++
+++static void
+++free_pending_change(void *data)
+++{
+++    HEAP_TYPE_FREE(GLOBAL_DCONTEXT, data, pending_change_t, ACCT_VMAREAS, PROTECTED);
+++}
++
++ /* used for DYNAMO_OPTION(emulate_IAT_writes), though in future may be
++  * expanded, so not just ifdef WINDOWS or ifdef PROGRAM_SHEPHERDING
++@@ -1645,6 +1659,8 @@
++     VMVECTOR_ALLOC_VECTOR(pending_protection_changes, GLOBAL_DCONTEXT,
++                           VECTOR_SHARED | VECTOR_NO_LOCK | VECTOR_NEVER_MERGE,
++                           innermost_lock);
+++    vmvector_set_callbacks(pending_protection_changes, free_pending_change, NULL, NULL,
+++                           NULL);
++     VMVECTOR_ALLOC_VECTOR(emulate_write_areas, GLOBAL_DCONTEXT, VECTOR_SHARED,
++                           emulate_write_areas);
++     VMVECTOR_ALLOC_VECTOR(IAT_areas, GLOBAL_DCONTEXT, VECTOR_SHARED, IAT_areas);
++@@ -1898,6 +1914,14 @@
++ void
++ vm_areas_thread_exit(dcontext_t *dcontext)
++ {
+++    /* A thread can go away mid-syscall, e.g., in the child of a fork. */
+++    if (pending_protection_changes != NULL &&
+++        !vmvector_empty(pending_protection_changes)) {
+++        d_r_write_lock(&executable_areas->lock);
+++        vmvector_remove_containing_area(pending_protection_changes, (app_pc)dcontext,
+++                                        NULL, NULL);
+++        d_r_write_unlock(&executable_areas->lock);
+++    }
++     vm_areas_thread_reset_free(dcontext);
++ #ifdef DEBUG
++     /* for non-debug we do fast exit path and don't free local heap */
++@@ -6858,9 +6882,14 @@
++          * change from rw to r.  thus this should be like the change-to-selfmod case
++          * in handle_modified_code => add new vector routine?  (case 3570)
++          */
++-        add_executable_vm_area(base, base + size, image ? VM_UNMOD_IMAGE : 0, 0,
++-                               should_finish_flushing /* own lock if flushed */
++-                                   _IF_DEBUG("protection change"));
+++        /* The flush already removed the area and holds the lock. Defer
+++         * rediscovery if an overlapping syscall can still make it writable.
+++         */
+++        bool to_writable;
+++        if (!pending_protection_change(base, base + size, &to_writable) || !to_writable)
+++            add_executable_vm_area(base, base + size, image ? VM_UNMOD_IMAGE : 0, 0,
+++                                   should_finish_flushing /* own lock if flushed */
+++                                       _IF_DEBUG("protection change"));
++     }
++     /* also look for calls making data executable
++      * FIXME: perhaps should do a write_keep for this is_executable, to bind
++@@ -6986,11 +7015,14 @@
++                      * We leave that in place, and the rest of the region is added
++                      * when it is executed.
++                      */
+++                    bool to_writable;
++                     if (executable_vm_area_overlap(base, base + size,
++-                                                   true /*have writelock*/)) {
+++                                                   true /*have writelock*/) ||
+++                        (pending_protection_change(base, base + size, &to_writable) &&
+++                         to_writable)) {
++                         LOG(GLOBAL, LOG_VMAREAS, 2,
++                             "\tnot adding " PFX "-" PFX
++-                            ": another thread added an area in it\n",
+++                            ": overlapping area or pending write\n",
++                             base, base + size);
++                         add = false;
++                     }
++@@ -7179,12 +7211,11 @@
++         return false;
++     vmvector_iterator_start(pending_protection_changes, &vmvi);
++     while (vmvector_iterator_hasnext(&vmvi)) {
++-        app_pc entry_start, entry_end;
++-        uint prot =
++-            (uint)(ptr_uint_t)vmvector_iterator_next(&vmvi, &entry_start, &entry_end);
++-        if (entry_start < end && start < entry_end) {
+++        pending_change_t *entry =
+++            (pending_change_t *)vmvector_iterator_next(&vmvi, NULL, NULL);
+++        if (entry->start < end && start < entry->end) {
++             found = true;
++-            if (TESTANY(MEMPROT_WRITE, prot))
+++            if (TESTANY(MEMPROT_WRITE, entry->prot))
++                 *to_writable = true;
++         }
++     }
++@@ -7192,9 +7223,9 @@
++     return found;
++ }
++
++-/* Narrows [*start, *end), which contains pc, so that it lies either within one
++- * pending protection change or outside all of them, and returns whether pc is in
++- * one that makes the code writable.  A memory region can span pages with
+++/* Narrow [*start, *end) to the interval containing pc over which the set
+++ * of outstanding changes is constant. Return whether any of these changes
+++ * makes the code writable. A memory region can span pages with
++  * different pending changes, or with none.  Caller must hold the executable_areas
++  * lock.
++  */
++@@ -7208,20 +7239,19 @@
++         return false;
++     vmvector_iterator_start(pending_protection_changes, &vmvi);
++     while (vmvector_iterator_hasnext(&vmvi)) {
++-        app_pc entry_start, entry_end;
++-        uint prot =
++-            (uint)(ptr_uint_t)vmvector_iterator_next(&vmvi, &entry_start, &entry_end);
++-        if (entry_end <= *start || entry_start >= *end)
+++        pending_change_t *entry =
+++            (pending_change_t *)vmvector_iterator_next(&vmvi, NULL, NULL);
+++        if (entry->end <= *start || entry->start >= *end)
++             continue;
++-        if (pc >= entry_start && pc < entry_end) {
++-            *start = MAX(*start, entry_start);
++-            *end = MIN(*end, entry_end);
++-            if (TESTANY(MEMPROT_WRITE, prot))
+++        if (pc >= entry->start && pc < entry->end) {
+++            *start = MAX(*start, entry->start);
+++            *end = MIN(*end, entry->end);
+++            if (TESTANY(MEMPROT_WRITE, entry->prot))
++                 to_writable = true;
++-        } else if (entry_end <= pc)
++-            *start = MAX(*start, entry_end);
+++        } else if (entry->end <= pc)
+++            *start = MAX(*start, entry->end);
++         else
++-            *end = MIN(*end, entry_start);
+++            *end = MIN(*end, entry->start);
++     }
++     vmvector_iterator_stop(&vmvi);
++     return to_writable;
++@@ -7292,8 +7322,14 @@
++         return;
++     LOG(THREAD, LOG_VMAREAS, 2, "code region " PFX "-" PFX " is changing to %s\n", base,
++         end, memprot_string(prot));
+++    pending_change_t *entry =
+++        HEAP_TYPE_ALLOC(GLOBAL_DCONTEXT, pending_change_t, ACCT_VMAREAS, PROTECTED);
+++    entry->start = base;
+++    entry->end = end;
+++    entry->prot = prot;
++     d_r_write_lock(&executable_areas->lock);
++-    vmvector_add(pending_protection_changes, base, end, (void *)(ptr_uint_t)prot);
+++    vmvector_add(pending_protection_changes, (app_pc)dcontext, (app_pc)dcontext + 1,
+++                 entry);
++     d_r_write_unlock(&executable_areas->lock);
++ }
++
++@@ -7312,11 +7348,11 @@
++     if (end <= base || vmvector_empty(pending_protection_changes))
++         return;
++     d_r_write_lock(&executable_areas->lock);
++-    if (!vmvector_overlap(pending_protection_changes, base, end)) {
+++    if (!vmvector_remove_containing_area(pending_protection_changes, (app_pc)dcontext,
+++                                         NULL, NULL)) {
++         d_r_write_unlock(&executable_areas->lock);
++         return;
++     }
++-    vmvector_remove(pending_protection_changes, base, end);
++     remove_areas = success && !TESTANY(MEMPROT_EXEC, prot) &&
++         executable_vm_area_overlap(base, end, true /*have writelock*/);
++     d_r_write_unlock(&executable_areas->lock);
++@@ -8346,22 +8382,36 @@
++             app_pc area_start = base_pc, area_end = base_pc + size;
++             bool becoming_writable =
++                 clip_to_pending_protection_change(pc, &area_start, &area_end);
++-            base_pc = area_start;
++-            size = area_end - area_start;
++             if (becoming_writable) {
++                 LOG(GLOBAL, LOG_VMAREAS, 2,
++                     "\tNew executable region " PFX "-" PFX " is becoming writable\n",
++-                    base_pc, base_pc + size);
+++                    area_start, area_end);
++                 frag_flags |= SANDBOX_FLAG();
++             } else {
++-                /* The protection we read before taking the lock can predate a change
++-                 * that has completed since: read it again now that a change cannot
++-                 * start or finish (both take this lock).
+++                /* A change since the initial query can split the region as well
+++                 * as change its protection. Only use the part that still contains pc.
++                  */
+++                app_pc cur_base;
+++                size_t cur_size;
++                 uint cur_prot;
++-                if (get_memory_info(pc, NULL, NULL, &cur_prot))
+++                if (get_memory_info(pc, &cur_base, &cur_size, &cur_prot)) {
+++                    area_start = MAX(area_start, cur_base);
+++                    area_end = MIN(area_end, cur_base + cur_size);
++                     prot |= (cur_prot & MEMPROT_WRITE);
+++                }
++             }
+++            /* A neighboring area can be tracked with a different protection
+++             * even when the kernel has coalesced the mappings. Do not apply
+++             * this page's write policy to that area.
+++             */
+++            app_pc prev_end, next_start;
+++            if (vmvector_lookup_prev_next(executable_areas, pc, NULL, &prev_end,
+++                                          &next_start, NULL)) {
+++                area_start = MAX(area_start, prev_end);
+++                area_end = MIN(area_end, next_start);
+++            }
+++            base_pc = area_start;
+++            size = area_end - area_start;
++             if (TEST(MEMPROT_WRITE, prot) || becoming_writable) {
++                 clip_writable_code_to_page(pc, &base_pc, &size);
++                 vm_flags |= VM_WRITABLE;
