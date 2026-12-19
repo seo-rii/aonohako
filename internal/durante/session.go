@@ -90,14 +90,17 @@ func prepareSession(ctx context.Context, root string, cfg Config, family string,
 	if runtime.GOOS != "linux" || runtime.GOARCH != "amd64" {
 		return nil, fmt.Errorf("durante requires Linux x86-64")
 	}
+	var launcherMode os.FileMode
 	for _, path := range []string{cfg.Drrun, cfg.Client} {
 		info, err := os.Stat(path)
 		if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0022 != 0 {
 			return nil, fmt.Errorf("durante installation is unavailable or writable by other users")
 		}
+		if path == cfg.Drrun {
+			launcherMode = info.Mode()
+		}
 	}
-	info, _ := os.Stat(cfg.Drrun)
-	if info.Mode().Perm()&0111 == 0 {
+	if launcherMode.Perm()&0111 == 0 {
 		return nil, fmt.Errorf("durante launcher is not executable")
 	}
 	identity, err := snapshotInstallation(cfg)
