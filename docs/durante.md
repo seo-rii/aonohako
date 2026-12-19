@@ -39,9 +39,9 @@ v4 profile. The client and patched runtime share a private replay callback ABI;
 update both from the pinned snapshot rather than reusing an older runtime core.
 
 `docker/durante.Dockerfile` builds a Linux x86-64 worker on a reviewed
-execution image. The default build selects v7. To build an opt-in v8 through v14r1
-worker, set `RUNTIME_IMAGE` to the immutable digest reference of your
-language image. This example selects v12.
+execution image. The default build selects v7. To build an opt-in v8 through v15
+worker (including v14r1), set `RUNTIME_IMAGE` to the immutable digest reference
+of your language image. This example selects v12.
 
 ```sh
 DURANTE_VERSION=v12
@@ -62,6 +62,7 @@ go build -tags "durante_${DURANTE_VERSION}" ./cmd/durante-reference
 | v13 | `dynamorio-11.3-durante-v13-vm32m` | `6b4d74f248235f8f616aa5b8e151ca0db5a029de` |
 | v14 | `dynamorio-11.3-durante-v14-vm32m` | `15d41bd3aebf155174dc8a94175871ea7726f61f` |
 | v14r1 | `dynamorio-11.3-durante-v14r1-vm32m` | `9cdb2c3155a4dc311f546da4d97bc26c97b726ed` |
+| v15 | `dynamorio-11.3-durante-v15-vm32m` | `5d64073ea5b93b946d93f528f6c0e0e454d5f05c` |
 
 The build verifies each version's source manifest and pairs the worker with its
 client under `/opt/durante`. V8 enables inline work counting in the original
@@ -138,17 +139,701 @@ Select `DURANTE_VERSION=v14r1` for the overlay and `-tags durante_v14r1` for
 Go builds. Qualify new time models and cases for the v14r1 installation.
 Existing v14 bindings stay with the original v14 worker.
 
+### V15 ordinary measurements
+
+Select `DURANTE_VERSION=v15` to build the opt-in worker. It keeps the
+v14 runtime patches. With raw thread-local storage, the ordinary instruction
+and REP counter also samples load chains and block activity. The raw work
+clock still counts instructions plus requested MOVS and STOS bytes.
+
+The offline model estimates **uninstrumented CPU time on GCE AMD Milan**
+from a single completed report. One price table applies across problems,
+input sizes, solvers and languages. The client shares the contestant's
+address space, so the counters are application-mutable. **Keep native
+grading authoritative.** The new fields have no weight in live progress,
+time credit, confirmation or verdicts.
+
+* `locality` version 1 reports serial and parallel pairs of samples
+  and their far subsets. It follows eligible load dependencies in
+  short loops across register copies and supported address calculations.
+* `activity` version 2 summarizes sampled blocks, branch successor
+  changes, divides, indirect reads, excess work, sampled addresses,
+  region insertions and normalized pressure. It preserves raw changes
+  and reports `periodic_changes` as a subset. A dense write-only page
+  that leaves the table before its first sampled read contributes one
+  `write_evictions` event. `load_delay_x4` records delay for dependent
+  reads and store allocation in quarter-instruction units. A confirmed
+  sequential store run contributes a minimum cost for newly covered
+  ranges on its thread. Samples already charged for pressure or page
+  activity reduce that contribution.
+  The raw divide count includes `overlapped_divides`, the subset
+  whose residual cost can overlap other work. `bounded_hops` counts
+  distant serial hops whose recent range can be priced separately
+  from the total memory footprint. This count must fit both the
+  serial far count and the sampled block count. Version 2 requires
+  all five additions, including zeros. Version 1 omits them.
+  The sampler keeps bounded tables per thread and exports no addresses.
+  The counts are software proxies for execution costs.
+* `rep_locality` version 1 reports requested MOVS and STOS bytes
+  associated with spans beyond 1 MiB and 16 MiB. It observes the
+  register values at instruction entry without reading guest data.
+  For each operation, `stream_bytes` must fit `wide_bytes`, which
+  must fit that operation's requested bytes.
+
+The collector checks versions, completeness, consistency across images,
+integer bounds and overflow before returning totals. Older records remain
+readable. For the pinned v15 worker, the offline estimator requires all
+three objects at the versions above. The [pinned source patch](../third_party/durante-v15/changes.patch)
+includes the detailed protocol, sampling rules and limits.
+
+`/healthz` and `/readyz` report service readiness. Verify the installed
+client separately by setting `AONOHAKO_TEST_DURANTE_V15` to its installation
+root and running the following test from this repository.
+
+```sh
+go test -count=1 -tags durante_v15 ./internal/durante -run '^TestPackagedLocality'
+```
+
+This exercises ordinary and live execution, register flow, byte loads,
+successor addresses, load delays, overlapping divides, bounded hops,
+indexed updates, periodic branches, write evictions, REP spans and worker
+serialization on fixed assembly inputs. Each version needs its own qualification.
+
+#### Simulate a reference time offline
+
+Use the v15 worker with `AONOHAKO_DURANTE_FAMILIES=cpp,native` for CPP20
+and RUST2024. Keep `AONOHAKO_DURANTE_DISPATCH_PROFILE=default`, leave
+`AONOHAKO_DURANTE_CPUID_PROFILE` empty for host CPUID, and leave latency
+and operand-byte counters off. The estimator excludes reports with CPU
+feature restrictions. No per-problem settings, online time policy or live
+work clock are required.
+
+* **Native grading with a diagnostic replay.** Enable
+  [automatic observation](durante-judging.md#automatic-observations-alongside-native-grading)
+  with `AONOHAKO_DURANTE_OBSERVE=on` and a separate
+  `AONOHAKO_DURANTE_RESOURCE_POLICY`. Keep `AONOHAKO_DURANTE_JUDGE_MODE=off`.
+  Send an ordinary batch request to `/execute` without measurement flags. Native
+  grading sets the verdict and resource readings. Eligible requests run the
+  contestant once more for counters, which adds to request latency.
+* **A single instrumented run.** For an offline experiment, include
+  `"work_measurement": true` in a batch request. Allow enough resources for
+  instrumentation. Its cost counts toward the reported CPU time and limits.
+
+For the single-run path, save the worker's `work_measurement` object
+as `report.json`. The reference tool in this checkout can estimate
+Milan CPU time directly from that object. It embeds a
+[copy of the frozen Durante model](../internal/durante/reference/v15_model.json)
+and verifies its canonical SHA-256 before use. No problem, language,
+input, clock or deadline selects a price. From the Aonohako root run
+
+```sh
+go run ./cmd/durante-reference simulate -report report.json -limit-ms 1000
+go run ./cmd/durante-reference simulate -jsonl -report reports.jsonl
+```
+
+The default input is stdin. A single JSON object may span lines.
+With `-jsonl` supply one object per line. The command emits successful
+predictions in order and stops on the first invalid record. Each object
+is limited to 1 MiB. A quick check using the two included worker samples
+prints Milan estimates of 4,544,680 ns and 50,158,530 ns in that order.
+The corresponding `worker_projection.estimated_cpu_ns` values are
+6,087,497 ns and 60,733,450 ns.
+
+```sh
+python3 -c 'import json
+with open("internal/durante/testdata/device_v15.json") as f:
+    samples = json.load(f)
+for k in sorted(samples):
+    print(json.dumps(samples[k]))' |
+    go run ./cmd/durante-reference simulate -jsonl -limit-ms 32
+```
+
+Use the ordinary v15 wire format, including zero-valued counters,
+the installation receipt and the diagnostic contract. Preserve integers
+exactly when extracting an object. The Go command accepts only the
+standalone `work_measurement` emitted by the default profile. It reports
+`estimated_cpu_ns` and the ceiling in milliseconds. An optional positive
+`-limit-ms` adds `simulated_over_limit`. Equality fits.
+The nested `worker_projection` has the same time fields and its own
+comparison. The development band applies only to the Milan estimate.
+The worker conversion uses a fixed rate, a startup term and adjustments
+for instructions, pressure and the share of sampled blocks with branch
+pairs. The calibration used 55 local worker problems. No solver name,
+language, deadline or measured duration selects a coefficient.
+The command rejects incompatible reports and predictions whose time
+or development band exceeds uint64 nanoseconds. It has no evidence of output correctness.
+The result stays diagnostic and the live budget and native judge are
+unchanged.
+
+In the Durante locality worktree, `experiments/locality/PROJECTION.md`
+reports 6,640 ordinary installed v15 measurements on 1,660 cases.
+With whole batches held out of the worker conversion, the projected
+time was within a factor of 1.30 on both CPUs for 933 cases. Among
+12,894 settled decisions, the two first predictions missed 255 and
+256 timeouts and each added 118 false timeouts. A byte-at-a-time
+reader took 96.60 ms on one worker against a 2.41 ms prediction.
+The `durante_v15` build including [#342](https://github.com/seo-rii/aonohako/pull/342)
+reproduced the same failure on two additional CPUs. Use native
+decisions for grading. The `v14r1` build has a separate installation
+identity and cannot supply the v15 counters required here.
+
+On three new problems, the #342 v15 server produced 288 ordinary
+reports and 3,456 native decisions on the same 72 cases. The worker
+projection reduced the installed estimate's deadline errors from
+44 to 14 out of 561 settled decisions. It still missed ten timeouts
+and predicted four extra ones. The first native runs disagreed with
+the later votes five and seven times. Collecting the installed
+reports used 10.06 times the CPU of the matching native executions.
+See `experiments/locality/PR_RUNTIME.md` in Durante for the paired
+comparison and the effect of changing which deadlines are settled.
+
+On all 6,640 historical reports Go and Python produced identical
+JSONL bytes without a deadline, at the powers of two from 1 through
+2,048 ms and at the maximum unsigned 64-bit millisecond limit.
+
+Each JSONL stream can reuse the last decoded installation, contract,
+locality, REP breakdown and REP locality objects. Reuse requires an
+exact byte match for the individual object. The decoder still checks
+counter relationships, installation compatibility and the requested
+limit on every report. A new process starts with an empty cache.
+
+We replayed the 6,640 reports at 16 ms with three prebuilt commands
+on one logical CPU. After a warm-up, each of the six possible orders
+ran three times. The first two commands reused only installation and
+contract objects. All three preserved the original estimate fields.
+Both commands with the projection emitted identical bytes.
+
+| Offline replay | Median process CPU | Median elapsed |
+| --- | ---: | ---: |
+| Original estimate | 2.110 s | 7.066 s |
+| With worker projection | 2.224 s | 7.931 s |
+| With projection and reuse of repeated counters | 1.975 s | 7.450 s |
+
+Comparing runs within each round, reusing counter objects cut CPU
+time in 13 of 18 rounds, with a median reduction of 12.1% against
+the same projection. Elapsed time improved in nine rounds on this
+busy host. This measures offline report processing only. It gives
+no estimate of guest instrumentation costs or single-report savings.
+
+An earlier experiment on 2,880 reports isolated the first optimization.
+Reusing only the installation and contract reduced median elapsed
+time from 658 to 465 ms, winning all 18 rounds. Python took 512 ms.
+One Go report took 5.24 ms including launch. The input mix and host
+load differed from the 6,640-report comparison.
+
+To check the execution evidence and simulate output verdicts too,
+save the full JSON result, including `status`, `verdict_source` and either
+`work_measurement_observation` or `work_measurement`. Run these commands
+from the Durante study checkout. They read the saved counters without
+executing the submission again.
+
+```sh
+python3 -S -B experiments/locality/default_model.py --report result.json --limit-ms 1000
+python3 -S -B experiments/locality/default_model.py --report results.jsonl --jsonl
+```
+
+A version 1 batch observation must be complete. For AC or WA the native
+program must exit zero and the replay must reproduce its judged output.
+After a native CPU timeout, the replay must pass the expected stdout
+check. A wall timeout, unavailable observation or multi-role replay cannot
+supply a batch estimate. The offline reader also rejects mixed batch and
+per-role CPU records. For a calibrated native timeout, the reader checks
+the scale, raw and normalized CPU times and any short-case repeats.
+A failed repeat must end with the same CPU stop and no selected median.
+An explicit measurement uses raw counters, so any raw CPU values in
+that reply must agree with its selected CPU counters.
+A local regression in Durante's `experiments.locality.test_timeout_evidence`
+checks 72 real calibrated worker responses. It covers a CPU timeout on
+the first, second or third execution and confirms that every full
+response receives the same price as its ordinary replay.
+
+The estimator requires uninterrupted measurements
+with complete MOVS/STOS accounting. It checks the Aonohako installation
+receipt against registered source, patch, launcher, client and runtime
+core identities. Standalone Durante summaries lack that receipt.
+
+If available, include `lang` from the request. All explicit language labels
+must agree with the worker family and each other after trimming whitespace
+and uppercasing the request name. Local checks also accept
+C17, FORTRAN2018 and PASCAL. A static Go program produced correct output
+but failed to finish engine shutdown in all eight local helper runs.
+Those runs remain ineligible.
+
+The estimate combines a startup cost with charges for observed work.
+The optional positive integer `--limit-ms` overrides a top-level
+`limit_ms` on each input row. With a limit, `simulated_over_limit` compares
+`estimated_cpu_ns` with the deadline in nanoseconds. Equality fits.
+When the result includes a supported stdout or file comparison, the
+tool can also report `simulated_verdict`. For the frozen v15 prices,
+the nested `worker_projection` uses the same output evidence and
+compares its own time to the limit. It also omits the verdict when
+the output check or the deadline is missing. All estimates are
+`diagnostic_only`.
+
+To compare with the native CPU samples, save the full automatic observation
+responses as JSONL. Copy each request's effective `limits.time_ms` into an
+optional top-level `limit_ms` annotation for deadline comparisons. The
+response's `time_ms` measures elapsed time. Run this in the Durante checkout.
+
+```sh
+python3 -S -B -m experiments.locality.observations observations.jsonl
+```
+
+Use single, unnormalized runs with a selected CPU accounting source.
+The reader checks the worker's 1 to 600,000 ms range for actual request
+limits, the optional baseline split and raw process milliseconds. The
+standalone simulator accepts hypothetical deadlines beyond this range.
+Completed AC and WA supply duration measurements. CPU timeouts only
+contribute to timeout and deadline counts. Each response counts once.
+The `distance_to_limit_pct` counts group annotated requests by the
+absolute difference between prediction and limit divided by the limit.
+Each bucket ends at the indicated percentage, inclusive. The final
+`over_30` bucket has no upper bound.
+
+For repeated native, metered and native measurements on the same build,
+use the [reference tool](durante-reference.md) with its built-in CPP20,
+RUST2024 or long Rust corpus. Use a full collection with three to nine
+repetitions per case. Keep default dispatch, host CPUID and ordinary
+counters. Run this command from the Durante study checkout.
+
+```sh
+python3 -S -B -m experiments.locality.triplets /path/to/dataset.json
+```
+
+The tool applies the frozen prices to every metered run. It checks each
+repeat against a 20% error bound around the case's native CPU median and
+reports duration, spread and both REP byte partitions separately. It
+cannot issue a policy or enable judging. In the 135 archived local
+triplets, every repeat met 20% on 9/15 CPP20, 0/15 short Rust and 3/15
+long Rust cases.
+
+The development error band describes historical variation. It gives no
+coverage guarantee on new workloads. `outside_training_support` lists
+terms above the training maxima. `priced_from_rep_prior` identifies costs
+based on traffic assumptions. Frequent small REP transfers lack a separate
+startup charge per entry. Judge and shadow modes require a fixed CPUID
+profile and independently qualified policies.
+
+#### Evidence and limits
+
+Replay the measurements and real deadlines from the Durante study checkout
+with Python 3.11+ and NumPy.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -B -m experiments.locality --brief
+```
+
+These results use Durante `5d64073ea5b9` (packaged client SHA-256 prefix
+`646c37af4b04`) and model `a30d8beb9a8f`. The development study fits
+prices with one problem or one collection panel held out at a time.
+Several panels informed later client changes. The worker replays use
+one frozen price table. The following errors use native Milan CPU medians.
+
+| Inputs | Median absolute relative error | p95 | Within 30% |
+| --- | ---: | ---: | ---: |
+| Development, held out by problem | 9.93% | 26.19% | 958/984 |
+| Development, held out by panel | 11.37% | 27.82% | 953/984 |
+| Earlier worker | 11.75% | 29.56% | 83/87 |
+| SIMD and threaded worker | 7.63% | 28.55% | 61/64 |
+| Other sizes for known solvers | 5.42% | 15.26% | 51/52 |
+| Mixed inputs for known solvers | 20.13% | 30.47% | 30/32 |
+| Other contest inputs | 24.15% | 89.72% | 21/36 |
+| Four seeds at each of five sizes for eight known solvers, HTTP | 8.29% | 15.85% | 160/160 |
+| Additional Atlas pairs, HTTP | 7.00% | 23.75% | 1,115/1,144 |
+| Atlas subset with medians of at least 20 ms | 22.20% | 42.45% | 60/67 |
+| Additional standalone `wait4` pairs, HTTP vs first Milan boot | 7.52% | 33.26% | 175/187 |
+
+A separate search selected the penalty again with each entire problem
+held out. It put 814/984 inputs within 20% and 958/984 within 30%.
+At 20%, giving each problem equal weight yielded 84.27% and giving
+each language equal weight yielded 78.31%. All inputs were within 20%
+on 36/74 problems. For the ten problems represented only by Rust,
+85/133 inputs were within 20% and the equal-problem mean was 65.97%.
+The language groups cover different problem sets.
+
+A submission must fit the same CPU limit on all its inputs. In the
+original problem folds, 56/79 executables had a maximum estimate within
+20% of their largest per-input median, and 76/79 within 30%. At 100 ms,
+all 75 unambiguous suite decisions agreed and four were uncertain.
+Choosing a common limit after scoring exposed seven errors at 30 ms,
+including four missed timeouts and three false timeouts. These are
+synthetic CPU comparisons using the available inputs.
+
+In an earlier study, 25 of 35 reserved pairs were within 30% of both
+Milan boot medians at first exposure. The current client reached 33/35
+on replay.
+
+Atlas covers 52 problems with known binaries. Of 1,144 pairs, 1,046
+took at most 10 ms. All 27 taking at least 100 ms came from one coin
+problem. On 60 pairs every native run took at least 20 ms and the range
+was at most 10% of the median. Only 24 of those estimates were within
+20% of the median.
+
+The separate `wait4` study covers **187 new executable/input pairs** from
+22 known binaries and 103 distinct inputs. At first exposure, 153 estimates
+were within 30% of both Milan medians. Replaying the same inputs on the
+revised sampler with unchanged prices raised this to 173. All 20 gains
+came from one binary. The 173 include all 41 pairs with a first-boot
+median of at least 10 ms. At hypothetical whole-millisecond limits
+rounded outward from 90% and 110% of each first-boot median, 173 pairs
+had consistent native readings on both boots. The estimates matched both
+limits on 143 pairs, missed six timeouts and predicted 24 false timeouts.
+A separate stress test chose one whole-ms limit that maximized unanimous
+errors on boot one, taking the smaller limit on ties. At that same 5 ms
+limit on both boots, the worker missed five timeouts and predicted four
+false timeouts among 176 pairs with unanimous readings.
+
+Page settings matter even on the same host. On 105 local table
+initializations, allowing or disabling transparent huge pages left
+all ordinary work counts unchanged. For 40 cases, no single estimate
+was within 30% of both native CPU medians. The default model targets
+the registered Milan environment. These runs add no Milan decisions.
+
+In a separate check on four familiar connectivity inputs, a different
+solver (`lazy_snapshot`) ran three times on one Milan boot. The worker
+ranked all six pairs correctly but met 30% on only one of the four.
+At a hypothetical 64 ms limit, two simulated timeouts would have
+disagreed with all three native readings. Both studies use completed
+timings and contribute no votes to the actual CPU limits below.
+
+Another 27 combinations of known programs and inputs used one estimate
+per pair. The estimate was within 20% of both boot medians for 15/15
+pairs with native Aonohako reference times and 20/21 with standalone
+`wait4` times. Nine pairs had both references. Eight met 20% on all
+four medians. On eight, every worker time exceeded every standalone
+time. These studies used different Milan instances. The worker runs
+helped set earlier deadlines and supply no new timeout votes.
+
+The timing boundary and processor matter. For 21 identical executable/input
+pairs measured on separate Milan VMs, the same estimates were within 30%
+of 20 Aonohako worker medians and 14 standalone `wait4` medians. On seven
+of 40 long inputs measured on Milan and Sapphire Rapids, no single
+prediction could fall within 20% of both medians.
+
+#### Actual CPU limits
+
+Each of 662 historical requests had six native votes across two GCE Milan
+boots. Native runs disagreed on 12 requests. Of the 650 unanimous
+requests, some differ only in metadata or expected output. Counting
+each executable, input and CPU limit once leaves **624 unanimous
+decisions across 254 pairs**. The remaining pair had only split votes.
+The full set of 255 pairs covers 77 executables and 54 distinct inputs.
+
+The packaged HTTP worker replayed each pair three times locally with
+ordinary address randomization, ample limits and no live clock. On each
+pass a single completed report supplied the estimate for every historical
+limit on that pair. For a predicted finish, we checked the output against
+the original oracle.
+
+| Milan reference | Executable/input pairs | Correct CPU decisions per pass | Native timeouts | Split limits excluded |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier panels, including development | 231 | 528/528 | 199 | 12 |
+| Two new edit-distance inputs, seven solvers | 14 | 56/56 | 20 | 0 |
+| New combinations of known executables and inputs | 10 | 40/40 | 30 | 0 |
+| Total | 255 | **624/624** | **249** | **12** |
+
+All three passes agreed on these limits, with zero missed or false
+timeouts. The first pass also matched all 650 unanimous request outcomes
+(340 AC, 61 WA and 249 TLE). Including split votes, it matched 3,932 of
+3,972 individual replies. This replay includes development cases.
+It cannot establish the error rate on unseen problems or qualify the
+estimator for grading.
+
+In 13 requests the judge used a different answer on the same eight
+executable and input pairs. `experiments.locality.oracle_replay` ran
+these alternate answers through the ordinary worker. On each of three
+passes all 13 decisions were WA, matching all 78 native votes. These
+are repeated checks of the same requests and add no new votes.
+
+The separate `experiments.locality.nonzero_replay` check covers six
+C++ runs that printed the correct answer and exited with code 1.
+Under a 20 s allowance the default worker returned six runtime errors
+with complete counters. The predictor rejected every full response.
+At the original 96 ms limit the two Milan boots recorded 25 runtime
+errors and 11 timeouts, including one pair with both outcomes.
+These controls are excluded from the 624 decisions.
+
+Retraining the same formula with the updated counters improved the
+20% count from 814 to 868 out of 984 in fully nested problem folds.
+When holding out each collection, the 30% count declined from 953 to
+929. The refit missed two timeouts and predicted three false timeouts
+on each worker pass. The estimator keeps the original prices. Run
+`python3 -B -m experiments.locality.refit_check --nested-problems`
+from the Durante study checkout to reproduce the comparison.
+
+Across the three original passes the closest unanimous timeout was
+117,589 ns over a 36 ms limit. The closest finish was 396,588 ns
+below a 26 ms limit. A tie finishes. If
+each estimate could vary by up to 1% of its value, one timeout could
+be missed. At 5%, five finishes and four timeouts could change on at
+least one pass. These are hypothetical changes to the recorded estimates.
+
+A separate replay selected the 13 inputs where a change of at most
+1 ms or 5% could flip a decision on any original pass. Each input ran
+26 times with explicit measurement and 26 with automatic observation.
+Both matched all 338 decisions per path when the Milan limits were
+applied offline. The closest timeout was 114,241 ns over its limit
+and the closest finish was 160,703 ns below. These repetitions check
+stability on the same eight finishes and five timeouts.
+
+Only 112 pairs had unanimous limits on both sides of completion.
+Another 142 had a unanimous result on just one side and one pair
+had only split votes. Separate ample native timings on both boots
+were available for 165 pairs. Of their 392 unanimous limits, 25 were
+within 10% of both native medians relative to the limit, and 11 more
+nearby limits had split votes. The first estimate was within 20% of
+both native medians on 159/165 pairs. Matching every unanimous
+decision by itself forces that level of timing accuracy on just
+6/165 pairs.
+
+The estimator also reports where its development error band falls
+relative to the deadline. The band was entirely on one side for
+301/624 unanimous Milan decisions. On the separate local CPU study
+below, 104/349 decisions met that condition. The model missed all
+three native timeouts among those 104. A deadline outside this band
+is insufficient to grant time credit.
+
+#### Local CPU time and overhead
+
+On a local EPYC 7B12, the same Milan prices put 40 of the 187 additional
+pairs within 30% of fresh native worker medians. Local runs split on
+25 limits. The model matched 215/349 unanimous decisions, missed 134
+timeouts and predicted no false timeouts. Both Milan medians missed
+131 of those same timeouts. Even the best single multiplier chosen
+afterward leaves 43 errors. In a separate comparison matching
+launch boundaries, the median ratio of local to first-boot Milan CPU time
+was 1.35×.
+
+A fresh local study ran C++ and Rust implementations of six problems at
+four sizes, with a different seed at each size. For each of the 48 pairs
+per schedule, the first ordinary report supplied the estimate. Six native
+runs set the median. Three new native runs voted at each of two integer
+limits bracketing that median.
+
+| Schedule | Within 30% of local median | Correct unanimous limits | Missed timeouts | False timeouts | Split limits excluded |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CPU 1, first | 9/48 | 49/85 | 36 | 0 | 11 |
+| CPU 3 | 16/48 | 49/85 | 36 | 0 | 11 |
+| CPU 1, repeat | 13/48 | 49/87 | 38 | 0 | 9 |
+
+Pooling native readings across schedules left 21 of 24 C++/Rust
+comparisons with disjoint ranges. The estimates ranked all 21 correctly.
+Only 10 of 24 time ratios were within a factor of 1.3 on every schedule.
+Both implementation and language varied. For the longest increasing
+subsequence input with 80,000 elements, the pooled ranges overlapped.
+The model predicted C++ would finish first. Rust had the lower
+native median on two of the three schedules.
+
+A second study crossed both algorithms with both toolchains on 24
+different inputs. Each problem used the same new seed at all four
+sizes. On CPUs 1 and 3, the model was within 30% for 25/96 and 28/96
+measurements. It matched 98/168 and 104/170 unanimous local decisions.
+The six estimates per pair agreed on all these decisions.
+
+| Relative speed comparison across both CPUs | Correct order on disjoint native ranges | Predicted ratio within a factor of 1.3 |
+| --- | ---: | ---: |
+| Different algorithms in one language | 41/42 | 18/48 |
+| Same algorithm in C++ and Rust | 19/21 | 36/48 |
+| Adjacent sizes of one implementation | 66/66 | 48/72 |
+
+Code generation, library choices and startup still differ across
+toolchains. These results describe the local CPU. They cannot be
+combined with the historical Milan votes.
+
+Another local comparison ran the archived C++ and Rust submissions
+on all 78 inputs from the four development problems with both languages.
+Each CPU ran four native and two explicit measurements per executable
+and input. All 1,872 outputs matched exactly. The first estimate on each
+CPU correctly ordered all 65 comparisons with disjoint pooled native
+ranges. Only 53/78 time ratios were within a factor of 1.3 on both CPUs,
+including 1/23 on coins. Implementations differ across languages.
+The original pairs had 76/78 within 30% of Milan on each pass. The new
+combinations have only local references and had 32/78 and 27/78
+within 30% on CPUs 1 and 3. These runs add no Milan decisions.
+
+#### Do relative costs behave like a CPU?
+
+A separate local study used the ordinary v15 worker and the same
+Milan prices on 16 problems. Each solver reads the same bytes
+as its counterpart. CPU 1 and CPU 3 used opposite schedules and
+six generous native trials each. Use the first ordinary measurement
+in each direction. A stable result requires disjoint native ranges
+in the same order on both CPUs. A correct result requires both
+predictions to agree with that order.
+
+| Same input, two solutions | Stable order correct | Correct with ≥25% native gap | Speed ratio within a factor of 1.3 on both CPUs |
+| --- | ---: | ---: | ---: |
+| Eight new C++ and Rust tasks | 77/80 | 71/73 | 85/128 |
+| Four longer C++ tasks, GCC | 28/30 | 28/28 | 19/32 |
+| The same four tasks, Clang | 31/31 | 31/31 | 10/32 |
+| Follow-up on sliding medians | 9/12 | 8/10 | 9/16 |
+| Four memory-sensitive Rust tasks | 24/24 | 24/24 | 5/32 |
+
+The original eight tasks also had 145/145 correct stable comparisons
+of adjacent input sizes and 42/48 for changes of input distribution.
+At deadlines around 90% and 110% of each native median, the estimates
+matched only 332/452 and 335/428 unanimous decisions. In the follow-up,
+sorting the same numbers made a multiset implementation faster for
+all eight pairs of inputs on both cores. Both estimates predicted
+the opposite every time. A shared table of nonnegative prices for
+the current 22 terms cannot reproduce all the independently repeated
+native orders. See `experiments/locality/DEVICE.md` and the offline
+comparison viewer in the matching Durante checkout. Keep verdicts
+native. The virtual clock is diagnostic.
+
+On all five groups together, the first predictions in both schedules
+agreed with 169/177 stable orders. For direct launches with the same
+executables and stdin, compare each first reading to the later 15 CPU
+measurements on that core. Of 65 twofold slowdowns on both cores,
+a single CPU run on each found 64 and Durante found 61. At a fourfold
+slowdown the counts were 23 and 10 out of 24. During instrumentation
+the guest used 5.98–6.17 times the native CPU time on the original
+eight tasks, 2.56–2.72 times on longer C++ tasks and 3.44–3.61 times
+on the memory-sensitive Rust tasks.
+
+At eight fixed limits from 2 to 256 ms, take three actual votes on
+each of two CPUs. Set aside the first vote per CPU. Among the 3,676
+limits where the remaining four votes agreed, the two first votes
+matched 3,659 and 3,652, and Durante matched 3,551 in each schedule.
+At the 151 limits separating two solutions the respective counts
+for both decisions correct were 141, 137 and 98. Even choosing a
+single clock multiplier with all answers in hindsight reaches only
+102. Changing the measurement can change that bound.
+
+#### Check a proposed meter on the same programs
+
+The separate [counter replay test](../internal/durante/reference/v15_counters_test.go)
+accepts records from the Durante experiments without constructing a worker
+report. It uses the embedded prices, checks the estimate in nanoseconds
+and the limits immediately around it, and requires the installation
+match flag to remain false. Supply an absolute path for `DURANTE_ROOT`
+pointing to the corresponding Durante experiments checkout. Run from
+the Aonohako root.
+
+```sh
+(
+  set -eu
+  counters=$(mktemp)
+  trap 'rm -f "$counters"' EXIT
+  (cd "$DURANTE_ROOT" && python3 -B -m experiments.locality.trial_counters writeback) > "$counters"
+  AONOHAKO_TEST_DURANTE_COUNTERS="$counters" go test -count=1 -v -tags durante_v15 \
+    ./internal/durante/reference -run '^TestV15Counter'
+)
+```
+
+The Writeback replay verified 32,664 estimates from 86 earlier studies,
+two new problems, the long cross-CPU inputs and the two historical
+sets in both default and `durante_v15` builds. Native timing rows
+never enter the counter stream.
+See `experiments/locality/WRITEBACK.md` in the Durante checkout.
+
+On the 480 executable and input combinations above, the Address experiment
+picked the faster method on both cores in 221/234 agreed comparisons.
+It detected all 65 twofold slowdowns and 17/24 fourfold slowdowns.
+It reproduced the sole winner in 125/151 limit comparisons on each
+pass. These measurements used a development build outside the worker.
+Its paired control was rebuilt without the worker source note. The
+client changes raised total instrumentation CPU by 7.04% in that test.
+See `experiments/locality/ADDRESS.md` for the independent timing and
+worker experiments on new problems and `experiments/locality/CANDIDATES.md`
+for the historical checks. Diagnostic builds have no accepted v15
+worker identity. Only complete, eligible installed reports can enter
+the `simulate` command above.
+
+The default Go tests include two original worker reports. With the
+Durante checkout available, replay 2,880 original observations and
+6,640 installed worker receipts from 1,660 cases. Each installed case
+runs twice on each of two cores, reversing method order on the second
+pass. The grids, challenges and arrangements archives cover 48, 96
+and 48 cases respectively, including 24 each for brackets and lanes.
+The tests run the reports through the production decoder, check the
+installation and counter contracts, then verify that every field
+survives re-encoding. The live raw budget stays in units of instructions
+plus MOVS and STOS bytes.
+
+```sh
+AONOHAKO_TEST_DURANTE_DEVICE_DIR="$DURANTE_ROOT/experiments/locality" \
+  go test -count=1 -tags durante_v15 ./internal/durante -run '^TestDevice'
+```
+
+In a separate offline comparison, the Go and Python estimators produced
+byte-identical JSONL for all 9,520 reports under 13 settings per report
+(no limit, powers of two from 2 through 2,048 ms and the maximum uint64
+limit). These 123,760 comparisons check agreement between implementations.
+Native deadline accuracy is measured separately.
+
+#### Instrumentation and transport costs
+
+In a separate 80-input local comparison, sums of per-input median CPU
+times put ordinary v15 at 3.22× native and 1.04× v14. With a live clock
+the ratios were 3.66× native and 1.10× v14. A separate interleaved
+comparison on the same inputs measured 1.052× CPU with the v15 clock
+relative to v15 without it. These measure instrumentation cost.
+Automatic observation also runs the native submission.
+
+The [v15 protocol](../third_party/durante-v15/changes.patch) preserves
+individual readouts across process and image changes. A forwarding proxy
+and controller agreed on all 128 work objects and 64 execution receipts.
+In each of two local automatic observation runs, all 136 replays completed.
+Four native primaries timed out, leaving 132 duration comparisons per run.
+Only 24 and 49 estimates respectively were within 30% of local CPU time.
+The median absolute change between runs was 10.13% in local CPU time and
+0.15% in the estimate.
+
+#### Verify the collectors
+
+To check raw-event compatibility, run the Durante differential test with a
+built release CLI and a new absolute output path. This preserves malformed
+bytes as well as successful aggregates for the Go collector.
+
+```sh
+python3 -B tests/differential_collect.py --collector-bin target/release/durante \
+    --seed 20261111 --cases 10000 --timeout-seconds 3600 \
+    --process-timeout-seconds 25 --export-passed "$CASES"
+```
+
+After a successful export, run the following in the Aonohako checkout with
+the same `CASES` path. The test checks the pinned vector digest and case
+sequence, rejects incomplete files, and compares the shared fields with
+full unsigned integer precision.
+
+```sh
+AONOHAKO_TEST_DURANTE_CASES="$CASES" go test -count=1 -tags durante_v15 \
+    ./internal/durante -run '^TestCollectorDifferentialReplay$' -v
+```
+
+The final campaign agreed across Rust, Python and Go on 1,300 accepted
+and 8,700 rejected directories. The Linux microbenchmarks below isolate
+event decoding, reading a two-process report and rejecting an oversized
+event count. They exclude instrumentation and judge execution.
+
+```sh
+GOMAXPROCS=1 go test -tags durante_v15 ./internal/durante -run '^$' \
+    -bench '^Benchmark(CollectDirectory|DecodeActivityEvent|DecodeV15Event|ReadOversizedEventCount)$' -benchmem
+```
+
+Across 16 paired local v15 checks, median decoding time per JSON event
+fell from 20.876 µs to 15.955 µs and allocations from 36 to 13.
+Median `CollectDirectory` time for two processes fell from 104.15 µs to
+99.24 µs, with 13 of 16 pairs faster. These figures cover the collector
+alone.
+
+### Installation and qualification
+
 Qualify time models against the final immutable worker image, engine profile,
 and runtime options, including the selected CPUID profile. Build the reference
-tool and any control plane that handles model-bound requests with the same
-version tag. Each qualification belongs to its recorded image and profile.
+tool, worker and any control plane that forwards work measurements,
+optional observations or model-bound requests with the same version tag.
+Even plain reports must match the engine profile and source commit of
+the receiving build. Each qualification belongs to its recorded image
+and profile.
 
 All builds fix `-disable_traces -vm_size 32M -vmheap_size 32M`. Before
 launch, the worker checks the runtime manifest's source, process-lifetime
-patch, code-replay patch and actual release-core digest. The v8 through v14r1 clients
-also carry their source commit in the ELF file. A matching worker requires
-that marker on the selected client, including when the operator overrides its
-path. Missing or mismatched provenance refuses measurement.
+patch, code-replay patch and actual release-core digest. Clients from v8 through
+v15, including v14r1, also carry their source commit in the ELF file. A matching
+worker requires that marker on the selected client, including when the operator
+overrides its path. Missing or mismatched provenance refuses measurement.
 Reports record the source commit, pinned runtime source/patch identities and the
 actual SHA-256 digests of the launcher, client and release core in `installation`.
 The runner checks the installation again after the execution tree stops.
@@ -186,7 +871,7 @@ qualification, and request bodies cannot override these engine options.
 | `AONOHAKO_DURANTE_RUNTIME_IMAGE` | Actual immutable Durante overlay image identity, in `sha256:<64 lowercase hex digits>` form, supplied by the operator from deployment metadata. Required with either time setting, independently of the model's profile bindings. |
 | `AONOHAKO_DURANTE_CPUID_PROFILE` | Empty (default) exposes host CPUID. `x86-64-v1` or `x86-64-v2` makes the client report one fixed virtual processor to every application CPUID/XGETBV, so library and runtime dispatch, and therefore counts, do not follow the Cloud Run instance's processor. Complete reports carry the client's `cpuid_profile` receipt; a missing or different receipt makes the observation unavailable. Requires an enabled family. See [CPUID profiles](https://github.com/seo-rii/durante/blob/main/docs/CPUID_PROFILE.md). |
 | `AONOHAKO_DURANTE_LATENCY_BOUND` | `v1` enables the static block latency counter for measured executions. Empty or `off` disables it. A complete report from an enabled run carries `latency_bound: {"version":1,"cycles_x16":...}` for the process tree. The unit is one sixteenth of a modeled cycle. |
-| `AONOHAKO_DURANTE_MEMORY_OPERAND_BYTES` | Set to `v1` on v11 through v14r1 with an enabled measurement family and `AONOHAKO_DURANTE_LATENCY_BOUND=v1`. Empty or `off` omits the counter. A complete enabled report includes `memory_operand_bytes` with version 1 and the exact nominal byte total, including an observed zero. |
+| `AONOHAKO_DURANTE_MEMORY_OPERAND_BYTES` | Set to `v1` on v11 through v15 (including v14r1) with an enabled measurement family and `AONOHAKO_DURANTE_LATENCY_BOUND=v1`. Empty or `off` omits the counter. A complete enabled report includes `memory_operand_bytes` with version 1 and the exact nominal byte total, including an observed zero. |
 | `AONOHAKO_DURANTE_RUNTIME_DETERMINISM` | Empty or `off` (default) runs every launcher unchanged. `v1` pins runtime-internal nondeterminism of measured executions only: Node (`JAVASCRIPT`, and sources that run as JavaScript) gets `--predictable`, and CPython gets hash seed 0 (`-I` is replaced by `-s -P` and every `PYTHON*` variable except `PYTHONHASHSEED=0` is removed, because isolated mode ignores `PYTHONHASHSEED`); PyPy gets `PYTHONHASHSEED=0`, which it reads even under `-I`. Native targets and other launchers are unchanged. The options are part of the effective runtime-options descriptor, complete reports for a pinned launcher carry `runtime_determinism`, and an estimate requires the report to match the configuration. Schema 1 time models cannot bind a pinned launcher; use schema 2. Required by judge mode for `cpython`, `pypy` and `javascript-wasm`. Requires an enabled family. See [Runtime determinism](durante-runtime-options.md#runtime-determinism). |
 | `AONOHAKO_DURANTE_JUDGE_MODE` | `on` enables work-based judging (virtual-millisecond verdicts) and shadow comparisons; `shadow` enables only non-deciding `work_measurement_shadow` comparisons; empty or `off` disables both. See [work-based judging](durante-judging.md). |
 | `AONOHAKO_DURANTE_JUDGE_FAMILIES` | Comma-separated families a judge-mode request may ask to judge. Each must be an enabled, qualified measurement family. |
