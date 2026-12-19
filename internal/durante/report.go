@@ -78,6 +78,140 @@ func (b *MemoryOperandBytes) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MeterProtection preserves the raw collector's diagnostic receipt. The
+// worker never requests this mode and rejects it on local and remote runs.
+type MeterProtection struct {
+	Version uint64 `json:"version"`
+}
+
+// Locality records sampled address pairs from the plain counter. Each far
+// count is a subset of its pair count. These diagnostics do not price work.
+type Locality struct {
+	Version       uint64 `json:"version"`
+	SerialPairs   uint64 `json:"serial_pairs"`
+	SerialFar     uint64 `json:"serial_far"`
+	ParallelPairs uint64 `json:"parallel_pairs"`
+	ParallelFar   uint64 `json:"parallel_far"`
+}
+
+func (l Locality) valid() bool {
+	return l.Version == 1 && l.SerialFar <= l.SerialPairs && l.ParallelFar <= l.ParallelPairs
+}
+
+func (l *Locality) UnmarshalJSON(data []byte) error {
+	var decoded Locality
+	if err := decodeTimeModelFields(data, "locality", map[string]any{
+		"version":      &decoded.Version,
+		"serial_pairs": &decoded.SerialPairs, "serial_far": &decoded.SerialFar,
+		"parallel_pairs": &decoded.ParallelPairs, "parallel_far": &decoded.ParallelFar,
+	}); err != nil {
+		return err
+	}
+	if !decoded.valid() {
+		return fmt.Errorf("invalid locality version or pair counts")
+	}
+	*l = decoded
+	return nil
+}
+
+// Activity contains optional block and address samples from the plain counter.
+// Like Locality, it contributes no time or work-clock weight.
+type Activity struct {
+	Version           uint64  `json:"version"`
+	Blocks            uint64  `json:"blocks"`
+	BranchPairs       uint64  `json:"branch_pairs"`
+	Changes           uint64  `json:"changes"`
+	PeriodicChanges   *uint64 `json:"periodic_changes,omitempty"`
+	WriteEvictions    *uint64 `json:"write_evictions,omitempty"`
+	LoadDelayX4       *uint64 `json:"load_delay_x4,omitempty"`
+	OverlappedDivides *uint64 `json:"overlapped_divides,omitempty"`
+	BoundedHops       *uint64 `json:"bounded_hops,omitempty"`
+	Divides           uint64  `json:"divides"`
+	Indirect          uint64  `json:"indirect"`
+	ExcessX4          uint64  `json:"excess_x4"`
+	Addresses         uint64  `json:"addresses"`
+	Regions           uint64  `json:"regions"`
+	PressureX128      uint64  `json:"pressure_x128"`
+}
+
+func (a Activity) valid() bool {
+	// A write eviction can only come from a block without a sampled read.
+	if a.Addresses > a.Blocks {
+		return false
+	}
+	versionOK := a.Version == 1 && a.PeriodicChanges == nil && a.WriteEvictions == nil &&
+		a.LoadDelayX4 == nil && a.OverlappedDivides == nil && a.BoundedHops == nil ||
+		a.Version == 2 && a.PeriodicChanges != nil && *a.PeriodicChanges <= a.Changes &&
+			a.WriteEvictions != nil && *a.WriteEvictions <= a.Blocks-a.Addresses && a.LoadDelayX4 != nil &&
+			a.OverlappedDivides != nil && *a.OverlappedDivides <= a.Divides &&
+			a.BoundedHops != nil && *a.BoundedHops <= a.Blocks
+	// When a mathematical bound exceeds uint64, every representable count fits.
+	return versionOK && a.Changes <= a.BranchPairs && a.BranchPairs <= a.Blocks &&
+		a.Regions <= a.Addresses &&
+		(a.Blocks > math.MaxUint64/3 || a.Divides <= 3*a.Blocks && a.Indirect <= 3*a.Blocks) &&
+		(a.Blocks > math.MaxUint64/127 || a.ExcessX4 <= 127*a.Blocks) &&
+		(a.Blocks > math.MaxUint64/2048 || a.PressureX128 <= 2048*a.Blocks &&
+			(a.LoadDelayX4 == nil || *a.LoadDelayX4 <= 2048*a.Blocks))
+}
+
+func (a Activity) validFor(serialFar uint64) bool {
+	return a.valid() && (a.BoundedHops == nil || *a.BoundedHops <= serialFar)
+}
+
+func (a *Activity) UnmarshalJSON(data []byte) error {
+	var decoded Activity
+	if err := decodeTimeModelFields(data, "activity", map[string]any{
+		"version": &decoded.Version, "blocks": &decoded.Blocks,
+		"branch_pairs": &decoded.BranchPairs, "changes": &decoded.Changes,
+		"periodic_changes": &decoded.PeriodicChanges, "write_evictions": &decoded.WriteEvictions,
+		"load_delay_x4": &decoded.LoadDelayX4, "overlapped_divides": &decoded.OverlappedDivides,
+		"bounded_hops": &decoded.BoundedHops, "divides": &decoded.Divides, "indirect": &decoded.Indirect,
+		"excess_x4": &decoded.ExcessX4, "addresses": &decoded.Addresses, "regions": &decoded.Regions,
+		"pressure_x128": &decoded.PressureX128,
+	}, "periodic_changes", "write_evictions", "load_delay_x4", "overlapped_divides", "bounded_hops"); err != nil {
+		return err
+	}
+	if !decoded.valid() {
+		return fmt.Errorf("invalid activity version or counts")
+	}
+	*a = decoded
+	return nil
+}
+
+// REPLocality describes nested subsets of the supported MOVS and STOS bytes.
+// These diagnostics have no separate time or work-clock weight.
+type REPLocality struct {
+	Version         uint64 `json:"version"`
+	MOVSWideBytes   uint64 `json:"movs_wide_bytes"`
+	MOVSStreamBytes uint64 `json:"movs_stream_bytes"`
+	STOSWideBytes   uint64 `json:"stos_wide_bytes"`
+	STOSStreamBytes uint64 `json:"stos_stream_bytes"`
+}
+
+func (l REPLocality) valid() bool {
+	return l.Version == 1 && l.MOVSStreamBytes <= l.MOVSWideBytes && l.STOSStreamBytes <= l.STOSWideBytes
+}
+
+func (l REPLocality) validFor(b *REPBreakdown) bool {
+	return l.valid() && b != nil && b.Version == 1 && l.MOVSWideBytes <= b.MOVSBytes && l.STOSWideBytes <= b.STOSBytes
+}
+
+func (l *REPLocality) UnmarshalJSON(data []byte) error {
+	var decoded REPLocality
+	if err := decodeTimeModelFields(data, "REP locality", map[string]any{
+		"version":         &decoded.Version,
+		"movs_wide_bytes": &decoded.MOVSWideBytes, "movs_stream_bytes": &decoded.MOVSStreamBytes,
+		"stos_wide_bytes": &decoded.STOSWideBytes, "stos_stream_bytes": &decoded.STOSStreamBytes,
+	}); err != nil {
+		return err
+	}
+	if !decoded.valid() {
+		return fmt.Errorf("invalid REP locality version or byte counts")
+	}
+	*l = decoded
+	return nil
+}
+
 // REPBreakdown partitions supported REP work by instruction kind. A missing
 // breakdown is legacy, unspecified detail, not four observed zero counters.
 type REPBreakdown struct {
@@ -207,6 +341,10 @@ type Report struct {
 	REPBreakdown          *REPBreakdown         `json:"rep_breakdown,omitempty"`
 	LatencyBound          *LatencyBound         `json:"latency_bound,omitempty"`
 	MemoryOperandBytes    *MemoryOperandBytes   `json:"memory_operand_bytes,omitempty"`
+	Locality              *Locality             `json:"locality,omitempty"`
+	Activity              *Activity             `json:"activity,omitempty"`
+	REPLocality           *REPLocality          `json:"rep_locality,omitempty"`
+	MeterProtection       *MeterProtection      `json:"meter_protection,omitempty"`
 	Processes             int                   `json:"processes"`
 	Images                int                   `json:"images"`
 	SignalsObserved       uint64                `json:"signals_observed"`
@@ -248,18 +386,29 @@ func (r *Report) UnmarshalJSON(data []byte) error {
 	}
 	// encoding/json accepts case-insensitive aliases. Do not let a second
 	// spelling override an explicit trust or coverage statement.
-	protectedFields := []string{"integrity_verified", "measurement_contract", "rep_telemetry_status", "target_libc_attested", "installation", "rep_breakdown", "latency_bound", "memory_operand_bytes", "disallowed_cpu_features", "cpuid_profile", "runtime_determinism"}
-	if _, present := fields["latency_bound"]; present {
+	protectedFields := []string{
+		"integrity_verified", "measurement_contract", "rep_telemetry_status", "target_libc_attested", "installation",
+		"rep_breakdown", "latency_bound", "memory_operand_bytes", "locality", "activity", "rep_locality",
+		"disallowed_cpu_features", "cpuid_profile", "runtime_determinism",
+	}
+	if fields["rep_locality"] != nil {
+		protectedFields = append(protectedFields, "rep_bytes_enabled", "rep_bytes", "rep_entries", "unsupported_rep_entries")
+	}
+	if fields["latency_bound"] != nil || fields["locality"] != nil {
 		protectedFields = append(protectedFields, "complete", "instructions")
 	}
-	if _, present := fields["memory_operand_bytes"]; present {
-		protectedFields = append(protectedFields, "signals_observed", "quality", "engine_profile")
+	if fields["memory_operand_bytes"] != nil || fields["locality"] != nil {
+		protectedFields = append(protectedFields, "engine_profile", "signals_observed", "quality")
 		signals, exists := fields["signals_observed"]
 		if !exists || bytes.Equal(bytes.TrimSpace(signals), []byte("null")) {
-			return fmt.Errorf("missing signal observation for memory operand bytes")
+			return fmt.Errorf("missing signal observation on diagnostic report")
 		}
 	}
 	for key := range fields {
+		if strings.EqualFold(key, "meter_protection") || strings.EqualFold(key, "meter_protection_requested") ||
+			strings.EqualFold(key, "meter_protection_version") || strings.EqualFold(key, "vector") {
+			return fmt.Errorf("worker does not support meter protection")
+		}
 		for _, protected := range protectedFields {
 			if key != protected && strings.EqualFold(key, protected) {
 				return fmt.Errorf("noncanonical diagnostic contract field")
@@ -279,6 +428,24 @@ func (r *Report) UnmarshalJSON(data []byte) error {
 	}
 	if _, exists := fields["memory_operand_bytes"]; exists && (decoded.MemoryOperandBytes == nil || !(*Report)(&decoded).ValidMemoryOperandBytes()) {
 		return fmt.Errorf("invalid memory operand bytes on diagnostic report")
+	}
+	if _, exists := fields["activity"]; exists && (decoded.Activity == nil || decoded.Locality == nil) {
+		return fmt.Errorf("activity requires both activity and locality counters")
+	}
+	if _, exists := fields["rep_locality"]; exists && (decoded.REPLocality == nil || decoded.Activity == nil) {
+		return fmt.Errorf("REP locality requires both REP locality and activity counters")
+	}
+	if _, exists := fields["locality"]; exists && (decoded.Locality == nil || !(*Report)(&decoded).ValidSampleCounters()) {
+		return fmt.Errorf("invalid sample counters on diagnostic report")
+	}
+	if decoded.Locality != nil {
+		quality := "uninterrupted"
+		if decoded.SignalsObserved != 0 {
+			quality = "signals_observed"
+		}
+		if decoded.Quality != quality {
+			return fmt.Errorf("inconsistent signal observation on sampled report")
+		}
 	}
 	if _, exists := fields["disallowed_cpu_features"]; exists {
 		if len(decoded.DisallowedCPUFeatures) == 0 || cpupolicy.Validate(decoded.DisallowedCPUFeatures) != nil ||
@@ -317,7 +484,8 @@ func (r *Report) WithoutTotals(reason string) *Report {
 func (r *Report) ValidUnavailableResult() bool {
 	return r != nil && !r.Complete && r.Reason != "" && r.Quality == "incomplete" && r.REPTelemetryStatus == REPUnavailable &&
 		r.Instructions == nil && r.REPBytes == nil && r.REPEntries == nil && r.UnsupportedREPEntries == nil && r.REPBreakdown == nil && r.LatencyBound == nil && r.MemoryOperandBytes == nil &&
-		r.SignalsObserved == 0 && r.Processes == 0 && r.Images == 0 && len(r.DisallowedCPUFeatures) == 0 && r.CPUIDProfile == "" &&
+		r.Locality == nil && r.Activity == nil && r.REPLocality == nil &&
+		r.MeterProtection == nil && r.SignalsObserved == 0 && r.Processes == 0 && r.Images == 0 && len(r.DisallowedCPUFeatures) == 0 && r.CPUIDProfile == "" &&
 		r.RuntimeDeterminism == ""
 }
 
@@ -326,9 +494,21 @@ func (r *Report) ValidLatencyBound() bool {
 	return r != nil && (r.LatencyBound == nil || (r.Complete && r.Instructions != nil && r.LatencyBound.validFor(*r.Instructions)))
 }
 
+// ValidSampleCounters checks the plain-counter diagnostics. Older clients may
+// omit newer groups. Raw streams acquire their profile from the worker.
+func (r *Report) ValidSampleCounters() bool {
+	if r == nil || r.Locality == nil {
+		return r != nil && r.Activity == nil && r.REPLocality == nil
+	}
+	return r.EngineProfile == engineProfileV15 && r.Complete && r.Instructions != nil && *r.Instructions != 0 &&
+		r.LatencyBound == nil && r.MemoryOperandBytes == nil && r.MeterProtection == nil && r.Locality.valid() &&
+		(r.Activity == nil || r.Activity.validFor(r.Locality.SerialFar)) &&
+		(r.REPLocality == nil || (r.Activity != nil && r.REPEnabled && r.ValidREPTelemetry() && r.REPLocality.validFor(r.REPBreakdown)))
+}
+
 func supportsMemoryOperandBytes(profile string) bool {
 	return profile == engineProfileV11 || profile == engineProfileV12 || profile == engineProfileV13 ||
-		profile == engineProfileV14 || profile == engineProfileV14R1
+		profile == engineProfileV14 || profile == engineProfileV14R1 || profile == engineProfileV15
 }
 
 // ValidMemoryOperandBytes checks the counter's requirements for a published worker report.
@@ -341,7 +521,7 @@ func (r *Report) ValidMemoryOperandBytes() bool {
 // ValidDiagnosticContract rejects old, absent or promoted remote contracts.
 // A successful check still does not make application-writable counters trusted.
 func (r *Report) ValidDiagnosticContract() bool {
-	if r == nil || r.TargetLibcAttested || r.IntegrityVerified == nil || *r.IntegrityVerified || r.MeasurementContract == nil {
+	if r == nil || r.MeterProtection != nil || r.TargetLibcAttested || r.IntegrityVerified == nil || *r.IntegrityVerified || r.MeasurementContract == nil {
 		return false
 	}
 	c := r.MeasurementContract

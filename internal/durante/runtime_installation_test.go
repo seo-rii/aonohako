@@ -119,6 +119,7 @@ func TestClientSourceMustMatchWorker(t *testing.T) {
 		{"v13 package", []string{sourceCommitV13}, EngineProfile == engineProfileV13},
 		{"v14 package", []string{sourceCommitV14}, EngineProfile == engineProfileV14},
 		{"v14r1 package", []string{sourceCommitV14R1}, EngineProfile == engineProfileV14R1},
+		{"v15 package", []string{sourceCommitV15}, EngineProfile == engineProfileV15},
 		{"unknown source", []string{strings.Repeat("a", 40)}, false},
 		{"empty marker", []string{""}, false},
 		{"trailing newline", []string{SourceCommit + "\n"}, false},
@@ -280,7 +281,7 @@ func TestArchivedShadowInstallationUsesItsOriginalReplayPatch(t *testing.T) {
 func TestShadowRecordsPreserveProfileSourcePair(t *testing.T) {
 	identity := InstallationIdentity{RuntimeSourceCommit: runtimeSourceCommit, LauncherSHA256: strings.Repeat("a", 64),
 		ClientSHA256: strings.Repeat("b", 64), CoreSHA256: strings.Repeat("c", 64), Unchanged: true}
-	profiles := map[string]string{engineProfileV7: sourceCommitV7, engineProfileV8: sourceCommitV8, engineProfileV9: sourceCommitV9, engineProfileV10: sourceCommitV10, engineProfileV11: sourceCommitV11, engineProfileV12: sourceCommitV12, engineProfileV13: sourceCommitV13, engineProfileV14: sourceCommitV14, engineProfileV14R1: sourceCommitV14R1}
+	profiles := map[string]string{engineProfileV7: sourceCommitV7, engineProfileV8: sourceCommitV8, engineProfileV9: sourceCommitV9, engineProfileV10: sourceCommitV10, engineProfileV11: sourceCommitV11, engineProfileV12: sourceCommitV12, engineProfileV13: sourceCommitV13, engineProfileV14: sourceCommitV14, engineProfileV14R1: sourceCommitV14R1, engineProfileV15: sourceCommitV15}
 	for profile, expected := range profiles {
 		r := Report{EngineProfile: profile, Installation: &identity}
 		expectedPatch, expectedReplay := legacyRuntimePatchSHA256, legacyRuntimeCodeReplayPatchSHA256
@@ -289,10 +290,10 @@ func TestShadowRecordsPreserveProfileSourcePair(t *testing.T) {
 			expectedPatch, expectedReplay = v12RuntimePatchSHA256, v12RuntimeCodeReplayPatchSHA256
 		case engineProfileV13:
 			expectedPatch, expectedReplay = v13RuntimePatchSHA256, v12RuntimeCodeReplayPatchSHA256
-		case engineProfileV14:
-			expectedPatch, expectedReplay = v13RuntimePatchSHA256, v14RuntimeCodeReplayPatchSHA256
 		case engineProfileV14R1:
 			expectedPatch, expectedReplay = v13RuntimePatchSHA256, v14r1RuntimeCodeReplayPatchSHA256
+		case engineProfileV14, engineProfileV15:
+			expectedPatch, expectedReplay = v13RuntimePatchSHA256, v14RuntimeCodeReplayPatchSHA256
 		}
 		for _, source := range profiles {
 			identity.SourceCommit = source
@@ -432,7 +433,7 @@ func TestInstallationIdentityReadsLegacyWithoutQualifyingCurrentRuntime(t *testi
 
 func TestRuntimeInstallationPinsMatchVendoredSource(t *testing.T) {
 	vendor := filepath.Join("..", "..", "third_party")
-	for dir, commit := range map[string]string{"durante": sourceCommitV7, "durante-v8": sourceCommitV8, "durante-v9": sourceCommitV9, "durante-v10": sourceCommitV10, "durante-v11": sourceCommitV11, "durante-v12": sourceCommitV12, "durante-v13": sourceCommitV13, "durante-v14": sourceCommitV14, "durante-v14r1": sourceCommitV14R1} {
+	for dir, commit := range map[string]string{"durante": sourceCommitV7, "durante-v8": sourceCommitV8, "durante-v9": sourceCommitV9, "durante-v10": sourceCommitV10, "durante-v11": sourceCommitV11, "durante-v12": sourceCommitV12, "durante-v13": sourceCommitV13, "durante-v14": sourceCommitV14, "durante-v14r1": sourceCommitV14R1, "durante-v15": sourceCommitV15} {
 		data, err := os.ReadFile(filepath.Join(vendor, dir, "UPSTREAM.json"))
 		if err != nil {
 			t.Fatal(err)
@@ -450,10 +451,10 @@ func TestRuntimeInstallationPinsMatchVendoredSource(t *testing.T) {
 			patch, replay = v12RuntimePatchSHA256, v12RuntimeCodeReplayPatchSHA256
 		case sourceCommitV13:
 			patch, replay = v13RuntimePatchSHA256, v12RuntimeCodeReplayPatchSHA256
-		case sourceCommitV14:
-			patch, replay = v13RuntimePatchSHA256, v14RuntimeCodeReplayPatchSHA256
 		case sourceCommitV14R1:
 			patch, replay = v13RuntimePatchSHA256, v14r1RuntimeCodeReplayPatchSHA256
+		case sourceCommitV14, sourceCommitV15:
+			patch, replay = v13RuntimePatchSHA256, v14RuntimeCodeReplayPatchSHA256
 		}
 		if manifest.Files["toolkit/patches/dynamorio-vfork-lifetime.patch"] != patch ||
 			manifest.Files["toolkit/patches/dynamorio-code-replay.patch"] != replay {

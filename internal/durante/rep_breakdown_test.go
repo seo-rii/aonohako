@@ -93,7 +93,7 @@ func detailedREPTree() map[int][]event {
 }
 
 func TestREPBreakdownSumsForkExecImagesAndRejectsMixedCapabilities(t *testing.T) {
-	for _, syscall := range []int{57, 58} {
+	for _, syscall := range []uint64{57, 58} {
 		rows := detailedREPTree()
 		rows[10][1].Syscall = syscall
 		r := collectREPRows(t, rows)

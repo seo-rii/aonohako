@@ -48,6 +48,9 @@ const (
 
 	engineProfileV14R1 = "dynamorio-11.3-durante-v14r1-vm32m"
 	sourceCommitV14R1  = "9cdb2c3155a4dc311f546da4d97bc26c97b726ed"
+
+	engineProfileV15 = "dynamorio-11.3-durante-v15-vm32m"
+	sourceCommitV15  = "5d64073ea5b93b946d93f528f6c0e0e454d5f05c"
 )
 
 // InstallationIdentity is reproducibility metadata from the trusted runner.
@@ -107,6 +110,8 @@ func (r *Report) ValidShadowInstallationIdentity() bool {
 		return false
 	}
 	switch r.EngineProfile {
+	case engineProfileV15:
+		return r.Installation.validForSource(sourceCommitV15, v13RuntimePatchSHA256, v14RuntimeCodeReplayPatchSHA256)
 	case engineProfileV14R1:
 		return r.Installation.validForSource(sourceCommitV14R1, v13RuntimePatchSHA256, v14r1RuntimeCodeReplayPatchSHA256)
 	case engineProfileV14:
@@ -246,11 +251,16 @@ func installationFile(path string, maximum int64) ([]byte, error) {
 		return nil, err
 	}
 	defer f.Close()
-	return readInstallationData(f, info.Size())
+	data, err := readExactSize(f, info.Size())
+	if err != nil {
+		return nil, fmt.Errorf("runtime installation %w", err)
+	}
+	return data, nil
 }
 
-func readInstallationData(r io.Reader, size int64) ([]byte, error) {
-	// One extra byte detects growth after Lstat. EOF on exactly size bytes
+// Callers have checked a positive regular-file size against their own bound.
+func readExactSize(r io.Reader, size int64) ([]byte, error) {
+	// One extra byte detects growth after stat. EOF on exactly size bytes
 	// verifies the same length even when a read returns data and EOF together.
 	data := make([]byte, size+1)
 	for n := 0; n < len(data); {
@@ -263,7 +273,7 @@ func readInstallationData(r io.Reader, size int64) ([]byte, error) {
 			break
 		}
 	}
-	return nil, fmt.Errorf("runtime installation file changed or exceeds bound")
+	return nil, fmt.Errorf("file changed or exceeds bound")
 }
 
 // verifyRuntimeInstallation checks the pinned builder inputs and actual release

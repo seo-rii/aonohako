@@ -149,7 +149,7 @@ func (s *Session) WrapWithWorkClock(command []string, clockPath string, plan *Wo
 		args = append(args, "-live_work_v1", clockPath)
 		// A weighted cutoff must stop trusting the prefix on the same events
 		// that disqualify a terminal time estimate.
-		if (EngineProfile == engineProfileV12 || EngineProfile == engineProfileV13 || EngineProfile == engineProfileV14 || EngineProfile == engineProfileV14R1) && plan != nil && plan.TimePolicy != nil {
+		if (EngineProfile == engineProfileV12 || EngineProfile == engineProfileV13 || EngineProfile == engineProfileV14 || EngineProfile == engineProfileV14R1 || EngineProfile == engineProfileV15) && plan != nil && plan.TimePolicy != nil {
 			args = append(args, "-live_work_require_eligible")
 		}
 	}
@@ -207,6 +207,10 @@ func (s *Session) Collect(rootPID int) *Report {
 		// A legacy client, host CPUID or another profile cannot satisfy the
 		// configured virtual processor; never publish those totals.
 		report = incomplete("durante CPUID profile receipt does not match the configuration")
+	} else if report.MeterProtection != nil {
+		report = incomplete("durante meter protection was not requested")
+	} else if report.Locality != nil && EngineProfile != engineProfileV15 {
+		report = incomplete("durante locality is unsupported by this worker")
 	} else if err := s.config.ValidateReportCounters(&report); err != nil {
 		report = incomplete("durante " + err.Error())
 	}

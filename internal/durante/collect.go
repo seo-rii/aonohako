@@ -5,12 +5,11 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"io"
 	"math"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 )
 
 const (
@@ -25,165 +24,303 @@ var reportName = regexp.MustCompile(`^process-([1-9][0-9]*)\.jsonl$`)
 var segmentSuffix = regexp.MustCompile(`^[0-9]+$`)
 
 type event struct {
-	Schema                int     `json:"schema"`
-	ClientVersion         int     `json:"client_version"`
-	Authority             string  `json:"authority"`
-	Metric                string  `json:"metric"`
-	PID                   int     `json:"pid"`
-	Segment               string  `json:"segment"`
-	Seq                   uint64  `json:"seq"`
-	Event                 string  `json:"event"`
-	SDKVersion            string  `json:"sdk_version"`
-	Origin                string  `json:"origin"`
-	ParentPID             int     `json:"parent_pid"`
-	ParentSegment         string  `json:"parent_segment"`
-	REPEnabled            bool    `json:"rep_bytes_enabled"`
-	ChildPID              int     `json:"child_pid"`
-	Syscall               int     `json:"syscall"`
-	Supported             bool    `json:"supported"`
-	Result                int64   `json:"result"`
-	Instructions          uint64  `json:"instructions"`
-	REPBytes              uint64  `json:"rep_bytes"`
-	REPEntries            uint64  `json:"rep_entries"`
-	UnsupportedREPEntries uint64  `json:"unsupported_rep_entries"`
-	Signals               uint64  `json:"signals_observed"`
-	Valid                 bool    `json:"valid"`
-	AccountingError       bool    `json:"accounting_error"`
-	ThreadsStarted        uint64  `json:"threads_started"`
-	ThreadsFinished       uint64  `json:"threads_finished"`
-	ThreadsComplete       bool    `json:"threads_complete"`
-	Quality               string  `json:"quality"`
-	ExitSeen              bool    `json:"app_exit_seen"`
-	ExitCode              uint64  `json:"app_exit_code"`
-	REPBreakdownVersion   *uint64 `json:"rep_breakdown_version,omitempty"`
-	REPMOVSBytes          *uint64 `json:"rep_movs_bytes,omitempty"`
-	REPSTOSBytes          *uint64 `json:"rep_stos_bytes,omitempty"`
-	REPMOVSEntries        *uint64 `json:"rep_movs_entries,omitempty"`
-	REPSTOSEntries        *uint64 `json:"rep_stos_entries,omitempty"`
-	CPUPolicyVersion      *uint64 `json:"cpu_policy_version,omitempty"`
-	CPUPolicy             *string `json:"cpu_policy,omitempty"`
-	CPUFeature            *string `json:"feature,omitempty"`
-	CPUIDProfileVersion   *uint64 `json:"cpuid_profile_version,omitempty"`
-	CPUIDProfile          *string `json:"cpuid_profile,omitempty"`
-	LatencyBoundVersion   *uint64 `json:"latency_bound_version,omitempty"`
-	LatencyBoundX16       *uint64 `json:"latency_bound_x16,omitempty"`
+	Schema                 int     `json:"schema"`
+	ClientVersion          int     `json:"client_version"`
+	Authority              string  `json:"authority"`
+	Metric                 string  `json:"metric"`
+	PID                    int     `json:"pid"`
+	Segment                string  `json:"segment"`
+	Seq                    uint64  `json:"seq"`
+	Event                  string  `json:"event"`
+	SDKVersion             string  `json:"sdk_version"`
+	Origin                 string  `json:"origin"`
+	ParentPID              uint64  `json:"parent_pid"`
+	ParentSegment          string  `json:"parent_segment"`
+	REPEnabled             bool    `json:"rep_bytes_enabled"`
+	ChildPID               uint64  `json:"child_pid"`
+	Syscall                uint64  `json:"syscall"`
+	Supported              bool    `json:"supported"`
+	Result                 int64   `json:"result"`
+	Instructions           uint64  `json:"instructions"`
+	REPBytes               uint64  `json:"rep_bytes"`
+	REPEntries             uint64  `json:"rep_entries"`
+	UnsupportedREPEntries  uint64  `json:"unsupported_rep_entries"`
+	Signals                uint64  `json:"signals_observed"`
+	Valid                  bool    `json:"valid"`
+	AccountingError        bool    `json:"accounting_error"`
+	ThreadsStarted         uint64  `json:"threads_started"`
+	ThreadsFinished        uint64  `json:"threads_finished"`
+	ThreadsComplete        bool    `json:"threads_complete"`
+	Quality                string  `json:"quality"`
+	ExitSeen               bool    `json:"app_exit_seen"`
+	ExitCode               uint64  `json:"app_exit_code"`
+	REPBreakdownVersion    *uint64 `json:"rep_breakdown_version,omitempty"`
+	REPMOVSBytes           *uint64 `json:"rep_movs_bytes,omitempty"`
+	REPSTOSBytes           *uint64 `json:"rep_stos_bytes,omitempty"`
+	REPMOVSEntries         *uint64 `json:"rep_movs_entries,omitempty"`
+	REPSTOSEntries         *uint64 `json:"rep_stos_entries,omitempty"`
+	CPUPolicyVersion       *uint64 `json:"cpu_policy_version,omitempty"`
+	CPUPolicy              *string `json:"cpu_policy,omitempty"`
+	CPUFeature             *string `json:"feature,omitempty"`
+	CPUIDProfileVersion    *uint64 `json:"cpuid_profile_version,omitempty"`
+	CPUIDProfile           *string `json:"cpuid_profile,omitempty"`
+	MeterProtectionVersion *uint64 `json:"meter_protection_version,omitempty"`
+	LatencyBoundVersion    *uint64 `json:"latency_bound_version,omitempty"`
+	LatencyBoundX16        *uint64 `json:"latency_bound_x16,omitempty"`
 
 	MemoryOperandBytesVersion *uint64 `json:"memory_operand_bytes_version,omitempty"`
 	MemoryOperandBytes        *uint64 `json:"memory_operand_bytes,omitempty"`
+	LocalityVersion           *uint64 `json:"locality_version,omitempty"`
+	LocalitySerialPairs       *uint64 `json:"locality_serial_pairs,omitempty"`
+	LocalitySerialFar         *uint64 `json:"locality_serial_far,omitempty"`
+	LocalityParallelPairs     *uint64 `json:"locality_parallel_pairs,omitempty"`
+	LocalityParallelFar       *uint64 `json:"locality_parallel_far,omitempty"`
+	ActivityVersion           *uint64 `json:"activity_version,omitempty"`
+	ActivityBlocks            *uint64 `json:"activity_blocks,omitempty"`
+	ActivityBranchPairs       *uint64 `json:"activity_branch_pairs,omitempty"`
+	ActivityChanges           *uint64 `json:"activity_changes,omitempty"`
+	ActivityPeriodicChanges   *uint64 `json:"activity_periodic_changes,omitempty"`
+	ActivityWriteEvictions    *uint64 `json:"activity_write_evictions,omitempty"`
+	ActivityLoadDelayX4       *uint64 `json:"activity_load_delay_x4,omitempty"`
+	ActivityOverlappedDivides *uint64 `json:"activity_overlapped_divides,omitempty"`
+	ActivityBoundedHops       *uint64 `json:"activity_bounded_hops,omitempty"`
+	ActivityDivides           *uint64 `json:"activity_divides,omitempty"`
+	ActivityIndirect          *uint64 `json:"activity_indirect,omitempty"`
+	ActivityExcessX4          *uint64 `json:"activity_excess_x4,omitempty"`
+	ActivityAddresses         *uint64 `json:"activity_addresses,omitempty"`
+	ActivityRegions           *uint64 `json:"activity_regions,omitempty"`
+	ActivityPressureX128      *uint64 `json:"activity_pressure_x128,omitempty"`
+
+	REPLocalityVersion         *uint64 `json:"rep_locality_version,omitempty"`
+	REPLocalityMOVSWideBytes   *uint64 `json:"rep_locality_movs_wide_bytes,omitempty"`
+	REPLocalityMOVSStreamBytes *uint64 `json:"rep_locality_movs_stream_bytes,omitempty"`
+	REPLocalitySTOSWideBytes   *uint64 `json:"rep_locality_stos_wide_bytes,omitempty"`
+	REPLocalitySTOSStreamBytes *uint64 `json:"rep_locality_stos_stream_bytes,omitempty"`
+}
+
+func (row *event) hasActivityCounts() bool {
+	return row.ActivityBlocks != nil || row.ActivityBranchPairs != nil || row.ActivityChanges != nil ||
+		row.ActivityPeriodicChanges != nil || row.ActivityWriteEvictions != nil || row.ActivityLoadDelayX4 != nil ||
+		row.ActivityOverlappedDivides != nil || row.ActivityBoundedHops != nil || row.ActivityDivides != nil ||
+		row.ActivityIndirect != nil || row.ActivityExcessX4 != nil || row.ActivityAddresses != nil ||
+		row.ActivityRegions != nil || row.ActivityPressureX128 != nil
+}
+
+func (row *event) hasREPLocalityCounts() bool {
+	return row.REPLocalityMOVSWideBytes != nil || row.REPLocalityMOVSStreamBytes != nil ||
+		row.REPLocalitySTOSWideBytes != nil || row.REPLocalitySTOSStreamBytes != nil
+}
+
+// Use the event tags as the single list of known scalar fields. Decoding
+// directly into a Go struct would also accept case-insensitive aliases.
+// For example, REP_BYTES could overwrite the real rep_bytes counter.
+var eventFieldIndex = func() map[string]int {
+	t := reflect.TypeFor[event]()
+	index := make(map[string]int, t.NumField())
+	for i := 0; i < t.NumField(); i++ {
+		key, _, _ := strings.Cut(t.Field(i).Tag.Get("json"), ",")
+		index[key] = i
+	}
+	return index
+}()
+
+// Every known field must have its declared scalar type, even where it
+// is optional. Parse numeric tokens directly to keep the full uint64 range.
+func setEventField(dst reflect.Value, raw []byte, counters *[]uint64) bool {
+	if dst.Kind() == reflect.Pointer {
+		// A v15 terminal carries 26 optional counters. Allocate their
+		// storage in small groups, leaving absent counters nil and
+		// allocating no counter storage for events without them.
+		if dst.Type() == reflect.TypeFor[*uint64]() {
+			if len(*counters) == 0 {
+				*counters = make([]uint64, 8)
+			}
+			dst.Set(reflect.ValueOf(&(*counters)[0]))
+			*counters = (*counters)[1:]
+		} else {
+			dst.Set(reflect.New(dst.Type().Elem()))
+		}
+		dst = dst.Elem()
+	}
+	switch dst.Kind() {
+	case reflect.String:
+		s, ok := eventString(raw)
+		dst.SetString(string(s))
+		return ok
+	case reflect.Bool:
+		switch string(raw) {
+		case "true":
+			dst.SetBool(true)
+		case "false":
+			dst.SetBool(false)
+		default:
+			return false
+		}
+		return true
+	case reflect.Uint64:
+		n, err := strconv.ParseUint(string(raw), 10, 64)
+		dst.SetUint(n)
+		return err == nil
+	case reflect.Int: // Nonnegative schema, version and current PID.
+		n, err := strconv.ParseUint(string(raw), 10, strconv.IntSize-1)
+		dst.SetInt(int64(n))
+		return err == nil
+	case reflect.Int64: // Signed result. The upstream collectors parse -0 as a float.
+		n, err := strconv.ParseInt(string(raw), 10, 64)
+		dst.SetInt(n)
+		return err == nil && string(raw) != "-0"
+	}
+	return false
+}
+
+func eventString(raw []byte) ([]byte, bool) {
+	if len(raw) < 2 || raw[0] != '"' {
+		return nil, false
+	}
+	if bytes.IndexByte(raw, '\\') < 0 {
+		return raw[1 : len(raw)-1], true
+	}
+	// Decode escaped keys too, before checking for duplicates.
+	var value string
+	if err := json.Unmarshal(raw, &value); err != nil {
+		return nil, false
+	}
+	return []byte(value), true
+}
+
+// ValidJSONText has checked the whole line. Outside a quoted string,
+// only JSON whitespace can occur at or below the ASCII space byte.
+func skipEventSpace(input []byte) []byte {
+	for len(input) > 0 && input[0] <= ' ' {
+		input = input[1:]
+	}
+	return input
+}
+
+// Retain the exact spelling of each scalar. Only strings can contain
+// commas. Leave rest at the next delimiter or the end of the object.
+func eventScalar(input []byte) (raw, rest []byte, err error) {
+	input = skipEventSpace(input)
+	if len(input) == 0 {
+		return nil, nil, errors.New("missing report scalar")
+	}
+	switch input[0] {
+	case '{', '[':
+		return nil, nil, errors.New("non-scalar report field")
+	case '"':
+		for i := 1; i < len(input); i++ {
+			n := bytes.IndexByte(input[i:], '"')
+			if n < 0 {
+				break
+			}
+			i += n
+			// An odd run of backslashes escapes this quote.
+			start := i
+			for input[start-1] == '\\' {
+				start--
+			}
+			if (i-start)%2 == 0 {
+				return input[:i+1], skipEventSpace(input[i+1:]), nil
+			}
+		}
+		return nil, nil, errors.New("unterminated report string")
+	}
+	end := bytes.IndexByte(input, ',')
+	if end < 0 {
+		end = len(input)
+	}
+	raw = input[:end]
+	for len(raw) > 0 && raw[len(raw)-1] <= ' ' {
+		raw = raw[:len(raw)-1]
+	}
+	return raw, input[end:], nil
+}
+
+// The token has already passed JSON syntax checks. A long integer part
+// followed by a negative exponent can exceed ParseFloat's decimal buffer
+// before scaling. Move the decimal point first. The binary64 overflow
+// midpoint is itself a 309-digit integer, so the fractional tail cannot
+// affect which side of that boundary the absolute value falls on.
+func finiteEventNumber(raw []byte) bool {
+	if len(raw) > 309 {
+		digits := bytes.TrimPrefix(raw, []byte("-"))
+		if e := bytes.IndexAny(digits, "eE"); e >= 0 && digits[e+1] == '-' {
+			whole, _, _ := bytes.Cut(digits[:e], []byte("."))
+			shift, err := strconv.ParseUint(string(digits[e+2:]), 10, 64)
+			if err != nil || shift >= uint64(len(whole)) {
+				return true
+			}
+			raw = whole[:len(whole)-int(shift)]
+		}
+	}
+	_, err := strconv.ParseFloat(string(raw), 64)
+	return err == nil
 }
 
 func decodeEvent(data []byte) (event, error) {
 	var row event
-	if !utf8.Valid(data) {
-		return row, errors.New("invalid report UTF-8")
+	if bytes.IndexByte(data, '\r') >= 0 || !ValidJSONText(data) {
+		return row, errors.New("invalid report JSON or line ending")
 	}
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	token, err := decoder.Token()
-	if err != nil || token != json.Delim('{') {
+	data = bytes.TrimSpace(data)
+	if len(data) < 2 || data[0] != '{' {
 		return row, errors.New("invalid report object")
 	}
-	fields := map[string]json.RawMessage{}
-	for decoder.More() {
-		token, err = decoder.Token()
-		key, ok := token.(string)
+
+	// Known fields have a dense index. Only extensions need a map per
+	// record. The same presence check covers both kinds of fields.
+	known := make([]bool, len(eventFieldIndex))
+	extensions := map[string]bool{}
+	present := func(keys ...string) bool {
+		for _, key := range keys {
+			if i, ok := eventFieldIndex[key]; ok {
+				if !known[i] {
+					return false
+				}
+			} else if !extensions[key] {
+				return false
+			}
+		}
+		return true
+	}
+	dst := reflect.ValueOf(&row).Elem()
+	var counters []uint64
+	data = bytes.TrimSpace(data[1 : len(data)-1])
+	for len(data) > 0 {
+		name, rest, err := eventScalar(data)
+		key, ok := eventString(name)
 		if err != nil || !ok {
 			return row, errors.New("invalid report key")
 		}
-		if _, exists := fields[key]; exists {
+		// JSON syntax guarantees a colon after a key, then one value
+		// followed by a comma or the end of this object.
+		value, rest, err := eventScalar(rest[1:])
+		if err != nil {
+			return row, err
+		}
+		data = rest
+		if len(data) != 0 {
+			data = data[1:]
+		}
+		if i, ok := eventFieldIndex[string(key)]; ok {
+			if known[i] {
+				return row, errors.New("duplicate report key")
+			}
+			known[i] = true
+			if !setEventField(dst.Field(i), value, &counters) {
+				return row, errors.New("invalid report field type: " + string(key))
+			}
+			continue
+		}
+		if extensions[string(key)] {
 			return row, errors.New("duplicate report key")
 		}
-		var raw json.RawMessage
-		if err := decoder.Decode(&raw); err != nil {
-			return row, errors.New("invalid report value")
-		}
-		// Schema 1 fields are scalars. Reject nested structures instead of
-		// allowing unknown objects to conceal duplicate keys.
-		trimmed := bytes.TrimSpace(raw)
-		if len(trimmed) != 0 && (trimmed[0] == '{' || trimmed[0] == '[') {
-			return row, errors.New("non-scalar report field")
-		}
-		fields[key] = raw
-	}
-	if token, err = decoder.Token(); err != nil || token != json.Delim('}') {
-		return row, errors.New("invalid report object end")
-	}
-	if _, err = decoder.Token(); err != io.EOF {
-		return row, errors.New("trailing report data")
-	}
-	// Shadow the new fields while decoding the old record. Their exact keys
-	// are decoded below; encoding/json's case-folded aliases must not advertise
-	// or populate detail that the upstream scalar-key collectors would ignore.
-	legacy := struct {
-		*event
-		Schema              json.RawMessage `json:"schema"`
-		ClientVersion       json.RawMessage `json:"client_version"`
-		Authority           json.RawMessage `json:"authority"`
-		Metric              json.RawMessage `json:"metric"`
-		PID                 json.RawMessage `json:"pid"`
-		Segment             json.RawMessage `json:"segment"`
-		Seq                 json.RawMessage `json:"seq"`
-		Event               json.RawMessage `json:"event"`
-		SDKVersion          json.RawMessage `json:"sdk_version"`
-		Origin              json.RawMessage `json:"origin"`
-		ParentPID           json.RawMessage `json:"parent_pid"`
-		ParentSegment       json.RawMessage `json:"parent_segment"`
-		REPEnabled          json.RawMessage `json:"rep_bytes_enabled"`
-		REPBreakdownVersion json.RawMessage `json:"rep_breakdown_version"`
-		REPMOVSBytes        json.RawMessage `json:"rep_movs_bytes"`
-		REPSTOSBytes        json.RawMessage `json:"rep_stos_bytes"`
-		REPMOVSEntries      json.RawMessage `json:"rep_movs_entries"`
-		REPSTOSEntries      json.RawMessage `json:"rep_stos_entries"`
-		CPUPolicyVersion    json.RawMessage `json:"cpu_policy_version"`
-		CPUPolicy           json.RawMessage `json:"cpu_policy"`
-		CPUFeature          json.RawMessage `json:"feature"`
-		CPUIDProfileVersion json.RawMessage `json:"cpuid_profile_version"`
-		CPUIDProfile        json.RawMessage `json:"cpuid_profile"`
-		Signals             json.RawMessage `json:"signals_observed"`
-		Quality             json.RawMessage `json:"quality"`
-		Instructions        json.RawMessage `json:"instructions"`
-		LatencyBoundVersion json.RawMessage `json:"latency_bound_version"`
-		LatencyBoundX16     json.RawMessage `json:"latency_bound_x16"`
-
-		MemoryOperandBytesVersion json.RawMessage `json:"memory_operand_bytes_version"`
-		MemoryOperandBytes        json.RawMessage `json:"memory_operand_bytes"`
-	}{event: &row}
-	if err := json.Unmarshal(data, &legacy); err != nil {
-		return row, errors.New("invalid report field type")
-	}
-	// A native startup receipt relies on these exact metadata keys. Decode
-	// them explicitly so an unknown case-folded alias cannot replace a root's
-	// schema, identity, origin, or lifecycle sequence.
-	for key, target := range map[string]any{
-		"schema": &row.Schema, "client_version": &row.ClientVersion,
-		"authority": &row.Authority, "metric": &row.Metric, "pid": &row.PID,
-		"segment": &row.Segment, "seq": &row.Seq, "event": &row.Event,
-		"sdk_version": &row.SDKVersion, "origin": &row.Origin,
-		"parent_pid": &row.ParentPID, "parent_segment": &row.ParentSegment,
-		"rep_bytes_enabled": &row.REPEnabled,
-		"instructions":      &row.Instructions,
-		"signals_observed":  &row.Signals, "quality": &row.Quality,
-	} {
-		if raw, present := fields[key]; present && json.Unmarshal(raw, target) != nil {
-			return row, errors.New("invalid report field type")
-		}
-	}
-	for key, target := range map[string]**uint64{
-		"rep_breakdown_version": &row.REPBreakdownVersion,
-		"rep_movs_bytes":        &row.REPMOVSBytes, "rep_stos_bytes": &row.REPSTOSBytes,
-		"rep_movs_entries": &row.REPMOVSEntries, "rep_stos_entries": &row.REPSTOSEntries,
-		"cpu_policy_version":           &row.CPUPolicyVersion,
-		"cpuid_profile_version":        &row.CPUIDProfileVersion,
-		"latency_bound_version":        &row.LatencyBoundVersion,
-		"latency_bound_x16":            &row.LatencyBoundX16,
-		"memory_operand_bytes_version": &row.MemoryOperandBytesVersion,
-		"memory_operand_bytes":         &row.MemoryOperandBytes,
-	} {
-		if raw, present := fields[key]; present {
-			var value uint64
-			if bytes.Equal(bytes.TrimSpace(raw), []byte("null")) || json.Unmarshal(raw, &value) != nil {
-				return row, errors.New("invalid unsigned report field: " + key)
+		extensions[string(key)] = true
+		if value[0] == '-' || ('0' <= value[0] && value[0] <= '9') {
+			// Unknown scalars are allowed, but a number must still fit f64.
+			if !finiteEventNumber(value) {
+				return row, errors.New("nonfinite report number")
 			}
-			*target = &value
 		}
 	}
 	if row.REPBreakdownVersion != nil && *row.REPBreakdownVersion != 1 {
@@ -201,14 +338,33 @@ func decodeEvent(data []byte) (event, error) {
 	if row.MemoryOperandBytes != nil && row.Event != "end" && row.Event != "exec_attempt" {
 		return row, errors.New("memory operand bytes outside terminal")
 	}
-	for key, target := range map[string]**string{"cpu_policy": &row.CPUPolicy, "feature": &row.CPUFeature, "cpuid_profile": &row.CPUIDProfile} {
-		if raw, present := fields[key]; present {
-			var value string
-			if bytes.Equal(bytes.TrimSpace(raw), []byte("null")) || json.Unmarshal(raw, &value) != nil {
-				return row, errors.New("invalid CPU policy field type")
-			}
-			*target = &value
-		}
+	if row.MeterProtectionVersion != nil && (row.Event != "start" || *row.MeterProtectionVersion != 1) {
+		return row, errors.New("invalid meter protection capability")
+	}
+	// The only event that can carry a vector is an integrity violation,
+	// which always makes the run unavailable.
+	if present("vector") || row.Event == "integrity_violation" {
+		return row, errors.New("integrity violation or unexpected vector")
+	}
+	if row.LocalityVersion != nil && (row.Event != "start" || *row.LocalityVersion != 1 || row.LatencyBoundVersion != nil || row.MeterProtectionVersion != nil) {
+		return row, errors.New("invalid locality capability")
+	}
+	if row.Event != "end" && row.Event != "exec_attempt" &&
+		(row.LocalitySerialPairs != nil || row.LocalitySerialFar != nil || row.LocalityParallelPairs != nil || row.LocalityParallelFar != nil) {
+		return row, errors.New("locality counts outside terminal")
+	}
+	if v := row.ActivityVersion; v != nil && (row.Event != "start" || (*v != 1 && *v != 2) || row.LocalityVersion == nil) {
+		return row, errors.New("invalid activity capability")
+	}
+	if row.Event != "end" && row.Event != "exec_attempt" && row.hasActivityCounts() {
+		return row, errors.New("activity counts outside terminal")
+	}
+	if row.REPLocalityVersion != nil && (row.Event != "start" || *row.REPLocalityVersion != 1 ||
+		row.ActivityVersion == nil || !row.REPEnabled || row.REPBreakdownVersion == nil) {
+		return row, errors.New("invalid REP locality capability")
+	}
+	if row.Event != "end" && row.Event != "exec_attempt" && row.hasREPLocalityCounts() {
+		return row, errors.New("REP locality counts outside terminal")
 	}
 	if _, err := eventCPUPolicy(row); err != nil {
 		return row, err
@@ -216,34 +372,39 @@ func decodeEvent(data []byte) (event, error) {
 	if _, err := eventCPUIDProfile(row); err != nil {
 		return row, err
 	}
-	required := []string{"schema", "client_version", "authority", "metric", "pid", "segment", "seq", "event"}
+	var complete bool
 	switch row.Event {
 	case "start":
-		required = append(required, "sdk_version", "origin", "parent_pid", "parent_segment", "rep_bytes_enabled")
+		complete = present("sdk_version", "origin", "parent_pid", "parent_segment", "rep_bytes_enabled")
 	case "spawn":
-		required = append(required, "child_pid", "syscall", "supported")
+		complete = present("child_pid", "syscall", "supported")
 	case "exec_failed":
-		required = append(required, "syscall", "result")
+		complete = present("syscall", "result")
 	case "cpu_feature_violation":
-		required = append(required, "feature")
+		complete = present("feature")
 	case "exec_attempt", "end":
-		required = append(required, "instructions", "rep_bytes", "rep_entries", "unsupported_rep_entries", "signals_observed", "valid", "accounting_error", "threads_started", "threads_finished", "threads_complete", "quality", "app_exit_code")
+		totals := present("instructions", "rep_bytes", "rep_entries", "unsupported_rep_entries", "signals_observed",
+			"valid", "accounting_error", "threads_started", "threads_finished", "threads_complete",
+			"quality", "app_exit_code")
+		if row.Event == "exec_attempt" {
+			// exec_failed discards the provisional counts. A new image
+			// selects them, so terminalCounters must reject a missing
+			// value even when the field's zero value would be legal.
+			row.Valid = row.Valid && totals
+			complete = true
+		} else {
+			complete = totals && present("app_exit_seen")
+		}
 	default:
 		return row, errors.New("unsupported lifecycle event")
 	}
-	if row.Event == "end" {
-		required = append(required, "app_exit_seen")
-	}
-	for _, key := range required {
-		value, ok := fields[key]
-		if !ok || bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
-			return row, errors.New("missing report field")
-		}
+	if !complete || !present("schema", "client_version", "authority", "metric", "pid", "segment", "seq", "event") {
+		return row, errors.New("missing report field")
 	}
 	return row, nil
 }
 
-func validPID(pid int) bool { return pid > 0 && int64(pid) <= math.MaxInt32 }
+func validPID[T int | uint64](pid T) bool { return pid > 0 && pid <= math.MaxInt32 }
 
 func eventCPUPolicy(row event) (string, error) {
 	if row.CPUFeature != nil && row.Event != "cpu_feature_violation" {
@@ -333,6 +494,126 @@ func terminalREPBreakdown(row event, enabled, advertised bool) (*REPBreakdown, e
 	return &breakdown, nil
 }
 
+// Only selected checkpoints contribute. A failed exec resumes the old image
+// and its next terminal includes work performed before the attempt.
+func (totals *Locality) addTerminal(row event) error {
+	counts := [4]*uint64{row.LocalitySerialPairs, row.LocalitySerialFar, row.LocalityParallelPairs, row.LocalityParallelFar}
+	for _, count := range counts {
+		if (count != nil) != (totals != nil) {
+			return errors.New("locality counts do not match advertised capability")
+		}
+	}
+	if totals == nil {
+		return nil
+	}
+	if *row.LocalitySerialFar > *row.LocalitySerialPairs || *row.LocalityParallelFar > *row.LocalityParallelPairs {
+		return errors.New("locality far count exceeds pair count")
+	}
+	for i, total := range [4]*uint64{&totals.SerialPairs, &totals.SerialFar, &totals.ParallelPairs, &totals.ParallelFar} {
+		if *counts[i] > math.MaxUint64-*total {
+			return errors.New("locality aggregate overflow")
+		}
+		*total += *counts[i]
+	}
+	return nil
+}
+
+type sampleCount struct{ raw, value, total *uint64 }
+
+// Keep each image's values alongside the tentative sum so an invalid
+// checkpoint cannot hide behind the other images' counters.
+func addSampleCounts(group string, fields []sampleCount) error {
+	for _, field := range fields {
+		if field.raw == nil {
+			return errors.New("missing " + group + " count")
+		}
+		if *field.raw > math.MaxUint64-*field.total {
+			return errors.New(group + " aggregate overflow")
+		}
+		*field.value = *field.raw
+		*field.total += *field.raw
+	}
+	return nil
+}
+
+func (totals *Activity) addTerminal(row *event) error {
+	if totals == nil {
+		if row.hasActivityCounts() {
+			return errors.New("activity counts without advertised capability")
+		}
+		return nil
+	}
+	sample := Activity{Version: totals.Version, PeriodicChanges: row.ActivityPeriodicChanges,
+		WriteEvictions: row.ActivityWriteEvictions, LoadDelayX4: row.ActivityLoadDelayX4,
+		OverlappedDivides: row.ActivityOverlappedDivides, BoundedHops: row.ActivityBoundedHops}
+	sum := *totals
+	if err := addSampleCounts("activity", []sampleCount{
+		{row.ActivityBlocks, &sample.Blocks, &sum.Blocks},
+		{row.ActivityBranchPairs, &sample.BranchPairs, &sum.BranchPairs},
+		{row.ActivityChanges, &sample.Changes, &sum.Changes},
+		{row.ActivityDivides, &sample.Divides, &sum.Divides},
+		{row.ActivityIndirect, &sample.Indirect, &sum.Indirect},
+		{row.ActivityExcessX4, &sample.ExcessX4, &sum.ExcessX4},
+		{row.ActivityAddresses, &sample.Addresses, &sum.Addresses},
+		{row.ActivityRegions, &sample.Regions, &sum.Regions},
+		{row.ActivityPressureX128, &sample.PressureX128, &sum.PressureX128},
+	}); err != nil {
+		return err
+	}
+	if row.LocalitySerialFar == nil || !sample.validFor(*row.LocalitySerialFar) {
+		return errors.New("invalid terminal activity counts")
+	}
+	if sample.Version == 2 {
+		// Load delay can overflow even when the block count fits. Keep
+		// tentative sums separate from both the input and prior totals.
+		for _, field := range []struct {
+			value *uint64
+			total **uint64
+		}{
+			{sample.PeriodicChanges, &sum.PeriodicChanges},
+			{sample.WriteEvictions, &sum.WriteEvictions},
+			{sample.LoadDelayX4, &sum.LoadDelayX4},
+			{sample.OverlappedDivides, &sum.OverlappedDivides},
+			{sample.BoundedHops, &sum.BoundedHops},
+		} {
+			n := *field.value
+			if prior := *field.total; prior != nil {
+				if n > math.MaxUint64-*prior {
+					return errors.New("activity aggregate overflow")
+				}
+				n += *prior
+			}
+			*field.total = &n
+		}
+	}
+	*totals = sum
+	return nil
+}
+
+func (totals *REPLocality) addTerminal(row *event, breakdown *REPBreakdown) error {
+	if totals == nil {
+		if row.hasREPLocalityCounts() {
+			return errors.New("REP locality counts without advertised capability")
+		}
+		return nil
+	}
+	sample := REPLocality{Version: 1}
+	sum := *totals
+	if err := addSampleCounts("REP locality", []sampleCount{
+		{row.REPLocalityMOVSWideBytes, &sample.MOVSWideBytes, &sum.MOVSWideBytes},
+		{row.REPLocalityMOVSStreamBytes, &sample.MOVSStreamBytes, &sum.MOVSStreamBytes},
+		{row.REPLocalitySTOSWideBytes, &sample.STOSWideBytes, &sum.STOSWideBytes},
+		{row.REPLocalitySTOSStreamBytes, &sample.STOSStreamBytes, &sum.STOSStreamBytes},
+	}); err != nil {
+		return err
+	}
+	if !sample.validFor(breakdown) {
+		return errors.New("invalid terminal REP locality counts")
+	}
+	*totals = sum
+	return nil
+}
+
 func nativeCPUStartupPolicy(streams map[int][]event, rootPID int) ([]cpupolicy.Feature, string, error) {
 	if !validPID(rootPID) || len(streams) == 0 || len(streams) > maxProcesses {
 		return nil, "", errors.New("root PID or process count invalid")
@@ -406,6 +687,10 @@ func aggregate(streams map[int][]event, rootPID int) (report Report, err error) 
 	edges := map[int]lineage{}
 	var totals [5]uint64
 	breakdownTotals := REPBreakdown{Version: 1}
+	var protection *MeterProtection
+	if streams[rootPID][0].MeterProtectionVersion != nil {
+		protection = &MeterProtection{Version: 1}
+	}
 	var latency *LatencyBound
 	if streams[rootPID][0].LatencyBoundVersion != nil {
 		latency = &LatencyBound{Version: 1}
@@ -413,6 +698,18 @@ func aggregate(streams map[int][]event, rootPID int) (report Report, err error) 
 	var operandBytes *MemoryOperandBytes
 	if streams[rootPID][0].MemoryOperandBytesVersion != nil {
 		operandBytes = &MemoryOperandBytes{Version: 1}
+	}
+	var locality *Locality
+	if streams[rootPID][0].LocalityVersion != nil {
+		locality = &Locality{Version: 1}
+	}
+	var activity *Activity
+	if v := streams[rootPID][0].ActivityVersion; v != nil {
+		activity = &Activity{Version: *v}
+	}
+	var repLocality *REPLocality
+	if streams[rootPID][0].REPLocalityVersion != nil {
+		repLocality = &REPLocality{Version: 1}
 	}
 	images := 0
 	repKnown, repEnabled, breakdownEnabled := false, false, false
@@ -455,6 +752,15 @@ func aggregate(streams map[int][]event, rootPID int) (report Report, err error) 
 				return errors.New("memory operand bytes aggregate overflow")
 			}
 			operandBytes.Bytes += *row.MemoryOperandBytes
+		}
+		if err := locality.addTerminal(row); err != nil {
+			return err
+		}
+		if err := activity.addTerminal(&row); err != nil {
+			return err
+		}
+		if err := repLocality.addTerminal(&row, breakdown); err != nil {
+			return err
 		}
 		for i, value := range counts {
 			if totals[i] > math.MaxUint64-value {
@@ -501,6 +807,19 @@ func aggregate(streams map[int][]event, rootPID int) (report Report, err error) 
 				if (row.MemoryOperandBytesVersion != nil) != (operandBytes != nil) {
 					return Report{}, errors.New("mixed memory operand bytes capabilities")
 				}
+				if (row.MeterProtectionVersion != nil) != (protection != nil) {
+					return Report{}, errors.New("mixed meter protection capabilities")
+				}
+				if (row.LocalityVersion != nil) != (locality != nil) {
+					return Report{}, errors.New("mixed locality capabilities")
+				}
+				if (row.ActivityVersion != nil) != (activity != nil) ||
+					activity != nil && *row.ActivityVersion != activity.Version {
+					return Report{}, errors.New("mixed activity capabilities")
+				}
+				if (row.REPLocalityVersion != nil) != (repLocality != nil) {
+					return Report{}, errors.New("mixed REP locality capabilities")
+				}
 				repKnown = true
 				repEnabled = row.REPEnabled
 				breakdownEnabled = row.REPBreakdownVersion != nil
@@ -512,7 +831,7 @@ func aggregate(streams map[int][]event, rootPID int) (report Report, err error) 
 					} else if row.Origin != "fork" || !validPID(row.ParentPID) {
 						return Report{}, errors.New("unlinked child origin")
 					}
-					processes[pid] = lineage{row.ParentPID, row.ParentSegment}
+					processes[pid] = lineage{int(row.ParentPID), row.ParentSegment}
 				} else {
 					if pending == nil || row.Origin != "initial" || row.ParentPID != 0 || row.ParentSegment != "" {
 						return Report{}, errors.New("exec image without checkpoint")
@@ -539,16 +858,17 @@ func aggregate(streams map[int][]event, rootPID int) (report Report, err error) 
 				}
 				return Report{}, errors.New("disallowed CPU feature: " + *row.CPUFeature)
 			case "spawn":
-				if !validPID(row.ChildPID) || row.ChildPID == pid || !row.Supported {
+				if !validPID(row.ChildPID) || row.ChildPID == uint64(pid) || !row.Supported {
 					return Report{}, errors.New("invalid child edge")
 				}
-				if _, exists := edges[row.ChildPID]; exists {
+				child := int(row.ChildPID)
+				if _, exists := edges[child]; exists {
 					return Report{}, errors.New("duplicate child edge")
 				}
 				if row.Syscall != 56 && row.Syscall != 57 && row.Syscall != 58 && row.Syscall != 435 {
 					return Report{}, errors.New("invalid spawn syscall")
 				}
-				edges[row.ChildPID] = lineage{pid, live}
+				edges[child] = lineage{pid, live}
 			case "exec_attempt":
 				if pending != nil {
 					return Report{}, errors.New("missing exec result")
@@ -607,8 +927,16 @@ func aggregate(streams map[int][]event, rootPID int) (report Report, err error) 
 	if breakdownEnabled {
 		breakdown = &breakdownTotals
 	}
+	if activity != nil && (locality == nil || !activity.validFor(locality.SerialFar)) {
+		return Report{}, errors.New("invalid aggregate activity counts")
+	}
+	if repLocality != nil && !repLocality.validFor(breakdown) {
+		return Report{}, errors.New("invalid aggregate REP locality counts")
+	}
 	return Report{Schema: 1, ClientVersion: 1, Metric: Metric, Authority: Authority, Scope: Scope, REPEnabled: repEnabled, Complete: true, Quality: quality, Instructions: &totals[0], REPBytes: &totals[1], REPEntries: &totals[2], UnsupportedREPEntries: &totals[3], SignalsObserved: totals[4], Processes: len(processes), Images: images,
-		IntegrityVerified: diagnosticFalse(), MeasurementContract: DiagnosticContract(), REPTelemetryStatus: repTelemetryStatus(repEnabled, totals[3]), REPBreakdown: breakdown, LatencyBound: latency, MemoryOperandBytes: operandBytes, DisallowedCPUFeatures: features, CPUIDProfile: cpuid}, nil
+		IntegrityVerified: diagnosticFalse(), MeasurementContract: DiagnosticContract(), REPTelemetryStatus: repTelemetryStatus(repEnabled, totals[3]),
+		REPBreakdown: breakdown, LatencyBound: latency, MemoryOperandBytes: operandBytes, MeterProtection: protection,
+		Locality: locality, Activity: activity, REPLocality: repLocality, DisallowedCPUFeatures: features, CPUIDProfile: cpuid}, nil
 }
 
 func CollectDirectory(directory string, rootPID int) Report {

@@ -1,4 +1,4 @@
-//go:build !durante_v12 && !durante_v13 && !durante_v14 && !durante_v14r1
+//go:build !durante_v12 && !durante_v13 && !durante_v14 && !durante_v14r1 && !durante_v15
 
 package durante
 

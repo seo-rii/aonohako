@@ -8,7 +8,7 @@ import (
 	"testing/iotest"
 )
 
-func TestReadInstallationData(t *testing.T) {
+func TestReadExactSize(t *testing.T) {
 	for _, tc := range []struct {
 		name string
 		r    io.Reader
@@ -23,7 +23,7 @@ func TestReadInstallationData(t *testing.T) {
 		{"error with last byte", iotest.DataErrReader(io.MultiReader(strings.NewReader("abc"), iotest.ErrReader(errors.New("read failed")))), false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			data, err := readInstallationData(tc.r, 3)
+			data, err := readExactSize(tc.r, 3)
 			if tc.ok {
 				if err != nil || string(data) != "abc" {
 					t.Fatalf("read returned %q, %v", data, err)

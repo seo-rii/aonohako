@@ -51,12 +51,14 @@ func readStreams(directory string) (map[int][]event, error) {
 		if len(data) == 0 || data[len(data)-1] != '\n' {
 			return nil, errors.New("incomplete report")
 		}
-		lines := bytes.Split(data[:len(data)-1], []byte{'\n'})
-		if len(lines) > maxEvents {
+		// Check the bound before allocating a row or slice per line.
+		// The required trailing newline counts the last event too.
+		count := bytes.Count(data, []byte{'\n'})
+		if count > maxEvents {
 			return nil, errors.New("event count exceeded")
 		}
-		rows := make([]event, 0, len(lines))
-		for _, line := range lines {
+		rows := make([]event, 0, count)
+		for line := range bytes.SplitSeq(data[:len(data)-1], []byte{'\n'}) {
 			if len(line) == 0 || len(line) >= maxLineBytes {
 				return nil, errors.New("event size outside bound")
 			}
@@ -88,8 +90,9 @@ func readReportAt(root int, name string) ([]byte, error) {
 	if before.Size <= 0 || before.Size > maxFileBytes {
 		return nil, errors.New("report size outside bound")
 	}
-	data, err := io.ReadAll(io.LimitReader(file, maxFileBytes+1))
-	if err != nil || int64(len(data)) != before.Size || unix.Fstat(fd, &after) != nil || after.Size != before.Size || after.Mtim != before.Mtim || after.Ctim != before.Ctim || after.Nlink != 1 {
+	data, err := readExactSize(file, before.Size)
+	if err != nil || unix.Fstat(fd, &after) != nil || after.Size != before.Size ||
+		after.Mtim != before.Mtim || after.Ctim != before.Ctim || after.Nlink != 1 {
 		return nil, errors.New("report changed or is incomplete")
 	}
 	return data, nil
