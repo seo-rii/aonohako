@@ -920,9 +920,18 @@ On [three further problems](https://github.com/seo-rii/durante/blob/4830ffa50789
 the public clock missed seven timeouts among 93 settled submission
 limits. A branch adjustment corrected one. The [key layout test](https://github.com/seo-rii/durante/blob/f1c0cb531dd0cd949fc32d955c7c71e5ff927394/experiments/locality/KEYSLOTS.md)
 isolated another source of error. Two inputs produced identical
-complete worker measurements in all eight runs, yet only one
-timed out in every native vote at 16 ms. No deterministic function
-of the existing report and limit can supply both verdicts.
+complete worker measurements in all eight runs. Both inputs had a
+5.995 ms estimate. At 16 ms, the dense input passed every native
+vote and the spread input timed out every time.
+
+A [second recording](https://github.com/seo-rii/durante/blob/ee8a39ec4167ede09b6d6e36e9c1bfb3c296c974/experiments/locality/REPORT_LIMITS.md#which-disagreements-repeated)
+repeated all 1,056 native launches for the 88 inputs in the two
+affected problems. Of seven sets of identical reports with conflicting
+native decisions in the original comparison, only the key layout
+pair still disagreed across eight held-out votes per input. A
+deterministic function of the report and limit must misjudge at
+least one of those inputs. Another input can still decide the
+submission.
 
 The [extended comparison](https://github.com/seo-rii/durante/blob/3f0637d2e19bd924e046ed28ff0fe7444f6a9753/experiments/locality/JUDGE_GRID.md#all-75-problems)
 uses the same v15r1 clock for every problem. It compares 8,880
@@ -969,6 +978,38 @@ false timeouts on individual inputs. The two new problems added
 the same six timeouts on ballots among 59 settled submission limits
 across both problems. Five decisions remained split.
 
+The [saved register comparison](https://github.com/seo-rii/durante/blob/1cc88717977be533eebdf4bae4dcf8d282a6af4a/experiments/locality/SAVED_UPDATES.md#results)
+kept the same worker clock and prices. The two experimental
+clients each made 72 submission errors on the earlier 71
+problems. Counting all 73 development problems, saving a register
+and recognizing reversed fields reduced errors from 79 to 74.
+All five corrections were on ballots. There was one new false
+timeout on a single ballot input at 8 ms.
+
+On two new problems, both clients and the installed worker
+missed the same five return interval timeouts out of 64
+submission limits. All five recurred in a second native recording.
+Across all 75 problems, the saved register client missed 69
+timeouts and predicted ten extra ones among 2,312 settled limits.
+In the paired runs, metered CPU time fell by 0.24%. The central
+95% of changes after resampling whole problems ranged from 0.82%
+lower to 0.33% higher. Keep native judging enabled.
+
+The [offline viewer](https://github.com/seo-rii/durante/blob/1cc88717977be533eebdf4bae4dcf8d282a6af4a/experiments/locality/SAVED_UPDATES.md#replay)
+shows whether an input that triggered a simulated timeout also
+timed out unanimously in the worker. Select **전체 75개** for
+the original comparison. The two smaller groups also show a
+second native recording and the votes pooled by input.
+
+A [diagnostic on return intervals and subset sums](https://github.com/seo-rii/durante/blob/8e559c9b210503e6a3c73ea9bb74abe557c13117/experiments/locality/TESTED_READS.md#results)
+illustrates why an accurate submission verdict can be misleading.
+Tracking paired reads before a zero test recovered two missed
+submission timeouts. On one of those submissions, the client
+predicted 11.51 ms for an input that timed out at 16 ms in all
+eight native votes. It predicted 16.11 ms on a different input
+whose votes were mixed. Only the other correction matched a
+confirmed late input.
+
 The [nearest XOR experiment](https://github.com/seo-rii/durante/blob/4f403cb267c325cc7a10d5ff1b1df7e7d1bb9926/experiments/locality/XORNEAREST.md)
 tested new executables and inputs after the signed tree client was
 fixed. The installed v15r1 clock agreed with 180 of 184 settled
@@ -979,9 +1020,10 @@ That follow-up includes dictionary construction and has its own
 counter stream.
 
 For a cross-language check, run from the Aonohako root with
-`DURANTE_ROOT` set as above. Use the [study checkout](https://github.com/seo-rii/durante/tree/3f0637d2e19bd924e046ed28ff0fe7444f6a9753/experiments/locality)
-that includes the 75-problem replay. Every experimental row capture carries
-both the original estimate and the worker projection. The older
+`DURANTE_ROOT` set as above. Use the [study checkout](https://github.com/seo-rii/durante/tree/1cc88717977be533eebdf4bae4dcf8d282a6af4a/experiments/locality)
+that includes the saved register and paired read captures.
+Every experimental row capture carries both the original
+estimate and the worker projection. The older
 arithmetic `feedback` capture carries just the original estimate.
 
 ```sh
@@ -994,11 +1036,13 @@ arithmetic `feedback` capture carries just the original estimate.
     export PYTHONPATH="$PWD:$PWD/tests"
     for study in entry origins cadence feedback index-walk record-walk table-loop \
       warm-rows row-total tree-rows loop-rows final-rows row-holdout row-xor-count \
-      row-changes row-keyslots row-updates row-operands row-compute
+      row-changes row-keyslots row-updates row-operands row-compute row-saved row-tested
     do
       python3 -B -m experiments.locality.trial_counters "$study"
     done
   ) > "$counters"
+  test "$(wc -l < "$counters")" -eq 282216
+  test "$(grep -c '"expected_worker_ns"' "$counters")" -eq 258352
   export AONOHAKO_TEST_DURANTE_COUNTERS="$counters"
   for tags in '' durante_v14r1 durante_v15 durante_v15r1
   do
@@ -1008,9 +1052,57 @@ arithmetic `feedback` capture carries just the original estimate.
 ```
 
 Each build setting checks pricing and strict deadline comparisons
-on the same 262,664 rows. Of these, 238,800 check both estimates
-and 23,864 check the original estimate alone. The experimental
+on the same 282,216 rows. Of these, 258,352 check both estimates
+and 23,864 check the original estimate alone. The saved register
+comparison contributes 19,040 rows. The separate experiment on
+reads before a zero test contributes another 512. The experimental
 clients have no installation receipt. Keep native judging enabled.
+
+#### Worker identity and CPU accounting
+
+The [target-ready CPU baseline](https://github.com/seo-rii/aonohako/pull/346)
+charges the increase in cgroup CPU time since the helper was
+ready. Equal counters mean zero elapsed CPU time. A missing or
+decreasing counter cannot establish a successful run. Independent
+memory, wall and Durante work-clock failures keep their verdicts.
+
+The archived v15r1 comparison ran the embedded development helper
+without a separate cgroup per execution. It used the larger of the
+process-clock peak and the final wait time after their respective
+baselines. These measurements cannot establish accuracy for the
+self-hosted cgroup path.
+
+To reproduce the v15r1 captures, use the [recorded server source](https://github.com/seo-rii/aonohako/tree/588393980f84a4fed7bb8b47919de13c00056395).
+Build `./cmd/server` with Go 1.26.11 on Linux amd64, `CGO_ENABLED=0`,
+`-trimpath -buildvcs=false -tags durante_v15r1`. The capture script
+checks the first digest before starting the worker. Keep new
+measurements separate from the archived comparison.
+
+| Server build | SHA-256 |
+| --- | --- |
+| Registered v15r1 | `e93b228c2c2bbec42c89474f95bb3cb0d4ad080cea0c10dc6c255322a86c529f` |
+| With the target-ready cgroup baseline | `3ac86fcc2f56422f81d31e40d4ac45f9e287da22a39df605d0fd3755329953f5` |
+
+The change also alters the `durante-reference` binary. Both builds
+of `simulate -jsonl` reproduced the same output bytes on all 18,688
+reports at the 14 settings above in both key orders. This checks
+offline replay only. It does not measure the new server's CPU usage.
+
+We separately ran the new server on the 64 registered return
+interval and subset sum inputs. Both CPUs used the same embedded
+helper setup and request hashes as the original recording. The
+3,072 native launches and 256 ordinary v15r1 measurements all
+reported `wait_rusage`. Both versions of the Go command and the
+Python model agreed on all 3,584 combinations of new reports and
+deadline settings.
+
+All four passes kept the same submission predictions at all 64
+limits. The 60 native verdicts settled in both recordings also
+agreed. The new recording had four mixed verdicts, including
+Rust records at 16 ms on return intervals. That accounts for the
+change from five misses out of 64 to four out of 60. The other
+four misses still had a confirmed timeout on the same input.
+These checks remain separate from the 75-problem totals.
 
 #### Other workload comparisons
 
