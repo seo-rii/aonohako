@@ -201,6 +201,7 @@ func TestDeviceArchives(t *testing.T) {
 		{"xornearest", 24},
 		{"changes", 72},
 		{"keyslots", 40},
+		{"updates", 64},
 	} {
 		installed("v15r1-"+set.name, engineProfileV15R1, set.size)
 	}
