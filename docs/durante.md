@@ -331,10 +331,23 @@ matched 540 decisions per CPU. The two v15r1 metered passes used
 11.62 times the CPU of the matching native runs.
 Keep these shared-host results separate from production performance.
 
-On 6,928 v15 reports and 6,928 v15r1 reports, Go and
+On [three further problems](https://github.com/seo-rii/durante/blob/ddee90ae1ffccb46dea1648c03dc40be323b62dd/experiments/locality/PROSPECTIVE.md),
+we fixed both conversions and the requests before collecting the
+v15r1 results. The public worker projection matched 549 of 558
+settled decisions per CPU. It missed six timeouts and added three.
+Both CPUs were within a factor of 1.30 for 58 of 72 timings. A
+Rust graph traversal took over 30 ms on all four CPUs against an
+estimate near 13 ms. The experimental sparse correction gave the
+same nine wrong decisions. The public conversion remains unchanged.
+
+On 6,928 v15 reports and 7,216 v15r1 reports, Go and
 Python produced identical JSONL bytes without a deadline, at the
 powers of two from 1 through 2,048 ms and at the maximum unsigned
-64-bit millisecond limit.
+64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/ddee90ae1ffccb46dea1648c03dc40be323b62dd/experiments/locality/test_worker_clock.py)
+also alternates v15 and v15r1 on every line. From the Durante checkout
+set `DURANTE_TEST_REFERENCE` to the absolute path of the built
+`durante-reference` executable and run
+`PYTHONPATH=.:tests python3 -B -m unittest experiments.locality.test_worker_clock`.
 
 Each JSONL stream starts with a strict object decode. For subsequent
 compact objects in that field order the decoder checks every separator
