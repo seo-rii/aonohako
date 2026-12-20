@@ -341,13 +341,13 @@ estimate near 13 ms. The experimental sparse correction gave the
 same nine wrong decisions. The public conversion remains unchanged.
 
 The latest offline comparison covers 2,880 original reports, 6,928
-installed v15 reports and 8,624 installed v15r1 reports. It includes
+installed v15 reports and 8,880 installed v15r1 reports. It includes
 288 v15 reports from unseen inputs beyond the device replay below.
 At 14 settings per report, the original Go command, both decoder
 revisions and Python produced byte-identical JSONL. We checked all
-258,048 combinations in each of two key orders, without a deadline,
+261,632 combinations in each of two key orders, without a deadline,
 at powers of two from 1 through 2,048 ms and at the maximum unsigned
-64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/ce61fc2ba275d383336281c1dccf133687a87086/experiments/locality/test_worker_clock.py)
+64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/3f0637d2e19bd924e046ed28ff0fe7444f6a9753/experiments/locality/test_worker_clock.py)
 also alternates v15 and v15r1 on every line and checks the selected
 submission limits against original reports. From the Durante checkout
 set `DURANTE_TEST_REFERENCE` to the absolute path of the built
@@ -924,7 +924,17 @@ complete worker measurements in all eight runs, yet only one
 timed out in every native vote at 16 ms. No deterministic function
 of the existing report and limit can supply both verdicts.
 
-The [full installed comparison](https://github.com/seo-rii/durante/blob/827d13d90eb9722772bf1c3ad83e2b0f3aadd8a2/experiments/locality/JUDGE_GRID.md)
+The [extended comparison](https://github.com/seo-rii/durante/blob/3f0637d2e19bd924e046ed28ff0fe7444f6a9753/experiments/locality/JUDGE_GRID.md#all-75-problems)
+uses the same v15r1 clock for every problem. It compares 8,880
+installed reports with 106,560 native launches. Of 2,400 submission
+limits, 88 had mixed votes. Both first estimates missed 96 timeouts
+and added ten on the remaining 2,312. The first native runs made
+18 and 24 errors. The 20 problems added after calibration accounted
+for 61 of the 106 worker errors. Metering the 2,220 inputs cost
+6.15 times the native CPU time for the same number of completed
+runs. Keep native judging enabled.
+
+The [original comparison](https://github.com/seo-rii/durante/blob/827d13d90eb9722772bf1c3ad83e2b0f3aadd8a2/experiments/locality/JUDGE_GRID.md)
 uses the same public worker clock on 8,368 reports and the original
 100,416 native launches. It missed 85 timeouts and added nine across
 2,186 settled submission limits on 71 problems. Another 86 had mixed
@@ -969,8 +979,8 @@ That follow-up includes dictionary construction and has its own
 counter stream.
 
 For a cross-language check, run from the Aonohako root with
-`DURANTE_ROOT` set as above. Use the [study checkout](https://github.com/seo-rii/durante/tree/ce61fc2ba275d383336281c1dccf133687a87086/experiments/locality)
-that includes the compute comparison. Every experimental row capture carries
+`DURANTE_ROOT` set as above. Use the [study checkout](https://github.com/seo-rii/durante/tree/3f0637d2e19bd924e046ed28ff0fe7444f6a9753/experiments/locality)
+that includes the 75-problem replay. Every experimental row capture carries
 both the original estimate and the worker projection. The older
 arithmetic `feedback` capture carries just the original estimate.
 
@@ -1026,14 +1036,15 @@ the `simulate` command above.
 
 The default Go tests include two original worker reports. With the
 Durante study checkout available, replay 2,880 original observations,
-6,640 installed v15 receipts and 8,624 installed v15r1 receipts.
+6,640 installed v15 receipts and 8,880 installed v15r1 receipts.
 Each installed case runs twice on each of two cores, reversing method
 order on the second pass. Both installations cover the same 1,660
-original cases. The v15r1 set also covers 496 further cases across
+original cases. The v15r1 set also covers 560 further cases across
 the unseen, prospective, branch, nearest XOR, branch correction,
-key layout, paired update, integer operand and compute studies.
-The last three include rainfall, credits, drift, coverage, ballots
-and rectangle sums. The grids, challenges
+key layout, paired update, integer operand, compute and saved
+register studies. The last four include rainfall, credits, drift,
+coverage, ballots, rectangle sums, return intervals and subset
+sums. The grids, challenges
 and arrangements archives cover 48, 96 and 48 cases respectively,
 including 24 each for brackets and lanes.
 The tests run the reports through the production decoder, check the
