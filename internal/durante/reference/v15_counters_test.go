@@ -45,7 +45,8 @@ func checkV15Counters(in io.Reader) (int, error) {
 		checkWorker := false
 		switch prefix {
 		case "dispatch", "rows", "entry", "origins", "cadence", "index-walk", "record-walk", "table-loop",
-			"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count", "row-changes":
+			"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count",
+			"row-changes", "row-keyslots":
 			checkWorker = hasPath
 		}
 		var want, wantWorker, unsupported uint64
@@ -142,7 +143,8 @@ func TestV15CounterStream(t *testing.T) {
 	// The two clocks round up to 5 and 7 ms, exercising both sides of both deadlines.
 	for _, prefix := range []string{
 		"dispatch", "rows", "entry", "origins", "cadence", "index-walk", "record-walk", "table-loop",
-		"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count", "row-changes",
+		"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count",
+		"row-changes", "row-keyslots",
 	} {
 		missing := strings.Replace(line, name, prefix+"/unseen/"+name, 1)
 		projected := worker + missing[1:]
