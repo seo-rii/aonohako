@@ -341,13 +341,13 @@ estimate near 13 ms. The experimental sparse correction gave the
 same nine wrong decisions. The public conversion remains unchanged.
 
 The latest offline comparison covers 2,880 original reports, 6,928
-installed v15 reports and 7,856 installed v15r1 reports. It includes
+installed v15 reports and 8,368 installed v15r1 reports. It includes
 288 v15 reports from unseen inputs beyond the device replay below.
 At 14 settings per report, the original Go command, both decoder
 revisions and Python produced byte-identical JSONL. We checked all
-247,296 combinations in each of two key orders, without a deadline,
+254,464 combinations in each of two key orders, without a deadline,
 at powers of two from 1 through 2,048 ms and at the maximum unsigned
-64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/a0bb73d5212612f690560eb4f264e9609fcb11da/experiments/locality/test_worker_clock.py)
+64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/d3767aba77ee200af9317da3efb01d26a6f9b47d/experiments/locality/test_worker_clock.py)
 also alternates v15 and v15r1 on every line and checks the selected
 submission limits against original reports. From the Durante checkout
 set `DURANTE_TEST_REFERENCE` to the absolute path of the built
@@ -924,6 +924,31 @@ complete worker measurements in all eight runs, yet only one
 timed out in every native vote at 16 ms. No deterministic function
 of the existing report and limit can supply both verdicts.
 
+The [full installed comparison](https://github.com/seo-rii/durante/blob/827d13d90eb9722772bf1c3ad83e2b0f3aadd8a2/experiments/locality/JUDGE_GRID.md)
+uses the same public worker clock on 8,368 reports and the original
+100,416 native launches. It missed 85 timeouts and added nine across
+2,186 settled submission limits on 71 problems. Another 86 had mixed
+votes. On the 16 problems added after fitting the clock the error
+count was 49 of 488. Across all 2,092 inputs with a build the installed
+measurements consumed 6.04 times the native CPU time for the same
+number of completed runs.
+
+Even doubling all four estimates left eleven predicted passes that
+timed out. We repeated the original native deadlines on all four
+builds of those six problems. Nine errors recurred on the same
+input across all eight held-out votes. Two became mixed. The
+2,592 additional launches included 24 maximum-limit submission
+controls, all of which passed.
+
+The [motion experiment](https://github.com/seo-rii/durante/blob/827d13d90eb9722772bf1c3ad83e2b0f3aadd8a2/experiments/locality/PAIRED_UPDATES.md)
+recovered all seven missed submission timeouts on the key layout
+problem. The [integer operand experiment](https://github.com/seo-rii/durante/blob/827d13d90eb9722772bf1c3ad83e2b0f3aadd8a2/experiments/locality/INTEGER_OPERANDS.md)
+then fixed six of nine errors on rainfall and credits but added five
+false timeouts on individual inputs. On two new problems both
+experimental clients and the installed worker missed the same
+eight timeouts among 59 settled submission limits. Keep native
+worker verdicts authoritative.
+
 The [nearest XOR experiment](https://github.com/seo-rii/durante/blob/4f403cb267c325cc7a10d5ff1b1df7e7d1bb9926/experiments/locality/XORNEAREST.md)
 tested new executables and inputs after the signed tree client was
 fixed. The installed v15r1 clock agreed with 180 of 184 settled
@@ -948,7 +973,7 @@ arithmetic `feedback` capture carries just the original estimate.
     export PYTHONPATH="$PWD:$PWD/tests"
     for study in entry origins cadence feedback index-walk record-walk table-loop \
       warm-rows row-total tree-rows loop-rows final-rows row-holdout row-xor-count \
-      row-changes row-keyslots
+      row-changes row-keyslots row-updates row-operands
     do
       python3 -B -m experiments.locality.trial_counters "$study"
     done
@@ -962,7 +987,7 @@ arithmetic `feedback` capture carries just the original estimate.
 ```
 
 Each build setting checks pricing and strict deadline comparisons
-on the same 208,296 rows. Of these, 184,432 check both estimates
+on the same 244,136 rows. Of these, 220,272 check both estimates
 and 23,864 check the original estimate alone. The experimental
 clients have no installation receipt. Keep native judging enabled.
 
@@ -990,13 +1015,15 @@ the `simulate` command above.
 
 The default Go tests include two original worker reports. With the
 Durante study checkout available, replay 2,880 original observations,
-6,640 installed v15 receipts and 7,856 installed v15r1 receipts.
+6,640 installed v15 receipts and 8,368 installed v15r1 receipts.
 Each installed case runs twice on each of two cores, reversing method
 order on the second pass. Both installations cover the same 1,660
-original cases. The v15r1 set also covers 304 further cases across
-the unseen, prospective, branch, nearest XOR, branch correction and
-key layout studies. The grids, challenges and arrangements archives cover 48, 96
-and 48 cases respectively, including 24 each for brackets and lanes.
+original cases. The v15r1 set also covers 432 further cases across
+the unseen, prospective, branch, nearest XOR, branch correction,
+key layout, paired update and integer operand studies. The last two
+include rainfall, credits, drift and coverage. The grids, challenges
+and arrangements archives cover 48, 96 and 48 cases respectively,
+including 24 each for brackets and lanes.
 The tests run the reports through the production decoder, check the
 installation and counter contracts, then verify that every field
 survives re-encoding. The live raw budget stays in units of instructions
