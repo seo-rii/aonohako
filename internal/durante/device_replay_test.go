@@ -31,7 +31,7 @@ func TestDeviceReports(t *testing.T) {
 		{"jumps/90000/0/1/deque", "native", 0, 139},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			r := checkDeviceReport(t, tc.name, samples[tc.name])
+			r := checkDeviceReport(t, tc.name, engineProfileV15, samples[tc.name])
 			if r.Family != tc.family || *r.Activity.BoundedHops != tc.hops || *r.Activity.PeriodicChanges != tc.periodic {
 				t.Fatal("unexpected family or activity counters")
 			}
@@ -39,18 +39,18 @@ func TestDeviceReports(t *testing.T) {
 	}
 }
 
-func checkDeviceReport(t *testing.T, name string, data json.RawMessage) Report {
+func checkDeviceReport(t *testing.T, name, profile string, data json.RawMessage) Report {
 	t.Helper()
 	var r Report
 	if err := json.Unmarshal(data, &r); err != nil {
 		t.Fatalf("%s: %v", name, err)
 	}
-	if r.EngineProfile != engineProfileV15 || !r.ValidShadowInstallationIdentity() ||
+	if r.EngineProfile != profile || !r.ValidShadowInstallationIdentity() ||
 		r.Authority != Authority || !r.ValidDiagnosticContract() || r.DispatchProfile != DispatchDefault ||
 		r.Metric != Metric || r.Scope != Scope || !r.Complete || !r.ValidSampleCounters() ||
 		r.Activity == nil || r.Activity.Version != 2 || r.REPLocality == nil || !r.ValidREPTelemetry() ||
 		r.REPTelemetryStatus != REPMovsStosOnly || r.REPBreakdown == nil {
-		t.Fatalf("%s: expected complete ordinary v15 diagnostics", name)
+		t.Fatalf("%s: expected complete ordinary %s diagnostics, got profile %q", name, profile, r.EngineProfile)
 	}
 
 	// The external CPU estimate does not change the unweighted live budget.
@@ -107,7 +107,7 @@ func readDeviceArchive(t *testing.T, dir, name string) []byte {
 
 // Both CPU schedules repeat every registered input in the opposite
 // method order. Check every ordinary receipt, including the second pass.
-func checkInstalledArchive(t *testing.T, dir, name string, cpu, cases int) {
+func checkInstalledArchive(t *testing.T, dir, name, profile string, cpu, cases int) {
 	t.Helper()
 	var capture struct {
 		Meta struct{ CPU *int }
@@ -140,7 +140,7 @@ func checkInstalledArchive(t *testing.T, dir, name string, cpu, cases int) {
 		} else if capture.Rows[(i-cases)^1].Request != row.Request {
 			t.Fatalf("unexpected second pass input on row %d", i)
 		}
-		checkDeviceReport(t, fmt.Sprintf("receipt %d", i), row.Result.Work)
+		checkDeviceReport(t, fmt.Sprintf("receipt %d", i), profile, row.Result.Work)
 	}
 }
 
@@ -151,44 +151,67 @@ func TestDeviceArchives(t *testing.T) {
 	if dir == "" {
 		t.Skip("set AONOHAKO_TEST_DURANTE_DEVICE_DIR to Durante's experiments/locality directory")
 	}
-	for _, set := range []struct {
-		prefix string
-		size   int
-	}{
-		{"installed", 156},
-		{"installed-trial", 248},
-		{"installed-extension", 144},
-		{"installed-holdout", 240},
-		{"installed-arithmetic", 96},
-		{"installed-access", 112},
-		{"installed-transfers", 48},
-		{"installed-arrays", 40},
-		{"installed-records", 24},
-		{"installed-routes", 48},
-		{"installed-queries", 48},
-		{"installed-lineage", 24},
-		{"installed-strings", 48},
-		{"installed-searches", 48},
-		{"installed-workloads", 48},
-		{"installed-scans", 48},
-		{"installed-structures", 48},
-		{"installed-grids", 48},
-		{"installed-challenges", 96},
-		{"installed-arrangements", 48},
-	} {
+	// Name every required panel so a missing archive cannot reduce coverage.
+	installed := func(prefix, profile string, size int) {
+		t.Helper()
 		for _, cpu := range []int{0, 2} {
-			name := fmt.Sprintf("%s-cpu%d.json.gz", set.prefix, cpu)
+			name := fmt.Sprintf("%s-cpu%d.json.gz", prefix, cpu)
 			t.Run(name, func(t *testing.T) {
-				checkInstalledArchive(t, dir, name, cpu, set.size)
+				checkInstalledArchive(t, dir, name, profile, cpu, size)
 			})
 		}
 	}
-	for _, set := range []struct {
-		prefix string
-		size   int
-	}{{"device", 256}, {"device-long", 64}, {"device-clang", 64}, {"device-window", 32}, {"device-memory", 64}} {
+	type panel struct {
+		name string
+		size int
+	}
+	for _, set := range []panel{
+		{"original", 156},
+		{"trial", 248},
+		{"extension", 144},
+		{"holdout", 240},
+		{"arithmetic", 96},
+		{"access", 112},
+		{"transfers", 48},
+		{"arrays", 40},
+		{"records", 24},
+		{"routes", 48},
+		{"queries", 48},
+		{"lineage", 24},
+		{"strings", 48},
+		{"searches", 48},
+		{"workloads", 48},
+		{"scans", 48},
+		{"structures", 48},
+		{"grids", 48},
+		{"challenges", 96},
+		{"arrangements", 48},
+	} {
+		prefix := "installed"
+		if set.name != "original" {
+			prefix += "-" + set.name
+		}
+		installed(prefix, engineProfileV15, set.size)
+		installed("v15r1-"+set.name, engineProfileV15R1, set.size)
+	}
+	for _, set := range []panel{
+		{"unseen", 72},
+		{"prospective", 72},
+		{"branches", 24},
+		{"xornearest", 24},
+		{"changes", 72},
+	} {
+		installed("v15r1-"+set.name, engineProfileV15R1, set.size)
+	}
+	for _, set := range []panel{
+		{"device", 256},
+		{"device-long", 64},
+		{"device-clang", 64},
+		{"device-window", 32},
+		{"device-memory", 64},
+	} {
 		for _, order := range []string{"replay", "reverse"} {
-			name := set.prefix + "-" + order + ".json.gz"
+			name := set.name + "-" + order + ".json.gz"
 			t.Run(name, func(t *testing.T) {
 				data := readDeviceArchive(t, dir, name)
 				var capture struct {
@@ -214,7 +237,7 @@ func TestDeviceArchives(t *testing.T) {
 					for j, trial := range row.Trials {
 						raw := trial.Receipt.Result.Work
 						if trial.Arm == "metered" {
-							checkDeviceReport(t, fmt.Sprintf("row %d trial %d", i, j), raw)
+							checkDeviceReport(t, fmt.Sprintf("row %d trial %d", i, j), engineProfileV15, raw)
 							n++
 						} else if raw != nil {
 							t.Fatalf("unexpected native counters on row %d trial %d", i, j)
