@@ -67,19 +67,23 @@ func cpuTimeAfterBaseline(usageNs, baselineNs uint64, baselineSet bool) (uint64,
 	return usageNs - baselineNs, true
 }
 
-// A poll is only a lower bound: the final wait sample must account for the
-// unsampled tail before a no-cgroup execution can be considered successful.
+// A poll covers only a prefix. Require the final reading for success while
+// preserving independent failures and the caller's nonzero exit classification.
+func rejectMissingFinalCPUTime(result *execResult) {
+	if result.ExitCode != nil && *result.ExitCode != 0 {
+		return
+	}
+	if result.Status == "OK" || result.Status == model.RunStatusAccepted {
+		result.Status = model.RunStatusInitFail
+		result.Reason = "sandbox final CPU accounting unavailable or below baseline"
+		result.VerdictSource = "cpu_accounting"
+	}
+}
+
 func finalizeWaitCPUTime(result *execResult, usageNs uint64, available bool) {
 	finalCPUNs, ok := cpuTimeAfterBaseline(usageNs, result.CPUAccounting.RusageBaselineNs, available)
 	if !ok {
-		if result.ExitCode != nil && *result.ExitCode != 0 {
-			return // Higher-level classification retains the contestant's RE.
-		}
-		if result.Status == "OK" || result.Status == model.RunStatusAccepted {
-			result.Status = model.RunStatusInitFail
-			result.Reason = "sandbox final CPU accounting unavailable or below baseline"
-			result.VerdictSource = "cpu_accounting"
-		}
+		rejectMissingFinalCPUTime(result)
 		return
 	}
 	result.CPUAccounting.WaitTargetNs = finalCPUNs
@@ -855,7 +859,7 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 		}()
 	}
 	var runGroup cgroup.Group
-	cgroupCPUBaselineMicros := int64(0)
+	var cgroupCPUBaseline cgroup.Stats
 	var cgroupLimitBaseline cgroup.Stats
 	cgroupLimitBaselineSet := false
 	cpuBaselineNs := uint64(0)
@@ -886,7 +890,6 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 			return execResult{Status: model.RunStatusInitFail, Reason: "cgroup add process failed: " + err.Error()}
 		}
 		if stats, err := cgroup.ReadStats(runGroup.Path); err == nil {
-			cgroupCPUBaselineMicros = stats.CPUUsageMicros
 			cgroupLimitBaseline = stats
 			cgroupLimitBaselineSet = true
 		}
@@ -965,10 +968,12 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 		}
 	}
 	if runGroup.Path != "" {
+		// Measuring from the earlier event snapshot would charge the
+		// helper's setup time to the target.
 		if stats, err := cgroup.ReadStats(runGroup.Path); err == nil {
 			cgroupLimitBaseline = stats
 			cgroupLimitBaselineSet = true
-			cgroupCPUBaselineMicros = stats.CPUUsageMicros
+			cgroupCPUBaseline = stats
 		}
 	}
 	if streams.onTargetReady != nil {
@@ -1142,12 +1147,7 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 			}
 			if runGroup.Path != "" {
 				if stats, err := cgroup.ReadStats(runGroup.Path); err == nil {
-					if stats.CPUUsageMicros > 0 {
-						cpuUsageMicros := stats.CPUUsageMicros
-						if cgroupCPUBaselineMicros > 0 && cpuUsageMicros > cgroupCPUBaselineMicros {
-							cpuUsageMicros -= cgroupCPUBaselineMicros
-						}
-						cpuNs := uint64(max(0, cpuUsageMicros)) * 1000
+					if cpuNs, ok := stats.CPUTimeSinceNs(cgroupCPUBaseline); ok {
 						if cpuNs > maxCPUTimeNs {
 							maxCPUTimeNs = cpuNs
 						}
@@ -1178,14 +1178,9 @@ func executeSandboxCommandWithStreams(ctx context.Context, ws Workspace, command
 				}
 			}
 
-			if targetStarted {
-				if cpuNs, err := timing.ProcessCPUTimeNs(cmd.Process.Pid); err == nil {
-					cpuTimeAvailable := true
-					if cpuBaselineSet && cpuNs >= cpuBaselineNs {
-						cpuNs -= cpuBaselineNs
-					} else if cpuBaselineSet {
-						cpuTimeAvailable = false
-					}
+			if targetStarted && cpuBaselineSet {
+				if usageNs, err := timing.ProcessCPUTimeNs(cmd.Process.Pid); err == nil {
+					cpuNs, cpuTimeAvailable := cpuTimeAfterBaseline(usageNs, cpuBaselineNs, cpuBaselineSet)
 					if cpuTimeAvailable && cpuNs > processClockPeakNs {
 						processClockPeakNs = cpuNs
 					}
@@ -1304,8 +1299,11 @@ done:
 	result.StderrTruncated = stderrBuf.Truncated()
 	result.MemoryKB = maxRSSKB
 
+	// A cgroup run needs a complete process-tree measurement. A process
+	// clock poll alone may miss descendants and the tail of execution.
+	missingCgroupCPU := runGroup.Path != ""
 	if runGroup.Path != "" {
-		if maxCPUTimeNs > processClockPeakNs {
+		if maxCPUTimeNs > processClockPeakNs || !cpuBaselineSet {
 			result.CPUAccounting.SelectedSource = "cgroup"
 		}
 		if stats, err := cgroup.ReadStats(runGroup.Path); err == nil {
@@ -1318,12 +1316,9 @@ done:
 					result.MemoryKB = peakKB
 				}
 			}
-			if stats.CPUUsageMicros > 0 {
-				cpuUsageMicros := stats.CPUUsageMicros
-				if cgroupCPUBaselineMicros > 0 && cpuUsageMicros > cgroupCPUBaselineMicros {
-					cpuUsageMicros -= cgroupCPUBaselineMicros
-				}
-				if cpuNs := uint64(max(0, cpuUsageMicros)) * 1000; cpuNs > result.CPUTimeNs {
+			if cpuNs, ok := stats.CPUTimeSinceNs(cgroupCPUBaseline); ok {
+				missingCgroupCPU = false
+				if cpuNs > result.CPUTimeNs {
 					result.CPUTimeNs = cpuNs
 					result.CPUAccounting.SelectedSource = "cgroup"
 				}
@@ -1442,7 +1437,9 @@ done:
 		result.VerdictSource = "address_space"
 	}
 	result.CPUTimeMs = ceilCPUMilliseconds(result.CPUTimeNs)
-	result.Status, result.Reason, result.VerdictSource = applyFinalCPUTimeStatusNs(result.Status, result.Reason, result.VerdictSource, result.CPUTimeNs, cpuTimeLimitNs, runGroup.Path != "")
+	if !missingCgroupCPU {
+		result.Status, result.Reason, result.VerdictSource = applyFinalCPUTimeStatusNs(result.Status, result.Reason, result.VerdictSource, result.CPUTimeNs, cpuTimeLimitNs, runGroup.Path != "")
+	}
 	if result.ExitCode != nil && *result.ExitCode == 120 && bytes.Contains(result.Stderr, []byte("sandbox-init:")) {
 		result.Status = model.RunStatusInitFail
 		result.Reason = clipUTF8(result.Stderr, responseStderrLimitBytes(req))
@@ -1464,6 +1461,10 @@ done:
 		case clockKilledTarget:
 			result.Status, result.Reason, result.VerdictSource = model.RunStatusTLE, "Durante work budget exceeded", "durante_work_clock"
 		}
+	}
+	// Preserve independent memory, wall and work-clock verdicts above.
+	if missingCgroupCPU {
+		rejectMissingFinalCPUTime(&result)
 	}
 	result.targetPID = cmd.Process.Pid
 	normalizeExecResultCPU(&result, cpuNormalizer)

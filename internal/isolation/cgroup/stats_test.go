@@ -1,6 +1,7 @@
 package cgroup
 
 import (
+	"math"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -42,7 +43,7 @@ func TestReadStatsReadsCgroupAccountingFiles(t *testing.T) {
 	if got.PidsCurrent != 3 {
 		t.Fatalf("PidsCurrent = %d", got.PidsCurrent)
 	}
-	if got.CPUUsageMicros != 100 || got.CPUUserMicros != 60 || got.CPUSystemMicros != 40 {
+	if !got.CPUUsageAvailable || got.CPUUsageMicros != 100 || got.CPUUserMicros != 60 || got.CPUSystemMicros != 40 {
 		t.Fatalf("CPU stats mismatch: %+v", got)
 	}
 	if got.CPUThrottled != 8 || got.CPUThrottledMicros != 90 {
@@ -65,6 +66,59 @@ func TestReadStatsReadsCgroupAccountingFiles(t *testing.T) {
 	}
 	if !got.PidsLimitBreached() {
 		t.Fatalf("PidsLimitBreached() should detect pids max events")
+	}
+}
+
+func TestReadStatsRequiresExplicitNonnegativeCPUUsage(t *testing.T) {
+	group := t.TempDir()
+	writeFile(t, filepath.Join(group, "memory.current"), "1\n")
+	writeFile(t, filepath.Join(group, "pids.current"), "1\n")
+	writeFile(t, filepath.Join(group, "memory.events"), "oom 1\n")
+	writeFile(t, filepath.Join(group, "pids.events"), "max 1\n")
+	for _, tc := range []struct {
+		cpuStat string
+		wantOK  bool
+	}{
+		{"usage_usec 0\n", true},
+		{"user_usec 42\nsystem_usec 11\n", false},
+		{"usage_usec -1\n", false},
+		{"", false},
+	} {
+		writeFile(t, filepath.Join(group, "cpu.stat"), tc.cpuStat)
+		stats, err := ReadStats(group)
+		if err != nil || stats.CPUUsageAvailable != tc.wantOK || stats.OOMEvents() != 1 || stats.PidsMaxEvents() != 1 {
+			t.Fatalf("cpu.stat %q: stats = %+v, error = %v", tc.cpuStat, stats, err)
+		}
+	}
+}
+
+func TestCPUTimeSinceNs(t *testing.T) {
+	sample := func(us int64) Stats {
+		return Stats{CPUUsageMicros: us, CPUUsageAvailable: true}
+	}
+	const maxMicros = math.MaxUint64 / 1000
+	for _, tc := range []struct {
+		name            string
+		baseline, usage Stats
+		wantNs          uint64
+		wantOK          bool
+	}{
+		{"first poll at baseline", sample(6000), sample(6000), 0, true},
+		{"positive delta", sample(6000), sample(6001), 1000, true},
+		{"real zero baseline", sample(0), sample(1), 1000, true},
+		{"missing baseline", Stats{}, sample(6000), 0, false},
+		{"missing final", sample(0), Stats{}, 0, false},
+		{"regression", sample(6000), sample(5999), 0, false},
+		{"negative baseline", sample(-1), sample(0), 0, false},
+		{"negative sample", sample(0), sample(-1), 0, false},
+		{"subtract before converting", sample(6000), sample(6000 + maxMicros), maxMicros * 1000, true},
+		{"nanosecond overflow", sample(6000), sample(6001 + maxMicros), 0, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if ns, ok := tc.usage.CPUTimeSinceNs(tc.baseline); ns != tc.wantNs || ok != tc.wantOK {
+				t.Fatalf("CPUTimeSinceNs() = (%d, %v), want (%d, %v)", ns, ok, tc.wantNs, tc.wantOK)
+			}
+		})
 	}
 }
 

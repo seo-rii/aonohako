@@ -44,6 +44,35 @@ func TestCPUTimeAfterBaseline(t *testing.T) {
 	}
 }
 
+func TestMissingFinalCPUTimePreservesIndependentVerdicts(t *testing.T) {
+	for _, tc := range []struct {
+		status, source string
+		exitCode       int
+	}{
+		{"OK", "", 0},
+		{model.RunStatusAccepted, "stdout", 0},
+		{"OK", "", 1},
+		{model.RunStatusRE, "signal", 0},
+		{model.RunStatusMLE, "memory_cgroup_final", 0},
+		{model.RunStatusTLE, "wall_time", 0},
+		{model.RunStatusTLE, "cpu_time_cgroup", 0},
+		{model.RunStatusTLE, "durante_work_clock", 0},
+	} {
+		t.Run(tc.status+"/"+tc.source+fmt.Sprint(tc.exitCode), func(t *testing.T) {
+			result := execResult{Status: tc.status, VerdictSource: tc.source, ExitCode: &tc.exitCode,
+				Reason: "original", CPUTimeNs: 6_000_000}
+			rejectMissingFinalCPUTime(&result)
+			if tc.exitCode == 0 && (tc.status == "OK" || tc.status == model.RunStatusAccepted) {
+				if result.Status != model.RunStatusInitFail || result.VerdictSource != "cpu_accounting" {
+					t.Fatalf("accepted a poll without a final CPU sample: %+v", result)
+				}
+			} else if result.Status != tc.status || result.VerdictSource != tc.source || result.Reason != "original" {
+				t.Fatalf("overrode the original verdict: %+v", result)
+			}
+		})
+	}
+}
+
 func TestSandboxCommandBaseRejectsWorkspaceTrustedNameSpoof(t *testing.T) {
 	workspaceRoot := "/tmp/aonohako-work/run-1"
 	for _, name := range []string{
@@ -886,8 +915,9 @@ func TestSandboxTargetSynchronizationWaitsForExecTransition(t *testing.T) {
 		!strings.Contains(baselineBlock, "sandbox CPU baseline capture failed") {
 		t.Fatalf("no-cgroup execution must fail closed when the CPU baseline cannot be captured")
 	}
-	if !strings.Contains(baselineBlock, "cgroupLimitBaseline = stats") || !strings.Contains(baselineBlock, "cgroupCPUBaselineMicros = stats.CPUUsageMicros") {
-		t.Fatalf("cgroup CPU and event baselines must be captured before target release")
+	if !strings.Contains(baselineBlock, "cgroupLimitBaseline = stats") || !strings.Contains(baselineBlock, "cgroupCPUBaseline = stats") ||
+		strings.Contains(body[:ready], "cgroupCPUBaseline = stats") {
+		t.Fatalf("only the ready-to-release snapshot can serve as the target's cgroup CPU baseline")
 	}
 	if !strings.Contains(baselineBlock, "targetReadyRead.Read") {
 		t.Fatalf("parent must prepare to observe the close-on-exec transition before target release")
@@ -901,6 +931,10 @@ func TestSandboxTargetSynchronizationWaitsForExecTransition(t *testing.T) {
 		t.Fatalf("could not locate final cgroup accounting block")
 	}
 	finalAccounting := body[finalStart:finalEnd]
+	const cgroupDelta = "stats.CPUTimeSinceNs(cgroupCPUBaseline)"
+	if !strings.Contains(body[targetAccounting:finalStart], cgroupDelta) || !strings.Contains(finalAccounting, cgroupDelta) {
+		t.Fatalf("cgroup watchdog and final accounting must both subtract the target-ready baseline")
+	}
 	if strings.Contains(finalAccounting, "targetStarted && result.Status == \"OK\"") {
 		t.Fatalf("final cgroup events must be checked even when a fast target exits before polling detects it")
 	}
@@ -921,7 +955,7 @@ func TestSandboxTargetSynchronizationWaitsForExecTransition(t *testing.T) {
 		strings.Contains(processAccounting, "usageCPUNs - cpuBaselineNs") {
 		t.Fatalf("no-cgroup accounting must finalize precise target CPU from wait usage minus a matching rusage baseline")
 	}
-	watchdogStart := strings.Index(body, "if targetStarted {\n\t\t\t\tif cpuNs, err := timing.ProcessCPUTimeNs")
+	watchdogStart := strings.Index(body, "if targetStarted && cpuBaselineSet {\n\t\t\t\tif usageNs, err := timing.ProcessCPUTimeNs")
 	watchdogEnd := strings.Index(body, "if targetStarted && result.Status == \"OK\" && (lastWorkspaceScan.IsZero()")
 	if watchdogStart < 0 || watchdogEnd <= watchdogStart {
 		t.Fatalf("could not locate no-cgroup watchdog accounting")
