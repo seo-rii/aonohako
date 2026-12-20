@@ -340,7 +340,7 @@ Rust graph traversal took over 30 ms on all four CPUs against an
 estimate near 13 ms. The experimental sparse correction gave the
 same nine wrong decisions. The public conversion remains unchanged.
 
-On 6,928 v15 reports and 7,216 v15r1 reports, Go and
+On 6,928 v15 reports and 7,696 v15r1 reports, Go and
 Python produced identical JSONL bytes without a deadline, at the
 powers of two from 1 through 2,048 ms and at the maximum unsigned
 64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/ddee90ae1ffccb46dea1648c03dc40be323b62dd/experiments/locality/test_worker_clock.py)
@@ -354,17 +354,41 @@ compact objects in that field order the decoder checks every separator
 and decodes each complete value. A layout change goes through the
 general decoder. Both paths check JSON syntax, Unicode, required fields,
 counter relationships, installation compatibility and the requested
-limit on every report.
+limit on every report. A compact activity object with a complete
+set of unsigned v2 counters now needs only one field pass. The
+decoder checks these counters with the worker's own validation
+after reading locality. Incomplete, escaped and unusual layouts
+take the general path, which also determines error precedence.
 
 The stream retains the last installation and contract, plus up to four
 recent locality, REP breakdown and REP locality values apiece. Reuse
 requires an exact byte match for the individual object. Numeric objects
 over 1,024 bytes skip the cache. A new decoder starts empty.
 
-We replayed 6,928 v15r1 reports in two compact forms, first with keys
+We compared the [activity decoder](https://github.com/seo-rii/aonohako/commit/be189225c1c00600fc1f14d16c59f759a361373c)
+with its immediate predecessor on 6,928 v15r1 reports. Each prebuilt
+Go 1.26.11 command ran once to warm up, then eight times on one
+logical CPU. Each pair alternated which command ran first. The
+limit was 32 ms. All output bytes matched. The newer command used
+less CPU time in eight of eight pairs and less elapsed time in
+seven of eight for each format.
+
+| Key order | Median CPU before | Median CPU after | CPU reduction | Median elapsed before | Median elapsed after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sorted archive | 1.095 s | 0.752 s | 31.35% | 2.829 s | 2.308 s |
+| Worker | 1.004 s | 0.667 s | 33.56% | 2.141 s | 1.483 s |
+
+The larger equivalence check included another 288 reports from
+[three new problems](https://github.com/seo-rii/durante/blob/4830ffa50789d42a805f17a5cf801dbca2f2d582/experiments/locality/CHANGE_PRESSURE.md).
+All 204,736 report and deadline settings agreed between the old and
+new binaries and the Python implementation. The optimized command
+gave the same bytes in both field orders. The server binary remained
+byte-identical. The saving applies to offline conversion.
+
+An earlier cache comparison replayed 6,928 v15r1 reports in two compact forms, first with keys
 sorted by the archive writer and then re-encoded from the Go worker's
 `Report` type. Each pair ran the previous single-value cache and the
-new decoder at a 32 ms limit. We used prebuilt Go 1.26.11 binaries, one
+four-value cache at a 32 ms limit. We used prebuilt Go 1.26.11 binaries, one
 logical CPU, one warm-up per binary and eight paired runs alternating
 which binary ran first. The output bytes matched. Both CPU and elapsed
 time decreased in all eight pairs for each format.
