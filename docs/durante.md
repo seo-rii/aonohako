@@ -340,11 +340,16 @@ Rust graph traversal took over 30 ms on all four CPUs against an
 estimate near 13 ms. The experimental sparse correction gave the
 same nine wrong decisions. The public conversion remains unchanged.
 
-On 6,928 v15 reports and 7,696 v15r1 reports, Go and
-Python produced identical JSONL bytes without a deadline, at the
-powers of two from 1 through 2,048 ms and at the maximum unsigned
-64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/ddee90ae1ffccb46dea1648c03dc40be323b62dd/experiments/locality/test_worker_clock.py)
-also alternates v15 and v15r1 on every line. From the Durante checkout
+The latest offline comparison covers 2,880 original reports, 6,928
+installed v15 reports and 7,856 installed v15r1 reports. It includes
+288 v15 reports from unseen inputs beyond the device replay below.
+At 14 settings per report, the original Go command, both decoder
+revisions and Python produced byte-identical JSONL. We checked all
+247,296 combinations in each of two key orders, without a deadline,
+at powers of two from 1 through 2,048 ms and at the maximum unsigned
+64-bit millisecond limit. The [cross-version test](https://github.com/seo-rii/durante/blob/a0bb73d5212612f690560eb4f264e9609fcb11da/experiments/locality/test_worker_clock.py)
+also alternates v15 and v15r1 on every line and checks the selected
+submission limits against original reports. From the Durante checkout
 set `DURANTE_TEST_REFERENCE` to the absolute path of the built
 `durante-reference` executable and run
 `PYTHONPATH=.:tests python3 -B -m unittest experiments.locality.test_worker_clock`.
@@ -354,8 +359,10 @@ compact objects in that field order the decoder checks every separator
 and decodes each complete value. A layout change goes through the
 general decoder. Both paths check JSON syntax, Unicode, required fields,
 counter relationships, installation compatibility and the requested
-limit on every report. A compact activity object with a complete
-set of unsigned v2 counters now needs only one field pass. The
+limit on every report. Unescaped strings, Booleans and ordinary
+integer fields can be read directly from complete values. A compact
+activity object with a complete set of unsigned v2 counters now
+needs only one field pass. The
 decoder checks these counters with the worker's own validation
 after reading locality. Incomplete, escaped and unusual layouts
 take the general path, which also determines error precedence.
@@ -365,7 +372,25 @@ recent locality, REP breakdown and REP locality values apiece. Reuse
 requires an exact byte match for the individual object. Numeric objects
 over 1,024 bytes skip the cache. A new decoder starts empty.
 
-We compared the [activity decoder](https://github.com/seo-rii/aonohako/commit/be189225c1c00600fc1f14d16c59f759a361373c)
+We timed the original command, the [activity decoder](https://github.com/seo-rii/aonohako/commit/be189225c1c00600fc1f14d16c59f759a361373c)
+and the [scalar decoder](https://github.com/seo-rii/aonohako/commit/cc96c314ca5f46079377a5a9ccb6a2c1dae94cdd)
+on the same 6,928 v15r1 reports at a 32 ms limit. Each prebuilt
+Go 1.26.11 command ran once per format to warm up. We then ran
+all six orders twice on one logical CPU. The final command used
+less CPU than the original in 12 of 12 rounds and less than the
+activity decoder in 11 of 12 rounds in each format. All outputs
+matched. These are median process CPU times on a shared machine.
+
+| Key order | Original | Activity | Activity and scalars | Reduction from original |
+| --- | ---: | ---: | ---: | ---: |
+| Sorted archive | 0.970 s | 0.559 s | 0.467 s | 51.83% |
+| Worker | 0.982 s | 0.565 s | 0.462 s | 52.95% |
+
+The change speeds up offline conversion. The server executable
+remained byte-identical. Compare commands within each trial because
+host load and elapsed time vary between trials.
+
+In a separate eight-round trial we compared the activity decoder
 with its immediate predecessor on 6,928 v15r1 reports. Each prebuilt
 Go 1.26.11 command ran once to warm up, then eight times on one
 logical CPU. Each pair alternated which command ran first. The
@@ -883,6 +908,22 @@ The installed worker used 5.95 times the native CPU time for the
 1,804 matched combinations. Its measurements came from separate
 worker runs.
 
+We also tried [deadlines between the original limits](https://github.com/seo-rii/durante/blob/fedd7e2bb9dfc97838607a94f00a183b41abeac5/experiments/locality/WINDOWS.md).
+Of 110 possible errors selected in advance, 69 were confirmed on
+38 problems across two native runs. The installed estimate missed
+63 timeouts and added six. Fourteen predictions held up and 27
+remained mixed. This selection targets suspected errors and cannot
+estimate their frequency across all submissions. The offline viewer
+in that study shows the votes for each input and both runs.
+
+On [three further problems](https://github.com/seo-rii/durante/blob/4830ffa50789d42a805f17a5cf801dbca2f2d582/experiments/locality/CHANGE_PRESSURE.md)
+the public clock missed seven timeouts among 93 settled submission
+limits. A branch adjustment corrected one. The [key layout test](https://github.com/seo-rii/durante/blob/f1c0cb531dd0cd949fc32d955c7c71e5ff927394/experiments/locality/KEYSLOTS.md)
+isolated another source of error. Two inputs produced identical
+complete worker measurements in all eight runs, yet only one
+timed out in every native vote at 16 ms. No deterministic function
+of the existing report and limit can supply both verdicts.
+
 The [nearest XOR experiment](https://github.com/seo-rii/durante/blob/4f403cb267c325cc7a10d5ff1b1df7e7d1bb9926/experiments/locality/XORNEAREST.md)
 tested new executables and inputs after the signed tree client was
 fixed. The installed v15r1 clock agreed with 180 of 184 settled
@@ -906,13 +947,14 @@ arithmetic `feedback` capture carries just the original estimate.
     cd "$DURANTE_ROOT"
     export PYTHONPATH="$PWD:$PWD/tests"
     for study in entry origins cadence feedback index-walk record-walk table-loop \
-      warm-rows row-total tree-rows loop-rows final-rows row-holdout row-xor-count
+      warm-rows row-total tree-rows loop-rows final-rows row-holdout row-xor-count \
+      row-changes row-keyslots
     do
       python3 -B -m experiments.locality.trial_counters "$study"
     done
   ) > "$counters"
   export AONOHAKO_TEST_DURANTE_COUNTERS="$counters"
-  for tags in '' durante_v15 durante_v15r1
+  for tags in '' durante_v14r1 durante_v15 durante_v15r1
   do
     go test -count=1 -v -tags "$tags" ./internal/durante/reference -run '^TestV15Counter'
   done
@@ -920,7 +962,7 @@ arithmetic `feedback` capture carries just the original estimate.
 ```
 
 Each build setting checks pricing and strict deadline comparisons
-on the same 207,400 rows. Of these, 183,536 check both estimates
+on the same 208,296 rows. Of these, 184,432 check both estimates
 and 23,864 check the original estimate alone. The experimental
 clients have no installation receipt. Keep native judging enabled.
 
@@ -947,10 +989,13 @@ worker identity. Only complete, eligible installed reports can enter
 the `simulate` command above.
 
 The default Go tests include two original worker reports. With the
-Durante checkout available, replay 2,880 original observations and
-6,640 installed worker receipts from 1,660 cases. Each installed case
-runs twice on each of two cores, reversing method order on the second
-pass. The grids, challenges and arrangements archives cover 48, 96
+Durante study checkout available, replay 2,880 original observations,
+6,640 installed v15 receipts and 7,856 installed v15r1 receipts.
+Each installed case runs twice on each of two cores, reversing method
+order on the second pass. Both installations cover the same 1,660
+original cases. The v15r1 set also covers 304 further cases across
+the unseen, prospective, branch, nearest XOR, branch correction and
+key layout studies. The grids, challenges and arrangements archives cover 48, 96
 and 48 cases respectively, including 24 each for brackets and lanes.
 The tests run the reports through the production decoder, check the
 installation and counter contracts, then verify that every field
@@ -958,12 +1003,15 @@ survives re-encoding. The live raw budget stays in units of instructions
 plus MOVS and STOS bytes.
 
 ```sh
-AONOHAKO_TEST_DURANTE_DEVICE_DIR="$DURANTE_ROOT/experiments/locality" \
-  go test -count=1 -tags durante_v15 ./internal/durante -run '^TestDevice'
+for tags in '' durante_v14r1 durante_v15 durante_v15r1
+do
+  AONOHAKO_TEST_DURANTE_DEVICE_DIR="$DURANTE_ROOT/experiments/locality" \
+    go test -count=1 -tags "$tags" ./internal/durante -run '^TestDevice'
+done
 ```
 
-In a separate offline comparison, the Go and Python estimators produced
-byte-identical JSONL for all 9,520 reports under 13 settings per report
+In an earlier offline comparison, the Go and Python estimators produced
+byte-identical JSONL for 9,520 v15 reports under 13 settings per report
 (no limit, powers of two from 2 through 2,048 ms and the maximum uint64
 limit). These 123,760 comparisons check agreement between implementations.
 Native deadline accuracy is measured separately.
