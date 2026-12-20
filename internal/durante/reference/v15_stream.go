@@ -55,10 +55,49 @@ func (d *V15Decoder) compactFields(data []byte, report *durante.Report, targets 
 			if err := dst.UnmarshalJSON(value); err != nil {
 				return false
 			}
-		default:
-			if err := json.Unmarshal(value, dst); err != nil {
+		case *string:
+			// The whole document is valid UTF-8 JSON. Require exactly one
+			// unescaped string so no extra key or nested separator is consumed.
+			if len(value) < 2 || value[0] != '"' || value[len(value)-1] != '"' {
 				return false
 			}
+			body := value[1 : len(value)-1]
+			if bytes.IndexByte(body, '"') >= 0 || bytes.IndexByte(body, '\\') >= 0 {
+				return false
+			}
+			*dst = string(body)
+		case *int:
+			n, err := strconv.Atoi(string(value))
+			if err != nil {
+				return false
+			}
+			*dst = n
+		case *uint64, **uint64:
+			n, err := strconv.ParseUint(string(value), 10, 64)
+			if err != nil {
+				return false
+			}
+			if p, ok := dst.(*uint64); ok {
+				*p = n
+			} else {
+				*dst.(**uint64) = &n
+			}
+		case *bool, **bool:
+			var b bool
+			switch string(value) {
+			case "true":
+				b = true
+			case "false":
+			default:
+				return false
+			}
+			if p, ok := dst.(*bool); ok {
+				*p = b
+			} else {
+				*dst.(**bool) = &b
+			}
+		default:
+			return false
 		}
 	}
 	// Activity can precede locality in the stream. Once both are available,

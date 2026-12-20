@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"math"
 	"reflect"
 	"strings"
 	"testing"
@@ -105,6 +106,46 @@ func TestV15DecoderCompactStream(t *testing.T) {
 	}
 	checkFields(a, fields, check)
 	checkFields(activity, counts, checkActivity)
+	// Keep the top-level key order fixed. These are all valid JSON values,
+	// including the ones that fail type checks or the report contract.
+	for _, tc := range []struct {
+		key, value string
+		valid      bool
+	}{
+		{"images", fmt.Sprint(math.MaxInt), true},
+		{"images", "9223372036854775808", false},
+		{"processes", "-1", false},
+		{"schema", `"1"`, false},
+		{"client_version", "1e0", false},
+		{"signals_observed", " 0 ", true},
+		{"signals_observed", "-0", false},
+		{"signals_observed", "18446744073709551616", false},
+		{"instructions", "18446744073709551615", true},
+		{"instructions", "18446744073709551616", false},
+		{"instructions", `"230486382"`, false},
+		{"rep_entries", "6.0", false},
+		{"unsupported_rep_entries", "false", false},
+		{"complete", " true\t", true},
+		{"complete", "false", false},
+		{"rep_bytes_enabled", `"true"`, false},
+		{"target_libc_attested", "0", false},
+		{"integrity_verified", " false ", true},
+		{"integrity_verified", "true", false},
+		{"integrity_verified", `"false"`, false},
+		{"family", `"\u0063pp"`, true},
+		{"family", `"\\u0063pp"`, false},
+		{"family", `["cpp"]`, false},
+	} {
+		prefix := fmt.Sprintf("%q:", tc.key)
+		text := strings.Replace(a, prefix+string(fields[tc.key]), prefix+tc.value, 1)
+		if text == a {
+			t.Fatalf("unchanged scalar %s", tc.key)
+		}
+		check(tc.key+" = "+tc.value, text, tc.valid)
+		if !tc.valid {
+			check(tc.key+" recovery", b, true)
+		}
+	}
 	for _, value := range []string{"-0", "-1", "1.0", "1e1", "01", `"0"`, "false", "{}", "[]",
 		"18446744073709551615", "18446744073709551616", strings.Repeat("9", 100), `0,"unexpected":0`} {
 		checkActivity("bad count "+value, strings.Replace(activity, `"changes":3628`, `"changes":`+value, 1), false)
@@ -116,7 +157,6 @@ func TestV15DecoderCompactStream(t *testing.T) {
 	check("recovery", a, true)
 	for _, bad := range []string{
 		a[:len(a)-1] + `,"extra":false}`, a + a, a[:len(a)-1],
-		strings.Replace(a, `"instructions":230486382`, `"instructions":18446744073709551616`, 1),
 		strings.Replace(a, `"cpu_time_conversion":null`, `"cpu_time_conversion":{"a":0,"metric":0}`, 1),
 		strings.Replace(a, `"locality":{`, `"locality":{"version":1,`, 1),
 		strings.Replace(a, `"cpp"`, `"\ud800"`, 1),
