@@ -835,6 +835,73 @@ first simulated decision for each of 14,014 settled deadlines per CPU.
 They still missed 93 timeouts and predicted 127 extra timeouts. The
 shorter entry sequence did not improve total CPU cost.
 
+#### Compare table and tree traversals
+
+The [row period experiment](https://github.com/seo-rii/durante/blob/4366017868d852f3e840f9bf42113a30a109cb43/experiments/locality/CADENCE.md)
+recovered the 64 ms timeout for the GCC trie and the 32 ms timeout
+for the Rust trie on 262,144 wide keys. These inputs helped develop
+the change. The 64 ms Rust timeout remained undetected.
+
+The [matched replay](https://github.com/seo-rii/durante/blob/e5c5afc1387cda5b82f8ec0c673ccd88c6650757/experiments/locality/ROW_DEPENDENCIES.md)
+compares three clients with the same native votes on 61 problems.
+The installed v15r1 client agreed on 13,792 and 13,793 of 14,014
+settled input limits on its two CPUs. The original direct client
+agreed on 13,794 per CPU and the final signed loop client on
+13,796. Both corrections were on wide tries. The final client
+used 1.07% more CPU time than the original over the full paired
+schedule.
+
+For whole submissions, both the installed and original clients
+agreed with 1,829 of 1,886 settled limits on each CPU. The final
+client agreed with 1,831. It missed 46 timeouts and predicted nine
+extra ones in all four runs. These errors affected 33 problems.
+The installed worker used 5.95 times the native CPU time for the
+1,804 matched combinations. Its measurements came from separate
+worker runs.
+
+The [nearest XOR experiment](https://github.com/seo-rii/durante/blob/4f403cb267c325cc7a10d5ff1b1df7e7d1bb9926/experiments/locality/XORNEAREST.md)
+tested new executables and inputs after the signed tree client was
+fixed. The installed v15r1 clock agreed with 180 of 184 settled
+deadlines per CPU. Both direct clients agreed with 179. The three
+clocks each agreed on 29 of 30 settled submission limits. With a
+single query the Rust trie still cost over twice its estimate.
+That follow-up includes dictionary construction and has its own
+counter stream.
+
+For a cross-language check, run from the Aonohako root with
+`DURANTE_ROOT` set as above. Every experimental row capture carries
+both the original estimate and the worker projection. The older
+arithmetic `feedback` capture carries just the original estimate.
+
+```sh
+(
+  set -eu
+  counters=$(mktemp)
+  trap 'rm -f "$counters"' EXIT
+  (
+    cd "$DURANTE_ROOT"
+    export PYTHONPATH="$PWD:$PWD/tests"
+    for study in entry origins cadence feedback index-walk record-walk table-loop \
+      warm-rows row-total tree-rows loop-rows final-rows row-holdout row-xor-count
+    do
+      python3 -B -m experiments.locality.trial_counters "$study"
+    done
+  ) > "$counters"
+  export AONOHAKO_TEST_DURANTE_COUNTERS="$counters"
+  for tags in '' durante_v15 durante_v15r1
+  do
+    go test -count=1 -v -tags "$tags" ./internal/durante/reference -run '^TestV15Counter'
+  done
+)
+```
+
+Each build setting checks pricing and strict deadline comparisons
+on the same 207,400 rows. Of these, 183,536 check both estimates
+and 23,864 check the original estimate alone. The experimental
+clients have no installation receipt. Keep native judging enabled.
+
+#### Other workload comparisons
+
 A [fixed graph control](https://github.com/seo-rii/durante/blob/1d6b4c11dd748f8bf91daef4770c91e725527f0b/experiments/locality/SCC_LAYOUT.md)
 shows how similar instruction counts can hide different memory costs.
 Renumbering 65,536 vertices preserved the order of both searches in
