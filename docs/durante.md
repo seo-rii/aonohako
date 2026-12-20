@@ -331,18 +331,45 @@ matched 540 decisions per CPU. The two v15r1 metered passes used
 11.62 times the CPU of the matching native runs.
 Keep these shared-host results separate from production performance.
 
-On all 6,640 historical v15 reports and 6,928 v15r1 reports, Go and
+On 6,928 v15 reports and 6,928 v15r1 reports, Go and
 Python produced identical JSONL bytes without a deadline, at the
 powers of two from 1 through 2,048 ms and at the maximum unsigned
 64-bit millisecond limit.
 
-Each JSONL stream can reuse the last decoded installation, contract,
-locality, REP breakdown and REP locality objects. Reuse requires an
-exact byte match for the individual object. The decoder still checks
+Each JSONL stream starts with a strict object decode. For subsequent
+compact objects in that field order the decoder checks every separator
+and decodes each complete value. A layout change goes through the
+general decoder. Both paths check JSON syntax, Unicode, required fields,
 counter relationships, installation compatibility and the requested
-limit on every report. A new process starts with an empty cache.
+limit on every report.
 
-We replayed the 6,640 v15 reports at 16 ms with three prebuilt commands
+The stream retains the last installation and contract, plus up to four
+recent locality, REP breakdown and REP locality values apiece. Reuse
+requires an exact byte match for the individual object. Numeric objects
+over 1,024 bytes skip the cache. A new decoder starts empty.
+
+We replayed 6,928 v15r1 reports in two compact forms, first with keys
+sorted by the archive writer and then re-encoded from the Go worker's
+`Report` type. Each pair ran the previous single-value cache and the
+new decoder at a 32 ms limit. We used prebuilt Go 1.26.11 binaries, one
+logical CPU, one warm-up per binary and eight paired runs alternating
+which binary ran first. The output bytes matched. Both CPU and elapsed
+time decreased in all eight pairs for each format.
+
+| Key order | Median CPU before | Median CPU after | Median elapsed before | Median elapsed after |
+| --- | ---: | ---: | ---: | ---: |
+| Sorted archive | 1.326 s | 0.812 s | 1.596 s | 1.039 s |
+| Worker | 1.331 s | 0.795 s | 1.595 s | 0.980 s |
+
+This comparison covers offline stream processing on a shared host.
+The server binary was byte-identical across builds. To measure the
+decoder alone, run
+
+```sh
+go test -run '^$' -bench '^BenchmarkV15DecoderStream' -benchmem ./internal/durante/reference
+```
+
+An earlier comparison replayed 6,640 v15 reports at 16 ms with three prebuilt commands
 on one logical CPU. After a warm-up, each of the six possible orders
 ran three times. The first two commands reused only installation and
 contract objects. All three preserved the original estimate fields.

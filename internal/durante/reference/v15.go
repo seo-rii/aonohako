@@ -100,15 +100,16 @@ func SimulateV15(report []byte, limitMS uint64) (V15Estimate, error) {
 }
 
 // V15Decoder handles a stream of reports. Its zero value is ready for use.
-// Each stream reuses the last decoded value of a few frequently repeated
-// objects on an exact byte match. Cross-field checks run on every report.
+// Each stream reuses recently decoded objects on an exact byte match.
+// Cross-field checks run on every report.
 // Use a separate decoder for each stream.
 type V15Decoder struct {
+	order        []string
 	installation repeatedObject[durante.InstallationIdentity]
 	contract     repeatedObject[durante.MeasurementContract]
-	locality     repeatedObject[durante.Locality]
-	repBreakdown repeatedObject[durante.REPBreakdown]
-	repLocality  repeatedObject[durante.REPLocality]
+	locality     repeatedCounters[durante.Locality]
+	repBreakdown repeatedCounters[durante.REPBreakdown]
+	repLocality  repeatedCounters[durante.REPLocality]
 }
 
 type repeatedObject[T any] struct {
@@ -129,6 +130,34 @@ func (m *repeatedObject[T]) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// Streams alternate between builds with a small set of locality and REP
+// counters. Keep up to four distinct wire values for these numeric objects.
+type repeatedCounters[T any] struct {
+	value  T
+	recent [4]repeatedObject[T]
+	next   int
+}
+
+func (m *repeatedCounters[T]) UnmarshalJSON(data []byte) error {
+	for i := range m.recent {
+		if m.recent[i].raw == string(data) {
+			m.value = m.recent[i].value
+			return nil
+		}
+	}
+	var value T
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	m.value = value
+	// Whitespace can make an otherwise small object arbitrarily large.
+	if len(data) <= 1024 {
+		m.recent[m.next] = repeatedObject[T]{raw: string(data), value: value}
+		m.next = (m.next + 1) % len(m.recent)
+	}
+	return nil
+}
+
 // Simulate uses the same checks and prices as SimulateV15.
 func (d *V15Decoder) Simulate(report []byte, limitMS uint64) (V15Estimate, error) {
 	m, err := frozenV15()
@@ -138,7 +167,7 @@ func (d *V15Decoder) Simulate(report []byte, limitMS uint64) (V15Estimate, error
 	var r durante.Report
 	// Require canonical names even for fields encoding/json normally folds.
 	// Nested counters use the worker's own decoders and consistency checks.
-	if !durante.ValidJSONText(report) || manifestFields(report, map[string]any{
+	if !durante.ValidJSONText(report) || d.fields(report, map[string]any{
 		"schema": &r.Schema, "client_version": &r.ClientVersion, "scope": &r.Scope,
 		"metric": &r.Metric, "authority": &r.Authority, "complete": &r.Complete,
 		"quality": &r.Quality, "family": &r.Family, "engine_profile": &r.EngineProfile,

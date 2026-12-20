@@ -115,6 +115,12 @@ func decodeValidationCorpus(data []byte) (*ValidationCorpus, error) {
 }
 
 func manifestFields(raw []byte, fields map[string]any) error {
+	return orderedManifestFields(raw, fields, nil)
+}
+
+// When requested, record the order of the required fields for subsequent
+// objects in one stream. Discard the order if any field fails validation.
+func orderedManifestFields(raw []byte, fields map[string]any, order *[]string) error {
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	if tok, err := dec.Token(); err != nil || tok != json.Delim('{') {
 		return fmt.Errorf("expected a validation manifest object")
@@ -127,6 +133,9 @@ func manifestFields(raw []byte, fields map[string]any) error {
 			return fmt.Errorf("unknown or duplicate validation manifest field %q", key)
 		}
 		delete(fields, key)
+		if order != nil {
+			*order = append(*order, key)
+		}
 		if err := dec.Decode(dst); err != nil {
 			return fmt.Errorf("invalid validation manifest field %q: %w", key, err)
 		}
