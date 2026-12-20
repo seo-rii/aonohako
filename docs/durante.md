@@ -827,6 +827,21 @@ Both direct clients still missed the 64 ms timeout. The packaged
 v15r1 client stays at the revision listed above. Keep native verdicts
 for grading.
 
+For the [block entry comparison](https://github.com/seo-rii/durante/blob/06ffd07a6725f35da57297ff67927b251b53f72b/experiments/locality/ENTRY.md),
+use `entry` in the export command. Each `entry/` vector also requires
+both estimates. The Go test verified all 15,712 reports under the
+default, v15 and v15r1 build settings. Both clients agreed on the
+first simulated decision for each of 14,014 settled deadlines per CPU.
+They still missed 93 timeouts and predicted 127 extra timeouts. The
+shorter entry sequence did not improve total CPU cost.
+
+A [fixed graph control](https://github.com/seo-rii/durante/blob/1d6b4c11dd748f8bf91daef4770c91e725527f0b/experiments/locality/SCC_LAYOUT.md)
+shows how similar instruction counts can hide different memory costs.
+Renumbering 65,536 vertices preserved the order of both searches in
+Rust. On the local graph, the measured instruction count changed by
+less than 0.02% while native CPU time rose by 30% to 43% across two
+storage formats and two cores. The worker estimate rose by at most 3%.
+
 On the 480 executable and input combinations above, the Address experiment
 picked the faster method on both cores in 221/234 agreed comparisons.
 It detected all 65 twofold slowdowns and 17/24 fourfold slowdowns.
