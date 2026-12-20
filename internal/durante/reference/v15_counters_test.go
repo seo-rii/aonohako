@@ -41,8 +41,13 @@ func checkV15Counters(in io.Reader) (int, error) {
 			return len(seen), fmt.Errorf("invalid counter row %d", len(seen)+1)
 		}
 		name := header.Case
-		checkWorker := strings.HasPrefix(name, "dispatch/") || strings.HasPrefix(name, "rows/") ||
-			strings.HasPrefix(name, "entry/")
+		prefix, _, hasPath := strings.Cut(name, "/")
+		checkWorker := false
+		switch prefix {
+		case "dispatch", "rows", "entry", "origins", "cadence", "index-walk", "record-walk", "table-loop",
+			"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count":
+			checkWorker = hasPath
+		}
 		var want, wantWorker, unsupported uint64
 		b := durante.REPBreakdown{Version: 1}
 		r := durante.Report{
@@ -126,14 +131,19 @@ func TestV15CounterStream(t *testing.T) {
 	}
 	line := string(raw)
 	const worker = `{"expected_worker_ns":6087497,`
-	mixed := []string{line}
+	// Historical arithmetic feedback only carries the original estimate.
+	legacy := strings.Replace(line, name, "feedback/"+name, 1)
+	mixed := []string{line, legacy}
 	invalid := []string{
 		"", line + "\n" + line, line + " {}", `{"case":"other",` + line[1:],
 		`{"installation":{},` + line[1:], strings.Replace(line, "4544680", "4544681", 1),
-		strings.Replace(line, "4544680", "null", 1), worker + line[1:],
+		strings.Replace(line, "4544680", "null", 1), worker + line[1:], worker + legacy[1:],
 	}
 	// The two clocks round up to 5 and 7 ms, exercising both sides of both deadlines.
-	for _, prefix := range []string{"dispatch", "rows", "entry"} {
+	for _, prefix := range []string{
+		"dispatch", "rows", "entry", "origins", "cadence", "index-walk", "record-walk", "table-loop",
+		"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count",
+	} {
 		missing := strings.Replace(line, name, prefix+"/unseen/"+name, 1)
 		projected := worker + missing[1:]
 		mixed = append(mixed, projected)
@@ -143,6 +153,7 @@ func TestV15CounterStream(t *testing.T) {
 			strings.Replace(projected, "6087497", "null", 1),
 			strings.Replace(projected, "6087497", "0", 1),
 			strings.Replace(projected, "expected_worker_ns", "EXPECTED_WORKER_NS", 1),
+			strings.Replace(projected, prefix+"/unseen/"+name, prefix, 1),
 			strings.Replace(projected, prefix+"/", prefix+"-old/", 1),
 			strings.Replace(projected, prefix+"/", "other/"+prefix+"/", 1))
 	}
