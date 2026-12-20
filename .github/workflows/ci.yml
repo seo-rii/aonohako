@@ -167,6 +167,7 @@ jobs:
       ci_regular_matrix: ${{ steps.matrix.outputs.ci_regular_matrix }}
       ci_cached_matrix: ${{ steps.matrix.outputs.ci_cached_matrix }}
       production_matrix: ${{ steps.matrix.outputs.production_matrix }}
+      production_artifact_directory: ${{ steps.matrix.outputs.production_artifact_directory }}
       production_regular_matrix: ${{ steps.matrix.outputs.production_regular_matrix }}
       production_cached_matrix: ${{ steps.matrix.outputs.production_cached_matrix }}
       has_ci_regular: ${{ steps.matrix.outputs.has_ci_regular }}
@@ -423,7 +424,7 @@ jobs:
         if: ${{ needs.runtime-matrix.outputs.has_production_regular == 'true' || needs.runtime-matrix.outputs.has_production_cached == 'true' }}
         with:
           pattern: toolchain-profile-*
-          path: toolchain-artifacts
+          path: ${{ needs.runtime-matrix.outputs.production_artifact_directory }}
           merge-multiple: false
       - id: bundle
         env:
