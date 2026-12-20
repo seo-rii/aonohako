@@ -3,12 +3,15 @@ package reference
 import (
 	"bytes"
 	"encoding/json"
+	"strconv"
+
+	"aonohako/internal/durante"
 )
 
 // The first valid object supplies the key order. Reuse only its names,
 // never the destinations. A changed layout must pass the general decoder.
-func (d *V15Decoder) fields(data []byte, targets map[string]any) error {
-	if len(d.order) != 0 && len(d.order) == len(targets) && compactV15Fields(data, targets, d.order) {
+func (d *V15Decoder) fields(data []byte, report *durante.Report, targets map[string]any) error {
+	if len(d.order) != 0 && len(d.order) == len(targets) && d.compactFields(data, report, targets) {
 		return nil
 	}
 	// Never mutate a saved order, even if a caller copies the decoder.
@@ -24,11 +27,13 @@ func (d *V15Decoder) fields(data []byte, targets map[string]any) error {
 // the archive emit compact JSON, but in different orders. Match exact
 // separators and decode each entire value. Extra fields leave trailing
 // text in a value, and nested separators leave incomplete values.
-func compactV15Fields(data []byte, targets map[string]any, order []string) bool {
+func (d *V15Decoder) compactFields(data []byte, report *durante.Report, targets map[string]any) bool {
+	order := d.order
 	rest, ok := bytes.CutPrefix(data, []byte(`{"`+order[0]+`":`))
 	if !ok {
 		return false
 	}
+	var activity *durante.Activity
 	for i, name := range order {
 		var value []byte
 		if i+1 == len(order) {
@@ -39,14 +44,76 @@ func compactV15Fields(data []byte, targets map[string]any, order []string) bool 
 		if !ok || len(value) == 0 || bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
 			return false
 		}
-		// The cache wrappers already call json.Unmarshal on every miss.
-		if dst, ok := targets[name].(json.Unmarshaler); ok {
+		switch dst := targets[name].(type) {
+		case **durante.Activity:
+			activity = compactV15Activity(value)
+			if activity == nil {
+				return false
+			}
+		case json.Unmarshaler:
+			// The cache wrappers call json.Unmarshal on every miss.
 			if err := dst.UnmarshalJSON(value); err != nil {
 				return false
 			}
-		} else if err := json.Unmarshal(value, targets[name]); err != nil {
-			return false
+		default:
+			if err := json.Unmarshal(value, dst); err != nil {
+				return false
+			}
 		}
 	}
+	// Activity can precede locality in the stream. Once both are available,
+	// run the worker's own count checks before publishing the decoded value.
+	// On failure the general decoder retains its original error precedence.
+	samples := *report
+	samples.Locality, samples.Activity = &d.locality.value, activity
+	if !samples.ValidSampleCounters() {
+		return false
+	}
+	report.Activity = activity
 	return true
+}
+
+// Activity varies on almost every line. Read the complete set of unsigned
+// v2 counters in either producer's order without decoding a JSON manifest
+// per sample. Escaped keys and other layouts go through Activity.UnmarshalJSON.
+func compactV15Activity(data []byte) *durante.Activity {
+	if len(data) < 2 || data[0] != '{' || data[len(data)-1] != '}' {
+		return nil
+	}
+	data = data[1 : len(data)-1]
+	var extra [5]uint64
+	a := durante.Activity{
+		PeriodicChanges: &extra[0], WriteEvictions: &extra[1], LoadDelayX4: &extra[2],
+		OverlappedDivides: &extra[3], BoundedHops: &extra[4],
+	}
+	fields := map[string]*uint64{
+		`"version"`: &a.Version, `"blocks"`: &a.Blocks,
+		`"branch_pairs"`: &a.BranchPairs, `"changes"`: &a.Changes,
+		`"periodic_changes"`: a.PeriodicChanges, `"write_evictions"`: a.WriteEvictions,
+		`"load_delay_x4"`: a.LoadDelayX4, `"overlapped_divides"`: a.OverlappedDivides,
+		`"bounded_hops"`: a.BoundedHops, `"divides"`: &a.Divides, `"indirect"`: &a.Indirect,
+		`"excess_x4"`: &a.ExcessX4, `"addresses"`: &a.Addresses, `"regions"`: &a.Regions,
+		`"pressure_x128"`: &a.PressureX128,
+	}
+	for len(fields) != 0 {
+		key, rest, ok := bytes.Cut(data, []byte(":"))
+		dst := fields[string(key)]
+		if !ok || dst == nil {
+			return nil
+		}
+		raw, tail, more := bytes.Cut(rest, []byte(","))
+		// The last field must consume the rest of the object. A uint64
+		// uses at most 20 decimal digits, with no leading zeroes.
+		if more != (len(fields) > 1) || len(raw) > 20 || len(raw) > 1 && raw[0] == '0' {
+			return nil
+		}
+		n, err := strconv.ParseUint(string(raw), 10, 64)
+		if err != nil {
+			return nil
+		}
+		*dst = n
+		delete(fields, string(key))
+		data = tail
+	}
+	return &a
 }

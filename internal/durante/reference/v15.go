@@ -166,8 +166,8 @@ func (d *V15Decoder) Simulate(report []byte, limitMS uint64) (V15Estimate, error
 	}
 	var r durante.Report
 	// Require canonical names even for fields encoding/json normally folds.
-	// Nested counters use the worker's own decoders and consistency checks.
-	if !durante.ValidJSONText(report) || d.fields(report, map[string]any{
+	// Nested counters retain the worker's own consistency checks.
+	if !durante.ValidJSONText(report) || d.fields(report, &r, map[string]any{
 		"schema": &r.Schema, "client_version": &r.ClientVersion, "scope": &r.Scope,
 		"metric": &r.Metric, "authority": &r.Authority, "complete": &r.Complete,
 		"quality": &r.Quality, "family": &r.Family, "engine_profile": &r.EngineProfile,

@@ -27,7 +27,7 @@ func TestV15DecoderCompactStream(t *testing.T) {
 	b := string(compactV15Sample(t, samples["jumps/90000/0/1/deque"]))
 	var d V15Decoder
 	var scratch []byte
-	check := func(name string, text string, valid bool) {
+	compare := func(stream *V15Decoder, name string, text string, valid bool) {
 		t.Helper()
 		// A fresh stream always starts with the general decoder.
 		want, wantErr := SimulateV15([]byte(text), 32)
@@ -36,11 +36,15 @@ func TestV15DecoderCompactStream(t *testing.T) {
 		}
 		// The command's scanner reuses its line buffer.
 		scratch = append(scratch[:0], text...)
-		got, err := d.Simulate(scratch, 32)
+		got, err := stream.Simulate(scratch, 32)
 		clear(scratch)
 		if fmt.Sprint(err) != fmt.Sprint(wantErr) || !reflect.DeepEqual(got, want) {
 			t.Fatalf("%s: compact %v, %v; manifest %v, %v", name, got, err, want, wantErr)
 		}
+	}
+	check := func(name, text string, valid bool) {
+		t.Helper()
+		compare(&d, name, text, valid)
 	}
 	check("first", a, true)
 	check("second", b, true)
@@ -56,6 +60,9 @@ func TestV15DecoderCompactStream(t *testing.T) {
 	previous := d
 	check("worker", string(wire), true)
 	check("worker repeat", string(wire), true)
+	compare(&previous, "copied invalid", strings.Replace(a, `"blocks":56278`, `"blocks":0`, 1), false)
+	compare(&previous, "copied recovered", b, true)
+	check("original after copy", string(wire), true)
 	if d.order[0] != "schema" || previous.order[0] != "activity" {
 		t.Fatal("stream order changed in place")
 	}
@@ -65,25 +72,48 @@ func TestV15DecoderCompactStream(t *testing.T) {
 	if err := json.Unmarshal([]byte(a), &fields); err != nil {
 		t.Fatal(err)
 	}
-	for key, value := range fields {
-		name := `"` + key + `":`
-		escaped := fmt.Sprintf(`"\u%04x%s":`, key[0], key[1:])
-		pair := name + string(value)
-		rest := maps.Clone(fields)
-		delete(rest, key)
-		omitted, err := json.Marshal(rest)
-		if err != nil {
-			t.Fatal(err)
-		}
-		check(key+" omitted", string(omitted), false)
-		check(key+" reordered", string(omitted[:len(omitted)-1])+","+pair+"}", true)
-		check(key+" escaped", strings.Replace(a, name, escaped, 1), true)
-		check(key+" duplicate", strings.Replace(a, pair, pair+","+pair, 1), false)
-		check(key+" escaped duplicate", strings.Replace(a, name, pair+","+escaped, 1), false)
-		check(key+" alias", strings.Replace(a, name, strings.ToUpper(name), 1), false)
-		check(key+" null", strings.Replace(a, pair, name+" null ", 1), false)
-		check(key+" recovery", a, true)
+	activity := string(fields["activity"])
+	var counts map[string]json.RawMessage
+	if err := json.Unmarshal(fields["activity"], &counts); err != nil {
+		t.Fatal(err)
 	}
+	checkActivity := func(name, value string, valid bool) {
+		t.Helper()
+		check(name, strings.Replace(a, activity, value, 1), valid)
+	}
+	checkFields := func(object string, fields map[string]json.RawMessage, check func(string, string, bool)) {
+		t.Helper()
+		for key, value := range fields {
+			name := `"` + key + `":`
+			escaped := fmt.Sprintf(`"\u%04x%s":`, key[0], key[1:])
+			pair := name + string(value)
+			rest := maps.Clone(fields)
+			delete(rest, key)
+			omitted, err := json.Marshal(rest)
+			if err != nil {
+				t.Fatal(err)
+			}
+			check(key+" omitted", string(omitted), false)
+			check(key+" reordered", string(omitted[:len(omitted)-1])+","+pair+"}", true)
+			check(key+" escaped", strings.Replace(object, name, escaped, 1), true)
+			check(key+" duplicate", strings.Replace(object, pair, pair+","+pair, 1), false)
+			check(key+" escaped duplicate", strings.Replace(object, name, pair+","+escaped, 1), false)
+			check(key+" alias", strings.Replace(object, name, strings.ToUpper(name), 1), false)
+			check(key+" null", strings.Replace(object, pair, name+" null ", 1), false)
+			check(key+" recovery", object, true)
+		}
+	}
+	checkFields(a, fields, check)
+	checkFields(activity, counts, checkActivity)
+	for _, value := range []string{"-0", "-1", "1.0", "1e1", "01", `"0"`, "false", "{}", "[]",
+		"18446744073709551615", "18446744073709551616", strings.Repeat("9", 100), `0,"unexpected":0`} {
+		checkActivity("bad count "+value, strings.Replace(activity, `"changes":3628`, `"changes":`+value, 1), false)
+	}
+	checkActivity("duplicate replacing required key", strings.Replace(activity, `"regions":`, `"changes":`, 1), false)
+	checkActivity("whitespace", strings.Replace(activity, `"blocks":56278`, `"blocks" : 56278 `, 1), true)
+	checkActivity("cross-field", strings.Replace(activity, `"bounded_hops":628`, `"bounded_hops":738`, 1), false)
+	checkActivity("next row", strings.Replace(activity, `"bounded_hops":628`, `"bounded_hops":627`, 1), true)
+	check("recovery", a, true)
 	for _, bad := range []string{
 		a[:len(a)-1] + `,"extra":false}`, a + a, a[:len(a)-1],
 		strings.Replace(a, `"instructions":230486382`, `"instructions":18446744073709551616`, 1),
@@ -109,6 +139,40 @@ func TestV15DecoderCompactStream(t *testing.T) {
 		if len(cached.raw) > 1024 {
 			t.Fatal("retained a padded object")
 		}
+	}
+}
+
+func TestCompactV15Activity(t *testing.T) {
+	sample := v15Samples(t)["median/192000/1/0/two_multisets"]
+	var report durante.Report
+	if err := json.Unmarshal(sample, &report); err != nil {
+		t.Fatal(err)
+	}
+	// Give all five fields with optional wire presence distinct values.
+	want := report.Activity
+	*want.PeriodicChanges, *want.WriteEvictions, *want.OverlappedDivides = 9, 13, 5
+	want.Blocks = ^uint64(0)
+	worker, err := json.Marshal(want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sorted map[string]json.RawMessage
+	if err := json.Unmarshal(worker, &sorted); err != nil {
+		t.Fatal(err)
+	}
+	archive, err := json.Marshal(sorted)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first, second := compactV15Activity(worker), compactV15Activity(archive)
+	clear(worker)
+	clear(archive)
+	if !reflect.DeepEqual(first, want) || !reflect.DeepEqual(second, want) {
+		t.Fatalf("worker %+v, archive %+v, want %+v", first, second, want)
+	}
+	*first.WriteEvictions = 0
+	if *second.WriteEvictions != *want.WriteEvictions {
+		t.Fatal("activity values shared between reports")
 	}
 }
 
