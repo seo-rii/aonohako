@@ -204,6 +204,7 @@ func TestDeviceArchives(t *testing.T) {
 		{"updates", 64},
 		{"operands", 64},
 		{"compute", 64},
+		{"reuse", 64},
 	} {
 		installed("v15r1-"+set.name, engineProfileV15R1, set.size)
 	}
