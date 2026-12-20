@@ -41,7 +41,8 @@ func checkV15Counters(in io.Reader) (int, error) {
 			return len(seen), fmt.Errorf("invalid counter row %d", len(seen)+1)
 		}
 		name := header.Case
-		checkWorker := strings.HasPrefix(name, "dispatch/") || strings.HasPrefix(name, "rows/")
+		checkWorker := strings.HasPrefix(name, "dispatch/") || strings.HasPrefix(name, "rows/") ||
+			strings.HasPrefix(name, "entry/")
 		var want, wantWorker, unsupported uint64
 		b := durante.REPBreakdown{Version: 1}
 		r := durante.Report{
@@ -124,29 +125,33 @@ func TestV15CounterStream(t *testing.T) {
 		t.Fatalf("replayed %d counters: %v", count, err)
 	}
 	line := string(raw)
-	dispatch := strings.Replace(line, name, "dispatch/unseen/"+name, 1)
-	projected := `{"expected_worker_ns":6087497,` + dispatch[1:]
-	rows := strings.Replace(projected, "dispatch/", "rows/", 1)
-	mixed := strings.Join([]string{line, projected, rows}, "\n")
-	if count, err := checkV15Counters(strings.NewReader(mixed)); err != nil || count != 3 {
-		t.Fatalf("replayed %d mixed counters: %v", count, err)
-	}
-	for _, bad := range []string{
+	const worker = `{"expected_worker_ns":6087497,`
+	mixed := []string{line}
+	invalid := []string{
 		"", line + "\n" + line, line + " {}", `{"case":"other",` + line[1:],
 		`{"installation":{},` + line[1:], strings.Replace(line, "4544680", "4544681", 1),
-		strings.Replace(line, "4544680", "null", 1),
-		dispatch, `{"expected_worker_ns":6087497,` + line[1:],
-		`{"expected_worker_ns":6087497,` + projected[1:],
-		strings.Replace(projected, "6087497", "6087498", 1),
-		strings.Replace(projected, "6087497", "null", 1),
-		strings.Replace(projected, "6087497", "0", 1),
-		strings.Replace(projected, "expected_worker_ns", "EXPECTED_WORKER_NS", 1),
-		strings.Replace(dispatch, "dispatch/", "rows/", 1),
-		strings.Replace(rows, "6087497", "6087498", 1),
-		strings.Replace(rows, "rows/", "rows-old/", 1),
-	} {
+		strings.Replace(line, "4544680", "null", 1), worker + line[1:],
+	}
+	// The two clocks round up to 5 and 7 ms, exercising both sides of both deadlines.
+	for _, prefix := range []string{"dispatch", "rows", "entry"} {
+		missing := strings.Replace(line, name, prefix+"/unseen/"+name, 1)
+		projected := worker + missing[1:]
+		mixed = append(mixed, projected)
+		invalid = append(invalid, missing, worker+projected[1:],
+			strings.Replace(projected, "4544680", "4544681", 1),
+			strings.Replace(projected, "6087497", "6087498", 1),
+			strings.Replace(projected, "6087497", "null", 1),
+			strings.Replace(projected, "6087497", "0", 1),
+			strings.Replace(projected, "expected_worker_ns", "EXPECTED_WORKER_NS", 1),
+			strings.Replace(projected, prefix+"/", prefix+"-old/", 1),
+			strings.Replace(projected, prefix+"/", "other/"+prefix+"/", 1))
+	}
+	if count, err := checkV15Counters(strings.NewReader(strings.Join(mixed, "\n"))); err != nil || count != len(mixed) {
+		t.Fatalf("replayed %d mixed counters: %v", count, err)
+	}
+	for i, bad := range invalid {
 		if _, err := checkV15Counters(strings.NewReader(bad)); err == nil {
-			t.Fatal("accepted invalid or mispriced counters")
+			t.Fatalf("accepted invalid or mispriced counter stream %d", i)
 		}
 	}
 }
