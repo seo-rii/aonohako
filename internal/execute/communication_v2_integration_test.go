@@ -57,7 +57,13 @@ int main(int argc, char **argv) {
 #include <signal.h>
 int main(int argc, char **argv) {
   signal(SIGPIPE, SIG_IGN);
-  if (argc != 10 || strcmp(argv[4], "2") != 0 || strlen(argv[9]) != 64 || argv[9][0] != '3') return 31;
+  if (argc != 10 || strcmp(argv[4], "2") != 0 || strncmp(argv[9], "/proc/self/fd/", 14) != 0) return 31;
+  for (int i = 0; i < argc; ++i) if (strstr(argv[i], "3333333333333333")) return 35;
+  char seed[80] = {0};
+  FILE *seed_file = fopen(argv[9], "r");
+  if (!seed_file || fread(seed, 1, sizeof(seed), seed_file) != 64) return 36;
+  fclose(seed_file);
+  for (int i = 0; i < 64; ++i) if (seed[i] != '3') return 37;
   FILE *in0 = fopen(argv[6], "w"), *in1 = fopen(argv[8], "w");
   FILE *out0 = fopen(argv[5], "r"), *out1 = fopen(argv[7], "r");
   if (!in0 || !in1 || !out0 || !out1) return 32;
