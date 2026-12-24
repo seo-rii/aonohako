@@ -190,6 +190,10 @@ def plan(impact, inputs, source_sha, ctx, baseline=None, force=False):
     snapshot["checks"] = {"sandbox": sandbox}
     selected = {f: [x for x in snapshot[f] if x["changed"] or x["verify"]] for f in inventories}
     outputs = {"base_sha": baseline.get("source_sha", "") if baseline else ""}
+    # download-artifact extracts a single match directly into its destination.
+    outputs["production_artifact_directory"] = "toolchain-artifacts"
+    if len(selected["production"]) == 1:
+        outputs["production_artifact_directory"] += "/toolchain-profile-" + selected["production"][0]["name"]
     for family in inventories:
         special = {"ci-idris2", "ci-cuda-ocelot"} if family == "ci" else {"type-a", "type-c", "type-o"}
         rows = [{k: x[k] for k in ("name", "languages", "fingerprint") if k in x} for x in selected[family]]
