@@ -2,10 +2,12 @@ package cgroup
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 )
 
 type Stats struct {
@@ -13,6 +15,7 @@ type Stats struct {
 	MemoryPeakBytes    int64
 	PidsCurrent        int64
 	CPUUsageMicros     int64
+	CPUUsageAvailable  bool
 	CPUUserMicros      int64
 	CPUSystemMicros    int64
 	CPUThrottled       int64
@@ -43,6 +46,20 @@ func (s Stats) PidsMaxEvents() int64 {
 
 func (s Stats) CPUThrottleEvents() int64 {
 	return s.CPUThrottled
+}
+
+// CPUTimeSinceNs measures only CPU consumed since the target was ready.
+// A real zero sample differs from an absent or regressing counter.
+func (s Stats) CPUTimeSinceNs(baseline Stats) (uint64, bool) {
+	if !s.CPUUsageAvailable || !baseline.CPUUsageAvailable ||
+		baseline.CPUUsageMicros < 0 || s.CPUUsageMicros < baseline.CPUUsageMicros {
+		return 0, false
+	}
+	delta := uint64(s.CPUUsageMicros - baseline.CPUUsageMicros)
+	if delta > math.MaxUint64/uint64(time.Microsecond) {
+		return 0, false
+	}
+	return delta * uint64(time.Microsecond), true
 }
 
 func (s Stats) MemoryLimitBreached(limitBytes int64) bool {
@@ -85,10 +102,12 @@ func ReadStats(groupPath string) (Stats, error) {
 		return Stats{}, err
 	}
 
+	usage, hasUsage := cpu["usage_usec"]
 	stats := Stats{
 		MemoryCurrentBytes: memoryCurrent,
 		PidsCurrent:        pidsCurrent,
-		CPUUsageMicros:     cpu["usage_usec"],
+		CPUUsageMicros:     usage,
+		CPUUsageAvailable:  hasUsage && usage >= 0,
 		CPUUserMicros:      cpu["user_usec"],
 		CPUSystemMicros:    cpu["system_usec"],
 		CPUThrottled:       cpu["nr_throttled"],
