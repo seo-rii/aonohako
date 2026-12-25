@@ -539,6 +539,34 @@ inodes. On Cloud Run, participants are capped at 8 MiB of total workspace,
 the manager at 128 MiB, and admission reserves 20% of the authoritative work
 root. Self-hosted cgroup timing is unchanged.
 
+### Isolated function grader (function-grader-v1)
+
+A dedicated communication-enabled isolated runner advertises function-grader-v1
+in capabilities, with function_grader_v1.participant_count = 1 and
+function_grader_v1.result_protocol = "function-grader-result-v1".
+Use communication version 1 and that exact result_protocol, with
+participant_count exactly 1. All native-binary, memory, workspace, pipes and
+separate UID/workspace rules remain in force. Ordinary manager-result-v1
+still requires 2–64 participants. No remote control-plane fallback or
+measurement/clock mode is supported.
+
+Only the public RPC wrapper and submitted source are linked in the contestant.
+The actual grader and trusted adapter form a separate manager executable.
+The manager receives private input, answer and dedicated result descriptor
+arguments described above, with count 1 and one pair of RPC pipe descriptors.
+The manager must validate operation, phase, lengths and bounds; it keeps
+grading state private. Do not put secrets in argv, environment, contestant
+files, or unrestricted RPC replies.
+
+The private result descriptor requires a single JSON object, finite score in
+[0,1], accepted if and only if score == 1, otherwise wrong_answer. Optional
+message is discarded. The participant must cleanly exit to receive nonzero
+credit. Independently observed participant RE/TLE/MLE/workspace failures score
+zero; manager, admission, protocol and incomplete execution errors are
+Container Initialization Failed with no score. Private dialogue, stdout,
+stderr, manager messages and execution logs are suppressed. Existing
+multi-participant result semantics are unchanged.
+
 ## `POST /execute` — Response
 
 ```jsonc

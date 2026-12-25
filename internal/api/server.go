@@ -200,7 +200,7 @@ func (s *Server) capabilities(w http.ResponseWriter, r *http.Request) {
 	communicationSupported := platform.SupportsCommunicationV1(s.cfg.Execution.Platform, s.cfg.Execution.Cgroup.ParentDir, s.cfg.CommunicationEnabled)
 	competitiveIdentity, competitiveIdentityErr := runtimeidentity.Competitive(s.cfg.CompetitiveRuntimeFingerprint)
 	if communicationSupported {
-		capabilities = append(capabilities, "communication-v1")
+		capabilities = append(capabilities, "communication-v1", runvalidation.FunctionGraderCapability)
 		if competitiveIdentityErr == nil {
 			capabilities = append(capabilities, "communication-v2")
 		}
@@ -234,6 +234,9 @@ func (s *Server) capabilities(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store, max-age=0")
 	w.Header().Set("Content-Type", "application/json")
 	body := map[string]any{"capabilities": capabilities}
+	if communicationSupported {
+		body["function_grader_v1"] = map[string]any{"participant_count": 1, "result_protocol": runvalidation.FunctionGraderResultProtocol}
+	}
 	if communicationSupported && competitiveIdentityErr == nil {
 		body["communication_v2"] = map[string]any{
 			"participant_count": 2, "games_per_match": 20,
@@ -612,8 +615,20 @@ func (s *Server) executeHandler(w http.ResponseWriter, r *http.Request) {
 		writeJSONErrorMessage(w, http.StatusBadRequest, "unsupported_capability", "pipeline-v1 is not supported by this execution transport")
 		return
 	}
+	if runvalidation.IsFunctionGrader(&req) &&
+		!platform.SupportsCommunicationV1(s.cfg.Execution.Platform, s.cfg.Execution.Cgroup.ParentDir, s.cfg.CommunicationEnabled) {
+		writeJSONErrorMessage(w, http.StatusBadRequest, "unsupported_capability", "function-grader-v1 requires a dedicated isolated runner")
+		return
+	}
 	req.SkipAutoJudge = s.cfg.TrustedRunnerIngress && s.cfg.Execution.Platform.ExecutionTransport == platform.ExecutionTransportEmbedded &&
 		r.Header.Get(execute.NativeJudgeHeader) == "v1"
+	if runvalidation.IsFunctionGrader(&req) {
+		req.SkipAutoJudge = true
+		if err := runvalidation.Validate(&req); err != nil {
+			writeJSONErrorMessage(w, http.StatusBadRequest, "invalid_request", err.Error())
+			return
+		}
+	}
 	if err := execute.ApplyJudgeWorkLimits(&req, s.cfg.Execution); err != nil {
 		writeJSONErrorMessage(w, http.StatusBadRequest, "invalid_request", err.Error())
 		return
@@ -753,7 +768,7 @@ func (s *Server) executeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	hooks := execute.Hooks{}
-	if req.Pipeline == nil {
+	if req.Pipeline == nil && !runvalidation.IsFunctionGrader(&req) {
 		hooks.OnImage = func(mime, b64 string, ts int64) {
 			if err := stream.Event("image", map[string]any{"mime": mime, "b64": b64, "ts": ts}); err != nil {
 				stopStream()
@@ -770,6 +785,9 @@ func (s *Server) executeHandler(w http.ResponseWriter, r *http.Request) {
 	resp := s.execute.Run(streamCtx, &req, hooks)
 	if req.Pipeline != nil {
 		resp = execute.RedactPipelineResponse(resp)
+	}
+	if runvalidation.IsFunctionGrader(&req) {
+		resp = execute.RedactFunctionGraderResponse(resp)
 	}
 	if streamCtx.Err() != nil {
 		return

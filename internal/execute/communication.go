@@ -132,6 +132,11 @@ func (s *Service) supportsCommunicationV1() bool {
 func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, hooks Hooks, tuning config.RuntimeTuningConfig, plans map[peerTimeIdentity]peerTimePlan) (response model.RunResponse) {
 	startedAt := timing.MonotonicNow()
 	competitive := req.Communication != nil && req.Communication.Version == 2
+	functionGrader := runvalidation.IsFunctionGrader(req)
+	if functionGrader {
+		hooks = Hooks{}
+		defer func() { response = RedactFunctionGraderResponse(response) }()
+	}
 	online := req.WorkMeasurementPeerTime != nil && req.WorkMeasurementPeerTime.Version == 2
 	defer func() {
 		if online && (response.StartedParticipants == 0 || (response.Match != nil && response.Match.Outcome == "judge_error")) {
@@ -373,7 +378,7 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 		return communicationFailure("communication aggregate cgroup setup failed", "communication:cgroup", 0)
 	}
 	defer func() {
-		if err := cleanupSandboxCgroup("communication", aggregate); err != nil && online {
+		if err := cleanupSandboxCgroup("communication", aggregate); err != nil && (online || functionGrader) {
 			response.Status, response.Score = model.RunStatusInitFail, nil
 			response.Reason, response.VerdictSource = "communication process group cleanup failed", "communication:aggregate_cleanup"
 			if competitive {
@@ -489,7 +494,13 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 
 	managerResultCh := make(chan communicationManagerProtocol, 1)
 	go func() {
-		managerResult, readErr := readCommunicationResult(resultRead, req.Communication.Version)
+		var managerResult communicationManagerResult
+		var readErr error
+		if functionGrader {
+			managerResult, readErr = readFunctionGraderResult(resultRead)
+		} else {
+			managerResult, readErr = readCommunicationResult(resultRead, req.Communication.Version)
+		}
 		managerResultCh <- communicationManagerProtocol{result: managerResult, err: readErr, completedAt: time.Now()}
 	}()
 
@@ -711,20 +722,20 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 		close(releaseTargets)
 		released = true
 		wallCause := context.Canceled
-		if online {
+		if online || functionGrader {
 			wallCause = context.DeadlineExceeded
 		}
 		for i := range participantTimers {
 			cancel := participantCancels[i]
 			participantTimers[i] = time.AfterFunc(time.Duration(participantWallMs)*time.Millisecond, func() {
-				if competitive || online {
+				if competitive || online || functionGrader {
 					participantDeadlineNano[i].CompareAndSwap(0, time.Now().UnixNano())
 				}
 				cancel(wallCause)
 			})
 		}
 		managerTimer := time.AfterFunc(time.Duration(managerWallMs)*time.Millisecond, func() {
-			if competitive || online {
+			if competitive || online || functionGrader {
 				managerDeadlineNano.CompareAndSwap(0, time.Now().UnixNano())
 			}
 			cancelManager(wallCause)
@@ -758,7 +769,7 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 			if communicationProcessFailed(process) || managerProtocol.err != nil {
 				cancellationTriggered = true
 				cancelCommunication()
-			} else {
+			} else if !functionGrader {
 				managerExitWaitDone = make(chan struct{})
 				managerExitTimer = time.AfterFunc(communicationExitGrace, func() {
 					defer close(managerExitWaitDone)
@@ -776,7 +787,8 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 			firstParticipantFailure == nil &&
 			!cancellationTriggered &&
 			ctx.Err() == nil &&
-			communicationParticipantFailureOverridesManager(process, managerCompletedAt) {
+			((!functionGrader && communicationParticipantFailureOverridesManager(process, managerCompletedAt)) ||
+				(functionGrader && communicationIndependentParticipantFault(process, time.Time{}))) {
 			failure := process
 			firstParticipantFailure = &failure
 			cancellationTriggered = true
@@ -809,6 +821,8 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 	if competitive {
 		response = buildCommunicationMatchResponse(req, results, managerProtocol.result.match, managerProtocol.err,
 			int(startedParticipants.Load()), timing.SinceMillis(startedAt), firstParticipantFailure, participantCancellationAt, ctx.Err())
+	} else if functionGrader {
+		response = buildFunctionGraderResponse(results, managerProtocol.result, managerProtocol.err, int(startedParticipants.Load()), timing.SinceMillis(startedAt), firstParticipantFailure, ctx.Err())
 	} else {
 		response = buildCommunicationResponse(
 			results, managerProtocol.result, managerProtocol.err, int(startedParticipants.Load()),
@@ -822,7 +836,7 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 		stats, statErr := cgroup.ReadStats(aggregate.Path)
 		if statErr != nil {
 			slog.Warn("communication aggregate cgroup stats failed", "path", aggregate.Path, "err", statErr)
-			if competitive || online {
+			if competitive || online || functionGrader {
 				response.Status = model.RunStatusInitFail
 				if competitive {
 					response.Status = model.RunStatusRE
@@ -838,14 +852,14 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 			if peakKB := (stats.MemoryPeakBytes + 1023) / 1024; peakKB > response.MemoryKB {
 				response.MemoryKB = peakKB
 			}
-			if online || response.Status == model.RunStatusAccepted || response.Status == model.RunStatusWA {
+			if online || functionGrader || response.Status == model.RunStatusAccepted || response.Status == model.RunStatusWA {
 				if stats.OOMEvents() > 0 || stats.MemoryMaxEvents() > 0 || stats.PidsMaxEvents() > 0 {
 					response.Status = model.RunStatusRE
 					response.Reason = "communication aggregate resource limit exceeded"
 					response.VerdictSource = "communication:aggregate"
 					zero := 0.0
 					response.Score = &zero
-					if online {
+					if online || functionGrader {
 						response.Status, response.Score = model.RunStatusInitFail, nil
 					}
 					if competitive {
@@ -856,7 +870,7 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 			}
 		}
 	}
-	if response.Status != model.RunStatusAccepted {
+	if !functionGrader && response.Status != model.RunStatusAccepted {
 		for _, process := range results {
 			if process.manager || len(process.result.Stderr) == 0 {
 				continue
@@ -926,7 +940,7 @@ func communicationWallAllowanceMs(deploymentTarget platform.DeploymentTarget, cg
 	if deploymentTarget != platform.DeploymentTargetCloudRun || strings.TrimSpace(cgroupParent) != "" {
 		return int64(timeLimitMs), true
 	}
-	if participantCount < runvalidation.MinCommunicationParticipants || availableCPUs <= 0 {
+	if participantCount < 1 || availableCPUs <= 0 {
 		return 0, false
 	}
 	effectiveTargetCPUs := max(1, availableCPUs-1)
@@ -947,7 +961,7 @@ func communicationWallAllowanceMs(deploymentTarget platform.DeploymentTarget, cg
 }
 
 func communicationMemoryWithinBudget(participantCount, participantMemoryMB, budgetMB int) (int64, bool) {
-	if participantCount < runvalidation.MinCommunicationParticipants || participantMemoryMB <= 0 || budgetMB <= 0 {
+	if participantCount < 1 || participantMemoryMB <= 0 || budgetMB <= 0 {
 		return 0, false
 	}
 	count := int64(participantCount)
@@ -960,7 +974,7 @@ func communicationMemoryWithinBudget(participantCount, participantMemoryMB, budg
 }
 
 func communicationWorkspaceWithinBudget(participantCount int, participantWorkspaceBytes, managerWorkspaceBytes, workRootBytes int64) (int64, bool) {
-	if participantCount < runvalidation.MinCommunicationParticipants || participantWorkspaceBytes <= 0 || managerWorkspaceBytes <= 0 || workRootBytes <= 0 {
+	if participantCount < 1 || participantWorkspaceBytes <= 0 || managerWorkspaceBytes <= 0 || workRootBytes <= 0 {
 		return 0, false
 	}
 	count := int64(participantCount)

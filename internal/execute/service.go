@@ -197,6 +197,15 @@ func (s *Service) Run(ctx context.Context, req *model.RunRequest, hooks Hooks) m
 	if req == nil {
 		return model.RunResponse{Status: model.RunStatusInitFail, Reason: "nil request"}
 	}
+	if runvalidation.IsFunctionGrader(req) {
+		if err := runvalidation.Validate(req); err != nil {
+			return model.RunResponse{Status: model.RunStatusInitFail, VerdictSource: "communication:request", Reason: "invalid function grader request"}
+		}
+		if !s.supportsCommunicationV1() {
+			return model.RunResponse{Status: model.RunStatusInitFail, VerdictSource: "communication:capability", Reason: "function-grader-v1 requires a dedicated isolated runner"}
+		}
+		return RedactFunctionGraderResponse(s.runRequest(ctx, req, Hooks{}))
+	}
 	req = automaticJudgeRequest(req, s.workMeasurement, s.runtimeTuning, s.runtimeTuningProfiles)
 	if req.NativeOnClockTimeout != nil {
 		return runWithNativeClockConfirmation(ctx, req, hooks, s.runAdmitted)

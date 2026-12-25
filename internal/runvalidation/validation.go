@@ -41,6 +41,8 @@ const (
 	MaxPipelineArtifactTotalBytes   = 128 << 20
 	MaxPipelineParticipantFileBytes = 8 << 20
 	MinCommunicationParticipants    = 2
+	FunctionGraderCapability        = "function-grader-v1"
+	FunctionGraderResultProtocol    = "function-grader-result-v1"
 	MaxCommunicationParticipants    = 64
 )
 
@@ -301,6 +303,11 @@ func ValidateSidecarOutputs(specs []model.OutputFile) error {
 	return nil
 }
 
+func IsFunctionGrader(req *model.RunRequest) bool {
+	return req != nil && req.Communication != nil && req.Communication.Version == 1 &&
+		req.Communication.ResultProtocol == FunctionGraderResultProtocol
+}
+
 func ValidateCommunication(req *model.RunRequest) error {
 	spec := req.Communication
 	if spec == nil {
@@ -316,11 +323,22 @@ func ValidateCommunication(req *model.RunRequest) error {
 	if spec.Version == 2 {
 		protocol = "match-result-v1"
 	}
-	if spec.ResultProtocol != protocol {
-		return fmt.Errorf("communication.result_protocol must be %s", protocol)
-	}
-	if spec.ParticipantCount < MinCommunicationParticipants || spec.ParticipantCount > MaxCommunicationParticipants {
-		return fmt.Errorf("communication.participant_count must be between %d and %d", MinCommunicationParticipants, MaxCommunicationParticipants)
+	if IsFunctionGrader(req) {
+		if spec.ParticipantCount != 1 {
+			return fmt.Errorf("function-grader-v1 requires participant_count 1")
+		}
+		if req.WorkMeasurement || req.WorkMeasurementTime || req.WorkMeasurementJudge || req.WorkMeasurementShadow ||
+			req.WorkMeasurementLimits != nil || req.WorkMeasurementClock != nil || req.WorkMeasurementPeerTime != nil ||
+			req.JudgeClockBinding != "" || req.JudgeCaseRequired {
+			return fmt.Errorf("function-grader-v1 does not support work measurement or clock diagnostics")
+		}
+	} else {
+		if spec.ResultProtocol != protocol {
+			return fmt.Errorf("communication.result_protocol must be %s", protocol)
+		}
+		if spec.ParticipantCount < MinCommunicationParticipants || spec.ParticipantCount > MaxCommunicationParticipants {
+			return fmt.Errorf("communication.participant_count must be between %d and %d", MinCommunicationParticipants, MaxCommunicationParticipants)
+		}
 	}
 	managerID := strings.TrimSpace(spec.ManagerProgramID)
 	participantIDs := []string{spec.ParticipantProgramID}
