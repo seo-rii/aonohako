@@ -148,7 +148,7 @@ func checkInstalledArchive(t *testing.T, data []byte, profile string, cpu, cases
 }
 
 // Both servers ran the reuse inputs with the same installed client.
-// The other two schedules ran only on the target-ready server.
+// The other three schedules ran only on the target-ready server.
 func TestDeviceTargetReady(t *testing.T) {
 	dir := os.Getenv("AONOHAKO_TEST_DURANTE_DEVICE_DIR")
 	if dir == "" {
@@ -172,17 +172,19 @@ func TestDeviceTargetReady(t *testing.T) {
 	}
 	first := make(map[string][]string)
 	for _, sample := range []struct {
-		cpu                             int
-		original, ready, links, routing string
+		cpu                                     int
+		original, ready, links, routing, owners string
 	}{
 		{0, "64bb9ccc7f576c5a0c929e72031da4fca1bcce1410b190632d05467bdb277ff8",
 			"5c3b3fd25554299e456856467a9ae443014d673bf3ce88737cfca849eb0bf751",
 			"52c3d848d9e843db332c006b12f41e468e5d8fd684c1d1a304ed324629465e69",
-			"73ae0fe6abd034f993130088f84f7844ddc0ba5823c3e559fd0b7872d5d94e6f"},
+			"73ae0fe6abd034f993130088f84f7844ddc0ba5823c3e559fd0b7872d5d94e6f",
+			"d8261a5e7cb664c1f9d01fdac2dbf5b3ec87dadce62697947991b5c07cb7e5de"},
 		{2, "0df46d2a598aeeb3ce7aa7590c097678ac6ba12d0d11b074abc617868c5e5943",
 			"c3d3437ea70e858ca32236f40bf350da00df1067444da482f452b4c3e409a964",
 			"1d3e51705a0b25d216ec3c95df1a7c8c362d82d3c6397d421f7b6751aa55a939",
-			"59143b63ef4fdaacf7ad1c0cb4411d4fe666c92e06245a326f0bbe724acbfa27"},
+			"59143b63ef4fdaacf7ad1c0cb4411d4fe666c92e06245a326f0bbe724acbfa27",
+			"1dbf8e16079602e260dd90ddbe78f42bd1fd0d3d4aa9c9f9daf047e3d4d3999d"},
 	} {
 		original := check("v15r1-reuse", originalServer, sample.original, sample.cpu)
 		seen := make(map[string]string)
@@ -190,6 +192,7 @@ func TestDeviceTargetReady(t *testing.T) {
 			{"reuse", sample.ready},
 			{"links-grid", sample.links},
 			{"routing-sum", sample.routing},
+			{"owner-span", sample.owners},
 		} {
 			name := schedule.name
 			order := check("ready-"+name, readyServer, schedule.digest, sample.cpu)
