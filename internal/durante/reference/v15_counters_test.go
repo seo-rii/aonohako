@@ -46,7 +46,9 @@ func checkV15Counters(in io.Reader) (int, error) {
 		switch prefix {
 		case "dispatch", "rows", "entry", "origins", "cadence", "index-walk", "record-walk", "table-loop",
 			"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count",
-			"row-changes", "row-keyslots", "row-updates", "row-operands", "row-compute", "row-saved", "row-tested":
+			"row-changes", "row-keyslots", "row-updates", "row-operands", "row-compute", "row-saved", "row-tested",
+			"row-tested-pairs", "row-gather", "row-indexed", "row-indexed-baseline", "row-checked", "row-reload",
+			"row-ready-clients", "row-terminal", "row-uniform":
 			checkWorker = hasPath
 		}
 		var want, wantWorker, unsupported uint64
@@ -145,6 +147,8 @@ func TestV15CounterStream(t *testing.T) {
 		"dispatch", "rows", "entry", "origins", "cadence", "index-walk", "record-walk", "table-loop",
 		"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count",
 		"row-changes", "row-keyslots", "row-updates", "row-operands", "row-compute", "row-saved", "row-tested",
+		"row-tested-pairs", "row-gather", "row-indexed", "row-indexed-baseline", "row-checked", "row-reload",
+		"row-ready-clients", "row-terminal", "row-uniform",
 	} {
 		missing := strings.Replace(line, name, prefix+"/unseen/"+name, 1)
 		projected := worker + missing[1:]
