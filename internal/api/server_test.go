@@ -1600,6 +1600,9 @@ func TestCapabilitiesAdvertiseCommunicationOnSupportedRunners(t *testing.T) {
 				t.Fatalf("status = %d", recorder.Code)
 			}
 			hasCapability := strings.Contains(recorder.Body.String(), "communication-v1")
+			if strings.Contains(recorder.Body.String(), "function-grader-v1") != tc.want {
+				t.Fatalf("capabilities=%s want function-grader-v1=%v", recorder.Body.String(), tc.want)
+			}
 			if hasCapability != tc.want {
 				t.Fatalf("capabilities = %s, want communication-v1=%v", recorder.Body.String(), tc.want)
 			}

@@ -133,6 +133,7 @@ type sandboxStreamConfig struct {
 	startWallTimer            func() bool
 	targetRelease             <-chan struct{}
 	communicationRestricted   bool
+	finalCgroupStats          *cgroup.Stats
 	cpuNormalizer             timing.CPUNormalizer
 }
 
@@ -1309,6 +1310,9 @@ done:
 			result.CPUAccounting.SelectedSource = "cgroup"
 		}
 		if stats, err := cgroup.ReadStats(runGroup.Path); err == nil {
+			if streams.finalCgroupStats != nil {
+				*streams.finalCgroupStats = stats
+			}
 			if stats.MemoryPeakBytes > 0 {
 				peakKB := stats.MemoryPeakBytes / 1024
 				if stats.MemoryPeakBytes%1024 != 0 {
