@@ -137,6 +137,9 @@ func TestRepositoryCatalogIncludesPlainRuntime(t *testing.T) {
 	names := make([]string, 0, len(ci))
 	for _, spec := range ci {
 		names = append(names, spec.Name)
+		if spec.Name == "ci-python" && !slices.Contains(spec.AptPackages, "g++") {
+			t.Fatal("the root sandbox image needs the base C++ toolchain before the GCC 16 upgrade")
+		}
 	}
 	if !reflect.DeepEqual(names, []string{
 		"ci-acl2",
