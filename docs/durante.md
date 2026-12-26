@@ -1020,8 +1020,8 @@ That follow-up includes dictionary construction and has its own
 counter stream.
 
 For a cross-language check, run from the Aonohako root with
-`DURANTE_ROOT` set as above. Use the [study checkout](https://github.com/seo-rii/durante/tree/1cc88717977be533eebdf4bae4dcf8d282a6af4a/experiments/locality)
-that includes the saved register and paired read captures.
+`DURANTE_ROOT` set as above. Use the [study checkout](https://github.com/seo-rii/durante/tree/210b5f3c2fe1ef433d5ccbf19475290981ad09a1/experiments/locality)
+that includes all fifteen schedules for the common client comparison.
 Every experimental row capture carries both the original
 estimate and the worker projection. The older
 arithmetic `feedback` capture carries just the original estimate.
@@ -1036,13 +1036,15 @@ arithmetic `feedback` capture carries just the original estimate.
     export PYTHONPATH="$PWD:$PWD/tests"
     for study in entry origins cadence feedback index-walk record-walk table-loop \
       warm-rows row-total tree-rows loop-rows final-rows row-holdout row-xor-count \
-      row-changes row-keyslots row-updates row-operands row-compute row-saved row-tested
+      row-changes row-keyslots row-updates row-operands row-compute row-saved row-tested \
+      row-tested-pairs row-gather row-indexed row-indexed-baseline row-checked \
+      row-reload row-ready-clients row-terminal row-uniform
     do
       python3 -B -m experiments.locality.trial_counters "$study"
     done
   ) > "$counters"
-  test "$(wc -l < "$counters")" -eq 282216
-  test "$(grep -c '"expected_worker_ns"' "$counters")" -eq 258352
+  test "$(wc -l < "$counters")" -eq 372200
+  test "$(grep -c '"expected_worker_ns"' "$counters")" -eq 348336
   export AONOHAKO_TEST_DURANTE_COUNTERS="$counters"
   for tags in '' durante_v14r1 durante_v15 durante_v15r1
   do
@@ -1052,11 +1054,23 @@ arithmetic `feedback` capture carries just the original estimate.
 ```
 
 Each build setting checks pricing and strict deadline comparisons
-on the same 282,216 rows. Of these, 258,352 check both estimates
+on the same 372,200 rows. Of these, 348,336 check both estimates
 and 23,864 check the original estimate alone. The saved register
 comparison contributes 19,040 rows. The separate experiment on
-reads before a zero test contributes another 512. The experimental
-clients have no installation receipt. Keep native judging enabled.
+reads before a zero test contributes another 512. The full paired
+read comparison adds 19,552, the indirect lookup comparison
+adds 20,064 and the scaled index comparison adds 1,536.
+The historical comparison with the installed library adds 19,040.
+The bounds-check and stack-reload comparisons add 1,024 each.
+Testing the same two libraries across ten recent problems adds
+2,560. The final read and counter update comparison on those
+problems and two independent ones adds 3,072. Comparing the installed
+library and one fixed experimental client on both sets of worker
+inputs adds 22,112.
+Each comparison includes eight metered runs per case, four
+per client, including inputs without matching worker votes.
+The experimental clients have no installation receipt. Keep native
+judging enabled.
 
 #### Worker identity and CPU accounting
 
@@ -1109,6 +1123,63 @@ Sixteen were mixed on the first build and 30 on the second, with
 14 mixed on both. These checks remain separate from the 75-problem
 totals.
 
+The same target-ready build ran six more groups of 64 cases.
+Each supplied 256 ordinary reports and 6,144 native runs in two
+recordings at the original eight deadlines. All used `wait_rusage`.
+On neighbor deletion and square counting, the installed estimate
+missed four of 61 settled submission limits. Sampling the indexed
+load that feeds a store recovered two, both on confirmed late
+inputs. This group informed that rule.
+
+On the independent permutation placement and maximum sum group,
+the installed estimate missed one of 60 settled limits. The two
+experimental clients both got all 60 right. Each missed one timeout
+per recording at 32 ms. Those two submissions were among four with
+mixed votes when both recordings were pooled. Keep the two groups
+and the two server builds separate.
+
+At [12, 20, 24 and 28 ms](https://github.com/seo-rii/durante/blob/41e31ac8191819f9fbe00cce6a4e405466c6941b/experiments/locality/READY_WINDOWS.md)
+the same lookup estimates missed 11 of
+30 settled submission limits in the first group and seven of 29
+in the second. Only one submission limit across both groups was a
+settled pass. We chose these intermediate limits after reviewing the
+original results. The 7,680 additional native executions include
+1,536 timing controls at 256 ms, excluded from the new verdict totals.
+These follow-up measurements expose errors between powers of two.
+They do not establish a general error rate.
+
+One direct client with the changes through reloading array bases
+missed 70 of 447 settled submission limits across the first ten
+problems. The worker and the identical library launched directly
+each missed 102. A further change recognizes a table lookup that
+feeds a final read or an unlocked counter update. It fixed eight
+of the 70 and another four on the two new problems, retail prices
+and parcel balances. All four new corrections were on one GCC
+price lookup at different limits. The eight misses on parcel
+balances remained. The incremental comparison used 1.24% more
+direct CPU time. The 61,440 worker responses for those twelve
+problems include 4,608 controls at 256 ms on the intermediate grid.
+The controls contribute to timing checks only.
+
+The [same installed and experimental libraries](https://github.com/seo-rii/durante/blob/210b5f3c2fe1ef433d5ccbf19475290981ad09a1/experiments/locality/ONE_CLIENT.md#results)
+then ran directly on all fifteen schedules without per-problem
+tuning. The installed worker and the installed library launched
+directly each made 106 submission errors on 2,312 settled limits
+on the original 75 problems. Both made 123 on 535 settled limits
+on the twelve newer problems. The experimental client made 74
+and 79 respectively. The latter were all missed timeouts. The
+44 corrections on those twelve problems each identified a
+confirmed late input. The two new problems use the same worker
+responses as the incremental comparison.
+
+The [shared conversion check](https://github.com/seo-rii/durante/blob/210b5f3c2fe1ef433d5ccbf19475290981ad09a1/experiments/locality/ONE_CLIENT.md#one-order-preserving-conversion)
+shows why rescaling alone cannot make the experimental clock
+reliable. For any one nondecreasing conversion that accepts every
+settled pass on all four runs, at least 106 and 54 settled timeouts
+must be missed on one or more runs. The matched direct comparisons
+used 7.31× and 7.87× native CPU time, excluding worker overhead.
+Keep native judging enabled.
+
 #### Other workload comparisons
 
 A [fixed graph control](https://github.com/seo-rii/durante/blob/1d6b4c11dd748f8bf91daef4770c91e725527f0b/experiments/locality/SCC_LAYOUT.md)
@@ -1134,10 +1205,11 @@ the `simulate` command above.
 The default Go tests include two original worker reports. With the
 Durante study checkout available, replay 2,880 original observations,
 6,640 installed v15 receipts and 8,880 installed v15r1 receipts.
-`TestDeviceTargetReady` also checks 256 additional v15r1 receipts
-from the second server. It pins the archive and server digests of
-both builds, rejects reused response hashes and compares the method
-order across builds, CPUs and passes.
+`TestDeviceTargetReady` reuses 256 of the original v15r1 receipts
+and checks 1,792 additional ones from the second server. It pins the
+archive and server digests of both builds, rejects reused response
+hashes and checks opposite method orders on the two CPUs. It also
+checks identical request order across builds for the shared group.
 Each installed case runs twice on each of two cores, reversing method
 order on the second pass. Both installations cover the same 1,660
 original cases. The v15r1 set also covers 560 further cases across
