@@ -4,7 +4,7 @@ from statistics import median
 import unittest
 
 from aonohako.clock_model import Calibration
-from aonohako.threshold_vote import BoundResult, TimingUnavailable, decide
+from aonohako.threshold_vote import BoundResult, RunRequest, TimingUnavailable, completed_cpu_ns, decide
 
 
 MS = 1_000_000
@@ -25,6 +25,74 @@ def launch_samples(samples):
 
 
 UNIT = [Calibration(slot, Fraction(1), Fraction(1)) for slot in range(5)]
+
+
+class CompletedWaitAccountingTests(unittest.TestCase):
+    @staticmethod
+    def result(wait_ns=102_000, extra_ns=344, process_baseline=3_600):
+        peak = wait_ns + extra_ns
+        return dict(status="Accepted", verdict_source="stdout", exit_code=0, cpu_time_ns=peak,
+                    cpu_accounting=dict(selected_source="process_clock", process_clock_peak_ns=peak,
+                                        process_clock_baseline_ns=process_baseline, rusage_baseline_ns=3_000,
+                                        rusage_baseline_user_ns=1_000, rusage_baseline_system_ns=2_000,
+                                        wait_user_ns=wait_ns + 1_000, wait_system_ns=2_000, wait_target_ns=wait_ns))
+
+    def measure(self, result):
+        request = RunRequest(0, 0, 1)
+        return completed_cpu_ns(request, BoundResult(request, result), Fraction(1))
+
+    def test_stdout_completion_votes_with_final_wait_time(self):
+        for status in ("Accepted", "Wrong Answer"):
+            result = self.result()
+            result["status"] = status
+            decision = decide(UNIT, 102_000, lambda r: BoundResult(r, result),
+                              selection="enrolled", report_time=True)
+            self.assertTrue(decision.within_limit)
+            self.assertEqual(decision.reference_cpu_ns, 102_000)
+
+    def test_fractional_user_and_system_microseconds_with_separate_baselines(self):
+        # Two timeval components can each omit 999 ns. Time spent between
+        # the helper baseline and the process clock baseline uses that margin.
+        for baseline, extra in ((3_000, 0), (3_000, 1_998), (3_600, 1_398), (4_500, 498)):
+            with self.subTest(baseline=baseline, extra=extra):
+                self.assertEqual(self.measure(self.result(process_baseline=baseline, extra_ns=extra)), 102_000)
+        for baseline, extra in ((3_000, 1_999), (3_600, 1_399), (4_500, 499), (2_999, 0), (3_000, -1)):
+            with self.subTest(baseline=baseline, extra=extra), self.assertRaises(TimingUnavailable):
+                self.measure(self.result(process_baseline=baseline, extra_ns=extra))
+
+    def test_overlap_requires_complete_matching_integer_counters(self):
+        original = self.result()["cpu_accounting"]
+        for key in original:
+            result = self.result()
+            del result["cpu_accounting"][key]
+            with self.subTest(missing=key), self.assertRaises(TimingUnavailable):
+                self.measure(result)
+        for key, value in (("selected_source", "cgroup"), ("process_clock_peak_ns", 102_343),
+                           ("process_clock_baseline_ns", True), ("rusage_baseline_system_ns", 3_000),
+                           ("rusage_baseline_user_ns", -1), ("wait_target_ns", 101_000),
+                           ("wait_user_ns", 103_001), ("wait_system_ns", False)):
+            result = self.result()
+            result["cpu_accounting"][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(TimingUnavailable):
+                self.measure(result)
+        for user, system in ((104_000, 1_000), (102_999, 2_001)):
+            # These pairs still sum to the reported target plus its baseline.
+            result = self.result()
+            result["cpu_accounting"].update(wait_user_ns=user, wait_system_ns=system)
+            with self.subTest(user=user, system=system), self.assertRaises(TimingUnavailable):
+                self.measure(result)
+
+    def test_rounding_cannot_change_a_verdict_or_cross_the_public_watchdog(self):
+        for changes in (dict(status="Time Limit Exceeded", verdict_source="cpu_time", reason="cpu time limit exceeded"),
+                        dict(status="Runtime Error"), dict(status="Memory Limit Exceeded"),
+                        dict(verdict_source="exit_code"), dict(exit_code=1), dict(stdout_truncated=True),
+                        dict(stderr_truncated=True), dict(cpu_time_normalization={}), dict(work_measurement={})):
+            result = self.result(wait_ns=MS + 1_000 if changes.get("status") == "Time Limit Exceeded" else 102_000)
+            result.update(changes)
+            with self.subTest(fields=changes), self.assertRaises(TimingUnavailable):
+                self.measure(result)
+        with self.assertRaises(TimingUnavailable):
+            self.measure(self.result(wait_ns=MS, extra_ns=1))
 
 
 class WorkerRankTests(unittest.TestCase):

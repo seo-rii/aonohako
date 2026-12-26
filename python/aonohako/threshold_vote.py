@@ -58,6 +58,29 @@ def completed_output(receipt: BoundResult, previous: tuple[str, str] | None):
     return observed
 
 
+def _process_peak_overlaps_wait(audit: Mapping, cpu_ns: int, wait_ns: int) -> bool:
+    # Linux exports separate user and system timevals for getrusage and wait4.
+    # Each discards up to 999 ns, even though the API expresses them in ns.
+    ns_per_microsecond = 1_000
+    fields = ("wait_user_ns", "wait_system_ns", "rusage_baseline_user_ns",
+              "rusage_baseline_system_ns", "rusage_baseline_ns")
+    if any(type(audit.get(key)) is not int or audit[key] < 0 or audit[key] % ns_per_microsecond
+           for key in fields):
+        return False
+    user, system = audit["wait_user_ns"], audit["wait_system_ns"]
+    pre_user, pre_system = audit["rusage_baseline_user_ns"], audit["rusage_baseline_system_ns"]
+    baseline, process_baseline = audit["rusage_baseline_ns"], audit.get("process_clock_baseline_ns")
+    peak = audit.get("process_clock_peak_ns")
+    # The process baseline is sampled after the helper reports its rusage.
+    # The last process-clock poll precedes exit, so its gross CPU must fit the
+    # upper bound of the final user and system timevals.
+    return (type(peak) is int and peak == cpu_ns and wait_ns <= peak
+            and type(process_baseline) is int and process_baseline >= baseline
+            and pre_user <= user and pre_system <= system and pre_user + pre_system == baseline
+            and user + system - baseline == wait_ns
+            and process_baseline + peak <= user + system + 2 * (ns_per_microsecond - 1))
+
+
 def completed_cpu_ns(request: RunRequest, response: BoundResult, scale: Fraction) -> Fraction | None:
     if not isinstance(response, BoundResult) or response.request is not request:
         raise TimingUnavailable("response is not bound to this invocation", response)
@@ -67,21 +90,29 @@ def completed_cpu_ns(request: RunRequest, response: BoundResult, scale: Fraction
         raise TimingUnavailable("expected an ordinary, unnormalized native worker result", response)
     cpu_ns = result.get("cpu_time_ns")
     audit = result.get("cpu_accounting")
-    if (type(cpu_ns) is not int or cpu_ns <= 0 or not isinstance(audit, Mapping)
-            or audit.get("selected_source") != "wait_rusage"
-            or type(audit.get("wait_target_ns")) is not int or audit["wait_target_ns"] != cpu_ns):
+    if type(cpu_ns) is not int or cpu_ns <= 0 or not isinstance(audit, Mapping):
+        raise TimingUnavailable("expected a positive exact native wait_rusage measurement", response)
+    wait_ns = audit.get("wait_target_ns")
+    if type(wait_ns) is not int or wait_ns <= 0:
         raise TimingUnavailable("expected a positive exact native wait_rusage measurement", response)
     status = result.get("status")
+    completed = (status in ("Accepted", "Wrong Answer") and result.get("verdict_source") == "stdout"
+                 and type(result.get("exit_code")) is int and result["exit_code"] == 0)
+    source = audit.get("selected_source")
+    if source != "wait_rusage" or wait_ns != cpu_ns:
+        if not (completed and source == "process_clock"
+                and not result.get("stdout_truncated") and not result.get("stderr_truncated")
+                and _process_peak_overlaps_wait(audit, cpu_ns, wait_ns)):
+            raise TimingUnavailable("expected a positive exact native wait_rusage measurement", response)
     if status == "Time Limit Exceeded":
         if (result.get("verdict_source") == "cpu_time" and result.get("reason") == "cpu time limit exceeded"
                 and cpu_ns > request.raw_limit_ms * 1_000_000):
             return None
         raise TimingUnavailable("worker did not report crossing the requested native CPU cutoff", response)
-    if (status in ("Accepted", "Wrong Answer") and result.get("verdict_source") == "stdout"
-            and type(result.get("exit_code")) is int and result["exit_code"] == 0):
+    if completed:
         if cpu_ns > request.raw_limit_ms * 1_000_000:
             raise TimingUnavailable("normal completion contradicts the requested raw CPU cutoff", response)
-        return scale * cpu_ns
+        return scale * wait_ns
     raise TimingUnavailable(f"no CPU vote for {status!r}", response)
 
 
