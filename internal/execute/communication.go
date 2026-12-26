@@ -539,6 +539,12 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 	cancellationTriggered := false
 	var participantCancellationAt time.Time
 	var participantCancellationNano atomic.Int64
+	var functionGraderParticipantStats *cgroup.Stats
+	if functionGrader && aggregate.Path != "" {
+		// The function grader has exactly one participant. Collect its final
+		// counters before the supervisor removes the child cgroup.
+		functionGraderParticipantStats = &cgroup.Stats{}
+	}
 
 	for i := range participants {
 		participantCtx, cancelParticipant := context.WithCancelCause(communicationCtx)
@@ -575,6 +581,7 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 					},
 					targetRelease:           releaseTargets,
 					communicationRestricted: true,
+					finalCgroupStats:        functionGraderParticipantStats,
 					cpuNormalizer:           s.cpuNormalizer,
 				},
 				Hooks{},
@@ -667,17 +674,22 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 	released := false
 	startupTimer := time.NewTimer(communicationStartupTimeout)
 	defer startupTimer.Stop()
-	// A fast failing player must not prevent the other separately identified
-	// target from starting. Otherwise a coordinator-created startup failure
-	// would erase a valid twenty-game forfeit.
+	// A fast failing player must not prevent the other targets from starting.
+	// Otherwise coordinator cancellation looks like a sandbox startup failure.
 	cancelAfterParticipantFailure := func() {
-		if !competitive {
+		if !competitive && !functionGrader {
 			participantCancellationAt = time.Now()
 			cancelCommunication()
 			return
 		}
 		go cancelCommunicationAfterStartupBoundary(func() {
 			participantCancellationNano.CompareAndSwap(0, time.Now().UnixNano())
+			if functionGrader {
+				// Only the manager is left. Let its supervisor record the
+				// cancellation before any aggregate cgroup kill can race it.
+				cancelManager(context.Canceled)
+				return
+			}
 			cancelCommunication()
 		}, allTargetsStarted, startupTimer.C, communicationCtx.Done())
 	}
@@ -808,7 +820,7 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 		managerProtocol = <-managerResultCh
 	}
 
-	if competitive || online {
+	if competitive || online || functionGrader {
 		for i := range results {
 			if results[i].manager {
 				results[i].resultProtocolAt = managerProtocol.completedAt
@@ -822,7 +834,8 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 		response = buildCommunicationMatchResponse(req, results, managerProtocol.result.match, managerProtocol.err,
 			int(startedParticipants.Load()), timing.SinceMillis(startedAt), firstParticipantFailure, participantCancellationAt, ctx.Err())
 	} else if functionGrader {
-		response = buildFunctionGraderResponse(results, managerProtocol.result, managerProtocol.err, int(startedParticipants.Load()), timing.SinceMillis(startedAt), firstParticipantFailure, ctx.Err())
+		response = buildFunctionGraderResponse(results, managerProtocol.result, managerProtocol.err,
+			int(startedParticipants.Load()), timing.SinceMillis(startedAt), firstParticipantFailure, participantCancellationAt, ctx.Err())
 	} else {
 		response = buildCommunicationResponse(
 			results, managerProtocol.result, managerProtocol.err, int(startedParticipants.Load()),
@@ -853,7 +866,8 @@ func (s *Service) runCommunication(ctx context.Context, req *model.RunRequest, h
 				response.MemoryKB = peakKB
 			}
 			if online || functionGrader || response.Status == model.RunStatusAccepted || response.Status == model.RunStatusWA {
-				if stats.OOMEvents() > 0 || stats.MemoryMaxEvents() > 0 || stats.PidsMaxEvents() > 0 {
+				if (stats.MemoryLimitBreached(0) || stats.PidsLimitBreached()) &&
+					!(functionGrader && functionGraderParticipantLimit(response, stats, functionGraderParticipantStats)) {
 					response.Status = model.RunStatusRE
 					response.Reason = "communication aggregate resource limit exceeded"
 					response.VerdictSource = "communication:aggregate"

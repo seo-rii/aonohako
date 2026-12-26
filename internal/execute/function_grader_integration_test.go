@@ -1,16 +1,17 @@
 package execute
 
 import (
-	"aonohako/internal/config"
-	"aonohako/internal/model"
-	"aonohako/internal/platform"
-	"aonohako/internal/runvalidation"
-	"aonohako/internal/security"
 	"context"
 	"os"
 	"strings"
 	"testing"
 	"time"
+
+	"aonohako/internal/config"
+	"aonohako/internal/model"
+	"aonohako/internal/platform"
+	"aonohako/internal/runvalidation"
+	"aonohako/internal/security"
 )
 
 func TestFunctionGraderNativeIsolation(t *testing.T) {
@@ -69,5 +70,14 @@ int main(int argc,char **argv){
 	resp := service.Run(ctx, req, Hooks{OnLog: func(_, _ string) { logs++ }})
 	if resp.Status != model.RunStatusWA || resp.Score == nil || *resp.Score != 0.625 || resp.StartedParticipants != 1 || resp.Stdout != "" || resp.Stderr != "" || strings.Contains(resp.Reason, "PRIVATE") || logs != 0 {
 		t.Fatalf("isolated result invalid: %+v logs=%d", resp, logs)
+	}
+
+	// A fast participant failure must not cancel the manager during exec
+	// synchronization or wait until the manager's own deadline.
+	req.Programs[0].Binaries[0].DataB64 = buildCTestBinary(t, "int main(void) { return 17; }")
+	req.Programs[1].Binaries[0].DataB64 = buildCTestBinary(t, "#include <unistd.h>\nint main(void) { sleep(10); return 1; }")
+	resp = service.Run(ctx, req, Hooks{})
+	if resp.Status != model.RunStatusRE || resp.Score == nil || *resp.Score != 0 || resp.VerdictSource != "participant:0:runtime" {
+		t.Fatalf("fast participant exit lost: %+v", resp)
 	}
 }

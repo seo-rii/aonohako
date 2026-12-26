@@ -1,16 +1,28 @@
 package execute
 
 import (
-	"aonohako/internal/model"
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"math"
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	"aonohako/internal/isolation/cgroup"
+	"aonohako/internal/model"
 )
+
+var errFunctionGraderIncomplete = errors.New("incomplete function grader result")
+
+func functionGraderDecodeError(err error) error {
+	if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
+		return errFunctionGraderIncomplete
+	}
+	return errors.New("invalid function grader result")
+}
 
 // Read only the private manager result descriptor. Participant stdout is
 // an RPC data stream and can never select the score.
@@ -22,23 +34,23 @@ func readFunctionGraderResult(reader io.Reader) (communicationManagerResult, err
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	token, err := decoder.Token()
 	if err != nil || token != json.Delim('{') {
-		return communicationManagerResult{}, fmt.Errorf("function grader result must be one object")
+		return communicationManagerResult{}, functionGraderDecodeError(err)
 	}
 	seen := map[string]bool{}
 	for decoder.More() {
 		keyToken, err := decoder.Token()
 		key, ok := keyToken.(string)
 		if err != nil || !ok || seen[key] || (key != "verdict" && key != "score" && key != "message") {
-			return communicationManagerResult{}, fmt.Errorf("invalid function grader result keys")
+			return communicationManagerResult{}, functionGraderDecodeError(err)
 		}
 		seen[key] = true
 		var value json.RawMessage
-		if decoder.Decode(&value) != nil || bytes.Equal(value, []byte("null")) {
-			return communicationManagerResult{}, fmt.Errorf("invalid function grader result value")
+		if err := decoder.Decode(&value); err != nil || bytes.Equal(value, []byte("null")) {
+			return communicationManagerResult{}, functionGraderDecodeError(err)
 		}
 	}
 	if _, err := decoder.Token(); err != nil || !seen["score"] || !seen["verdict"] {
-		return communicationManagerResult{}, fmt.Errorf("incomplete function grader result")
+		return communicationManagerResult{}, functionGraderDecodeError(err)
 	}
 	result, err := readCommunicationManagerResult(bytes.NewReader(data))
 	if err != nil || !validFunctionGraderScore(result.Verdict, result.Score) {
@@ -47,12 +59,14 @@ func readFunctionGraderResult(reader io.Reader) (communicationManagerResult, err
 	result.Message = ""
 	return result, nil
 }
+
 func validFunctionGraderScore(verdict string, score *float64) bool {
 	return score != nil && !math.IsNaN(*score) && !math.IsInf(*score, 0) && *score >= 0 && *score <= 1 &&
 		((verdict == "accepted" && *score == 1) || (verdict == "wrong_answer" && *score < 1))
 }
 
-func buildFunctionGraderResponse(processes []communicationProcessResult, result communicationManagerResult, resultErr error, started int, elapsed int64, firstFailure *communicationProcessResult, contextErr error) model.RunResponse {
+func buildFunctionGraderResponse(processes []communicationProcessResult, result communicationManagerResult, resultErr error,
+	started int, elapsed int64, firstFailure *communicationProcessResult, canceledAt time.Time, contextErr error) model.RunResponse {
 	response := model.RunResponse{Status: model.RunStatusInitFail, VerdictSource: "communication:incomplete", StartedParticipants: started, TimeMs: elapsed, WallTimeMs: elapsed}
 	var manager, participant *communicationProcessResult
 	for i := range processes {
@@ -71,17 +85,24 @@ func buildFunctionGraderResponse(processes []communicationProcessResult, result 
 		return response
 	}
 	managerDeadlineExpired := !manager.wallDeadlineAt.IsZero() && !manager.completedAt.Before(manager.wallDeadlineAt)
-	managerValid := !managerDeadlineExpired && !communicationProcessFailed(*manager) && resultErr == nil && validFunctionGraderScore(result.Verdict, result.Score)
+	validResult := resultErr == nil && validFunctionGraderScore(result.Verdict, result.Score)
+	managerValid := !managerDeadlineExpired && !communicationProcessFailed(*manager) && validResult
 	// A manager's own failure is not a contestant fault. If the coordinator
 	// canceled an otherwise progressing manager after a proven participant
 	// failure, the contestant verdict still stands. An earlier or independently
 	// failed manager never turns its subsequent broken pipe into a zero score.
 	if !managerValid {
 		managerStatus, _, managerSource := communicationFinalProcessStatus(*manager)
-		canceledAfterParticipant := firstFailure != nil && manager.interrupted &&
-			!manager.completedAt.Before(firstFailure.completedAt) &&
-			(managerStatus == model.RunStatusTLE && managerSource == "wall_time") &&
-			(manager.wallDeadlineAt.IsZero() || manager.wallDeadlineAt.After(firstFailure.completedAt))
+		// Only a truncated result stream that ended after cancellation can
+		// be explained by killing the manager. Malformed data is independent.
+		interruptedResult := errors.Is(resultErr, errFunctionGraderIncomplete) &&
+			manager.result.ExitCode == nil && !manager.resultProtocolAt.Before(canceledAt)
+		canceledAfterParticipant := firstFailure != nil && !canceledAt.IsZero() && manager.interrupted &&
+			!canceledAt.Before(firstFailure.completedAt) && !manager.completedAt.Before(canceledAt) &&
+			(manager.result.ExitCode == nil || *manager.result.ExitCode == 0) &&
+			managerStatus == model.RunStatusTLE && managerSource == "wall_time" &&
+			(manager.wallDeadlineAt.IsZero() || manager.wallDeadlineAt.After(canceledAt)) &&
+			(validResult || interruptedResult)
 		if !canceledAfterParticipant {
 			response.VerdictSource = "manager:failure"
 			return response
@@ -119,6 +140,20 @@ func buildFunctionGraderResponse(processes []communicationProcessResult, result 
 		response.Status = model.RunStatusAccepted
 	}
 	return response
+}
+
+// An aggregate cgroup normally includes its children's limit events. Only
+// discount an exact match with an independently established contestant fault.
+func functionGraderParticipantLimit(response model.RunResponse, aggregate cgroup.Stats, participant *cgroup.Stats) bool {
+	if participant == nil || !strings.HasPrefix(response.VerdictSource, "participant:0:") {
+		return false
+	}
+	if aggregate.OOMEvents() != participant.OOMEvents() || aggregate.MemoryMaxEvents() != participant.MemoryMaxEvents() ||
+		aggregate.PidsMaxEvents() != participant.PidsMaxEvents() {
+		return false
+	}
+	return (response.Status == model.RunStatusMLE && participant.MemoryLimitBreached(0)) ||
+		(response.Status == model.RunStatusRE && participant.PidsLimitBreached())
 }
 
 // A private protocol may put hidden material even in participant stderr.
