@@ -1075,8 +1075,10 @@ self-hosted cgroup path.
 To reproduce the v15r1 captures, use the [recorded server source](https://github.com/seo-rii/aonohako/tree/588393980f84a4fed7bb8b47919de13c00056395).
 Build `./cmd/server` with Go 1.26.11 on Linux amd64, `CGO_ENABLED=0`,
 `-trimpath -buildvcs=false -tags durante_v15r1`. The capture script
-checks the first digest before starting the worker. Keep new
-measurements separate from the archived comparison.
+checks the first digest for `--v15r1-` actions. The separate
+[`--ready-` schedules](https://github.com/seo-rii/durante/blob/86a278be90c5456c708cf091b75330bcfbcc1e6e/experiments/locality/TARGET_READY.md)
+use the [target-ready source](https://github.com/seo-rii/aonohako/tree/b46cbb6ae711dbce015926399936633d43637830)
+and require the second digest.
 
 | Server build | SHA-256 |
 | --- | --- |
@@ -1102,7 +1104,10 @@ agreed. The new recording had four mixed verdicts, including
 Rust records at 16 ms on return intervals. That accounts for the
 change from five misses out of 64 to four out of 60. The other
 four misses still had a confirmed timeout on the same input.
-These checks remain separate from the 75-problem totals.
+Of 512 input limits, 480 settled in both recordings and agreed.
+Sixteen were mixed on the first build and 30 on the second, with
+14 mixed on both. These checks remain separate from the 75-problem
+totals.
 
 #### Other workload comparisons
 
@@ -1129,6 +1134,10 @@ the `simulate` command above.
 The default Go tests include two original worker reports. With the
 Durante study checkout available, replay 2,880 original observations,
 6,640 installed v15 receipts and 8,880 installed v15r1 receipts.
+`TestDeviceTargetReady` also checks 256 additional v15r1 receipts
+from the second server. It pins the archive and server digests of
+both builds, rejects reused response hashes and compares the method
+order across builds, CPUs and passes.
 Each installed case runs twice on each of two cores, reversing method
 order on the second pass. Both installations cover the same 1,660
 original cases. The v15r1 set also covers 560 further cases across
