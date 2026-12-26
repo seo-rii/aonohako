@@ -3,6 +3,7 @@ package durante
 import (
 	"bytes"
 	"compress/gzip"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -107,7 +108,7 @@ func readDeviceArchive(t *testing.T, dir, name string) []byte {
 
 // Both CPU schedules repeat every registered input in the opposite
 // method order. Check every ordinary receipt, including the second pass.
-func checkInstalledArchive(t *testing.T, dir, name, profile string, cpu, cases int) {
+func checkInstalledArchive(t *testing.T, data []byte, profile string, cpu, cases int, streams map[string]bool) []string {
 	t.Helper()
 	var capture struct {
 		Meta struct{ CPU *int }
@@ -119,14 +120,14 @@ func checkInstalledArchive(t *testing.T, dir, name, profile string, cpu, cases i
 			}
 		}
 	}
-	if err := json.Unmarshal(readDeviceArchive(t, dir, name), &capture); err != nil {
+	if err := json.Unmarshal(data, &capture); err != nil {
 		t.Fatal(err)
 	}
 	if capture.Meta.CPU == nil || *capture.Meta.CPU != cpu || len(capture.Rows) != cases*2 {
-		t.Fatalf("unexpected CPU or receipt count for %s", name)
+		t.Fatalf("expected %d receipts on CPU %d", cases*2, cpu)
 	}
-	streams := make(map[string]bool)
 	requests := make(map[string]bool)
+	order := make([]string, cases)
 	for i, row := range capture.Rows {
 		if row.Stream == "" || streams[row.Stream] {
 			t.Fatalf("missing or duplicate stream on row %d", i)
@@ -137,10 +138,62 @@ func checkInstalledArchive(t *testing.T, dir, name, profile string, cpu, cases i
 				t.Fatalf("missing or duplicate first pass input on row %d", i)
 			}
 			requests[row.Request] = true
+			order[i] = row.Request
 		} else if capture.Rows[(i-cases)^1].Request != row.Request {
 			t.Fatalf("unexpected second pass input on row %d", i)
 		}
 		checkDeviceReport(t, fmt.Sprintf("receipt %d", i), profile, row.Result.Work)
+	}
+	return order
+}
+
+// The two builds use the same installed client. Pin the server and
+// compare request order separately from the diagnostic report bytes.
+func TestDeviceTargetReady(t *testing.T) {
+	dir := os.Getenv("AONOHAKO_TEST_DURANTE_DEVICE_DIR")
+	if dir == "" {
+		t.Skip("set AONOHAKO_TEST_DURANTE_DEVICE_DIR to Durante's experiments/locality directory")
+	}
+	const originalServer = "e93b228c2c2bbec42c89474f95bb3cb0d4ad080cea0c10dc6c255322a86c529f"
+	const readyServer = "3ac86fcc2f56422f81d31e40d4ac45f9e287da22a39df605d0fd3755329953f5"
+	streams := make(map[string]bool)
+	check := func(prefix, server, digest string, cpu int) []string {
+		t.Helper()
+		name := fmt.Sprintf("%s-reuse-cpu%d.json.gz", prefix, cpu)
+		data := readDeviceArchive(t, dir, name)
+		var header struct {
+			Meta struct{ SHA256 struct{ Server string } }
+		}
+		if fmt.Sprintf("%x", sha256.Sum256(data)) != digest ||
+			json.Unmarshal(data, &header) != nil || header.Meta.SHA256.Server != server {
+			t.Fatalf("unexpected archive or server for %s", name)
+		}
+		return checkInstalledArchive(t, data, engineProfileV15R1, cpu, 64, streams)
+	}
+	var first []string
+	for _, sample := range []struct {
+		cpu             int
+		original, ready string
+	}{
+		{0, "64bb9ccc7f576c5a0c929e72031da4fca1bcce1410b190632d05467bdb277ff8",
+			"5c3b3fd25554299e456856467a9ae443014d673bf3ce88737cfca849eb0bf751"},
+		{2, "0df46d2a598aeeb3ce7aa7590c097678ac6ba12d0d11b074abc617868c5e5943",
+			"c3d3437ea70e858ca32236f40bf350da00df1067444da482f452b4c3e409a964"},
+	} {
+		order := check("ready", readyServer, sample.ready, sample.cpu)
+		original := check("v15r1", originalServer, sample.original, sample.cpu)
+		if !reflect.DeepEqual(original, order) {
+			t.Fatalf("changed request order on CPU %d", sample.cpu)
+		}
+		if first == nil {
+			first = order
+			continue
+		}
+		for i, request := range order {
+			if first[i^1] != request {
+				t.Fatalf("expected opposite method order on CPU %d at input %d", sample.cpu, i)
+			}
+		}
 	}
 }
 
@@ -157,7 +210,7 @@ func TestDeviceArchives(t *testing.T) {
 		for _, cpu := range []int{0, 2} {
 			name := fmt.Sprintf("%s-cpu%d.json.gz", prefix, cpu)
 			t.Run(name, func(t *testing.T) {
-				checkInstalledArchive(t, dir, name, profile, cpu, size)
+				checkInstalledArchive(t, readDeviceArchive(t, dir, name), profile, cpu, size, make(map[string]bool))
 			})
 		}
 	}
