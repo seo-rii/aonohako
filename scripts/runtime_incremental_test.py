@@ -39,12 +39,14 @@ class IncrementalTests(unittest.TestCase):
         self.assertTrue(out['has_any_runtime'])
         self.assertTrue(out['sandbox_required'])
         self.assertEqual(len(out['production_matrix']), 2)
+        self.assertEqual(out['production_artifact_directory'], 'toolchain-artifacts')
 
     def test_unchanged_source_does_not_rebuild(self):
         out = self.make()['outputs']
         self.assertFalse(out['has_any_runtime'])
         self.assertFalse(out['sandbox_required'])
         self.assertEqual(out['production_matrix'], [])
+        self.assertEqual(out['production_artifact_directory'], 'toolchain-artifacts')
 
     def test_one_language_change_selects_only_consumers(self):
         data = impact()
@@ -52,6 +54,7 @@ class IncrementalTests(unittest.TestCase):
         data['ci'][0]['fingerprint'] = fp('e')
         out = self.make(data)['outputs']
         self.assertEqual([x['name'] for x in out['production_matrix']], ['type-a'])
+        self.assertEqual(out['production_artifact_directory'], 'toolchain-artifacts/toolchain-profile-type-a')
         self.assertEqual([x['name'] for x in out['ci_matrix']], ['ci-rust'])
         self.assertFalse(out['sandbox_required'])
 
