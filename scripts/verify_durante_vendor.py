@@ -21,6 +21,7 @@ COMMITS = {
     'v12': 'b43685c76b94a365886031359b032899b009cd1b',
     'v13': '6b4d74f248235f8f616aa5b8e151ca0db5a029de',
     'v14': '15d41bd3aebf155174dc8a94175871ea7726f61f',
+    'v14r1': '9cdb2c3155a4dc311f546da4d97bc26c97b726ed',
 }
 
 
@@ -63,6 +64,9 @@ def materialize(root, version, output):
         tree = Path(temporary) / 'durante'
         shutil.copytree(root, tree)
         for profile in COMMITS:
+            # The v14 backport is a side branch. Later mainline profiles build on v14.
+            if profile == 'v14r1' and version != profile:
+                continue
             if profile != 'v7':
                 overlay = root.with_name('durante-' + profile)
                 with (overlay / 'changes.patch').open('rb') as diff:
