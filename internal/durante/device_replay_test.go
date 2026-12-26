@@ -202,6 +202,10 @@ func TestDeviceTargetReady(t *testing.T) {
 			"d930ee39bfaead605785a58f91bae49839fc157a5b1932d53be0424e6899c2fa",
 			"f4c374f8cb0c125d15d4af05d8ba31e9db0cb3cb6c8cbe358eb8336984b2a2ac",
 		}},
+		{"price-flow", [2]string{
+			"797afc64dcf94501a728c18b225a7c27e7aeffb1c8c5dbe63a4fa20d0ef4297a",
+			"b6760f25ac15bcab52f2099771ba5d32b311da940afddf65cf9393fcf4eaedaf",
+		}},
 	}
 	first := make(map[string][]string)
 	for position, cpu := range []int{0, 2} {
