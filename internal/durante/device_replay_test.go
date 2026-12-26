@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"testing"
 )
 
@@ -147,8 +148,8 @@ func checkInstalledArchive(t *testing.T, data []byte, profile string, cpu, cases
 	return order
 }
 
-// The two builds use the same installed client. Pin the server and
-// compare request order separately from the diagnostic report bytes.
+// Both servers ran the reuse inputs with the same installed client.
+// Only the target-ready server ran the separate links and grid inputs.
 func TestDeviceTargetReady(t *testing.T) {
 	dir := os.Getenv("AONOHAKO_TEST_DURANTE_DEVICE_DIR")
 	if dir == "" {
@@ -159,7 +160,7 @@ func TestDeviceTargetReady(t *testing.T) {
 	streams := make(map[string]bool)
 	check := func(prefix, server, digest string, cpu int) []string {
 		t.Helper()
-		name := fmt.Sprintf("%s-reuse-cpu%d.json.gz", prefix, cpu)
+		name := fmt.Sprintf("%s-cpu%d.json.gz", prefix, cpu)
 		data := readDeviceArchive(t, dir, name)
 		var header struct {
 			Meta struct{ SHA256 struct{ Server string } }
@@ -170,27 +171,35 @@ func TestDeviceTargetReady(t *testing.T) {
 		}
 		return checkInstalledArchive(t, data, engineProfileV15R1, cpu, 64, streams)
 	}
-	var first []string
+	var firstReuse, firstLinks []string
 	for _, sample := range []struct {
-		cpu             int
-		original, ready string
+		cpu                    int
+		original, ready, links string
 	}{
 		{0, "64bb9ccc7f576c5a0c929e72031da4fca1bcce1410b190632d05467bdb277ff8",
-			"5c3b3fd25554299e456856467a9ae443014d673bf3ce88737cfca849eb0bf751"},
+			"5c3b3fd25554299e456856467a9ae443014d673bf3ce88737cfca849eb0bf751",
+			"52c3d848d9e843db332c006b12f41e468e5d8fd684c1d1a304ed324629465e69"},
 		{2, "0df46d2a598aeeb3ce7aa7590c097678ac6ba12d0d11b074abc617868c5e5943",
-			"c3d3437ea70e858ca32236f40bf350da00df1067444da482f452b4c3e409a964"},
+			"c3d3437ea70e858ca32236f40bf350da00df1067444da482f452b4c3e409a964",
+			"1d3e51705a0b25d216ec3c95df1a7c8c362d82d3c6397d421f7b6751aa55a939"},
 	} {
-		order := check("ready", readyServer, sample.ready, sample.cpu)
-		original := check("v15r1", originalServer, sample.original, sample.cpu)
-		if !reflect.DeepEqual(original, order) {
-			t.Fatalf("changed request order on CPU %d", sample.cpu)
+		reuse := check("ready-reuse", readyServer, sample.ready, sample.cpu)
+		original := check("v15r1-reuse", originalServer, sample.original, sample.cpu)
+		if !reflect.DeepEqual(original, reuse) {
+			t.Fatalf("changed reuse request order on CPU %d", sample.cpu)
 		}
-		if first == nil {
-			first = order
+		links := check("ready-links-grid", readyServer, sample.links, sample.cpu)
+		for i, request := range links {
+			if slices.Contains(reuse, request) {
+				t.Fatalf("links-grid input %d on CPU %d overlaps the reuse schedule", i, sample.cpu)
+			}
+		}
+		if firstReuse == nil {
+			firstReuse, firstLinks = reuse, links
 			continue
 		}
-		for i, request := range order {
-			if first[i^1] != request {
+		for i, request := range reuse {
+			if firstReuse[i^1] != request || firstLinks[i^1] != links[i] {
 				t.Fatalf("expected opposite method order on CPU %d at input %d", sample.cpu, i)
 			}
 		}
