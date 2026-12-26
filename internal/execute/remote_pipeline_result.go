@@ -30,6 +30,9 @@ func validateRemotePipelineResult(req *model.RunRequest, resp *model.RunResponse
 			return errors.New("remote pipeline step identity or verdict source is inconsistent")
 		}
 		if roles := step.CPUTimeByRole; roles != nil {
+			if plan.ParticipantTotalLimits != nil && (roles.Contestant.MemoryKB == nil || roles.Interactor.MemoryKB == nil || *roles.Contestant.MemoryKB < 0 || *roles.Interactor.MemoryKB < 0 || max(*roles.Contestant.MemoryKB, *roles.Interactor.MemoryKB) != step.MemoryKB) {
+				return errors.New("remote participant memory accounting is inconsistent")
+			}
 			if !interactive || roles.Contestant.ProgramID != step.ProgramID ||
 				roles.Interactor.ProgramID != strings.TrimSpace(expected.Executor.InteractorProgramID) ||
 				!pipelineRoleTimesMatch(step, roles) {
@@ -52,6 +55,7 @@ func validateRemotePipelineResult(req *model.RunRequest, resp *model.RunResponse
 	}
 
 	totals := aggregateStepResponse(model.RunResponse{}, resp.Steps)
+	applyParticipantTotals(plan, &totals)
 	if resp.TimeMs != totals.TimeMs || resp.WallTimeMs != totals.WallTimeMs ||
 		resp.CPUTimeMs != totals.CPUTimeMs || resp.CPUTimeNs != totals.CPUTimeNs ||
 		!equalPipelineCounter(resp.RawCPUTimeNs, totals.RawCPUTimeNs) || !equalPipelineCounter(resp.RawCPUTimeMs, totals.RawCPUTimeMs) ||
@@ -148,6 +152,13 @@ func remotePipelineOutcomeMatches(plan *model.PipelineV1, resp *model.RunRespons
 	if count == 0 {
 		return false
 	}
+	if status := participantTotalLimitStatus(plan, resp.Steps); status != "" {
+		return resp.Status == status && resp.VerdictSource == "pipeline:participant_total_limits" && resp.Score == nil
+	}
+	if resp.Status == model.RunStatusInitFail && resp.VerdictSource == "pipeline:artifact" && plan.ParticipantTotalLimits != nil {
+		return resp.Score == nil
+	}
+
 	switch strings.ToLower(strings.TrimSpace(plan.FinalJudge.Kind)) {
 	case "diff":
 		return resp.VerdictSource == "final:diff" && resp.Score == nil &&

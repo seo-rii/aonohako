@@ -250,7 +250,12 @@ func (s *Server) capabilities(w http.ResponseWriter, r *http.Request) {
 		body["entry"] = map[string]any{"engine_version": "4.0.23", "grader_version": entrypolicy.Capability, "modes": []string{"stdio", "state"}}
 	}
 	if pipelineSupported {
-		body["pipeline"] = runvalidation.PipelineV1Contract()
+		contract := runvalidation.PipelineV1Contract()
+		if !s.supportsOfficialTwoStage(r.Context()) {
+			contract.ParticipantTotalLimits = false
+			contract.FinalActualSources = nil
+		}
+		body["pipeline"] = contract
 	}
 	_ = json.NewEncoder(w).Encode(body)
 }
@@ -611,7 +616,7 @@ func (s *Server) executeHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		r = r.WithContext(execute.WithPipelineObservationBudget(r.Context(), budget))
 	}
-	if req.Pipeline != nil && !s.supportsPipelineV1(r.Context()) {
+	if req.Pipeline != nil && (!s.supportsPipelineV1(r.Context()) || (req.Pipeline.ParticipantTotalLimits != nil && !s.supportsOfficialTwoStage(r.Context()))) {
 		writeJSONErrorMessage(w, http.StatusBadRequest, "unsupported_capability", "pipeline-v1 is not supported by this execution transport")
 		return
 	}

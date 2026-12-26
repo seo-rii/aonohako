@@ -602,6 +602,16 @@ func ValidatePipelineV1(req *model.RunRequest) error {
 		return fmt.Errorf("too many pipeline steps: deployment max is %d", MaxPipelineSteps)
 	}
 	artifacts := map[string]int{}
+	artifactKinds := map[string]string{}
+	total := pipeline.ParticipantTotalLimits
+	if total != nil {
+		if len(pipeline.Steps) != 2 {
+			return fmt.Errorf("participant_total_limits requires two interactive steps")
+		}
+		if err := ValidateRequiredLimits("participant_total_limits", model.Limits{TimeMs: total.TimeMs, MemoryMB: total.MemoryMB}); err != nil {
+			return err
+		}
+	}
 	var artifactMaxBytes int64
 	steps := map[string]int{}
 	usedPrograms := map[string]struct{}{}
@@ -618,6 +628,9 @@ func ValidatePipelineV1(req *model.RunRequest) error {
 			return err
 		}
 		kind := strings.ToLower(strings.TrimSpace(step.Executor.Kind))
+		if total != nil && (kind != "interactive" || step.Executor.ParticipantProgramID != pipeline.Steps[0].Executor.ParticipantProgramID || step.Executor.ParticipantProgramID == step.Executor.InteractorProgramID || step.Limits.TimeMs > total.TimeMs || step.Limits.MemoryMB > total.MemoryMB) {
+			return fmt.Errorf("participant_total_limits requires the same separate participant in both interactive steps, each within total limits")
+		}
 		switch kind {
 		case "batch":
 			programID, err := canonicalPipelineRefID("pipeline step "+stepID+" program_id", step.Executor.ProgramID)
@@ -698,6 +711,9 @@ func ValidatePipelineV1(req *model.RunRequest) error {
 					return fmt.Errorf("pipeline step %s stdin[%d] references unknown resource: %s", stepID, j, ref.ID)
 				}
 			case "artifact":
+				if total != nil && artifactKinds[id] != "interactor_output" {
+					return fmt.Errorf("participant_total_limits handoff must come from interactor_output")
+				}
 				producer, ok := artifacts[id]
 				if !ok || producer >= i {
 					return fmt.Errorf("pipeline step %s stdin[%d] must reference an artifact from an earlier step: %s", stepID, j, ref.ID)
@@ -750,6 +766,7 @@ func ValidatePipelineV1(req *model.RunRequest) error {
 				return fmt.Errorf("pipeline output %s source.kind is unsupported: %s", id, output.Source.Kind)
 			}
 			artifacts[id] = i
+			artifactKinds[id] = sourceKind
 		}
 		if participantFiles > 1 {
 			return fmt.Errorf("pipeline step %s supports at most one participant_file output", stepID)
@@ -785,21 +802,29 @@ func ValidatePipelineV1(req *model.RunRequest) error {
 	if _, ok := resources[judgeExpectedID]; !ok {
 		return fmt.Errorf("pipeline final_judge.expected references unknown resource: %s", judge.Expected.ID)
 	}
-	if strings.ToLower(strings.TrimSpace(judge.Actual.Type)) != "step_stdout" {
-		return fmt.Errorf("pipeline final_judge.actual must be step_stdout")
+	if strings.EqualFold(strings.TrimSpace(judge.Actual.Type), "artifact") {
+		id, err := canonicalPipelineRefID("pipeline final_judge.actual.id", judge.Actual.ID)
+		if err != nil {
+			return err
+		}
+		producer, ok := artifacts[id]
+		if total == nil || !ok || producer != len(pipeline.Steps)-1 || artifactKinds[id] != "interactor_output" || judgeKind != "spj" || judge.Actual.StepID != "" {
+			return fmt.Errorf("final artifact must be the final interactive output with participant_total_limits and spj")
+		}
+	} else {
+		if total != nil || !strings.EqualFold(strings.TrimSpace(judge.Actual.Type), "step_stdout") {
+			return fmt.Errorf("pipeline final_judge.actual must be step_stdout or trusted final artifact")
+		}
+		id, err := canonicalPipelineRefID("pipeline final_judge.actual.step_id", judge.Actual.StepID)
+		if err != nil {
+			return err
+		}
+		producer, ok := steps[id]
+		if !ok || producer != len(pipeline.Steps)-1 || judge.Actual.ID != "" {
+			return fmt.Errorf("pipeline final_judge.actual must reference the final step")
+		}
 	}
-	actualStepID, err := canonicalPipelineRefID("pipeline final_judge.actual.step_id", judge.Actual.StepID)
-	if err != nil {
-		return err
-	}
-	actualStep, ok := steps[actualStepID]
-	if !ok {
-		return fmt.Errorf("pipeline final_judge.actual references unknown step: %s", judge.Actual.StepID)
-	}
-	if actualStep != len(pipeline.Steps)-1 {
-		return fmt.Errorf("pipeline final_judge.actual must reference the final step")
-	}
-	if judge.Actual.ID != "" || judge.Input.StepID != "" || judge.Expected.StepID != "" {
+	if judge.Input.StepID != "" || judge.Expected.StepID != "" {
 		return fmt.Errorf("pipeline final_judge references contain fields invalid for their types")
 	}
 	if judgeKind == "spj" {

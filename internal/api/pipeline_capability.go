@@ -65,3 +65,11 @@ func (s *Server) pipelineWorkerCapability(w http.ResponseWriter, _ *http.Request
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(model.PipelineV1WorkerCapability{Protocol: model.PipelineV1WorkerProtocol, Pipeline: &contract})
 }
+
+func (s *Server) supportsOfficialTwoStage(ctx context.Context) bool {
+	if s.isEmbeddedHelper() {
+		return true
+	}
+	remote, ok := s.execute.(interface{ SupportsOfficialTwoStage(context.Context) bool })
+	return ok && s.cfg.Execution.Platform.ExecutionTransport == platform.ExecutionTransportRemote && remote.SupportsOfficialTwoStage(ctx)
+}

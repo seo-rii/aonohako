@@ -17,7 +17,9 @@ func PipelineV1Contract() model.PipelineV1Capability {
 			"participant_file":   MaxPipelineParticipantFileBytes,
 			"interactor_output":  MaxStepHandoffBytes,
 		},
-		FinalJudges: []string{"diff", "spj"},
+		FinalJudges:            []string{"diff", "spj"},
+		ParticipantTotalLimits: true,
+		FinalActualSources:     []string{"step_stdout", "interactor_output"},
 	}
 }
 
@@ -44,4 +46,9 @@ func SupportsPipelineV1Contract(worker *model.PipelineV1Capability) bool {
 		}
 	}
 	return true
+}
+
+// SupportsOfficialTwoStageContract extends, but does not replace, the legacy contract.
+func SupportsOfficialTwoStageContract(worker *model.PipelineV1Capability) bool {
+	return SupportsPipelineV1Contract(worker) && worker.ParticipantTotalLimits && slices.Contains(worker.FinalActualSources, "interactor_output")
 }

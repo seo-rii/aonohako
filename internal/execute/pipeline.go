@@ -331,6 +331,7 @@ func (s *Service) runPipelineV1(ctx context.Context, req *model.RunRequest, _ Ho
 }
 
 func (s *Service) runPipelineV1Private(ctx context.Context, req *model.RunRequest, tuning config.RuntimeTuningConfig, clocks *stagedWorkClocks) (response model.RunResponse) {
+	defer func() { applyParticipantTotals(req.Pipeline, &response) }()
 	var artifacts *pipelineArtifactStore
 	defer func() { artifacts.close() }()
 
@@ -538,14 +539,94 @@ func (s *Service) runPipelineV1Private(ctx context.Context, req *model.RunReques
 		stepStdout[step.id] = append([]byte(nil), stdout...)
 	}
 
+	if status := participantTotalLimitStatus(req.Pipeline, stepResults); status != "" {
+		return aggregateStepResponse(model.RunResponse{Status: status, VerdictSource: "pipeline:participant_total_limits"}, stepResults)
+	}
 	actual := stepStdout[plan.finalJudge.actualStepID]
+	if strings.EqualFold(strings.TrimSpace(req.Pipeline.FinalJudge.Actual.Type), "artifact") {
+		f, err := artifacts.open(req.Pipeline.FinalJudge.Actual.ID)
+		if err != nil {
+			return aggregateStepResponse(model.RunResponse{Status: model.RunStatusInitFail, VerdictSource: "pipeline:artifact"}, stepResults)
+		}
+		actual, err = io.ReadAll(f)
+		_ = f.Close()
+		if err != nil {
+			return aggregateStepResponse(model.RunResponse{Status: model.RunStatusInitFail, VerdictSource: "pipeline:artifact"}, stepResults)
+		}
+	}
 	final := s.runPipelineFinalJudge(ctx, req, plan.finalJudge, actual, tuning, clocks)
 	return aggregateStepResponse(final, stepResults)
 }
 
+// Change public aggregate accounting only for the opt-in two-stage contract.
+func applyParticipantTotals(plan *model.PipelineV1, resp *model.RunResponse) {
+	if plan.ParticipantTotalLimits == nil || len(resp.Steps) == 0 {
+		return
+	}
+	var cpu, raw uint64
+	var mem int64
+	rawOK := true
+	for _, step := range resp.Steps {
+		if step.CPUTimeByRole == nil {
+			return
+		}
+		role := step.CPUTimeByRole.Contestant
+		if role.CPUTimeNs == nil || role.MemoryKB == nil || *role.MemoryKB < 0 || *role.CPUTimeNs > ^uint64(0)-cpu {
+			return
+		}
+		cpu += *role.CPUTimeNs
+		if role.RawCPUTimeNs == nil || *role.RawCPUTimeNs > ^uint64(0)-raw {
+			rawOK = false
+		} else {
+			raw += *role.RawCPUTimeNs
+		}
+		if *role.MemoryKB > int64(^uint64(0)>>1)-mem {
+			return
+		}
+		mem += *role.MemoryKB
+	}
+	resp.CPUTimeNs = cpu
+	resp.CPUTimeMs = ceilCPUMilliseconds(cpu)
+	resp.MemoryKB = mem
+	resp.RawCPUTimeNs = nil
+	resp.RawCPUTimeMs = nil
+	if rawOK {
+		resp.RawCPUTimeNs = &raw
+		ms := ceilCPUMilliseconds(raw)
+		resp.RawCPUTimeMs = &ms
+	}
+}
+func participantTotalLimitStatus(plan *model.PipelineV1, steps []model.StepResult) string {
+	if plan.ParticipantTotalLimits == nil {
+		return ""
+	}
+	var cpuNs uint64
+	var memory int64
+	for _, step := range steps {
+		if step.CPUTimeByRole == nil {
+			return model.RunStatusInitFail
+		}
+		role := step.CPUTimeByRole.Contestant
+		if role.CPUTimeNs == nil || role.MemoryKB == nil || *role.MemoryKB < 0 {
+			return model.RunStatusInitFail
+		}
+		if *role.CPUTimeNs > ^uint64(0)-cpuNs {
+			return model.RunStatusTLE
+		}
+		cpuNs += *role.CPUTimeNs
+		if *role.MemoryKB > int64(plan.ParticipantTotalLimits.MemoryMB)*1024-memory {
+			return model.RunStatusMLE
+		}
+		memory += *role.MemoryKB
+	}
+	if cpuNs > uint64(plan.ParticipantTotalLimits.TimeMs)*1000000 {
+		return model.RunStatusTLE
+	}
+	return ""
+}
 func pipelineRoleCPU(programID string, role model.StepResult) model.PipelineRoleCPU {
 	return model.PipelineRoleCPU{ProgramID: programID, Status: role.Status, ExitCode: role.ExitCode,
-		CPUTimeMs: role.CPUTimeMs, CPUTimeNs: role.CPUTimeNs, RawCPUTimeNs: role.RawCPUTimeNs}
+		CPUTimeMs: role.CPUTimeMs, CPUTimeNs: role.CPUTimeNs, RawCPUTimeNs: role.RawCPUTimeNs, MemoryKB: &role.MemoryKB}
 }
 
 func completedInteractiveExchange(step model.StepResult) bool {

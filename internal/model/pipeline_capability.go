@@ -11,6 +11,8 @@ const (
 )
 
 type PipelineV1Capability struct {
+	ParticipantTotalLimits bool             `json:"participant_total_limits,omitempty"`
+	FinalActualSources     []string         `json:"final_actual_sources,omitempty"`
 	Versions               []int            `json:"versions"`
 	MaxSteps               int              `json:"max_steps"`
 	Executors              []string         `json:"executors"`
