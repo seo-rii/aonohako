@@ -170,45 +170,56 @@ func TestDeviceTargetReady(t *testing.T) {
 		}
 		return checkInstalledArchive(t, data, engineProfileV15R1, cpu, 64, streams)
 	}
-	first := make(map[string][]string)
-	for _, sample := range []struct {
-		cpu                                          int
-		original, ready, links, routing, owners, ids string
+	originalDigests := [2]string{
+		"64bb9ccc7f576c5a0c929e72031da4fca1bcce1410b190632d05467bdb277ff8",
+		"0df46d2a598aeeb3ce7aa7590c097678ac6ba12d0d11b074abc617868c5e5943",
+	}
+	schedules := []struct {
+		name    string
+		digests [2]string // CPU 0, CPU 2
 	}{
-		{0, "64bb9ccc7f576c5a0c929e72031da4fca1bcce1410b190632d05467bdb277ff8",
+		{"reuse", [2]string{
 			"5c3b3fd25554299e456856467a9ae443014d673bf3ce88737cfca849eb0bf751",
-			"52c3d848d9e843db332c006b12f41e468e5d8fd684c1d1a304ed324629465e69",
-			"73ae0fe6abd034f993130088f84f7844ddc0ba5823c3e559fd0b7872d5d94e6f",
-			"d8261a5e7cb664c1f9d01fdac2dbf5b3ec87dadce62697947991b5c07cb7e5de",
-			"c601c648c53b65342f621941a6c8f637d74ac8f047db920e1b5a717b32c3352d"},
-		{2, "0df46d2a598aeeb3ce7aa7590c097678ac6ba12d0d11b074abc617868c5e5943",
 			"c3d3437ea70e858ca32236f40bf350da00df1067444da482f452b4c3e409a964",
+		}},
+		{"links-grid", [2]string{
+			"52c3d848d9e843db332c006b12f41e468e5d8fd684c1d1a304ed324629465e69",
 			"1d3e51705a0b25d216ec3c95df1a7c8c362d82d3c6397d421f7b6751aa55a939",
+		}},
+		{"routing-sum", [2]string{
+			"73ae0fe6abd034f993130088f84f7844ddc0ba5823c3e559fd0b7872d5d94e6f",
 			"59143b63ef4fdaacf7ad1c0cb4411d4fe666c92e06245a326f0bbe724acbfa27",
+		}},
+		{"owner-span", [2]string{
+			"d8261a5e7cb664c1f9d01fdac2dbf5b3ec87dadce62697947991b5c07cb7e5de",
 			"1dbf8e16079602e260dd90ddbe78f42bd1fd0d3d4aa9c9f9daf047e3d4d3999d",
-			"68dadb73afe30e5195dc93256f6a5d56a8b211f3c0fea19506826d26c575e5bb"},
-	} {
-		original := check("v15r1-reuse", originalServer, sample.original, sample.cpu)
+		}},
+		{"ids-steps", [2]string{
+			"c601c648c53b65342f621941a6c8f637d74ac8f047db920e1b5a717b32c3352d",
+			"68dadb73afe30e5195dc93256f6a5d56a8b211f3c0fea19506826d26c575e5bb",
+		}},
+		{"join-pairs", [2]string{
+			"d930ee39bfaead605785a58f91bae49839fc157a5b1932d53be0424e6899c2fa",
+			"f4c374f8cb0c125d15d4af05d8ba31e9db0cb3cb6c8cbe358eb8336984b2a2ac",
+		}},
+	}
+	first := make(map[string][]string)
+	for position, cpu := range []int{0, 2} {
+		original := check("v15r1-reuse", originalServer, originalDigests[position], cpu)
 		seen := make(map[string]string)
-		for _, schedule := range []struct{ name, digest string }{
-			{"reuse", sample.ready},
-			{"links-grid", sample.links},
-			{"routing-sum", sample.routing},
-			{"owner-span", sample.owners},
-			{"ids-steps", sample.ids},
-		} {
+		for _, schedule := range schedules {
 			name := schedule.name
-			order := check("ready-"+name, readyServer, schedule.digest, sample.cpu)
+			order := check("ready-"+name, readyServer, schedule.digests[position], cpu)
 			if name == "reuse" && !reflect.DeepEqual(original, order) {
-				t.Fatalf("changed reuse request order on CPU %d", sample.cpu)
+				t.Fatalf("changed reuse request order on CPU %d", cpu)
 			}
 			for i, request := range order {
 				if other, ok := seen[request]; ok {
-					t.Fatalf("%s input %d on CPU %d overlaps %s", name, i, sample.cpu, other)
+					t.Fatalf("%s input %d on CPU %d overlaps %s", name, i, cpu, other)
 				}
 				seen[request] = name
 				if prior := first[name]; prior != nil && prior[i^1] != request {
-					t.Fatalf("expected opposite %s order on CPU %d at input %d", name, sample.cpu, i)
+					t.Fatalf("expected opposite %s order on CPU %d at input %d", name, cpu, i)
 				}
 			}
 			first[name] = order
