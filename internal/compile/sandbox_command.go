@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"io/fs"
 	"log/slog"
 	"os"
 	"os/exec"
@@ -54,41 +53,26 @@ func runSandboxedCommandWithGroups(ctx context.Context, workDir, bin string, arg
 		seenWorkspaceDirs[dir] = struct{}{}
 		workspaceDirs = append(workspaceDirs, dir)
 	}
-	for _, dir := range workspaceDirs {
-		if err := os.MkdirAll(dir, 0o700); err != nil {
+	if os.Geteuid() == 0 {
+		// A previous command in this request may have replaced a scoped
+		// directory or one of its own directories with a symlink, so root never
+		// changes permissions by path here.
+		scopedRel := make([]string, 0, len(workspaceDirs))
+		for _, dir := range workspaceDirs {
+			rel, err := filepath.Rel(workDir, dir)
+			if err != nil {
+				return "", "", model.CompileStatusInternal, "invalid command workspace directory"
+			}
+			scopedRel = append(scopedRel, rel)
+		}
+		if err := hardenCommandWorkspace(workDir, scopedRel, 65532, 65532); err != nil {
 			slog.Warn("compile sandbox workspace preparation failed", "err", err)
 			return "", "", model.CompileStatusInternal, "workspace preparation failed"
 		}
-	}
-	if os.Geteuid() == 0 {
-		scopedDirs := make(map[string]struct{}, len(workspaceDirs))
+	} else {
 		for _, dir := range workspaceDirs {
-			scopedDirs[dir] = struct{}{}
-		}
-		if err := filepath.WalkDir(workDir, func(path string, d fs.DirEntry, err error) error {
-			if err != nil {
-				return err
-			}
-			if !d.IsDir() {
-				return nil
-			}
-			if path != workDir {
-				if _, ok := scopedDirs[path]; ok {
-					return filepath.SkipDir
-				}
-			}
-			return os.Chmod(path, 0o777|os.ModeSticky)
-		}); err != nil {
-			slog.Warn("compile sandbox workspace permission walk failed", "err", err)
-			return "", "", model.CompileStatusInternal, "workspace preparation failed"
-		}
-		for _, dir := range workspaceDirs {
-			if err := os.Chown(dir, 65532, 65532); err != nil {
-				slog.Warn("compile sandbox workspace ownership failed", "err", err)
-				return "", "", model.CompileStatusInternal, "workspace preparation failed"
-			}
-			if err := os.Chmod(dir, 0o700); err != nil {
-				slog.Warn("compile sandbox workspace chmod failed", "err", err)
+			if err := os.MkdirAll(dir, 0o700); err != nil {
+				slog.Warn("compile sandbox workspace preparation failed", "err", err)
 				return "", "", model.CompileStatusInternal, "workspace preparation failed"
 			}
 		}

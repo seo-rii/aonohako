@@ -24,7 +24,8 @@ type openedArtifact struct {
 
 func openRegularArtifactAt(dirfd int, root, clean string) (*os.File, os.FileInfo, error) {
 	how := &unix.OpenHow{
-		Flags:   unix.O_RDONLY | unix.O_CLOEXEC,
+		// Never block root in open(2) on a FIFO; non-regular files are rejected.
+		Flags:   unix.O_RDONLY | unix.O_CLOEXEC | unix.O_NONBLOCK,
 		Resolve: unix.RESOLVE_BENEATH | unix.RESOLVE_NO_SYMLINKS | unix.RESOLVE_NO_MAGICLINKS | unix.RESOLVE_NO_XDEV,
 	}
 	fd, err := unix.Openat2(dirfd, clean, how)
@@ -40,6 +41,14 @@ func openRegularArtifactAt(dirfd int, root, clean string) (*os.File, os.FileInfo
 	if !info.Mode().IsRegular() {
 		_ = file.Close()
 		return nil, nil, fmt.Errorf("artifact is not a regular file: %s", clean)
+	}
+	flags, err := unix.FcntlInt(uintptr(fd), unix.F_GETFL, 0)
+	if err == nil {
+		_, err = unix.FcntlInt(uintptr(fd), unix.F_SETFL, flags&^unix.O_NONBLOCK)
+	}
+	if err != nil {
+		_ = file.Close()
+		return nil, nil, err
 	}
 	return file, info, nil
 }

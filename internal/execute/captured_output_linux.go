@@ -34,7 +34,10 @@ func openWorkspaceReadOnly(ws Workspace, rel string) (workspaceReadOnlyFile, err
 		return workspaceReadOnlyFile{}, err
 	}
 	how := &unix.OpenHow{
-		Flags:   unix.O_RDONLY | unix.O_CLOEXEC,
+		// O_NONBLOCK keeps a submitted FIFO without a writer from blocking the
+		// root parent in open(2); the descriptor is rejected below unless it is
+		// a regular file, and blocking mode is restored before it is read.
+		Flags:   unix.O_RDONLY | unix.O_CLOEXEC | unix.O_NONBLOCK,
 		Resolve: unix.RESOLVE_BENEATH | unix.RESOLVE_NO_SYMLINKS | unix.RESOLVE_NO_MAGICLINKS | unix.RESOLVE_NO_XDEV,
 	}
 	roots := []string{ws.BoxDir}
@@ -71,6 +74,11 @@ func openWorkspaceReadOnly(ws Workspace, rel string) (workspaceReadOnlyFile, err
 			_ = unix.Close(dirfd)
 			return workspaceReadOnlyFile{}, fmt.Errorf("output must not be a hard link: %s", rel)
 		}
+		if err := clearNonblock(fd); err != nil {
+			_ = file.Close()
+			_ = unix.Close(dirfd)
+			return workspaceReadOnlyFile{}, err
+		}
 		return workspaceReadOnlyFile{
 			file:  file,
 			info:  info,
@@ -98,4 +106,13 @@ func openCapturedOutput(ws Workspace, rel string) (capturedOutputFile, error) {
 			output.cleanup()
 		},
 	}, nil
+}
+
+func clearNonblock(fd int) error {
+	flags, err := unix.FcntlInt(uintptr(fd), unix.F_GETFL, 0)
+	if err != nil {
+		return err
+	}
+	_, err = unix.FcntlInt(uintptr(fd), unix.F_SETFL, flags&^unix.O_NONBLOCK)
+	return err
 }
