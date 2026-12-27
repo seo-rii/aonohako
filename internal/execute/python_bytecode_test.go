@@ -7,6 +7,9 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"aonohako/internal/model"
+	"aonohako/internal/pythonpolicy"
 )
 
 func TestPythonRunnerUsesPrecompiledBytecodeWithSourceIdentity(t *testing.T) {
@@ -21,7 +24,7 @@ func TestPythonRunnerUsesPrecompiledBytecodeWithSourceIdentity(t *testing.T) {
 			"assert __file__.endswith('/Main.py')\n" +
 			"assert 'runpy' not in globals() and 'path' not in globals()\n" +
 			"assert helper.VALUE == 'local-import'\n" +
-			"print('compiled-marker')\n"
+			"if __name__ == '__main__':\n    print('compiled-marker')\n"
 		writePythonBytecode(t, executable, path, body)
 		if err := os.WriteFile(filepath.Join(dir, "helper.py"), []byte("VALUE = 'local-import'\n"), 0o644); err != nil {
 			t.Fatalf("write sibling module: %v", err)
@@ -40,6 +43,49 @@ func TestPythonRunnerUsesPrecompiledBytecodeWithSourceIdentity(t *testing.T) {
 		if err != nil || string(preserved) != string(replacement) {
 			t.Fatalf("source was not preserved: err=%v contents=%q", err, preserved)
 		}
+	})
+}
+
+func TestPythonRunnerModuleName(t *testing.T) {
+	withPythonModuleRunners(t, "solution", func(t *testing.T, executable string, run func(string, ...string) ([]byte, error)) {
+		dir := t.TempDir()
+		path := filepath.Join(dir, "Main.py")
+		const body = `import sys, helper
+if __name__ == "__main__":
+    raise AssertionError("standalone entry executed")
+assert __name__ == "solution"
+import solution
+assert solution.__dict__ is globals()
+assert helper.__name__ == "helper"
+assert sys.argv == [__file__, "argument"]
+print("module")
+`
+		write := func(name, source string) {
+			t.Helper()
+			if err := os.WriteFile(name, []byte(source), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		check := func(stage, entry string) {
+			t.Helper()
+			out, err := run(entry, "argument")
+			if err != nil || string(out) != "module\n" {
+				t.Fatalf("%s: err=%v output=%q", stage, err, out)
+			}
+		}
+		write(filepath.Join(dir, "helper.py"), "")
+		write(path, body)
+		check("source", path)
+		writePythonBytecode(t, executable, path, body)
+		write(path, "raise AssertionError('source executed')\n")
+		check("sibling bytecode", path)
+		if err := os.Remove(path); err != nil {
+			t.Fatal(err)
+		}
+		check("explicit bytecode", path+"c")
+		write(path, body)
+		write(path+"c", "broken")
+		check("damaged bytecode fallback", path)
 	})
 }
 
@@ -146,30 +192,37 @@ func writePythonBytecode(t *testing.T, executable, path, source string) {
 
 func withPythonBytecodeRunners(t *testing.T, test func(*testing.T, string, func(string, ...string) ([]byte, error))) {
 	t.Helper()
-	for _, interpreter := range []string{"python3", "pypy3"} {
+	withPythonModuleRunners(t, "", test)
+}
+
+func withPythonModuleRunners(t *testing.T, moduleName string, test func(*testing.T, string, func(string, ...string) ([]byte, error))) {
+	t.Helper()
+	for _, lang := range []string{"python", "pypy"} {
+		interpreter := lang + "3"
 		t.Run(interpreter, func(t *testing.T) {
 			executable, err := exec.LookPath(interpreter)
 			if err != nil {
 				t.Skipf("%s is unavailable", interpreter)
 			}
-			for _, mode := range []string{"stdlib", "installed"} {
-				t.Run(mode, func(t *testing.T) {
-					script := pythonStdlibRunner
+			for _, mode := range []pythonpolicy.LibraryMode{pythonpolicy.LibraryModeStdlib, pythonpolicy.LibraryModeInstalled} {
+				t.Run(string(mode), func(t *testing.T) {
+					req := &model.RunRequest{Lang: lang, PythonLibraryMode: mode, PythonModuleName: moduleName}
 					var trustedPath string
-					if mode == "installed" {
-						script = pythonInstalledRunner
+					if mode == pythonpolicy.LibraryModeInstalled {
 						trustedPath = filepath.Join(t.TempDir(), "sitecustomize.py")
 						if err := os.WriteFile(trustedPath, []byte("SOURCE = 'trusted'\n"), 0o644); err != nil {
 							t.Fatalf("write trusted sitecustomize: %v", err)
 						}
 					}
 					test(t, executable, func(path string, submissionArgs ...string) ([]byte, error) {
-						args := []string{"-I", "-S", "-c", script, path}
-						if trustedPath != "" {
-							args = append(args, trustedPath)
+						args := buildCommand(path, lang, req)
+						for i, arg := range args {
+							if arg == pythonTrustedSitecustomizePath {
+								args[i] = trustedPath
+							}
 						}
 						args = append(args, submissionArgs...)
-						cmd := exec.Command(executable, args...)
+						cmd := exec.Command(args[0], args[1:]...)
 						cmd.Dir = filepath.Dir(path)
 						return cmd.CombinedOutput()
 					})

@@ -615,7 +615,7 @@ func pipelineBatchRequest(req *model.RunRequest, program model.RunProgram, limit
 }
 
 func pipelineProgramRequest(req *model.RunRequest, program model.RunProgram, limits model.Limits) *model.RunRequest {
-	return &model.RunRequest{
+	single := &model.RunRequest{
 		Lang:                  program.Lang,
 		Binaries:              program.Binaries,
 		Limits:                limits,
@@ -627,6 +627,10 @@ func pipelineProgramRequest(req *model.RunRequest, program model.RunProgram, lim
 		EnableNetwork:         program.EnableNetwork,
 		EntryPoint:            program.EntryPoint,
 	}
+	if req.PythonModuleName != "" && runvalidation.IsPythonLanguage(program.Lang) {
+		single.PythonModuleName = req.PythonModuleName
+	}
+	return single
 }
 
 func (s *Service) runPipelineFinalJudge(ctx context.Context, req *model.RunRequest, judge executionPlanFinalJudge, actual []byte, tuning config.RuntimeTuningConfig, clocks *stagedWorkClocks) model.RunResponse {

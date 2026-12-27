@@ -14,10 +14,10 @@ import (
 	"aonohako/internal/pythonpolicy"
 )
 
-// pythonRunMain consumes compileall's sibling bytecode without changing the
-// source entry point exposed to the submission. Old source-only payloads and
-// bytecode from a different interpreter retain the source execution path.
-const pythonRunMain = `def _run_python_main(path):
+// The default launcher is part of existing Durante runtime option IDs. Keep
+// its exact command intact when no override is requested. Both launchers use
+// compileall's sibling bytecode when available and fall back to source.
+const pythonLoadBytecode = `def _run_python_main(path):
     code = None
     if path.lower().endswith(".py"):
         try:
@@ -25,8 +25,9 @@ const pythonRunMain = `def _run_python_main(path):
         except (ImportError, OSError, EOFError, ValueError):
             pass
     if code is None:
-        return runpy.run_path(path, run_name="__main__")
-    # compileall and execution use different workspaces. Relocate nested code
+`
+
+const pythonRelocateBytecode = `    # compileall and execution use different workspaces. Relocate nested code
     # as well so tracebacks and source inspection survive a later chdir().
     original_filename = code.co_filename
     def relocate_code(value):
@@ -34,7 +35,10 @@ const pythonRunMain = `def _run_python_main(path):
             return value
         return value.replace(co_filename=path, co_consts=tuple(relocate_code(item) for item in value.co_consts))
     code = relocate_code(code)
-    main = types.ModuleType("__main__")
+`
+
+const pythonRunMain = pythonLoadBytecode + `        return runpy.run_path(path, run_name="__main__")
+` + pythonRelocateBytecode + `    main = types.ModuleType("__main__")
     main.__file__ = path
     main.__package__ = ""
     main.__cached__ = None
@@ -50,13 +54,37 @@ const pythonRunMain = `def _run_python_main(path):
 _run_python_main(path)
 `
 
-const pythonStdlibRunner = `import importlib.machinery, os, runpy, site, sys, types
+// The module name is a separate launcher argument, never Python source.
+// Match runpy's temporary module and argv[0] for sibling bytecode too.
+const pythonRunNamedModule = pythonLoadBytecode + `        return runpy.run_path(path, run_name=name)
+` + pythonRelocateBytecode + `    module = types.ModuleType(name)
+    module.__file__ = path
+    module.__package__ = ""
+    module.__cached__ = None
+    missing = object()
+    previous = sys.modules.get(name, missing)
+    previous_argv0 = sys.argv[0]
+    try:
+        sys.modules[name] = module
+        sys.argv[0] = path
+        exec(code, module.__dict__)
+    finally:
+        if previous is missing:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = previous
+        sys.argv[0] = previous_argv0
+name = sys.argv.pop(1)
+_run_python_main(path)
+`
+
+const pythonStdlibSetup = `import importlib.machinery, os, runpy, site, sys, types
 path = sys.argv.pop(1)
 site.setquit()
 site.setcopyright()
 site.sethelper()
 sys.path.insert(0, os.path.dirname(path))
-` + pythonRunMain
+`
 
 const pythonTrustedSitecustomizePath = "/usr/local/lib/aonohako/python/sitecustomize.py"
 
@@ -74,7 +102,7 @@ func octaveImageCaptureEnabled(req *model.RunRequest) bool {
 	return false
 }
 
-const pythonInstalledRunner = `import importlib.machinery, importlib.util, os, runpy, site, sys, types
+const pythonInstalledSetup = `import importlib.machinery, importlib.util, os, runpy, site, sys, types
 path = sys.argv.pop(1)
 trusted_sitecustomize_path = sys.argv.pop(1)
 site.setquit()
@@ -90,7 +118,12 @@ trusted_sitecustomize = importlib.util.module_from_spec(spec)
 sys.modules["sitecustomize"] = trusted_sitecustomize
 spec.loader.exec_module(trusted_sitecustomize)
 sys.path.insert(0, os.path.dirname(path))
-` + pythonRunMain
+`
+
+const (
+	pythonStdlibRunner    = pythonStdlibSetup + pythonRunMain
+	pythonInstalledRunner = pythonInstalledSetup + pythonRunMain
+)
 
 func buildCommand(primaryPath, lang string, req *model.RunRequest) []string {
 	return buildCommandWithRuntimeTuning(primaryPath, lang, req, config.DefaultRuntimeTuningConfig())
@@ -168,8 +201,15 @@ func buildCommandWithRuntimeTuning(primaryPath, lang string, req *model.RunReque
 		if lang == "pypy" {
 			interpreter = "pypy3"
 		}
+		named := req.PythonModuleName != "" && req.PythonModuleName != "__main__"
 		if pythonpolicy.EffectiveLibraryMode(req.PythonLibraryMode) == pythonpolicy.LibraryModeInstalled {
+			if named {
+				return []string{interpreter, "-I", "-S", "-c", pythonInstalledSetup + pythonRunNamedModule, primaryPath, pythonTrustedSitecustomizePath, req.PythonModuleName}
+			}
 			return []string{interpreter, "-I", "-S", "-c", pythonInstalledRunner, primaryPath, pythonTrustedSitecustomizePath}
+		}
+		if named {
+			return []string{interpreter, "-I", "-S", "-c", pythonStdlibSetup + pythonRunNamedModule, primaryPath, req.PythonModuleName}
 		}
 		return []string{interpreter, "-I", "-S", "-c", pythonStdlibRunner, primaryPath}
 	case "racket":

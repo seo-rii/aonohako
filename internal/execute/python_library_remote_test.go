@@ -13,7 +13,7 @@ import (
 	"aonohako/internal/pythonpolicy"
 )
 
-func TestRemoteRunnerForwardsPythonLibraryMode(t *testing.T) {
+func TestRemoteRunnerForwardsPythonOptions(t *testing.T) {
 	remote := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var req model.RunRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -21,6 +21,9 @@ func TestRemoteRunnerForwardsPythonLibraryMode(t *testing.T) {
 		}
 		if req.PythonLibraryMode != pythonpolicy.LibraryModeInstalled {
 			t.Fatalf("python_library_mode = %q, want installed", req.PythonLibraryMode)
+		}
+		if req.PythonModuleName != "solution" {
+			t.Errorf("python_module_name = %q, want solution", req.PythonModuleName)
 		}
 		w.Header().Set("Content-Type", "text/event-stream")
 		_, _ = w.Write([]byte("event: result\n"))
@@ -41,6 +44,7 @@ func TestRemoteRunnerForwardsPythonLibraryMode(t *testing.T) {
 	resp := runner.Run(context.Background(), &model.RunRequest{
 		Lang:              "python",
 		PythonLibraryMode: pythonpolicy.LibraryModeInstalled,
+		PythonModuleName:  "solution",
 		Binaries:          []model.Binary{{Name: "Main.py", DataB64: "cHJpbnQoMSk="}},
 		Limits:            model.Limits{TimeMs: 1000, MemoryMB: 64},
 	}, Hooks{})

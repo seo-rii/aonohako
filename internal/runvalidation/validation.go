@@ -92,6 +92,9 @@ func Validate(req *model.RunRequest) error {
 	if err := runtimepolicy.ValidateProblemID(req.ProblemID); err != nil {
 		return fmt.Errorf("invalid problem_id: %w", err)
 	}
+	if err := ValidatePythonModuleName(req); err != nil {
+		return err
+	}
 	if err := pythonpolicy.ValidateOptionalLibraryMode(req.PythonLibraryMode); err != nil {
 		return fmt.Errorf("invalid python_library_mode: %w", err)
 	}
@@ -1240,8 +1243,7 @@ func UsesPython(req *model.RunRequest) bool {
 		}
 	}
 	for _, language := range languages {
-		normalizedLang := profiles.NormalizeRunLang(language)
-		if normalizedLang == "python" || normalizedLang == "pypy" {
+		if IsPythonLanguage(language) {
 			return true
 		}
 	}

@@ -147,6 +147,7 @@ error.
   },
   "problem_id": "contest-1/a",               // optional problem policy key for server-selected runtime profile
   "runtime_profile": "low-memory",           // optional operator-defined runtime tuning profile
+  "python_module_name": "__main__",          // optional CPython/PyPy contestant entry module name
   "python_library_mode": "stdlib",           // optional request-wide CPython/PyPy imports: "stdlib" | "installed"
   "disallowed_cpu_features": [],             // optional native contestant execution policy: "avx" | "simd"
   "enable_network": false,                   // outbound network request flag; honored only when server policy allows request-controlled network
@@ -331,6 +332,19 @@ entry points can keep profile selection behind trusted problem policy.
 `problem_id`, when present, is a policy key looked up in
 `AONOHAKO_PROBLEM_RUNTIME_PROFILES`; mapped problems receive their configured
 profile before the request enters the stream or runner queue.
+
+`python_module_name` sets `__name__` for the contestant's CPython or PyPy
+entry file, including in interactive runs, legacy steps and Pipeline V1.
+Omitting it, passing an empty string or specifying `"__main__"` keeps normal
+script execution. Other values must match `^[A-Za-z_][A-Za-z0-9_]{0,127}$`.
+For example, `"python_module_name": "solution"` runs the file once with
+`__name__ == "solution"`, so an `if __name__ == "__main__":` block is skipped.
+The module is available as `sys.modules["solution"]` during execution. The
+caller still selects the file with `entry_point` and must supply any code that
+invokes the submitted functions. The option preserves `__file__` and `sys.argv`
+for source and bytecode. Imported files keep their own names. Interactors and
+SPJs run independently with their normal entry names. A nonempty override
+requires at least one Python or PyPy contestant.
 
 `python_library_mode` applies to every CPython or PyPy target in the request,
 including two-step programs, interactors, and SPJs. `stdlib` runs the selected

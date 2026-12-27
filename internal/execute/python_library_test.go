@@ -311,3 +311,20 @@ func TestServiceRejectsPythonModeWithoutPythonTarget(t *testing.T) {
 		t.Fatalf("unexpected response: %+v", resp)
 	}
 }
+
+func TestPythonModuleNameOnlyAppliesToContestant(t *testing.T) {
+	req := &model.RunRequest{PythonModuleName: "solution"}
+	participant := model.RunProgram{Lang: "PYTHON3"}
+	interactor := model.RunProgram{Lang: "pypy"}
+	step := pipelineClockInteractiveRequest(req, participant, interactor, model.PipelineStep{})
+	if step.PythonModuleName != "solution" || interactorRunRequest(step).PythonModuleName != "" {
+		t.Fatal("interactive step did not isolate the participant module name")
+	}
+	req.SPJ = &model.SPJSpec{Lang: "python"}
+	if spjRunRequest(req).PythonModuleName != "" {
+		t.Fatal("checker inherited the participant module name")
+	}
+	if pipelineProgramRequest(req, model.RunProgram{Lang: "binary"}, req.Limits).PythonModuleName != "" {
+		t.Fatal("non-Python step inherited the Python module name")
+	}
+}

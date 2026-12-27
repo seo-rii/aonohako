@@ -111,6 +111,17 @@ func TestRuntimeOptionsPythonModeAndDispatchUseActualWrapperAndEnvironment(t *te
 		if !reflect.DeepEqual(stdlib, explicit) || !slices.Contains(stdlib.Argv, pythonStdlibRunner) {
 			t.Fatal("stdlib defaults or actual wrapper were lost")
 		}
+		req.PythonModuleName = "__main__"
+		main, err := effectiveRuntimeOptions(req, cfg, config.DefaultRuntimeTuningConfig())
+		if err != nil || !reflect.DeepEqual(stdlib, main) {
+			t.Fatalf("explicit __main__ changed the default launcher: %v", err)
+		}
+		req.PythonModuleName = "solution"
+		named, err := effectiveRuntimeOptions(req, cfg, config.DefaultRuntimeTuningConfig())
+		if err != nil || !slices.Contains(named.Argv, "solution") {
+			t.Fatalf("module name missing from runtime options: %v", err)
+		}
+		req.PythonModuleName = ""
 		req.PythonLibraryMode = "installed"
 		installed, _ := effectiveRuntimeOptions(req, cfg, config.DefaultRuntimeTuningConfig())
 		stdlibID, _ := stdlib.ID()
