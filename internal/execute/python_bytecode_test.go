@@ -23,7 +23,7 @@ func TestPythonRunnerUsesPrecompiledBytecodeWithSourceIdentity(t *testing.T) {
 			"assert sys.argv == [__file__, 'argument']\n" +
 			"assert __file__.endswith('/Main.py')\n" +
 			"assert 'runpy' not in globals() and 'path' not in globals()\n" +
-			"assert helper.VALUE == 'local-import'\n" +
+			"assert helper.__name__ == 'helper' and helper.VALUE == 'local-import'\n" +
 			"if __name__ == '__main__':\n    print('compiled-marker')\n"
 		writePythonBytecode(t, executable, path, body)
 		if err := os.WriteFile(filepath.Join(dir, "helper.py"), []byte("VALUE = 'local-import'\n"), 0o644); err != nil {
@@ -47,7 +47,7 @@ func TestPythonRunnerUsesPrecompiledBytecodeWithSourceIdentity(t *testing.T) {
 }
 
 func TestPythonRunnerModuleName(t *testing.T) {
-	withPythonModuleRunners(t, "solution", func(t *testing.T, executable string, run func(string, ...string) ([]byte, error)) {
+	withPythonModuleRunners(t, "solution", "", func(t *testing.T, executable string, run func(string, ...string) ([]byte, error)) {
 		dir := t.TempDir()
 		path := filepath.Join(dir, "Main.py")
 		const body = `import sys, helper
@@ -86,6 +86,91 @@ print("module")
 		write(path, body)
 		write(path+"c", "broken")
 		check("damaged bytecode fallback", path)
+	})
+}
+
+func TestPythonRunnerModuleTarget(t *testing.T) {
+	withPythonModuleRunners(t, "__main__", "solution", func(t *testing.T, executable string, run func(string, ...string) ([]byte, error)) {
+		dir := t.TempDir()
+		entry := filepath.Join(dir, "Main.py")
+		solution := filepath.Join(dir, "solution.py")
+		const source = `import sys, helper, solution, __main__
+assert helper.__name__ == "helper"
+assert solution is __main__ and solution.__dict__ is globals()
+assert __file__.endswith(("/solution.py", "/solution.pyc"))
+assert sys.argv == [helper.driver, "argument"]
+if __name__ == "__main__":
+    print("submitted main")
+`
+		driver := fmt.Sprintf(`import os, sys, helper
+assert __name__ == "__main__"
+helper.driver = __file__
+if os.path.exists("solution.py"):
+    with open("solution.py") as f:
+        assert f.read() == %q
+print("driver")
+import solution
+import solution
+assert solution.__name__ == "__main__"
+assert sys.modules["solution"] is solution
+assert sys.modules["__main__"].__dict__ is globals()
+assert sys.argv == [__file__, "argument"]
+`, source)
+		for name, body := range map[string]string{entry: driver, solution: source, filepath.Join(dir, "helper.py"): ""} {
+			if err := os.WriteFile(name, []byte(body), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		check := func(stage string) {
+			t.Helper()
+			out, err := run(entry, "argument")
+			if err != nil || string(out) != "driver\nsubmitted main\n" {
+				t.Fatalf("%s: err=%v output=%q", stage, err, out)
+			}
+		}
+		check("source")
+		writePythonBytecode(t, executable, entry, driver)
+		writePythonBytecode(t, executable, solution, source)
+		check("compiled driver with submission source")
+		if err := os.Remove(solution); err != nil {
+			t.Fatal(err)
+		}
+		check("compiled driver and bytecode-only import")
+	})
+}
+
+func TestPythonRunnerModuleTargetScope(t *testing.T) {
+	withPythonModuleRunners(t, "alternate", "solution", func(t *testing.T, _ string, run func(string, ...string) ([]byte, error)) {
+		dir := t.TempDir()
+		entry := filepath.Join(dir, "Main.py")
+		driver := `import sys
+assert __name__ == "__main__"
+try:
+    import solution
+except ValueError:
+    assert "alternate" not in sys.modules and "solution" not in sys.modules
+else:
+    raise AssertionError("expected the local import to raise")
+sys.path.insert(0, "other")
+import solution
+print(solution.__name__)
+`
+		if err := os.Mkdir(filepath.Join(dir, "other"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		for name, body := range map[string]string{
+			"Main.py":           driver,
+			"solution.py":       "import alternate\nassert __name__ == 'alternate'\nraise ValueError()\n",
+			"other/solution.py": "",
+		} {
+			if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		out, err := run(entry)
+		if err != nil || string(out) != "solution\n" {
+			t.Fatalf("failed import or unrelated module: err=%v output=%q", err, out)
+		}
 	})
 }
 
@@ -192,10 +277,10 @@ func writePythonBytecode(t *testing.T, executable, path, source string) {
 
 func withPythonBytecodeRunners(t *testing.T, test func(*testing.T, string, func(string, ...string) ([]byte, error))) {
 	t.Helper()
-	withPythonModuleRunners(t, "", test)
+	withPythonModuleRunners(t, "", "", test)
 }
 
-func withPythonModuleRunners(t *testing.T, moduleName string, test func(*testing.T, string, func(string, ...string) ([]byte, error))) {
+func withPythonModuleRunners(t *testing.T, moduleName, target string, test func(*testing.T, string, func(string, ...string) ([]byte, error))) {
 	t.Helper()
 	for _, lang := range []string{"python", "pypy"} {
 		interpreter := lang + "3"
@@ -206,7 +291,7 @@ func withPythonModuleRunners(t *testing.T, moduleName string, test func(*testing
 			}
 			for _, mode := range []pythonpolicy.LibraryMode{pythonpolicy.LibraryModeStdlib, pythonpolicy.LibraryModeInstalled} {
 				t.Run(string(mode), func(t *testing.T) {
-					req := &model.RunRequest{Lang: lang, PythonLibraryMode: mode, PythonModuleName: moduleName}
+					req := &model.RunRequest{Lang: lang, PythonLibraryMode: mode, PythonModuleName: moduleName, PythonModuleTarget: target}
 					var trustedPath string
 					if mode == pythonpolicy.LibraryModeInstalled {
 						trustedPath = filepath.Join(t.TempDir(), "sitecustomize.py")

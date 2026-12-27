@@ -313,18 +313,21 @@ func TestServiceRejectsPythonModeWithoutPythonTarget(t *testing.T) {
 }
 
 func TestPythonModuleNameOnlyAppliesToContestant(t *testing.T) {
-	req := &model.RunRequest{PythonModuleName: "solution"}
+	req := &model.RunRequest{PythonModuleName: "__main__", PythonModuleTarget: "solution"}
 	participant := model.RunProgram{Lang: "PYTHON3"}
 	interactor := model.RunProgram{Lang: "pypy"}
 	step := pipelineClockInteractiveRequest(req, participant, interactor, model.PipelineStep{})
-	if step.PythonModuleName != "solution" || interactorRunRequest(step).PythonModuleName != "" {
-		t.Fatal("interactive step did not isolate the participant module name")
+	if step.PythonModuleName != req.PythonModuleName || step.PythonModuleTarget != req.PythonModuleTarget {
+		t.Fatal("interactive step lost the participant module override")
 	}
 	req.SPJ = &model.SPJSpec{Lang: "python"}
-	if spjRunRequest(req).PythonModuleName != "" {
-		t.Fatal("checker inherited the participant module name")
-	}
-	if pipelineProgramRequest(req, model.RunProgram{Lang: "binary"}, req.Limits).PythonModuleName != "" {
-		t.Fatal("non-Python step inherited the Python module name")
+	for role, other := range map[string]*model.RunRequest{
+		"interactor":      interactorRunRequest(step),
+		"checker":         spjRunRequest(req),
+		"non-Python step": pipelineProgramRequest(req, model.RunProgram{Lang: "binary"}, req.Limits),
+	} {
+		if other.PythonModuleName != "" || other.PythonModuleTarget != "" {
+			t.Errorf("%s inherited the participant module override", role)
+		}
 	}
 }

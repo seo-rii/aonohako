@@ -16,9 +16,17 @@ func IsPythonLanguage(lang string) bool {
 	return normalized == "python" || normalized == "pypy"
 }
 
-// ValidatePythonModuleName limits the override to contestant entry points.
+// ValidatePythonModuleName limits the override to contestant programs.
 // A Python interactor or checker alone does not make the option applicable.
 func ValidatePythonModuleName(req *model.RunRequest) error {
+	if target := req.PythonModuleTarget; target != "" {
+		if target == "__main__" || !pythonModuleName.MatchString(target) {
+			return fmt.Errorf("python_module_target must match %s and cannot be __main__", pythonModuleName)
+		}
+		if req.PythonModuleName == "" {
+			return fmt.Errorf("python_module_target requires an explicit python_module_name")
+		}
+	}
 	if req.PythonModuleName == "" {
 		return nil
 	}

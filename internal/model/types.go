@@ -373,6 +373,7 @@ type RunRequest struct {
 	RuntimeProfile          string                    `json:"runtime_profile,omitempty"`
 	PythonLibraryMode       pythonpolicy.LibraryMode  `json:"python_library_mode,omitempty"`
 	PythonModuleName        string                    `json:"python_module_name,omitempty"`
+	PythonModuleTarget      string                    `json:"python_module_target,omitempty"`
 	DisallowedCPUFeatures   []cpupolicy.Feature       `json:"disallowed_cpu_features,omitempty"`
 	EnableNetwork           bool                      `json:"enable_network,omitempty"`
 	EntryPoint              string                    `json:"entry_point,omitempty"`

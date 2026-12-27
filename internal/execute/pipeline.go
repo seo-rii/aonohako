@@ -629,6 +629,7 @@ func pipelineProgramRequest(req *model.RunRequest, program model.RunProgram, lim
 	}
 	if req.PythonModuleName != "" && runvalidation.IsPythonLanguage(program.Lang) {
 		single.PythonModuleName = req.PythonModuleName
+		single.PythonModuleTarget = req.PythonModuleTarget
 	}
 	return single
 }

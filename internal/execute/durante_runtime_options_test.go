@@ -116,6 +116,12 @@ func TestRuntimeOptionsPythonModeAndDispatchUseActualWrapperAndEnvironment(t *te
 		if err != nil || !reflect.DeepEqual(stdlib, main) {
 			t.Fatalf("explicit __main__ changed the default launcher: %v", err)
 		}
+		req.PythonModuleTarget = "solution"
+		targeted, err := effectiveRuntimeOptions(req, cfg, config.DefaultRuntimeTuningConfig())
+		if err != nil || !slices.Contains(targeted.Argv, "solution") || !slices.Contains(targeted.Argv, "__main__") {
+			t.Fatalf("import override missing from runtime options: %v", err)
+		}
+		req.PythonModuleTarget = ""
 		req.PythonModuleName = "solution"
 		named, err := effectiveRuntimeOptions(req, cfg, config.DefaultRuntimeTuningConfig())
 		if err != nil || !slices.Contains(named.Argv, "solution") {

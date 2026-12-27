@@ -78,6 +78,38 @@ name = sys.argv.pop(1)
 _run_python_main(path)
 `
 
+// Some contestant drivers inspect a sibling file before importing it. Keep
+// normal import resolution and caching, changing only that file's execution.
+const pythonOverrideImport = `run_name = sys.argv.pop(1)
+target_name = sys.argv.pop(1)
+target_base = os.path.join(os.path.dirname(os.path.abspath(path)), target_name)
+
+class _TargetImport:
+    def find_spec(self, fullname, path, target=None):
+        if fullname != target_name or path is not None:
+            return None
+        spec = importlib.machinery.PathFinder.find_spec(fullname)
+        if spec is not None and spec.origin in (target_base + ".py", target_base + ".pyc"):
+            spec.loader.exec_module = self.exec_module
+        return spec
+
+    def exec_module(self, module):
+        code = module.__spec__.loader.get_code(target_name)
+        module.__name__ = run_name
+        missing = object()
+        previous = sys.modules.get(run_name, missing)
+        try:
+            sys.modules[run_name] = module
+            exec(code, module.__dict__)
+        finally:
+            if previous is missing:
+                sys.modules.pop(run_name, None)
+            else:
+                sys.modules[run_name] = previous
+
+sys.meta_path.insert(sys.meta_path.index(importlib.machinery.PathFinder), _TargetImport())
+`
+
 const pythonStdlibSetup = `import importlib.machinery, os, runpy, site, sys, types
 path = sys.argv.pop(1)
 site.setquit()
@@ -201,17 +233,22 @@ func buildCommandWithRuntimeTuning(primaryPath, lang string, req *model.RunReque
 		if lang == "pypy" {
 			interpreter = "pypy3"
 		}
-		named := req.PythonModuleName != "" && req.PythonModuleName != "__main__"
+		setup := pythonStdlibSetup
+		args := []string{primaryPath}
 		if pythonpolicy.EffectiveLibraryMode(req.PythonLibraryMode) == pythonpolicy.LibraryModeInstalled {
-			if named {
-				return []string{interpreter, "-I", "-S", "-c", pythonInstalledSetup + pythonRunNamedModule, primaryPath, pythonTrustedSitecustomizePath, req.PythonModuleName}
-			}
-			return []string{interpreter, "-I", "-S", "-c", pythonInstalledRunner, primaryPath, pythonTrustedSitecustomizePath}
+			setup = pythonInstalledSetup
+			args = append(args, pythonTrustedSitecustomizePath)
 		}
-		if named {
-			return []string{interpreter, "-I", "-S", "-c", pythonStdlibSetup + pythonRunNamedModule, primaryPath, req.PythonModuleName}
+		runner := pythonRunMain
+		switch {
+		case req.PythonModuleTarget != "":
+			runner = pythonOverrideImport + pythonRunMain
+			args = append(args, req.PythonModuleName, req.PythonModuleTarget)
+		case req.PythonModuleName != "" && req.PythonModuleName != "__main__":
+			runner = pythonRunNamedModule
+			args = append(args, req.PythonModuleName)
 		}
-		return []string{interpreter, "-I", "-S", "-c", pythonStdlibRunner, primaryPath}
+		return append([]string{interpreter, "-I", "-S", "-c", setup + runner}, args...)
 	case "racket":
 		return []string{"racket", primaryPath}
 	case "scheme":

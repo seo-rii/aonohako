@@ -22,8 +22,8 @@ func TestRemoteRunnerForwardsPythonOptions(t *testing.T) {
 		if req.PythonLibraryMode != pythonpolicy.LibraryModeInstalled {
 			t.Fatalf("python_library_mode = %q, want installed", req.PythonLibraryMode)
 		}
-		if req.PythonModuleName != "solution" {
-			t.Errorf("python_module_name = %q, want solution", req.PythonModuleName)
+		if req.PythonModuleName != "__main__" || req.PythonModuleTarget != "solution" {
+			t.Errorf("unexpected module name %q, target %q", req.PythonModuleName, req.PythonModuleTarget)
 		}
 		w.Header().Set("Content-Type", "text/event-stream")
 		_, _ = w.Write([]byte("event: result\n"))
@@ -42,11 +42,12 @@ func TestRemoteRunnerForwardsPythonOptions(t *testing.T) {
 		},
 	})
 	resp := runner.Run(context.Background(), &model.RunRequest{
-		Lang:              "python",
-		PythonLibraryMode: pythonpolicy.LibraryModeInstalled,
-		PythonModuleName:  "solution",
-		Binaries:          []model.Binary{{Name: "Main.py", DataB64: "cHJpbnQoMSk="}},
-		Limits:            model.Limits{TimeMs: 1000, MemoryMB: 64},
+		Lang:               "python",
+		PythonLibraryMode:  pythonpolicy.LibraryModeInstalled,
+		PythonModuleName:   "__main__",
+		PythonModuleTarget: "solution",
+		Binaries:           []model.Binary{{Name: "Main.py", DataB64: "cHJpbnQoMSk="}},
+		Limits:             model.Limits{TimeMs: 1000, MemoryMB: 64},
 	}, Hooks{})
 	if resp.Status != model.RunStatusAccepted {
 		t.Fatalf("unexpected response: %+v", resp)

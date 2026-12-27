@@ -27,6 +27,26 @@ func TestValidatePythonModuleName(t *testing.T) {
 	}
 }
 
+func TestValidatePythonModuleTarget(t *testing.T) {
+	req := &model.RunRequest{Lang: "pypy", PythonModuleTarget: "solution"}
+	if err := ValidatePythonModuleName(req); err == nil || !strings.Contains(err.Error(), "python_module_name") {
+		t.Fatalf("target without name: %v", err)
+	}
+	req.PythonModuleName = "__main__"
+	for _, target := range []string{"solution", "_file2", strings.Repeat("s", 128)} {
+		req.PythonModuleTarget = target
+		if err := ValidatePythonModuleName(req); err != nil {
+			t.Errorf("valid target %q: %v", target, err)
+		}
+	}
+	for _, target := range []string{"__main__", "3bad", "solution.py", "a/b", "a\x00b", " a", strings.Repeat("s", 129)} {
+		req.PythonModuleTarget = target
+		if err := ValidatePythonModuleName(req); err == nil || !strings.Contains(err.Error(), "python_module_target") {
+			t.Errorf("invalid target %q: %v", target, err)
+		}
+	}
+}
+
 func TestPythonModuleNameRequiresContestant(t *testing.T) {
 	steps := validTwoStepPipelineRequest()
 	steps.Programs[0].Lang = "PYPY3"
