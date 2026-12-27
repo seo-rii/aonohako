@@ -71,7 +71,7 @@
   "compiler": "CPP20 uses the ordinary /compile API on the first measured type-i worker. Rust2024 uses a sixth private compiler-only type-c instance. For each language compile Dijkstra and LCS exactly once and reuse the same Dijkstra binary for both input tiers. Bind each compile to its actual worker identity before and after, plus image identity. Run every binary on the same five standard type-i workers and an ordinary CPU-pinned Milan reference. No per-language clock or price.",
   "compiler_bootstrap_sha256": "624e2665cf4e83fbc02b10fbd938f243034517733a8a59a314f3e5dfe40ad522",
   "compiler_images": {
-    "cpp": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+    "cpp": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
     "rust": "asia.gcr.io/hancomac/aonohako@sha256:c63568b1dd9cceed7947c4a8ee1fe5e9d7e8586ea312296881fc26efa9759e5f"
   },
   "control_count": 24,
@@ -92,7 +92,7 @@
   "gce_gce_guest_py_sha256": "672c030b6a08c1cf965ab41987d0897e2ea1354bb86ae81bbbebd3c047caea08",
   "gce_guest_sh_sha256": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
   "gce_repeats": 7,
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "launches_per_worker": 3,
   "memory_mb": 1536,
   "native_compiler_sponsors": {

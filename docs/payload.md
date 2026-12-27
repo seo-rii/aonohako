@@ -1023,3 +1023,20 @@ for the compile phase and toolchain smoke tests.
   `address_space`, `pids_cgroup`, `pids_cgroup_final`, `workspace_bytes`, `workspace_entries`,
   `workspace_depth`, or `workspace_scan` to explain which measurement or judge
   step selected the final status.
+
+### Official two-stage interactor handoff (Pipeline V1 opt-in)
+
+A Pipeline V1 request may set `participant_total_limits` to
+`{"time_ms":3000,"memory_mb":1024}` for two independent interactive
+steps with the same participant program and separate trusted interactor.
+Configure the first step's `interactor_output` as the second step's artifact
+input. The participant never receives that private file directly; its
+interactor owns the protocol and may send only the information permitted by
+the problem. Configure the final step's `interactor_output` and use
+`final_judge.actual: {"type":"artifact","id":"evidence"}` with an SPJ,
+original input and expected-output resources. The final evidence is private.
+The summed participant CPU time and memory peaks are enforced before the SPJ,
+excluding interactor resources. Per-stage limits still apply.
+The capability requires `pipeline.participant_total_limits: true` and
+`pipeline.final_actual_sources` containing `interactor_output`. Requests
+without the opt-in retain their previous accounting and final-output rules.

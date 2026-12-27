@@ -2535,7 +2535,7 @@
     "cloud_timing_journal_sha256": "213c46b4129f669084672ab03363d7e30f36d63580374c8c66d1b3714869e975",
     "earlier_fleet_timing_journal_sha256": "47faba9219fbec3b7f4265d54fd9a920f9c25b818c7df1c99ec13f46aa515eee",
     "gce_timing_sample_journal_sha256": "2a0baeb47ca74d3c34571ea3b55c0676c2be52a74a6727e9a02c907b2b3697d8",
-    "registration_sha256": "a422102656e2ad8a3d96e33756f9e15870a8ff884e96c0e997b09721fa261577",
+    "registration_sha256": "a258ac8e3bb6699af5333279d34e14f1235ab0bc6800655f7bd5fc8abf8d8a07",
     "source_fit_archive_sha256": "b1206ba57f19daf1ca788a01256a63e2cf5c246c9dc5984b9707726899344528"
   }
 }

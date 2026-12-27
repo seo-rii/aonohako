@@ -29,7 +29,7 @@
     "pypy-subset-sum-short": 30064000
   },
   "private_key_removed": true,
-  "registration_sha256": "29d725b7894338e9bddb78c0b7d8162a96d9d852f7e993b128f63cd1edaa2826",
+  "registration_sha256": "687060c9baf32a9b3c20396f9aacc23039ff7e960fb36119e984dd25195b06f5",
   "rows": 168,
   "second_deletion_check": {
     "disks": 404,

@@ -239,16 +239,22 @@ type PipelineFinalJudge struct {
 	SPJ      *SPJSpec    `json:"spj,omitempty"`
 }
 
+type PipelineParticipantTotalLimits struct {
+	TimeMs   int `json:"time_ms"`
+	MemoryMB int `json:"memory_mb"`
+}
 type PipelineV1 struct {
-	Version    int                         `json:"version"`
-	Resources  map[string]PipelineResource `json:"resources"`
-	Programs   []RunProgram                `json:"programs"`
-	Steps      []PipelineStep              `json:"steps"`
-	FinalJudge PipelineFinalJudge          `json:"final_judge"`
+	ParticipantTotalLimits *PipelineParticipantTotalLimits `json:"participant_total_limits,omitempty"`
+	Version                int                             `json:"version"`
+	Resources              map[string]PipelineResource     `json:"resources"`
+	Programs               []RunProgram                    `json:"programs"`
+	Steps                  []PipelineStep                  `json:"steps"`
+	FinalJudge             PipelineFinalJudge              `json:"final_judge"`
 }
 
 // PipelineRoleCPU exposes native role accounting without peer output or diagnostics.
 type PipelineRoleCPU struct {
+	MemoryKB     *int64  `json:"memory_kb,omitempty"`
 	ProgramID    string  `json:"program_id"`
 	Status       string  `json:"status"`
 	ExitCode     *int    `json:"exit_code,omitempty"`

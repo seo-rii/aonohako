@@ -20,7 +20,7 @@ sys.path.append(str(COMMON))
 from register import order_for
 
 FREEZE = "f7272385ad4d529e76b8c244f31c623442265cfc"
-REGISTRATION = "3f0c4c51609cee0e24afb48887833b563818e82e23fb575bf311d97f181d8841"
+REGISTRATION = "4bfd34502d2c432e4270220da937be1626751a9190b1ff866dfc6c1f19f8bf86"
 
 
 def read(path):

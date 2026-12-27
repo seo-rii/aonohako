@@ -22,7 +22,7 @@
     "supervise.sh": "ce73a313f0ae9237bcdc60b29d86caf40b9a79af986e643dbe1c6f04dd3cbf5e"
   },
   "fresh_services": 5,
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "languages": [
     "CPP20",
     "ERLANG",
@@ -55,7 +55,7 @@
   "selection_sha256": "73901e9338d21fdea6e2d68c9a75010c32664ed61ba7add5e8718beb8c5c7cc4",
   "server_sha256": "5f6119ea2b6999e29c02c8ccaf0ad956b41436ab63d35100693027ab9190a5b7",
   "source_manifest_sha256": "f3efc0e67be22870f8049a0d000941d53977c4e4a94ea6361be8518b0e90b730",
-  "source_registration_sha256": "a7293336a843f5e25dcea85e8eb5d4f2dbd6ffbef86b01079238456dde7259f7",
+  "source_registration_sha256": "4fc30f6243cc7a0d5a7236cff60ad376437444045a73758eca7757968067d01b",
   "sustained_price_sha256": "8a65ecb97f942753d24ec580f28c2e221a3b596e6e7f7f6650717119704a57c6",
   "thresholds": "common 10000 ms live; offline one replay per case at max(1, floor(pinned ordinary CPU median / 1 ms)) with the identical raw 20000 ms safety watchdog",
   "wall_time_ms": 60000,

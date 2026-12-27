@@ -9,7 +9,7 @@ from score import score
 
 HERE = Path(__file__).resolve().parent
 FREEZE = "83e76fb920f03dfd3f1734f05a0176684b4d421a"
-REGISTRATION = "bb85514a6bad63d884a7f47fa73fcd89df6ba9589f4816df8aea731a2f5c7c5c"
+REGISTRATION = "96b5059ac3072167b8e29a52017360eeea4703715658588e8bf7f69a1e98b6a8"
 
 
 def checked(path, digest):

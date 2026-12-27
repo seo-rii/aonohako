@@ -75,6 +75,9 @@ func stageInteractiveMatches(rows []model.WorkMeasurementProcess, step model.Ste
 			if u.CPUTimeNs == nil || u.MemoryKB == nil || !equalPipelineCounter(role.CPUTimeNs, u.CPUTimeNs) || u.WallTimeMs == nil || *u.WallTimeMs > step.WallTimeMs {
 				return false
 			}
+			if role.MemoryKB != nil && *role.MemoryKB != *u.MemoryKB {
+				return false
+			}
 			raw.StdoutTruncated = u.StdoutLimitExceeded
 			memory = max(memory, *u.MemoryKB)
 		} else if role.CPUTimeNs != nil {
@@ -159,9 +162,13 @@ func validateStagedPeerClockVerdict(req *model.RunRequest, resp model.RunRespons
 	if len(resp.Steps) > wantSteps {
 		return errStageClockVerdict
 	}
-	totals := aggregateStepResponse(model.RunResponse{}, resp.Steps)
-	if resp.TimeMs != totals.TimeMs || resp.WallTimeMs != totals.WallTimeMs || resp.CPUTimeNs != totals.CPUTimeNs || resp.CPUTimeMs != totals.CPUTimeMs || resp.MemoryKB != totals.MemoryKB || resp.ProcessCPUTimeMs != totals.ProcessCPUTimeMs || !equalPipelineCounter(resp.RawCPUTimeMs, totals.RawCPUTimeMs) || !equalPipelineCounter(resp.RawCPUTimeNs, totals.RawCPUTimeNs) {
-		return errStageClockVerdict
+	// validateRemotePipelineResult below checks Pipeline V1 totals, including
+	// participant-only accounting. Legacy steps always use the native totals.
+	if req.Pipeline == nil {
+		totals := aggregateStepResponse(model.RunResponse{}, resp.Steps)
+		if resp.TimeMs != totals.TimeMs || resp.WallTimeMs != totals.WallTimeMs || resp.CPUTimeNs != totals.CPUTimeNs || resp.CPUTimeMs != totals.CPUTimeMs || resp.MemoryKB != totals.MemoryKB || resp.ProcessCPUTimeMs != totals.ProcessCPUTimeMs || !equalPipelineCounter(resp.RawCPUTimeMs, totals.RawCPUTimeMs) || !equalPipelineCounter(resp.RawCPUTimeNs, totals.RawCPUTimeNs) {
+			return errStageClockVerdict
+		}
 	}
 	index := 0
 	for i := 0; i < wantSteps; i++ {

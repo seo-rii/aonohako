@@ -2775,7 +2775,7 @@
       "worst_absolute_error_percent": 35.19539390884579
     }
   },
-  "registration_sha256": "acb269715bf6b83b79cb3ddaf43d5c3ecdec3102191ee094d1dedaec7b7815fb",
+  "registration_sha256": "0f321c713c665986a61874c452afad630217d263aab76bc84bf70f9d872028a1",
   "samples_collected_per_worker_per_case": 9,
   "selected_smallest_count": null,
   "stock_verdict_blocks": 72,

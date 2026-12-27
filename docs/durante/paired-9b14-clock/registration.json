@@ -1,11 +1,11 @@
 {
   "batch": 3,
   "bootstrap_sha256": "e4d1a08437ad0a80dbfb6f3bc00d445419c275284ade81e2d62c22dab3a8d81c",
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "managed_gce_gzip_sha256": "2f5aa95c496aaa726d744eeddc0704c9dfec9542d0a0fce080b178fb69bf7777",
   "managed_guest_sha256": "0377c538c35702e5b8e66ab1eb66d8c336309bec012e8194abf376a589c812d3",
   "managed_panel_archive_sha256": "d1585ef6c03497984a24456593a9b6dc7315a741ed69defe30b3044a4dde2012",
-  "managed_registration_sha256": "29d725b7894338e9bddb78c0b7d8162a96d9d852f7e993b128f63cd1edaa2826",
+  "managed_registration_sha256": "687060c9baf32a9b3c20396f9aacc23039ff7e960fb36119e984dd25195b06f5",
   "managed_repetitions": 3,
   "managed_source": "2d95e28344a60a6d1463e92135cda09a73c97f05",
   "maximum": 12,
@@ -48,7 +48,7 @@
     1,
     80
   ],
-  "ordinary_protocol_sha256": "4a529fe89d1229caef622a070f83d42f281e42653f10140a05320e03a6b95b6f",
+  "ordinary_protocol_sha256": "8e16eeb08310a5924f80e8e44bb3c17aa6195d5d11c1e4ab01a38bcf1e14820d",
   "ordinary_source": "d916032624386e90593d520f1097153c83196028",
   "profile": "study-9b14-pinned-v1",
   "runtime_bundle_sha256": "42fd43f4f2370c208ef4d664401b8ba763b1f166a091b7b38c7b0e2c2ac68873",

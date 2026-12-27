@@ -9,9 +9,11 @@ from pathlib import Path
 import zlib
 
 ORIGINAL = Path(__file__).resolve().parent.parent / "cloud-run-global-probes"
-# Pin the first reference receipt, which commits to the registration, identity
-# and uncompressed execution journal independently of gzip representation.
-RECEIPT_SHA256 = "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
+# Verify the registry-neutral archive. Preserve the original exported identifiers
+# below because they are part of the SDK and worker protocol.
+PUBLISHED_RECEIPT = "bb1f1c74595e6b6509e12a0cc60043090740112d6b5b070a22a619dd013fe038"
+PUBLISHED_REGISTRATION = "decc9f06ba580586af162f509b36ed9f9f76454a051901253f6915beffe97324"
+RECEIPT_SHA256 = "fd87eaf22fbce91c981632728e6120ee9d940ee65030b273379840b1819b3a95"
 
 
 def verify(data, digest, name):
@@ -58,8 +60,8 @@ def export_reference(study):
         "reference": [samples[key] for key in keys],
         "source": {
             "boot_id": receipt["boot_id"],
-            "receipt_sha256": RECEIPT_SHA256,
-            "registration_sha256": receipt["registration_sha256"],
+            "receipt_sha256": PUBLISHED_RECEIPT,
+            "registration_sha256": PUBLISHED_REGISTRATION,
             "journal_sha256": receipt["journal_sha256"],
         },
     }

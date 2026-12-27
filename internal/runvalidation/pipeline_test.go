@@ -190,3 +190,31 @@ func TestValidatePipelineV1ParticipantFileLimitMatchesCaptureLimit(t *testing.T)
 		t.Fatalf("Validate() at participant file capture limit: %v", err)
 	}
 }
+
+func TestOfficialTwoStagePipelineValidation(t *testing.T) {
+	req := validPipelineRequest()
+	p := req.Pipeline
+	p.ParticipantTotalLimits = &model.PipelineParticipantTotalLimits{TimeMs: 1000, MemoryMB: 64}
+	p.Steps[1].Executor = p.Steps[0].Executor
+	p.Steps[1].Outputs = []model.PipelineOutput{{ID: "evidence", Source: model.PipelineOutputSource{Kind: "interactor_output"}, MaxBytes: 1024}}
+	p.FinalJudge.Kind = "spj"
+	p.FinalJudge.Actual = model.PipelineRef{Type: "artifact", ID: "evidence"}
+	p.FinalJudge.SPJ = &model.SPJSpec{Lang: "python", Binary: &model.Binary{Name: "spj.py", DataB64: "cGFzcw=="}}
+	if err := Validate(req); err != nil {
+		t.Fatal(err)
+	}
+	p.FinalJudge.Actual.ID = "phase2-input"
+	if err := Validate(req); err == nil {
+		t.Fatal("accepted non-final artifact")
+	}
+	p.FinalJudge.Actual.ID = "evidence"
+	p.Steps[0].Outputs[0].Source.Kind = "participant_stdout"
+	if err := Validate(req); err == nil {
+		t.Fatal("accepted participant handoff")
+	}
+	p.Steps[0].Outputs[0].Source.Kind = "interactor_output"
+	p.Steps[1].Executor = model.PipelineExecutor{Kind: "batch", ProgramID: "participant"}
+	if err := Validate(req); err == nil {
+		t.Fatal("accepted private artifact as batch stdin")
+	}
+}

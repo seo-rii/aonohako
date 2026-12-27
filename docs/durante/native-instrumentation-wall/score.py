@@ -151,5 +151,5 @@ if __name__ == "__main__":
     for name, expected in read(HERE / "evidence-sha256.json").items():
         assert digest((HERE / name).read_bytes()) == expected
     print(json.dumps({name: replay(name, pairs, freeze) for name, pairs, freeze in (
-        ("algorithms", 3, "6b7f6de82db2a561371444cd006b3c5809c53f3c9de7d9a1e7598fae95a0ab2c"), ("named", 6, "f33983092692fe455193f1f22de43888d5b4b9d1b851ebbdb28add02805355f9"),
+        ("algorithms", 3, "4b15286a583d35e18261f4af9af5ae68eae01463380963a8f019bc1992caf0eb"), ("named", 6, "2df9dce44ae3bdce2cccae5cfd5bbe241e37fe1c27252fa495df3368637185d9"),
     )}, indent=2, sort_keys=True, allow_nan=False))

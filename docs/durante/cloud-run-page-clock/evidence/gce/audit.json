@@ -591,7 +591,7 @@
   },
   "policy_supported": true,
   "private_key_removed": true,
-  "registration_sha256": "298cc709ffe6f76ab3ed359719b026bb77665a8692b0bf07d46385ae3078f8a3",
+  "registration_sha256": "b05a0f60024d302aaf53bf6fc55007be622a55854ebba3936a8c0418f4b0c2f9",
   "rows": 448,
   "second_deletion_check": {
     "disks": 404,

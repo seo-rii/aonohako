@@ -296,7 +296,7 @@
   ],
   "gce_repeats": 7,
   "guest_sha256": "913518f4b2496af69a7dba3d71e2f8fb0a540f398a9eb0f68f1b59676f61caca",
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "managed_guest_sha256": "21f23ce2fbbfad64df6566983c73d996f555b8dc9f0534c8ebd20bd81a65d14a",
   "native_guest_sha256": "b524a9290b03f2062a4152570788a22abc36f41a131064e508a11bfbb091dd79",
   "orders": {

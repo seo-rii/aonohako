@@ -11,7 +11,7 @@ from statistics import median
 
 HERE = Path(__file__).resolve().parent
 FREEZE = "a4f335428f73428a320ba4e594fd3be1c3a8ad79"
-REGISTRATION_SHA256 = "260e61291a4d0e2edcb6422e4865011a8b0cc44a19d452b6208f54b5eb215a7f"
+REGISTRATION_SHA256 = "622b44fa900659020b2e8715fc8d3e20be3160d87e74f5bccd3f0ec815685aa0"
 COMMON = HERE.parent / "cloud-run-common-clock"
 
 

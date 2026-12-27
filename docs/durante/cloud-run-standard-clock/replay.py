@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("paired_pages", HERE.parent / "cloud-run-page-clock/replay.py")
 paired = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(paired)
-REG_SHA = "e46dc861e5acdb815acfba8a87696d2c5731ff12022730be7b2df5b89fe669de"
+REG_SHA = "5767d8492b4c2855ef132c7a5fd327fc51c98e52fbf5668cdd0331ff4b41810c"
 FREEZE = "f8569eb1d1ab8cc4d09d2263b60f03b1abe1faeb"
 
 

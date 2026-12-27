@@ -12,7 +12,7 @@ import tarfile
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE / "evidence"
 FREEZE = "395e86478589192632716761632d51fadb9c82d8"
-REGISTRATION = "29d725b7894338e9bddb78c0b7d8162a96d9d852f7e993b128f63cd1edaa2826"
+REGISTRATION = "687060c9baf32a9b3c20396f9aacc23039ff7e960fb36119e984dd25195b06f5"
 
 
 def read(path):

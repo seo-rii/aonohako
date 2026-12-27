@@ -19,7 +19,7 @@ from threshold_vote import BoundResult, TimingUnavailable, decide
 AC, WA, TLE = "Accepted", "Wrong Answer", "Time Limit Exceeded"
 LIMITS_MS = (1, 80, 2000)
 ARCHIVE = "a58c1075cd8a42051c42566bf863ab2743beb7761a931ac792b13663e523be2b"
-NATIVE_REGISTRATION = "da522dc255fed34c712993fc7beccb1160dcf7e0899461b16f52c7d2b4095a71"
+NATIVE_REGISTRATION = "60e4086c410be7ba120851730b4b4c50be86cd09f7ede9fa2d21a35fa2dee217"
 NATIVE_GUEST = "230d18a3c25cacc0f916bcb42c1bd4f1c71333b956373c8d8917b43ac9117a2a"
 
 

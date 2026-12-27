@@ -12,7 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 FROZEN = "7cf266ac597a3083856745610ef758f575806829"
-REGISTRATION = "2a10b48815d410a198d0932bb95fc84b8fbbe17eb13bda8d6ad33a5c2a9b352a"
+REGISTRATION = "0bdc319016f86f1c91d06788ceed342f2702d816326e14e8cea2cf2e1f354555"
 MARGIN = Fraction(3, 10)
 sys.path.insert(0, str(HERE.parent / "cloud-run-probe-fleets"))
 from export_reference import ORIGINAL, export_reference

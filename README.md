@@ -520,7 +520,7 @@ aonohako-selftest cgroup-preflight
   events are suppressed.
   This can triple execution work for short cases; set the variable to `false`
   to disable repetition independently. Submission aggregation remains the
-  control plane's existing policy (Jungol uses the maximum testcase CPU).
+  control plane's responsibility.
 - `AONOHAKO_CPU_NORMALIZATION_REFERENCE_MS` selects the fixed-work reference
   duration and defaults to `60`; values from `1` through `5000` are accepted.
   Changing it changes the effective CPU-time scale and should be rolled out as

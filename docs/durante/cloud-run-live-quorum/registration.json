@@ -133,7 +133,7 @@
     "js-walk-long"
   ],
   "guest_sha256": "5ff8b5cd67174e926a0c730ed7ff6cb179ee3faa347e3d652d1b5cd9ebf52a5c",
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "live_panel_sha256": "ebd80c8078695b7f5becde33c2195e32d92683c15b062789e95c3882c240112c",
   "live_payload_sha256": "f5e35af36c78512b3da3c980afee980f7c5af762d08c810c308c9d3c043ec676",
   "panel_sha256": "63bbbc247b28567095cf7c4acb21bf701f86c07763786b3c7b08b904ebdf50ff",

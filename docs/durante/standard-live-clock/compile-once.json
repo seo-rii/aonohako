@@ -32,7 +32,7 @@
   "memory_mb": 1536,
   "original_freeze": "0dfe574e1e8f3d654094897b1c091a08babae5fd",
   "original_http_sha256": "2f711a4151dc599f9011b74f5b079fa23b8347bb9e1e8c763ab029ea96f04984",
-  "original_registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+  "original_registration_sha256": "6f155e1adae0dd39c8f62219babec1d9495669d5599022baf45e4d9d5c09eb5d",
   "selection": "first five arbitrary new Seoul placements, no replacement",
   "software": "same frozen server, SDK, bootstrap, OCI image and bundles as original registration",
   "wall_time_ms": 30000,

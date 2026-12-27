@@ -106,3 +106,15 @@ func TestRemotePipelineCapabilitySharesDeadlineWithCloudRunAuth(t *testing.T) {
 		}
 	})
 }
+
+func TestOfficialTwoStageWorkerCapabilityRequiresExtension(t *testing.T) {
+	cap := runvalidation.PipelineV1Contract()
+	if !runvalidation.SupportsOfficialTwoStageContract(&cap) {
+		t.Fatal("current worker rejected")
+	}
+	cap.ParticipantTotalLimits = false
+	cap.FinalActualSources = nil
+	if !runvalidation.SupportsPipelineV1Contract(&cap) || runvalidation.SupportsOfficialTwoStageContract(&cap) {
+		t.Fatal("legacy worker compatibility failed")
+	}
+}

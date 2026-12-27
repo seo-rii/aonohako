@@ -11,7 +11,7 @@ import packet
 
 HERE = Path(__file__).resolve().parent
 FREEZE = "b02efd3af06912099803b9ce8ae14ea4b88bd1b2"
-REGISTRATION_SHA256 = "0caa0ac9b917da95c24c3215bd6858cefb719e419d10d4a60a7db00ef3519312"
+REGISTRATION_SHA256 = "47b4f47357a58e28bfa1cc799dbd42efc0671214a630df8e872328b5fd92f651"
 
 
 def replay():

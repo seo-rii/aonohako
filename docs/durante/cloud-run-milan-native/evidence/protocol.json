@@ -77,7 +77,7 @@
       "sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e"
     }
   },
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "parent_bootstrap": "fbc593d3cc6021d6b42c8408b048190f7f6b5bda346c1ae980c7bfdc43dd0c23",
   "scale": [
     183855269,

@@ -18,6 +18,12 @@ import (
 // SupportsPipelineV1 checks the worker at the same configured origin and path
 // prefix used for execution. Credential retrieval shares the probe's deadline.
 func (r *remoteRunner) SupportsPipelineV1(ctx context.Context) bool {
+	return r.supportsPipelineV1(ctx, false)
+}
+func (r *remoteRunner) SupportsOfficialTwoStage(ctx context.Context) bool {
+	return r.supportsPipelineV1(ctx, true)
+}
+func (r *remoteRunner) supportsPipelineV1(ctx context.Context, extended bool) bool {
 	switch r.auth {
 	case config.RemoteAuthBearer:
 		if strings.TrimSpace(r.bearerToken) == "" {
@@ -58,6 +64,11 @@ func (r *remoteRunner) SupportsPipelineV1(ctx context.Context) bool {
 		return false
 	}
 	var worker model.PipelineV1WorkerCapability
-	return json.Unmarshal(body, &worker) == nil && worker.Protocol == model.PipelineV1WorkerProtocol &&
-		runvalidation.SupportsPipelineV1Contract(worker.Pipeline)
+	if json.Unmarshal(body, &worker) != nil || worker.Protocol != model.PipelineV1WorkerProtocol {
+		return false
+	}
+	if extended {
+		return runvalidation.SupportsOfficialTwoStageContract(worker.Pipeline)
+	}
+	return runvalidation.SupportsPipelineV1Contract(worker.Pipeline)
 }

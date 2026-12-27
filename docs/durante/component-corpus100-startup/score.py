@@ -14,7 +14,7 @@ from price import REFERENCE_NS, RUNTIME, observed_boot, price
 HERE = Path(__file__).resolve().parent
 STUDIES = HERE.parent
 FREEZE = "62d7928c3aeff30a8baf00062472f68526f6678a"
-REGISTRATION_SHA = "1ecea7d65f942c831304301d2f686db37a589157b2a7b50c7fadc6c33304b949"
+REGISTRATION_SHA = "fdd9c8ac97ccde646ffb07e779df253428b17c6d1441448bd6d73a3cb2d01e7c"
 
 
 def load_study(name, path):

@@ -16,7 +16,7 @@ sys.path.insert(0, str(MANAGED))
 import score as previous
 
 FREEZE = "e4aecde3b61abb4c197a8fb670227f985a2dcea8"
-REGISTRATION = "e985509e425ed8064ff2cba4753e77eaf91a0e66eec0dc3cc8a2b1d8a2ec5c32"
+REGISTRATION = "9351ae9bed07ffcd3630fd26e27ce69432448aa9c51db9a080e03ee26079cc4d"
 MODES = ("default", "single")
 
 

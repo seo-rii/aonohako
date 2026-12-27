@@ -29,7 +29,7 @@ Replace `project` with a valid Entry export containing exactly one scene and
 and contain only entries from [entry-supported-blocks.json](../scripts/entry-supported-blocks.json).
 The application control plane owns this envelope and its mode/palette. It must
 validate the learner's raw export and retain the exact submitted envelope for
-rejudging. Eden also fixes the author-defined initial state of starter objects,
+rejudging. The control plane also fixes the author-defined initial state of starter objects,
 variables and lists before admission; the runtime never trusts a client-provided
 final state.
 

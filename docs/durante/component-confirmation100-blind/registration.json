@@ -110,7 +110,7 @@
     "audit.py": "4b11f2dab9c53d18969dfb9963e080aee412d482957b646ef6e4f1a978d51da8",
     "boot-source.py": "f643b7f75067e0279cd5f8aa41def05c3c7b320f8b1a34c331da01f3c7c3d579",
     "capture.py": "d554cfdcc06a8e35d497183070e1bbc7cbc99567662f98001aac674b18d188ca",
-    "common.py": "ee6b961bc2dba5c03a15265b853cacfa907184c414bbf6ddb8db8d2b6b90a8fa",
+    "common.py": "b5a842dd20c96d53816c01b0d58b02d5ab9caff8c785a61279a98fe47cd20975",
     "fixed_price.py": "cd8c86a19d1c56c95a71eeac8756efc5a5b508234992abfb774ca89fc8ae500b",
     "provisioner.py": "acf307b6e7b213b64e0840678dc9daa77bc52ab6388800d1d60b97498af2ecb7",
     "run.py": "9e6477063a483bd61069e8dbbff25f5aa662c91f1d93e35dab7040392875b4cd",
@@ -138,7 +138,7 @@
   },
   "gce_collector_sources": {
     "bind.py": "325b57a4ecca2a9f9a8507a62805fe16cc7c2fddf5ae6c357fb267abcb73deac",
-    "contract.py": "8cfe542e5570ffa9cba59d51ff848a2577d19d998d04d51a67f744aed2dc3e2e",
+    "contract.py": "ef069ead0bdc08ffb1268b562a861b5292db6d00e5ef252d2c64327da1cb5e66",
     "finish.py": "cf2f5906b83d498403a69e687dd879cdb78953cbc820d4f5425c058d75aef02c",
     "gce_guest.py": "0e80017f38f0bea039283f034789eacfbb343ab51a6457d3eb8971f719bc0c5c",
     "guest.sh": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
@@ -152,11 +152,11 @@
   "gce_order": "confirmation-ordinary-cpu1-v1",
   "gce_repeats": 7,
   "guest_sources": {
-    "contract.py": "8cfe542e5570ffa9cba59d51ff848a2577d19d998d04d51a67f744aed2dc3e2e",
+    "contract.py": "ef069ead0bdc08ffb1268b562a861b5292db6d00e5ef252d2c64327da1cb5e66",
     "gce_guest.py": "0e80017f38f0bea039283f034789eacfbb343ab51a6457d3eb8971f719bc0c5c",
     "guest.sh": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6"
   },
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "label_release": {
     "pending_development_prs": [
       "seo-rii/durante#191",
@@ -198,10 +198,10 @@
   "source_sha256": {
     "acquisition/cloud/audit.py": "4b11f2dab9c53d18969dfb9963e080aee412d482957b646ef6e4f1a978d51da8",
     "acquisition/cloud/capture.py": "d554cfdcc06a8e35d497183070e1bbc7cbc99567662f98001aac674b18d188ca",
-    "acquisition/cloud/common.py": "ee6b961bc2dba5c03a15265b853cacfa907184c414bbf6ddb8db8d2b6b90a8fa",
+    "acquisition/cloud/common.py": "b5a842dd20c96d53816c01b0d58b02d5ab9caff8c785a61279a98fe47cd20975",
     "acquisition/cloud/fixed_price.py": "cd8c86a19d1c56c95a71eeac8756efc5a5b508234992abfb774ca89fc8ae500b",
     "acquisition/cloud/run.py": "9e6477063a483bd61069e8dbbff25f5aa662c91f1d93e35dab7040392875b4cd",
-    "acquisition/gce/contract.py": "8cfe542e5570ffa9cba59d51ff848a2577d19d998d04d51a67f744aed2dc3e2e",
+    "acquisition/gce/contract.py": "ef069ead0bdc08ffb1268b562a861b5292db6d00e5ef252d2c64327da1cb5e66",
     "acquisition/gce/gce_guest.py": "0e80017f38f0bea039283f034789eacfbb343ab51a6457d3eb8971f719bc0c5c",
     "acquisition/gce/guest.sh": "72cd0a5dbb7f8a5e0931f38fede7391faeebfd2ecf06186715ab645cb445a2e6",
     "acquisition/gce/share_verify.py": "b29082e9fad44eac614de6a7ca1dd34a7a9f6ee3920fff56f6e0d4088de3847d",

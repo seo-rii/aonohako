@@ -17,7 +17,7 @@ sys.path.insert(0, str(ORIGINAL))
 from clock_model import calibrate
 
 FREEZE = "d2fb64e5903a7e90583f0d34a48927c52969d17f"
-REG_SHA = "298cc709ffe6f76ab3ed359719b026bb77665a8692b0bf07d46385ae3078f8a3"
+REG_SHA = "b05a0f60024d302aaf53bf6fc55007be622a55854ebba3936a8c0418f4b0c2f9"
 POLICIES = ("default", "off")
 IDENTITY_KEYS = ("runtime_sha256", "runtime_versions", "panel_sha256", "guest_sha256", "long_guest_sha256",
                  "native_guest_sha256", "managed_guest_sha256", "trial_sha256")

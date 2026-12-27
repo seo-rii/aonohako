@@ -8,7 +8,7 @@ from live_plan import HERE, PHASES, make
 from register import encoded
 
 FREEZE="75c43baa669e5fa1b78175997313c5f118e0c978"
-REGISTRATION="da522dc255fed34c712993fc7beccb1160dcf7e0899461b16f52c7d2b4095a71"
+REGISTRATION="60e4086c410be7ba120851730b4b4c50be86cd09f7ede9fa2d21a35fa2dee217"
 WORKER="83ee9092c24a29ac73dc3b934e6bffd52e79a82a5e1153f833505ed6b7569437"
 AC,WA,TLE="Accepted","Wrong Answer","Time Limit Exceeded"
 
@@ -67,7 +67,7 @@ def pair_middle_controls(cases, series):
 
 def setup_failures(reg, ids):
     root = HERE / "attempt1"
-    registered = "851b4029331ef6013df7104cfe0ad691166d0bbdae655c43a16c274fed797363"
+    registered = "973c67e2356637675d6f702edd70eb6ff4041612ca7a3adb9382cd9212dc9be2"
     before = json.loads(load(root / "registration.json", registered))
     for field in ("cases", "orders", "image", "region"):
         if before[field] != reg[field]:

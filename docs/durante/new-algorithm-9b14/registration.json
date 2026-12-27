@@ -5,7 +5,7 @@
   "gce_journal_gzip_sha256": "2f5aa95c496aaa726d744eeddc0704c9dfec9542d0a0fce080b178fb69bf7777",
   "gce_repetitions": 7,
   "max_placements": 12,
-  "original_registration_sha256": "29d725b7894338e9bddb78c0b7d8162a96d9d852f7e993b128f63cd1edaa2826",
+  "original_registration_sha256": "687060c9baf32a9b3c20396f9aacc23039ff7e960fb36119e984dd25195b06f5",
   "panel_archive_sha256": "d1585ef6c03497984a24456593a9b6dc7315a741ed69defe30b3044a4dde2012",
   "region": "asia-northeast3",
   "scale": [

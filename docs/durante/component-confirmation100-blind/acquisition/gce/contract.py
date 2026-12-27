@@ -17,7 +17,7 @@ MAX_WIRE_BYTES = 64 << 20
 NONCE = re.compile(r"[a-f0-9]{32}")
 COMMIT = re.compile(r"[a-f0-9]{40}")
 SHA256 = re.compile(r"[a-f0-9]{64}")
-IMAGE = "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
+IMAGE = "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
 
 
 def need(condition, reason):

@@ -14,8 +14,8 @@ import packet
 HERE = Path(__file__).resolve().parent
 ORIGINAL = "0dfe574e1e8f3d654094897b1c091a08babae5fd"
 FOLLOW = "cee31532443f054f0f71d0cbff5e9ebdba1df13d"
-REG = "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53"
-SHARED = "c28895b724269442ebbe93474fbeac45e535ecc432e41f29b64a31f7e3d790ba"
+REG = "6f155e1adae0dd39c8f62219babec1d9495669d5599022baf45e4d9d5c09eb5d"
+SHARED = "b77eb0f6dd690b1a3c60a563f080899b8b9af9e73433916274649f9d752eb80a"
 
 
 def read(p):

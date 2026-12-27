@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 STUDIES = HERE.parent
 EVIDENCE = HERE / "evidence"
 FREEZE = "56305c3bd58cba9c64f94b843c76f01304cacd35"
-REGISTRATION_HASH = "865e2ab4bb9066b785c3ee6160ed1d868d1b970a6c255fbd2cfcfd63b1624b25"
+REGISTRATION_HASH = "e7a40fc3720e1554a4cc96f222a0dea15eb5702bb9b6302814a600fe62432b01"
 sys.path.insert(0, str(HERE.parents[2] / "python"))
 from aonohako.http_fleet import _terminal
 

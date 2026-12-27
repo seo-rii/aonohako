@@ -13,7 +13,7 @@
   "oci_verified_blobs": 51,
   "oci_verified_bytes": 1777330211,
   "project": "hancomac",
-  "registration_sha256": "1ecea7d65f942c831304301d2f686db37a589157b2a7b50c7fadc6c33304b949",
+  "registration_sha256": "fdd9c8ac97ccde646ffb07e779df253428b17c6d1441448bd6d73a3cb2d01e7c",
   "service": "aono-corpus100-ref-464c319271",
   "service_account": false,
   "source": "62d7928c3aeff30a8baf00062472f68526f6678a",

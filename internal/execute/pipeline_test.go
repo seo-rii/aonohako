@@ -341,3 +341,65 @@ time.sleep(30)
 		t.Fatalf("pipeline continued after cancellation: %+v", resp)
 	}
 }
+
+func TestParticipantTotalsOnlyContestants(t *testing.T) {
+	p := &model.PipelineV1{ParticipantTotalLimits: &model.PipelineParticipantTotalLimits{TimeMs: 100, MemoryMB: 64}}
+	a, b := uint64(40_000_000), uint64(55_000_000)
+	m, n := int64(32*1024), int64(31*1024)
+	judge := int64(512 * 1024)
+	rows := []model.StepResult{
+		{CPUTimeByRole: &model.PipelineRoleTimes{Contestant: model.PipelineRoleCPU{CPUTimeNs: &a, MemoryKB: &m}, Interactor: model.PipelineRoleCPU{MemoryKB: &judge}}},
+		{CPUTimeByRole: &model.PipelineRoleTimes{Contestant: model.PipelineRoleCPU{CPUTimeNs: &b, MemoryKB: &n}, Interactor: model.PipelineRoleCPU{MemoryKB: &judge}}},
+	}
+	if got := participantTotalLimitStatus(p, rows); got != "" {
+		t.Fatal(got)
+	}
+	resp := model.RunResponse{Steps: rows}
+	applyParticipantTotals(p, &resp)
+	if resp.CPUTimeMs != 95 || resp.MemoryKB != 63*1024 {
+		t.Fatalf("unexpected totals: %+v", resp)
+	}
+	b = 61_000_000
+	if got := participantTotalLimitStatus(p, rows); got != model.RunStatusTLE {
+		t.Fatal(got)
+	}
+	b = 55_000_000
+	n = 33 * 1024
+	if got := participantTotalLimitStatus(p, rows); got != model.RunStatusMLE {
+		t.Fatal(got)
+	}
+	rows[1].CPUTimeByRole.Contestant.MemoryKB = nil
+	if got := participantTotalLimitStatus(p, rows); got != model.RunStatusInitFail {
+		t.Fatal(got)
+	}
+}
+
+func TestRunOfficialTwoInteractiveStages(t *testing.T) {
+	requireSandboxSupport(t)
+	req := syntheticInteractiveBatchPipeline(4096)
+	p := req.Pipeline
+	p.ParticipantTotalLimits = &model.PipelineParticipantTotalLimits{TimeMs: 3000, MemoryMB: 128}
+	p.Steps[1].Executor = p.Steps[0].Executor
+	p.Steps[1].Outputs = []model.PipelineOutput{{ID: "evidence", Source: model.PipelineOutputSource{Kind: "interactor_output"}, MaxBytes: 4096}}
+	p.FinalJudge.Actual = model.PipelineRef{Type: "artifact", ID: "evidence"}
+	p.Programs[1].Binaries[0].DataB64 = b64(`import sys
+input_path, output_path, answer_path=sys.argv[1:4]
+payload=open(input_path).read().split()
+if len(payload)==1:
+    print("phase1",payload[0],flush=True)
+    answer,pid=sys.stdin.readline().split()
+    if int(answer)!=int(payload[0])+1: raise SystemExit(1)
+    evidence="7 "+pid+"\n"
+else:
+    print(*payload,flush=True)
+    evidence=sys.stdin.readline()
+with open(output_path,"w") as f: f.write(evidence)
+`)
+	resp := New().Run(context.Background(), req, Hooks{})
+	if resp.Status != model.RunStatusAccepted || resp.VerdictSource != "final:spj" {
+		t.Fatalf("unexpected result: %+v", resp)
+	}
+	if len(resp.Steps) != 2 || resp.Steps[0].HandoffBytes == 0 || resp.Steps[1].HandoffBytes == 0 || resp.Stdout != "" {
+		t.Fatalf("artifact privacy or stage failure: %+v", resp)
+	}
+}

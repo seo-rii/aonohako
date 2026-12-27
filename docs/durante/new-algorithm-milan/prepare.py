@@ -59,7 +59,7 @@ def build(erl, archive):
                     with p.open("rb") as f:
                         tar.addfile(info, f)
         identity = json.loads((DOCS/"cloud-run-probe-fleets/evidence/gce/identity.json").read_bytes())
-        return dict(cases=entries, image="asia.gcr.io/hancomac/aonohako-jungol@sha256:"
+        return dict(cases=entries, image="aonohako@sha256:"
                     "4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
                     panel_archive_sha256=digest(archive), panel_sha256=digest(root/"panel.json"),
                     guest_sha256=digest(root/"guest.py"),

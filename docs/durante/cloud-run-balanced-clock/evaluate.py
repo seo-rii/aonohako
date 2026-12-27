@@ -8,7 +8,7 @@ from score import checked_samples
 from balanced import compare
 
 FREEZE="9d34208652b751e175368f909938b18727a87413"
-DIGEST="e3f2b15c7508cfcf12b8e823e11343a012e21d899cf4a13fc8ffaec1fe259af8"
+DIGEST="465eb9b0c7049240f6ad0831d83b3704bf2ccd6c5e1e0df5024ea443742d78ba"
 
 
 def availability(models):

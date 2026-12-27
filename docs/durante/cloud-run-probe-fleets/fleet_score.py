@@ -15,7 +15,7 @@ from clock_model import calibrate
 from evaluate import file_digest, prices, read_all, read_workers
 
 FREEZE = "67d265f89f4eb8cb4e9db8bfdf5ac7b8f2834b60"
-REGISTRATION = "ea69620e55454fde11f5d80419d898d0fb3150046e10036330b4d0ed6e3fca9e"
+REGISTRATION = "674d6e6bf0c182dbcdbd86dc45dec02d2f8a22e45f4d6dd2106fab055376e7bf"
 
 
 def choose_joint(probes, reference):
