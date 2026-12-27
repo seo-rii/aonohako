@@ -218,3 +218,30 @@ func TestExecuteRejectsPythonModeWithoutPythonTarget(t *testing.T) {
 		t.Fatalf("status = %d, body=%s", status, responseBody)
 	}
 }
+
+func TestExecutePythonModuleName(t *testing.T) {
+	type override struct{ name, target string }
+	seen := make(chan override, 2)
+	s := NewWithServices(configForTest(t), compile.New(), executeRunnerStub{run: func(_ context.Context, req *model.RunRequest, _ execute.Hooks) model.RunResponse {
+		seen <- override{req.PythonModuleName, req.PythonModuleTarget}
+		return model.RunResponse{Status: model.RunStatusAccepted}
+	}})
+	ts := httptest.NewServer(s.Handler())
+	defer ts.Close()
+
+	payload := func(name, target string) []byte {
+		return []byte(`{"lang":"python","python_module_name":"` + name + `","python_module_target":"` + target + `","binaries":[{"name":"Main.py","data_b64":"cGFzcw=="}],"limits":{"time_ms":1000,"memory_mb":64}}`)
+	}
+	for _, invalid := range []override{{"bad/name", ""}, {"__main__", "bad/path"}, {"", "solution"}} {
+		status, body := postPythonPolicyRequest(t, ts.URL, payload(invalid.name, invalid.target))
+		if status != http.StatusBadRequest || !strings.Contains(body, "python_module_") || len(seen) != 0 {
+			t.Fatalf("invalid override %+v: status=%d, body=%s", invalid, status, body)
+		}
+	}
+	for _, valid := range []override{{"solution", ""}, {"__main__", "solution"}} {
+		status, body := postPythonPolicyRequest(t, ts.URL, payload(valid.name, valid.target))
+		if status != http.StatusOK || len(seen) != 1 || <-seen != valid {
+			t.Fatalf("valid override %+v: status=%d, body=%s", valid, status, body)
+		}
+	}
+}

@@ -91,6 +91,9 @@ func (r *remoteRunner) run(ctx context.Context, req *model.RunRequest, hooks Hoo
 	if err := runvalidation.ValidateDisallowedCPUFeatures(req); err != nil {
 		return model.RunResponse{Status: model.RunStatusInitFail, Reason: err.Error()}
 	}
+	if err := runvalidation.ValidatePythonModuleName(req); err != nil {
+		return model.RunResponse{Status: model.RunStatusInitFail, Reason: err.Error()}
+	}
 	// A shadow request's authoritative portion is an ordinary request; validate
 	// it and its result as such, and the shadow block separately below.
 	if err := runvalidation.ValidateWorkMeasurementShadow(req); err != nil {

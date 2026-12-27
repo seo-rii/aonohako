@@ -11,6 +11,7 @@ import (
 	"aonohako/internal/profiles"
 	"aonohako/internal/pythonpolicy"
 	"aonohako/internal/runtimepolicy"
+	"aonohako/internal/runvalidation"
 	"aonohako/internal/security"
 	"aonohako/internal/util"
 )
@@ -65,6 +66,9 @@ func cloneRuntimeTuningProfiles(profiles map[string]config.RuntimeTuningConfig) 
 func effectiveRuntimeOptions(req *model.RunRequest, cfg durante.Config, tuning config.RuntimeTuningConfig) (durante.RuntimeOptions, error) {
 	if req == nil || !durante.SupportsRuntimeOptions(req.Lang) {
 		return durante.RuntimeOptions{}, fmt.Errorf("durante schema 2 runtime options does not support this launcher")
+	}
+	if err := runvalidation.ValidatePythonModuleName(req); err != nil {
+		return durante.RuntimeOptions{}, err
 	}
 	if err := pythonpolicy.ValidateOptionalLibraryMode(req.PythonLibraryMode); err != nil {
 		return durante.RuntimeOptions{}, fmt.Errorf("invalid python_library_mode: %w", err)

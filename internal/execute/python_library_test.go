@@ -311,3 +311,23 @@ func TestServiceRejectsPythonModeWithoutPythonTarget(t *testing.T) {
 		t.Fatalf("unexpected response: %+v", resp)
 	}
 }
+
+func TestPythonModuleNameOnlyAppliesToContestant(t *testing.T) {
+	req := &model.RunRequest{PythonModuleName: "__main__", PythonModuleTarget: "solution"}
+	participant := model.RunProgram{Lang: "PYTHON3"}
+	interactor := model.RunProgram{Lang: "pypy"}
+	step := pipelineClockInteractiveRequest(req, participant, interactor, model.PipelineStep{})
+	if step.PythonModuleName != req.PythonModuleName || step.PythonModuleTarget != req.PythonModuleTarget {
+		t.Fatal("interactive step lost the participant module override")
+	}
+	req.SPJ = &model.SPJSpec{Lang: "python"}
+	for role, other := range map[string]*model.RunRequest{
+		"interactor":      interactorRunRequest(step),
+		"checker":         spjRunRequest(req),
+		"non-Python step": pipelineProgramRequest(req, model.RunProgram{Lang: "binary"}, req.Limits),
+	} {
+		if other.PythonModuleName != "" || other.PythonModuleTarget != "" {
+			t.Errorf("%s inherited the participant module override", role)
+		}
+	}
+}

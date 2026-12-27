@@ -147,6 +147,8 @@ error.
   },
   "problem_id": "contest-1/a",               // optional problem policy key for server-selected runtime profile
   "runtime_profile": "low-memory",           // optional operator-defined runtime tuning profile
+  "python_module_name": "__main__",          // optional CPython/PyPy contestant module name
+  "python_module_target": "solution",        // optional sibling import to apply the name to
   "python_library_mode": "stdlib",           // optional request-wide CPython/PyPy imports: "stdlib" | "installed"
   "disallowed_cpu_features": [],             // optional native contestant execution policy: "avx" | "simd"
   "enable_network": false,                   // outbound network request flag; honored only when server policy allows request-controlled network
@@ -331,6 +333,32 @@ entry points can keep profile selection behind trusted problem policy.
 `problem_id`, when present, is a policy key looked up in
 `AONOHAKO_PROBLEM_RUNTIME_PROFILES`; mapped problems receive their configured
 profile before the request enters the stream or runner queue.
+
+`python_module_name` sets `__name__` for a contestant's CPython or PyPy
+module, including in interactive runs, legacy steps and Pipeline V1. By
+default the override applies to the entry file selected by `entry_point`.
+Omitting it, passing an empty string or specifying `"__main__"` keeps normal
+script execution. Other values must match `^[A-Za-z_][A-Za-z0-9_]{0,127}$`.
+For example, `"python_module_name": "solution"` runs the file once with
+`__name__ == "solution"`, so an `if __name__ == "__main__":` block is skipped.
+The module is available as `sys.modules["solution"]` during execution. The
+caller must supply any code that invokes the submitted functions.
+
+When a driver such as `Main.py` imports the submission, set
+`"python_module_target": "solution"` and `"python_module_name": "__main__"`
+to run the guarded block in `solution.py` on import. The driver runs normally
+as `__main__` and can read the unchanged submission before importing it.
+Only a top-level import resolving to a sibling `solution.py` or `solution.pyc`
+receives the override. The import remains cached as `solution`. During module
+initialization `sys.modules["__main__"]` refers to the imported module, then
+reverts to the driver even if initialization raises an exception. A nonempty
+target requires an explicit name and must match the same identifier pattern
+as the name, excluding `__main__`. Supply the module stem without an extension.
+
+Both forms preserve `__file__` and `sys.argv` for source and bytecode. Other
+imports keep their own names. Interactors and SPJs run independently with
+their normal entry names. A nonempty override requires at least one Python
+or PyPy contestant.
 
 `python_library_mode` applies to every CPython or PyPy target in the request,
 including two-step programs, interactors, and SPJs. `stdlib` runs the selected
