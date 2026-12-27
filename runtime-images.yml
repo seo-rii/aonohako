@@ -149,14 +149,31 @@ languages:
           test "${smoke_value}" = ok
 
   cpp:
+    install:
+      script:
+        - |
+          # Debian searches the generic C++ directory before the multiarch
+          # header. Restore the pre-GCC 16 assert macro only for bits/stdc++.h.
+          cpp_version="$(g++ -dumpversion)"
+          test -f "/usr/include/$(g++ -dumpmachine)/c++/$cpp_version/bits/stdc++.h"
+          wrapper="/usr/include/c++/$cpp_version/bits/stdc++.h"
+          test ! -e "$wrapper"
+          printf '%s\n' '#include <cassert>' '#include_next <bits/stdc++.h>' > "$wrapper"
     smoke:
       command:
         - /bin/bash
         - -c
         - |
           set -euo pipefail
-          printf '%s\n' '#include <iostream>' 'int main() {' '  std::cout << "ok\n";' '  return 0;' '}' > Main.cpp
-          g++ -O2 -pipe Main.cpp -o Main
+          printf '%s\n' \
+            '#include <bits/stdc++.h>' \
+            'int main() {' \
+            '  int checks = 0;' \
+            '  assert(++checks == 1);' \
+            '  std::cout << "ok\n";' \
+            '  return checks != 1;' \
+            '}' > Main.cpp
+          g++ -std=c++20 -O2 -pipe Main.cpp -o Main
           smoke_value="$(./Main)"
           test "${smoke_value}" = ok
           printf '%s\n' \

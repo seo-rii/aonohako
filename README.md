@@ -283,6 +283,9 @@ language-specific commands keep their declared order.
 - Debian-based production profiles track `debian:trixie-slim`, which raises the
   default Python, PyPy, and GCC toolchain versions for both production and
   single-language CI runtime images.
+- The C++ runtime provides `<cassert>` through `<bits/stdc++.h>` for submissions
+  and graders written against earlier versions of libstdc++. New code should
+  include `<cassert>` directly when using `assert`.
 - Python judge libraries in the runtime catalog are pinned to exact versions so
   runtime rebuilds stay reproducible across CI and production.
 

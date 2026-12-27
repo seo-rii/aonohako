@@ -511,8 +511,12 @@ func TestRepositoryCatalogStrengthensNewLanguageSmokeCoverage(t *testing.T) {
 		"nasm":          {"Main.asm", "Broken.asm", "nasm -felf64"},
 		"coq":           {"Broken.v", "coqc"},
 		"cpp": {
+			"#include <cassert>",
+			"#include_next <bits/stdc++.h>",
+			"#include <bits/stdc++.h>",
+			"assert(++checks == 1)",
 			`std::cout << "ok\n";`,
-			"g++ -O2 -pipe Main.cpp -o Main",
+			"g++ -std=c++20 -O2 -pipe Main.cpp -o Main",
 			`#include "testlib.h"`,
 			"registerTestlibCmd",
 			"g++ -std=c++17 -O2 -pipe Checker.cpp -o Checker",
