@@ -65,6 +65,7 @@ TLA has an additional valid two-state invariant case. Both TLA source profiles a
 | `vlang` | `VLANG` | token input: 7 | 0 |
 | `vala` | `VALA` | token input: 7 | 0 |
 | `odin` | `ODIN` | token input: 7 | 0 |
+| `blood` | `BLOOD` | token input: 7 | 0 |
 | `c3` | `C3` | token input: 7 | 0 |
 | `hare` | `HARE` | token input: 7 | 0 |
 | `d` | `D` | token input: 7 | 0 |

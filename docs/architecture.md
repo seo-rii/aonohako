@@ -1049,7 +1049,7 @@ Production profiles currently group languages like this:
 | --- | --- |
 | `type-a` | `aheui`, `algol68`, `apecode`, `apl`, `awk`, `bc`, `befunge`, `bf`, `bqn`, `chez-scheme`, `chicken-scheme`, `elixir`, `erlang`, `fennel`, `forth`, `gforth`, `gleam`, `gnu-prolog`, `golfscript`, `guile`, `haskell`, `idris2`, `intercal`, `j`, `janet`, `lazyk`, `lisp`, `lolcode`, `lua`, `luajit`, `malbolge`, `mercury`, `mlton`, `ocaml`, `pari-gp`, `perl`, `php`, `picat`, `picolisp`, `piet`, `plain`, `prolog`, `pypy`, `r`, `racket`, `raku`, `ruby`, `scheme`, `sed`, `shakespeare`, `smalltalk`, `sml`, `smlnj`, `sqlite`, `squirrel`, `tcl`, `uiua`, `unlambda`, `wasm`, `whitespace`, `wren` |
 | `type-b` | `assemblyscript`, `bun`, `clojure`, `coffeescript`, `deno`, `elm`, `graphql`, `groovy`, `haxe`, `java`, `java25`, `javascript`, `purescript`, `quickjs`, `rescript`, `scala`, `scala3`, `typescript` |
-| `type-c` | `ada`, `asm`, `c3`, `classic-basic`, `cobol`, `crystal`, `cython`, `d`, `delphi`, `fortran`, `freebasic`, `gnucobol`, `go`, `hare`, `koka`, `lisette`, `mojo`, `moonbit`, `nasm`, `nim`, `nimony`, `objective-c`, `objective-cpp`, `objectpascal`, `odin`, `pascal`, `qbasic`, `rattle`, `rust`, `vala`, `vlang`, `zerolang`, `zig` |
+| `type-c` | `ada`, `asm`, `blood`, `c3`, `classic-basic`, `cobol`, `crystal`, `cython`, `d`, `delphi`, `fortran`, `freebasic`, `gnucobol`, `go`, `hare`, `koka`, `lisette`, `mojo`, `moonbit`, `nasm`, `nim`, `nimony`, `objective-c`, `objective-cpp`, `objectpascal`, `odin`, `pascal`, `qbasic`, `rattle`, `rust`, `vala`, `vlang`, `zerolang`, `zig` |
 | `type-d` | `kotlin`, `kotlin-jvm` |
 | `type-e` | `csharp`, `fsharp`, `powershell`, `vbnet` |
 | `type-f` | `uhmlang` |
@@ -1117,6 +1117,17 @@ Nimony is under development; its language
 and standard library support differ from Nim's. `echo` requires
 `import std/syncio`; raising input and file-I/O operations require explicit
 error handling such as `try`/`except`.
+
+The `BLOOD` profile uses the checksum-verified Blood 0.0.23 release in type-c.
+Blood refuses a cache directory inside the package it builds, so the compiler
+copies the submitted `.blood` files into a private project directory beside the
+workspace cache and builds them from there. It writes a `package.blood` that
+enters at `main` in the primary source's namespace, preferring `Main.blood`;
+a submitted root `package.blood` is used as is. Every submitted `.blood` file
+is part of the package and must compile. Toolchain dispatch and downloads are
+disabled, and code is generated for baseline x86-64 rather than Blood's default
+AVX2 target. The native executable runs under `binary` in `plain`. Blood is a
+pre-alpha language and its syntax may change between releases.
 
 The `CARBON` profile precompiles the pinned nightly toolchain's Core objects
 inside the runtime image. Submission compilation emits an optimized object and

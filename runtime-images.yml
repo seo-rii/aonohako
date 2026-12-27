@@ -2683,6 +2683,66 @@ languages:
           output="$(./Main)"
           test "${output}" = 'ok'
 
+  blood:
+    install:
+      apt:
+        - clang
+        - curl
+        - lld
+      script:
+        - export BLOOD_VERSION=0.0.23
+        - export BLOOD_SHA256=22bc7b4896607dfc0d69dab91db54416b94367b81646e77d12054f682866ec9a
+        - curl --retry 5 --retry-delay 2 --retry-connrefused -fsSL "https://github.com/anomalyco/blood/releases/download/v${BLOOD_VERSION}/blood-${BLOOD_VERSION}-linux-x86_64.tar.gz" -o /tmp/blood.tar.gz
+        - echo "${BLOOD_SHA256}  /tmp/blood.tar.gz" | sha256sum -c -
+        - install -d -m 0755 /opt/blood
+        - tar -xzf /tmp/blood.tar.gz -C /opt/blood --no-same-owner
+        - ln -sfn /opt/blood/blood /usr/local/bin/blood
+        - rm -f /tmp/blood.tar.gz
+    smoke:
+      command:
+        - bash
+        - -lc
+        - |
+          set -euo pipefail
+          mkdir project
+          cat > project/package.blood <<'BLOOD'
+          Package {
+              name: "smoke"
+              version: "0.1.0"
+              entry: "main.main"
+          }
+          BLOOD
+          cat > project/Main.blood <<'BLOOD'
+          namespace main
+
+          fn read_all() -> str needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+              let buf = std.bytes.Bytes.new()
+              while std.sys.Stdio.read_in(mut buf)? > 0 {}
+              buf.to_str()?
+          }
+
+          pub fn main() -> u8 needs { std.sys.Stdio } {
+              try {
+                  let text = read_all()?
+                  let sum: i64 = 0
+                  for token in text.split_whitespace() {
+                      sum = sum + std.num.parse_i64(token)?
+                  }
+                  std.sys.Stdio.write_out("$sum\n")?
+                  0
+              } catch {
+                  std.sys.IoError { .. } => 1,
+                  std.Malformed { .. } => 1,
+                  std.Overflow {} => 1,
+              }
+          }
+          BLOOD
+          aonohako-blood-compile project "$PWD/Main"
+          output="$(printf '17 25\n' | ./Main)"
+          test "${output}" = '42'
+          printf 'namespace broken\n\nfn wrong() -> u8 { missing }\n' > project/Broken.blood
+          if aonohako-blood-compile project "$PWD/Broken" >/dev/null 2>&1; then exit 1; fi
+
   c3:
     install:
       apt:
@@ -5564,6 +5624,7 @@ profiles:
     languages:
       - ada
       - asm
+      - blood
       - c3
       - classic-basic
       - cobol

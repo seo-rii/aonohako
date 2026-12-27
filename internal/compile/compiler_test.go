@@ -51,7 +51,7 @@ func TestCompileRegistryIncludesSimpleCompilers(t *testing.T) {
 		"picat", "pascal", "delphi", "objectpascal", "nim", "nimony", "lisette", "zig", "sml", "smlnj", "idris2", "ada", "d",
 		"rattle", "rust", "go", "java", "groovy", "clojure",
 		"scheme", "chez-scheme", "guile", "chicken-scheme", "awk", "tcl", "gdl", "octave", "carbon", "graphql", "lean4", "agda", "dafny", "tla", "why3", "fstar", "alloy", "acl2", "kframework",
-		"vhdl", "verilog", "crystal", "vala", "vlang", "odin", "c3", "hare", "vbnet", "gleam", "cuda-ocelot", "rocq", "isabelle",
+		"vhdl", "verilog", "crystal", "vala", "vlang", "odin", "blood", "c3", "hare", "vbnet", "gleam", "cuda-ocelot", "rocq", "isabelle",
 		"python", "pypy",
 		"racket", "javascript", "ruby", "php", "lua", "luajit", "perl",
 		"raku", "r", "mercury", "prolog", "gnu-prolog", "lisp", "picolisp", "nasm", "erlang", "vb6", "smalltalk", "golfscript", "wren", "duckdb", "bqn", "apl", "j", "uiua", "janet", "sed", "bc", "forth",

@@ -188,6 +188,7 @@ COPY --chmod=0644 scripts/guile_check.scm /usr/local/lib/aonohako/guile_check.sc
 COPY --chmod=0644 scripts/smlnj_runner.sml /usr/local/lib/aonohako/smlnj_runner.sml
 COPY --chmod=0444 scripts/gnu_prolog_entry.pl /usr/local/lib/aonohako/gnu_prolog_entry.pl
 COPY --chmod=0444 scripts/picat_compile.pi /usr/local/lib/aonohako/picat_compile.pi
+COPY --chmod=0755 scripts/blood_compile.sh /usr/local/bin/aonohako-blood-compile
 COPY --chmod=0755 scripts/fennel_compile.sh /usr/local/bin/aonohako-fennel-compile
 COPY --chmod=0644 scripts/fennel_writer.fnl /usr/local/lib/aonohako/fennel_writer.fnl
 COPY --chmod=0700 scripts/harden_shell_runtime.sh /usr/local/lib/aonohako/harden_shell_runtime.sh

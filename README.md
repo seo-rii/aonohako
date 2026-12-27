@@ -77,7 +77,7 @@ language-specific commands keep their declared order.
   custom Python packages supplied at image build time, PyPy, Java/Kotlin/JVM languages,
   Scala 3, Node/Deno/Bun/QuickJS/TypeScript/CoffeeScript/Elm/ReScript/PureScript, AssemblyScript/WASI, .NET languages and PowerShell, Ruby, PHP, Lua/LuaJIT, Perl,
   Elixir/Erlang/Gleam, Haskell, Idris2, Standard ML with MLton and SML/NJ, OCaml, SQLite/DuckDB, Go, Lisette, Rattle, Rust, Zig, Nim,
-  Nimony, Pascal, Delphi, Object Pascal, Ada, GNU assembly, NASM, Objective-C/C++, C3, Crystal, D, Hare, Vala,
+  Nimony, Pascal, Delphi, Object Pascal, Ada, GNU assembly, NASM, Objective-C/C++, Blood, C3, Crystal, D, Hare, Vala,
   Mojo, MoonBit, Fennel, Factor, Chapel, ALGOL 68, Koka, Pony, Bash/POSIX/Zsh/Fish shell, Zerolang, Odin, V, FreeBASIC/QBasic, Julia, Swift, R, Racket/Chibi Scheme/Chez Scheme/GNU Guile/Chicken Scheme, Mercury, SWI Prolog/GNU Prolog, Picat,
   Lisp/PicoLisp/Smalltalk/GolfScript/Wren, APECode, Befunge, Brainfuck, Malbolge, LOLCODE, Whitespace, Shakespeare, Piet, Unlambda, Lazy K, INTERCAL, WASM, Coq/Rocq, Lean, Agda,
   TLA+, Why3, Isabelle, Aheui, Dart, GDL/Octave, HDL simulation, CUDA Ocelot,
@@ -137,6 +137,11 @@ language-specific commands keep their declared order.
   Its project, standard-library, and shared-object caches stay in the request's
   workspace. Nimony compilation has a three-minute budget for cold macro and
   standard-library builds. Existing `NIM` submissions continue to use the Nim toolchain.
+- `BLOOD` builds `.blood` sources with [Blood](https://github.com/anomalyco/blood)
+  0.0.23 in `type-c`. Execute the returned native artifact with `binary` in
+  `plain`. The entry is `main` in the namespace of `Main.blood`, so no
+  `package.blood` is needed; a submitted one is used instead of the generated
+  one. Blood is pre-alpha and its language and standard library still change.
 - `SQUIRREL` compiles `.nut` files to Squirrel 3.2 bytecode (`Main.cnut`).
   Execute with `squirrel`. The pinned CLI uses a dedicated `aonohako-squirrel`
   command to avoid system `sq` collisions, and propagates runtime errors as failures.

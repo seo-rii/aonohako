@@ -862,6 +862,7 @@ The interactor is invoked as:
 | VALA | `vala` | `valac -O --define=ONLINE_JUDGE -o <target>` |
 | VLANG | `vlang` | `v -d ONLINE_JUDGE -o <target>` |
 | ODIN | `odin` | `odin build . -define:ONLINE_JUDGE=true` |
+| BLOOD | `blood` | `blood build --release -o <target>` in a generated package |
 | C3 | `c3` | `c3c compile -D ONLINE_JUDGE` |
 | HARE | `hare` | `hare build -o <target>` |
 | SED | `sed` | `sed -n -f` syntax check |

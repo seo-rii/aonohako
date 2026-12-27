@@ -112,6 +112,7 @@ var compileRegistry = map[string]Compiler{
 	}},
 	"vlang":       vlangCompiler{},
 	"odin":        odinCompiler{},
+	"blood":       bloodCompiler{},
 	"c3":          c3Compiler{},
 	"hare":        hareCompiler{},
 	"vbnet":       vbnetCompiler{},

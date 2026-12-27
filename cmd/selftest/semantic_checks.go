@@ -116,6 +116,18 @@ System.print(fiber.call() + fiber.call())
 		sources:               []model.Source{{Name: "main.lis", DataB64: encodeScript(`fn main() { let x: int = "wrong" }`)}},
 		expectedCompileStatus: model.CompileStatusCompileError,
 	}}
+	cases["blood"] = []languageSemanticCase{
+		{
+			name:                  "reject a type mismatch",
+			sources:               []model.Source{{Name: "Main.blood", DataB64: encodeScript("pub fn main() -> u8 { \"wrong\" }\n")}},
+			expectedCompileStatus: model.CompileStatusCompileError,
+		},
+		{
+			name:              "an out-of-bounds index traps",
+			sources:           []model.Source{{Name: "Main.blood", DataB64: encodeScript("pub fn main() -> u8 {\n    let values: Vec<u8> = []\n    values[3]\n}\n")}},
+			expectedRunStatus: model.RunStatusRE,
+		},
+	}
 	cases["nimony"] = []languageSemanticCase{{
 		name:           "JSON values and a procedure annotation macro",
 		expectedStdout: "42\n42\n",

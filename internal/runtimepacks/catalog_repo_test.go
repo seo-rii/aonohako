@@ -60,7 +60,7 @@ func TestRepositoryCatalogIncludesPlainRuntime(t *testing.T) {
 	if production[1].Name != "type-b" || !reflect.DeepEqual(production[1].Languages, []string{"assemblyscript", "bun", "clojure", "coffeescript", "deno", "elm", "entry", "graphql", "groovy", "haxe", "java", "java25", "javascript", "purescript", "quickjs", "rescript", "scala", "scala3", "typescript"}) {
 		t.Fatalf("type-b production image = %+v", production[1])
 	}
-	if production[2].Name != "type-c" || !reflect.DeepEqual(production[2].Languages, []string{"ada", "asm", "c3", "classic-basic", "cobol", "crystal", "cython", "d", "delphi", "fortran", "freebasic", "gnucobol", "go", "hare", "koka", "lisette", "mojo", "moonbit", "nasm", "nim", "nimony", "objective-c", "objective-cpp", "objectpascal", "odin", "pascal", "qbasic", "rattle", "rust", "vala", "vlang", "zerolang", "zig"}) {
+	if production[2].Name != "type-c" || !reflect.DeepEqual(production[2].Languages, []string{"ada", "asm", "blood", "c3", "classic-basic", "cobol", "crystal", "cython", "d", "delphi", "fortran", "freebasic", "gnucobol", "go", "hare", "koka", "lisette", "mojo", "moonbit", "nasm", "nim", "nimony", "objective-c", "objective-cpp", "objectpascal", "odin", "pascal", "qbasic", "rattle", "rust", "vala", "vlang", "zerolang", "zig"}) {
 		t.Fatalf("type-c production image = %+v", production[2])
 	}
 	if production[3].Name != "type-d" || !reflect.DeepEqual(production[3].Languages, []string{"kotlin", "kotlin-jvm"}) {
@@ -157,6 +157,7 @@ func TestRepositoryCatalogIncludesPlainRuntime(t *testing.T) {
 		"ci-bc",
 		"ci-befunge",
 		"ci-bf",
+		"ci-blood",
 		"ci-bqn",
 		"ci-bun",
 		"ci-c",
@@ -402,6 +403,7 @@ func TestRepositoryCatalogStrengthensNewLanguageSmokeCoverage(t *testing.T) {
 		"bash":          {"5.2.37-2+b10", "bash --noprofile --norc -n SyntaxOnly.sh", "test ! -e /tmp/aonohako-shell-syntax-leak", "Broken.sh"},
 		"bc":            {"bc -q Main.bc", "1 + 1"},
 		"befunge":       {"python3 /usr/local/lib/aonohako/befunge.py Main.bef", `>"ko",,91+,@`},
+		"blood":         {"BLOOD_VERSION=0.0.23", "BLOOD_SHA256=22bc7b4896607dfc0d69dab91db54416b94367b81646e77d12054f682866ec9a", "sha256sum -c -", "aonohako-blood-compile", "17 25", "Broken.blood"},
 		"bqn":           {"CBQN_COMMIT=d56147be877693eaed351745782c258bd7424de7", "bqn Main.bqn"},
 		"c3":            {"C3_VERSION=0.7.11", "c3c compile Main.c3"},
 		"carbon":        {"CARBON_VERSION=0.0.0-0.nightly.2026.05.02", "16719a509201acd2a7d82c260fba073c14ce7eb53c44c6ae7dda1fa083b6fa2a", "aonohako-carbon-warmup.carbon", "carbon build-runtimes --output-directory=/opt/carbon/lib/carbon/aonohako-runtimes", "aonohako-runtimes/libcxx/lib/libc++.a", "chmod -R a+rX /opt/carbon/lib/carbon/aonohako-runtimes", "carbon compile --optimize=speed --no-debug-info --output-last-input-only --output=Main.o Main.carbon", "carbon --prebuilt-runtimes=/opt/carbon/lib/carbon/aonohako-runtimes link --output=Main Main.o", `output="$(./Main)"`, `test "${output}" = 'Hello World!'`, "Broken.carbon"},
@@ -735,6 +737,30 @@ func TestRepositoryCatalogPinsAndHardensFennelAOT(t *testing.T) {
 		if !strings.Contains(string(dockerfile), marker) {
 			t.Fatalf("runtime Dockerfile must contain %q", marker)
 		}
+	}
+}
+
+func TestBloodCompilerStaysOnBundledToolchain(t *testing.T) {
+	helper, err := os.ReadFile(filepath.Join("..", "..", "scripts", "blood_compile.sh"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := string(helper)
+	for _, marker := range []string{
+		`cd -- "$1"`,
+		"export BLOOD_TOOLCHAIN=local BLOOD_CPU=generic",
+		`exec blood build --release -o "$2"`,
+	} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("Blood compiler helper must contain %q:\n%s", marker, body)
+		}
+	}
+	dockerfile, err := os.ReadFile(filepath.Join("..", "..", "docker", "runtime.Dockerfile"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if marker := "scripts/blood_compile.sh /usr/local/bin/aonohako-blood-compile"; !strings.Contains(string(dockerfile), marker) {
+		t.Fatalf("runtime Dockerfile must contain %q", marker)
 	}
 }
 
