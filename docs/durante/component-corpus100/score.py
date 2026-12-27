@@ -19,7 +19,7 @@ from aonohako.component import _scales
 from aonohako.http_fleet import _terminal
 
 FREEZE = "115879101626a29fd169c99b821358312523fa35"
-HASH = "8416a678038572ffe8b0b487c76ddfb5d8c1bca25e936a991e556a21ddf6d0e1"
+HASH = "44037dd055f0d8414cfe4802228cb36ebec145ea53caad558d8631bfd1942013"
 BAND = Fraction(3, 10)
 
 

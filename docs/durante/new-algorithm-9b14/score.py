@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "new-algorithm-milan"
 EVIDENCE = HERE / "evidence"
 FREEZE = "ad41b0a60fd30c0eac6ca596e5b0131ed9fa483e"
-REGISTRATION = "e213531635bf769cc2d0f2677098f139e58210ae304fce50146ae0cb85e8362a"
+REGISTRATION = "9e23984635e3ed2f13f5b6635ac8dde8ece1a91eb1812910405d9e17c66af8b1"
 spec = importlib.util.spec_from_file_location("original_panel_score", SOURCE / "score.py")
 panel = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(panel)

@@ -728,7 +728,7 @@
     "pypy-dag-long",
     "js-dag-long"
   ],
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "orders": {
     "gce": [
       [

@@ -9,7 +9,7 @@
       "private": true,
       "revision": "aonohako-v10-cal-7efebb76d9-00001-plp",
       "image_digest": "sha256:efe44d70b789d2b8a8440efdedcd26d9b17f0337665951326f52ecba9d1dbc1f",
-      "base_image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+      "base_image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
       "binaries": {
         "commit": "191858a02666c1406b871e4974b9072b2c91bb34",
         "profile": "dynamorio-11.3-durante-v10-vm32m",
@@ -59,7 +59,7 @@
       "private": true,
       "revision": "aonohako-v10-cal-d424106d4b-00001-pkz",
       "image_digest": "sha256:2e5485a5e89f4995c4448f0420eb59d61f0b4147978fe749835889a8303c0e7f",
-      "base_image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+      "base_image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
       "binaries": {
         "commit": "191858a02666c1406b871e4974b9072b2c91bb34",
         "profile": "dynamorio-11.3-durante-v10-vm32m",

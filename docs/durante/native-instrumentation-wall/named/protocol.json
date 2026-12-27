@@ -118,7 +118,7 @@
     "image": "sha256:5ebf65c242036f85ea8873926aa9e8721fa22cd8d0d3394dd32309e09354a3d2",
     "upstream": "6b4d74f248235f8f616aa5b8e151ca0db5a029de"
   },
-  "registration_sha256": "865e2ab4bb9066b785c3ee6160ed1d868d1b970a6c255fbd2cfcfd63b1624b25",
+  "registration_sha256": "e7a40fc3720e1554a4cc96f222a0dea15eb5702bb9b6302814a600fe62432b01",
   "replay_sha256": "c09e64a452fe930b67ced696235e7f1c706ea3e4b64869c3e78144e923e73ffe",
   "runner_sha256": "c7c57ea32911c1e014189846e44e5109a76e7d81972694fadca2e0437c82f21c",
   "schedule": [
@@ -364,7 +364,7 @@
     }
   ],
   "schema": 1,
-  "seoul_image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "seoul_image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "warmups": [
     {
       "arm": "native",

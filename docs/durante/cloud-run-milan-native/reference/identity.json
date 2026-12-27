@@ -20,8 +20,8 @@
   "path": "/usr/local/go/bin:/usr/local/cargo/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin",
   "boot_id": "c514ff27-e939-4de2-97d2-7c4d3f3412db",
   "server_sha256": "2ac07ead4a1e3793afd07fca239f0342a4de3294ce27b8b7ef66a58481c7062e",
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
-  "registration_sha256": "38613dc2241a415dc1f6e36d8e249eebceafc28d43a17afb569311ed7bb1a76c",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "registration_sha256": "6dbc4ba873fa11948ac9a52d0aee8d552c373004fc9795dd2efb9d1dc4a5f23d",
   "kernel": "6.1.0-56-cloud-amd64",
   "deploy_target": "dev",
   "worker_endpoint": "/execute"

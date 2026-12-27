@@ -103,7 +103,7 @@
   "gce_repetitions": 7,
   "max_placements": 12,
   "original_freeze": "7cf266ac597a3083856745610ef758f575806829",
-  "original_registration_sha256": "2a10b48815d410a198d0932bb95fc84b8fbbe17eb13bda8d6ad33a5c2a9b352a",
+  "original_registration_sha256": "0bdc319016f86f1c91d06788ceed342f2702d816326e14e8cea2cf2e1f354555",
   "payload_sha256": "17f44c6e15e3176ce25a0eb6921001890f9da21fc6f488db3319c79f485f7842",
   "reference_identity_sha256": "3ec6601b652824fcc6278fba4a19317e73ae6c73b4c99328a34cb46c7833a917",
   "reference_journal_gzip_sha256": "fce469d6c549d2dd0ff2de889ce29f0216f0e7c6b9ff076aa743f4d75b579186",

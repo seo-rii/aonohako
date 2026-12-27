@@ -179,7 +179,15 @@ const (
 
 const maxCloudRunCommunicationWorkRootFiles = 1 << 22
 
-const ClockProbeImage = "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
+const clockProbeDigest = "sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
+
+const ClockProbeImage = "aonohako@" + clockProbeDigest
+
+// The same frozen image may be mirrored under different registry names.
+func matchesClockProbeImage(image string) bool {
+	name, digest, ok := strings.Cut(image, "@")
+	return ok && name != "" && digest == clockProbeDigest
+}
 
 type Config struct {
 	ClockProbeDir                        string
@@ -241,7 +249,7 @@ func Load() (Config, error) {
 	if probeDir != "" && (!filepath.IsAbs(probeDir) || maxActive != 1 ||
 		runtimePlatform.ExecutionTransport != platform.ExecutionTransportEmbedded ||
 		runtimePlatform.SandboxBackend != platform.SandboxBackendHelper ||
-		os.Getenv("AONOHAKO_CLOCK_PROBE_IMAGE") != ClockProbeImage) {
+		!matchesClockProbeImage(os.Getenv("AONOHAKO_CLOCK_PROBE_IMAGE"))) {
 		return Config{}, fmt.Errorf("AONOHAKO_CLOCK_PROBE_DIR requires an absolute directory, one active run, embedded helper execution and the registered AONOHAKO_CLOCK_PROBE_IMAGE")
 	}
 	maxPending, err := parseNonNegativeIntEnv("AONOHAKO_MAX_PENDING_QUEUE", os.Getenv("AONOHAKO_MAX_PENDING_QUEUE"), defaultMaxPendingQueue)

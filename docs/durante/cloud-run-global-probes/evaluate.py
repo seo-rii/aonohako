@@ -17,7 +17,7 @@ sys.path.append(str(MANAGED))
 from score import journal, series
 
 FREEZE = "3a5d88fd55f080cbc5ba3776c86bb408a4cecd49"
-REGISTRATION = "decc9f06ba580586af162f509b36ed9f9f76454a051901253f6915beffe97324"
+REGISTRATION = "a386b4dd79cd564e9bc4f7b7c86017f813bc83b50404ff7df6639a7f0a6e58c5"
 
 
 def file_digest(path):

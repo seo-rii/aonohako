@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FREEZE = '594ecce2ef947176d03c8d7389dceecc760fec8f'
-REGISTRATION = 'e4200031059a595f3bdc8b659f950feec88db0d6a6a3c1e87fad75e19eb678bf'
+REGISTRATION = '554f7d6d40182b4db1102b5c7c6eb60c77e57bc52cd6362434ffabeda4f5793e'
 
 
 def require(condition, message):

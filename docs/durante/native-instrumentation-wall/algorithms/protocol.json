@@ -329,5 +329,5 @@
   ],
   "schema": 1,
   "scope": "One private warm CPU-affined service; fresh process per invocation; three interleaved trials per arm per input.",
-  "seoul_image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
+  "seoul_image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
 }

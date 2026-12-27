@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "cloud-run-long-clock"
 EVIDENCE = HERE / "evidence"
 FREEZE = "adffba815bef91ce570ff7afc27806f728eec02e"
-REGISTRATION = "6cde0c3d7e4a130dea34e0278d80331a3deb3e65f898d3fb3481d71f565a8de1"
+REGISTRATION = "45792c64d02e98bb750a0bbc8346f6b5eeb987fcd01aa546cb4ce6d9013fb3ae"
 
 
 def require(valid, message):

@@ -15,7 +15,7 @@ spec.loader.exec_module(common)
 launch_prices = common.price_function()
 
 FREEZE = "49503411012bfab38b414acccf69fdbe37c3b69c"
-REGISTRATION_SHA = "aacb8bba7286bb21e43b445809b64472820215382e94023325c7b3534ca2e1a4"
+REGISTRATION_SHA = "7d5f6d1d543b80f6261eaccd0658bb5c40aea0373d0b526d1bd81a2bb81afc97"
 
 
 def components(slots, rates):

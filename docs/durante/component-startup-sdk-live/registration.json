@@ -19,9 +19,9 @@
     "run.py": "f2ffecbe627824e018b8c7bd2c3d5516c8a02ebf19c3ae08a45b2ad306086269"
   },
   "fourth_input_freeze": "62d7928c3aeff30a8baf00062472f68526f6678a",
-  "fourth_registration_sha256": "1ecea7d65f942c831304301d2f686db37a589157b2a7b50c7fadc6c33304b949",
+  "fourth_registration_sha256": "fdd9c8ac97ccde646ffb07e779df253428b17c6d1441448bd6d73a3cb2d01e7c",
   "gce_trials_gzip_sha256": "5877bf73b3e4f766abe9c55022361ef7321ad870e6c397f3f32914b0e04cce3f",
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "launches_per_worker": 3,
   "parallel_workers": true,
   "pass_condition": "All six complete, expected stdout, and each absolute relative CPU error <= 3/10 inclusive.",

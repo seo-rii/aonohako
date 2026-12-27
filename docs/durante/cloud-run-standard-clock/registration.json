@@ -299,9 +299,9 @@
   "dreaming_registration_sha256": "2b6e37e288a77aa344b4aa25507b7341dc243201c65b61bbe7a679e04e24ac6d",
   "gce_repeats": 7,
   "guest_sha256": "80c6748669de70eece475681b28538ea37ee1704b31c035ec4e7542018f96224",
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "long_guest_sha256": "913518f4b2496af69a7dba3d71e2f8fb0a540f398a9eb0f68f1b59676f61caca",
-  "long_registration_sha256": "2a10b48815d410a198d0932bb95fc84b8fbbe17eb13bda8d6ad33a5c2a9b352a",
+  "long_registration_sha256": "0bdc319016f86f1c91d06788ceed342f2702d816326e14e8cea2cf2e1f354555",
   "managed_guest_sha256": "21f23ce2fbbfad64df6566983c73d996f555b8dc9f0534c8ebd20bd81a65d14a",
   "native_guest_sha256": "b524a9290b03f2062a4152570788a22abc36f41a131064e508a11bfbb091dd79",
   "orders": {
@@ -9119,7 +9119,7 @@
     ]
   },
   "page_guest_sha256": "bd7dc8f01cc24d010fd17d9ca0d30cabf9e5ce896fcb25cd2e0d900deb494b4b",
-  "page_registration_sha256": "298cc709ffe6f76ab3ed359719b026bb77665a8692b0bf07d46385ae3078f8a3",
+  "page_registration_sha256": "b05a0f60024d302aaf53bf6fc55007be622a55854ebba3936a8c0418f4b0c2f9",
   "panel_sha256": "8c868e852e5ba44fb206be5896b5a80225e8d7da73f317f4755be8d91e7e0c6b",
   "payload_sha256": "39cb9a4969e71f5d783ba4b5e05b71c02d8b65d5f5b36c6f6dd9048e4e4a38ef",
   "previous_targets": [

@@ -17,17 +17,17 @@
       "pypy-subset-sum-extended": 282982000
     }
   },
-  "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+  "registration_sha256": "6f155e1adae0dd39c8f62219babec1d9495669d5599022baf45e4d9d5c09eb5d",
   "rows": 28,
   "server_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
   "sha256": {
     "boot-key.json": "b0ad2119aa2096e414668e2f8ad4be4a2bb1f97e10f64221bc1eb75cb33682ff",
     "cleanup.json": "30782dc749c346feb6f988deb42027c38fcd933a287bce036ecdfb32813e10f4",
-    "compiles.json": "db3e10e3aa0d45b4f7c4fcb51837495ae6218f37f0d1ae41dbaf9fdcee7227a6",
-    "diagnostics.json": "fbc6523239d9aa2aa9ad043166303f7df3a94a7afd7a5919bd874a42fa66b6d8",
+    "compiles.json": "7ce2a75f83d937f8dc915dc57fe03f8ab270a54ae26ab7ae53aba6147c14e9c1",
+    "diagnostics.json": "b401012d61d8cd08bba39493fc2fb56ce580aba019df913d48b7460a5c7f0364",
     "guest-status.json": "af5c5b2908925b18fa2e81d721ce20d4fc808218d260dafb09714ede0ce5332c",
-    "identity.json": "e7a664adfdca149aab14c47f748a3471e14654b60feca8e4604cc8ea582f4522",
-    "platform.json": "30e80873aa596c769c02f48b2644d54b625d9730ea4fbea2c5955659110e53c3",
-    "trials.jsonl": "5e7accfecba0921b25deae10a460ff2ae80bd6baee6ac68330b223b54ec3eb1a"
+    "identity.json": "6eb71739e9ef06a95227ef735a9e52dc797ce941ab78b94f15854ff75cf6b51d",
+    "platform.json": "ed4db873cd9d34551bf157227fad0eb2e22043b32594db4a1b6cfcbfd9d921c7",
+    "trials.jsonl": "4f581755f46c0c4aeff15647493375eee8a519b2eb1125919be67c7d1af27307"
   }
 }

@@ -16,7 +16,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 REG = HERE.parent / "cloud-run-long-clock/registration.json"
-REG_SHA = "2a10b48815d410a198d0932bb95fc84b8fbbe17eb13bda8d6ad33a5c2a9b352a"
+REG_SHA = "0bdc319016f86f1c91d06788ceed342f2702d816326e14e8cea2cf2e1f354555"
 PR_SET_THP_DISABLE, PR_GET_THP_DISABLE = 41, 42
 
 

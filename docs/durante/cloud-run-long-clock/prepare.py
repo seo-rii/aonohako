@@ -34,7 +34,7 @@ def schedule(keys, repeats, phase):
 def build(controls_archive, archive, registration):
     source = STUDIES / "cloud-run-probe-fleets/registration.json"
     ref = json.loads(source.read_bytes())
-    if digest(source) != "ea69620e55454fde11f5d80419d898d0fb3150046e10036330b4d0ed6e3fca9e" or digest(controls_archive) != ref["payload_sha256"]:
+    if digest(source) != "674d6e6bf0c182dbcdbd86dc45dec02d2f8a22e45f4d6dd2106fab055376e7bf" or digest(controls_archive) != ref["payload_sha256"]:
         raise ValueError("expected the frozen #249 control archive")
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)

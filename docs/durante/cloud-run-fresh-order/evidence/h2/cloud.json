@@ -3,7 +3,7 @@
   "deleted_http": 404,
   "freeze": "47235cc1decaac38a0cb2cea95a618b9766a69ab",
   "identity_sha256": "3bad356297c5e5eb7929de73ab3654775d894d0e5a453df7d87361d885f72a0e",
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "journal_sha256": "d974dbdcdddda318b985956bbf97204471a9df15998f27f787a1c76911a12814",
   "panel_sha256": "eacce488c813e9b9e59d7f94626c8144d723567ce02827165490d10df80a0115",
   "revisions": [

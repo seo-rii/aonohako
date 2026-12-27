@@ -27,17 +27,17 @@
       "pypy-subset-sum-extended": 290313000
     }
   },
-  "primary_audit_sha256": "c4a11ce81d02087c115b1f7668fe12ed9112014d76f28b214a57e91eb3ad8ec1",
-  "registration_sha256": "27aa86e0b343b523ecb457d54b9757658b8cc7b2eb23dae17be1c3ffea965e53",
+  "primary_audit_sha256": "d01fb0408b048acecbe2344e5e5426299d48a76e986db0b4949e5f438dc70dfe",
+  "registration_sha256": "6f155e1adae0dd39c8f62219babec1d9495669d5599022baf45e4d9d5c09eb5d",
   "registration_timing": "The original public 0dfe574 trial and local fixed-binary protocol preceded collection. The separate cee3153 public follow-up commit was created after the append-only GCE run started and before local results were read.",
   "rows": 28,
   "same_vm": true,
   "server_sha256": "37eb21d709c8de94626c6984d3d7bd7a4377becd337a08c92b5f92d625d5f2ea",
   "sha256": {
-    "diagnostics.json": "1a1ea501547b460f07ba3f839eb59bff1f8f67c4cf3f93ccc68cbbea612ac26a",
+    "diagnostics.json": "34a649058853fc2344ccf6895c1acce0a3cbc09036cfc2d32821512116b9a1f1",
     "fixed-source.json": "a6d3493b82d8820e23a5ba363ba7fc25646a7fb7f7e51766558ad796bad24771",
-    "identity.json": "d2870e7299fc1d3b50d1193fe4a4bd00d9f09dfbe730ce4dac39ea20b4be1a62",
-    "trials.jsonl": "cc396a4652614f7e3078950ba30cadd6800c1cfc0dd524e05421cf55fa19b601"
+    "identity.json": "7d96859dde94a6e5b05d78221642e7fa176c3e5991aa64a3795672776c8e621d",
+    "trials.jsonl": "1caaaf938d05e6b9479522dd4276bf6f19cc2892f891a3cacf49cad3c2450dd8"
   },
   "source_artifacts_sha256": "6aedd30c79222ec9042b82c8ab5c9df36d24345d5cecb08a85d02b5d1224d7c8"
 }

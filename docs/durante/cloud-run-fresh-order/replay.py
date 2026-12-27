@@ -33,10 +33,10 @@ def reference(study, expected_registration, frozen_commit):
 
 def replay(evidence):
     fixed, _, probe_times = reference(PROBES,
-        "decc9f06ba580586af162f509b36ed9f9f76454a051901253f6915beffe97324",
+        "a386b4dd79cd564e9bc4f7b7c86017f813bc83b50404ff7df6639a7f0a6e58c5",
         "3a5d88fd55f080cbc5ba3776c86bb408a4cecd49")
     reg, ref_identity, truth = reference(PANEL,
-        "ea69620e55454fde11f5d80419d898d0fb3150046e10036330b4d0ed6e3fca9e",
+        "674d6e6bf0c182dbcdbd86dc45dec02d2f8a22e45f4d6dd2106fab055376e7bf",
         "67d265f89f4eb8cb4e9db8bfdf5ac7b8f2834b60")
     controls = reg["control_keys"]
     if controls != fixed["control_keys"] or len(reg["holdout_keys"]) != 48:

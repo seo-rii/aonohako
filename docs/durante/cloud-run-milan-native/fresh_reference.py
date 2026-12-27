@@ -18,7 +18,7 @@ def evaluate():
     protocol = read(HERE / "evidence/protocol.json")
     cpu = read(QUORUM.parent / "cloud-run-probe-fleets/evidence/gce/identity.json")
     registered = digest((folder / "registration.json").read_bytes())
-    require(registered == identity["registration_sha256"] == "38613dc2241a415dc1f6e36d8e249eebceafc28d43a17afb569311ed7bb1a76c"
+    require(registered == identity["registration_sha256"] == "6dbc4ba873fa11948ac9a52d0aee8d552c373004fc9795dd2efb9d1dc4a5f23d"
             and digest((folder / "guest.py").read_bytes()) == reg["guest_sha256"]
             and digest((QUORUM.parent / "cloud-run-native-cutoffs/guest.py").read_bytes()) == reg["native_guest_sha256"]
             and digest((json.dumps(protocol, sort_keys=True) + "\n").encode()) == reg["source_protocol_sha256"]

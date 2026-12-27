@@ -4328,7 +4328,7 @@ val _ = print (Int.toString (a + b) ^ "\n")
 			compileLang:  "GO",
 			goModuleMode: gomodulepolicy.ModeInstalled,
 			judgeIO:      standardABJudgeIO,
-			// Saet's default 32 MiB problem limit becomes 1120 MiB after the
+			// A 32 MiB problem limit becomes 1120 MiB after the
 			// Go runtime reserve. This used to produce an unsafe 1184 MiB
 			// RLIMIT_AS and fail before main.
 			limits: model.Limits{TimeMs: 8000, MemoryMB: 1120},

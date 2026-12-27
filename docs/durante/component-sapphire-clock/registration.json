@@ -107,7 +107,7 @@
   "cloud_slot": 0,
   "collector_sources": {
     "bind.py": "2c398965d7d3636cf2f7b8f248ea275ab175af6f9653ea1a41b50d1740d68c15",
-    "contract.py": "a475ac81a17bdf5a193e5ff478edfdf5fb8e104c3da7121368f104ae4189bfb1",
+    "contract.py": "6bbbb9c9fde1892264be0c2792e14a20fd686edb02b37ee7f93238fbbf79b340",
     "finish.py": "129e845c1d26b9e39e87c4e14dd186c08cc8930300df2520d21c4e84013626e5",
     "gce_guest.py": "186126037aeb42e768068b2c56c84b6c516dfa5b7e2aee96556e1c0ff49cdb72",
     "guest.sh": "74f8eedb5f86b2a86b0e3845eb910815d6e57d6ecb8dd6b6f6e4a1db4ed9e891",
@@ -132,11 +132,11 @@
   "gce_threads_per_core": 1,
   "gce_zone": "asia-northeast1-b",
   "guest_sources": {
-    "contract.py": "a475ac81a17bdf5a193e5ff478edfdf5fb8e104c3da7121368f104ae4189bfb1",
+    "contract.py": "6bbbb9c9fde1892264be0c2792e14a20fd686edb02b37ee7f93238fbbf79b340",
     "gce_guest.py": "186126037aeb42e768068b2c56c84b6c516dfa5b7e2aee96556e1c0ff49cdb72",
     "guest.sh": "74f8eedb5f86b2a86b0e3845eb910815d6e57d6ecb8dd6b6f6e4a1db4ed9e891"
   },
-  "image": "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
+  "image": "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77",
   "launches_per_worker": 3,
   "memory_mb": 1536,
   "mode": [

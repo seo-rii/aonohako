@@ -15,7 +15,7 @@ PAGES = HERE.parent / "cloud-run-page-clock"
 DREAM = HERE.parent / "managed-dreaming"
 sys.path.insert(0, str(DREAM))
 from panel import manifest, payloads, PROGRAMS
-PAGE_SHA = "298cc709ffe6f76ab3ed359719b026bb77665a8692b0bf07d46385ae3078f8a3"
+PAGE_SHA = "b05a0f60024d302aaf53bf6fc55007be622a55854ebba3936a8c0418f4b0c2f9"
 DREAM_SHA = "2b6e37e288a77aa344b4aa25507b7341dc243201c65b61bbe7a679e04e24ac6d"
 
 

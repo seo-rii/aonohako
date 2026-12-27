@@ -6,7 +6,7 @@ from pathlib import Path
 import packet
 
 
-IMAGE = "asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
+IMAGE = "aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77"
 SERVER_HEADS = ("70b4c24c1c4892b232eec660de3dc32430deddb3", "4aab494ebe1fd3a89e50e74fce117100ce722459")
 SDK_HEAD = "f3d7c729b235cf6a9834ca47bf879e145dee62f5"
 

@@ -2,7 +2,7 @@
 
 Mount this directory into a worker to use the 24 fixed calibration programs. The checked-in archive is the original probe panel, SHA-256 `124d0e4488b6f0757b558d661b8378b8c361b3c9bedee82eff512bb5132aacb6`. The collector runs only the rank and walk inputs used for calibration. It starts fresh OpenJDK, Erlang/OTP, PyPy and Node processes using the registered flags and collects waited-child user plus system CPU. The seven GCE times for each probe identify the common CPU reference. [Registered programs and reference](../../docs/durante/cloud-run-global-probes/) · [Five-worker validation](../../docs/durante/cloud-run-live-quorum/)
 
-Use the frozen runtime image `asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77` with an updated server binary. Check the deployed revision's image digest through the runtime platform when provisioning the service. `AONOHAKO_CLOCK_PROBE_IMAGE` records the operator's verified base image. The collector checks the actual launchers, runtime versions, auxiliary runtime file contents and modes, submitted programs, inputs and answers before publishing a sample. [Runtime bundle builder](../../docs/durante/cloud-run-managed-clock/runtime_bundle.py)
+Use the frozen runtime image identified by `aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77` with an updated server binary. The name before `@` is a registry-independent label for the archived measurements. Supply the registry path when pulling the image. Archive checksums and trial registration links reflect this label. Published SDK reference identifiers, measurements and recorded HTTP responses remain unchanged. Git history retains the original records. Check the deployed revision's image digest through the runtime platform when provisioning the service. `AONOHAKO_CLOCK_PROBE_IMAGE` records the operator's verified base image. The collector checks the actual launchers, runtime versions, auxiliary runtime file contents and modes, submitted programs, inputs and answers before publishing a sample. [Runtime bundle builder](../../docs/durante/cloud-run-managed-clock/runtime_bundle.py)
 
 Provision the registered OTP/Node archive at `/tmp/clock-runtime` **inside the worker**. Its builder requires the pinned Debian OTP package and Node executable. Extract this verified archive as the worker administrator into a fresh directory on each new container before the worker starts. Sources must be regular files and the resulting tree must be writable only by its owner. The original study's runtime bootstrap performs this provisioning automatically. [Enrolled source hashes and versions](../../docs/durante/cloud-run-managed-clock/registration.json)
 
@@ -17,7 +17,7 @@ Configure the direct embedded worker with helper sandboxing and its normal inbou
 
 ```sh
 export AONOHAKO_CLOCK_PROBE_DIR=/opt/aonohako/clock-probes
-export AONOHAKO_CLOCK_PROBE_IMAGE=asia.gcr.io/hancomac/aonohako-jungol@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77
+export AONOHAKO_CLOCK_PROBE_IMAGE=aonohako@sha256:4300ef9276d94a8fd549e8720c6e47f950829dd8c661bd5a6c51082de3a57f77
 export AONOHAKO_MAX_ACTIVE_RUNS=1
 export AONOHAKO_CPU_NORMALIZATION=false
 export AONOHAKO_CPU_SHORT_CASE_SAMPLING=false

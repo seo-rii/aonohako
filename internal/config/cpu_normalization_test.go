@@ -133,6 +133,19 @@ func setCPUNormalizationTestValue(t *testing.T, value string) {
 	}
 }
 
+func TestClockProbeImageDigest(t *testing.T) {
+	for _, image := range []string{ClockProbeImage, "registry.example/runtime@" + clockProbeDigest} {
+		if !matchesClockProbeImage(image) {
+			t.Errorf("rejected pinned image %q", image)
+		}
+	}
+	for _, image := range []string{clockProbeDigest, "@" + clockProbeDigest, ClockProbeImage + "0", "runtime:latest"} {
+		if matchesClockProbeImage(image) {
+			t.Errorf("accepted unpinned or mismatched image %q", image)
+		}
+	}
+}
+
 func TestClockProbeEnrollmentRejectsMismatchedImageAndWorker(t *testing.T) {
 	t.Setenv("AONOHAKO_DEPLOYMENT_TARGET", "dev")
 	t.Setenv("AONOHAKO_EXECUTION_TRANSPORT", "embedded")
