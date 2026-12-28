@@ -118,6 +118,8 @@ func resolveProfile(lang string) (profiles.Profile, bool) {
 		l = "VLANG"
 	case "odin":
 		l = "ODIN"
+	case "blood":
+		l = "BLOOD"
 	case "c3":
 		l = "C3"
 	case "hare":

@@ -164,7 +164,8 @@ func runSandboxedCommandWithGroups(ctx context.Context, workDir, bin string, arg
 	allowUnixSockets := commandName != "aonohako-assemblyscript-compile" && commandName != "factor" && commandName != "luajit" && commandName != "qjsc" && !isSyntaxOnlySchemeReader && !isChickenCompiler && !isBun && !isPARICheck && !isRattle
 	allowThreadSignals := isDotnetLike || commandName == "factor"
 	// Nimony plugin compilation needs executable permissions on generated binaries.
-	allowChmod := isDotnetLike || commandName == "aonohako-kframework-check" || commandName == "apecc" || commandName == "gleam" || commandName == "hare" || commandName == "idris2" || commandName == "kompile" || commandName == "nimony" || commandName == "rescript" || commandName == "zero" || isIsabelle
+	// Blood sets modes on its cache entries and on the executable it links.
+	allowChmod := isDotnetLike || commandName == "aonohako-blood-compile" || commandName == "aonohako-kframework-check" || commandName == "apecc" || commandName == "gleam" || commandName == "hare" || commandName == "idris2" || commandName == "kompile" || commandName == "nimony" || commandName == "rescript" || commandName == "zero" || isIsabelle
 	allowExecveat := commandName == "hare"
 	openFileLimit := security.OpenFileLimitForCommand(command[0])
 	memoryLimitMB := compileSandboxMemoryMB

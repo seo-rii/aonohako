@@ -4072,6 +4072,42 @@ main :: proc() {
 }`),
 			},
 		},
+		"blood": {
+			compileLang: "BLOOD",
+			judgeIO:     standardABJudgeIO,
+			limits:      model.Limits{TimeMs: 10000, MemoryMB: 1024},
+			sources: []model.Source{
+				source("Main.blood", `namespace main
+
+fn read_all() -> str needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let buf = std.bytes.Bytes.new()
+    while std.sys.Stdio.read_in(mut buf)? > 0 {}
+    buf.to_str()?
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let text = read_all()?
+        std.sys.Stdio.write_out("${addition.sum(text)?}\n")?
+        0
+    } catch {
+        std.sys.IoError { .. } => 1,
+        std.Malformed { .. } => 1,
+        std.Overflow {} => 1,
+    }
+}`),
+				source("addition.blood", `namespace addition
+
+pub fn sum(text: str) -> i64 fails { std.Malformed, std.Overflow } {
+    let total: i64 = 0
+    for token in text.split_whitespace() {
+        total = total + std.num.parse_i64(token)?
+    }
+    total
+}
+`),
+			},
+		},
 		"c3": {
 			compileLang: "C3",
 			judgeIO:     standardABJudgeIO,

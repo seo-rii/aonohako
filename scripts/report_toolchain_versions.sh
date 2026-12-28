@@ -355,6 +355,10 @@ if has_language "odin"; then
     report_once "Odin" odin version
 fi
 
+if has_language "blood"; then
+    report_once "Blood" blood --version
+fi
+
 if has_language "c3"; then
     report_once "C3" c3c --version
 fi
@@ -806,6 +810,7 @@ report_compile_option "crystal" "crystal build --release --no-debug --define ONL
 report_compile_option "vala" "valac --define=ONLINE_JUDGE -o <target>"
 report_compile_option "vlang" "v -d ONLINE_JUDGE -o <target>"
 report_compile_option "odin" "odin build . -define:ONLINE_JUDGE=true -out:<target>"
+report_compile_option "blood" "BLOOD_TOOLCHAIN=local BLOOD_CPU=generic blood build --release -o <target> (aonohako-blood-compile)"
 report_compile_option "c3" "c3c compile -D ONLINE_JUDGE -O2"
 report_compile_option "hare" "hare build -o <target>"
 report_compile_option "mojo" "mojo build -o <target>"

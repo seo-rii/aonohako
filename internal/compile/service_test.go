@@ -321,6 +321,7 @@ func TestResolveProfileSupportsNewLanguages(t *testing.T) {
 		"vala":          {compileKind: "vala", runLang: "binary"},
 		"vlang":         {compileKind: "vlang", runLang: "binary"},
 		"odin":          {compileKind: "odin", runLang: "binary"},
+		"blood":         {compileKind: "blood", runLang: "binary"},
 		"c3":            {compileKind: "c3", runLang: "c3"},
 		"hare":          {compileKind: "hare", runLang: "binary"},
 		"vbnet":         {compileKind: "vbnet", runLang: "vbnet"},

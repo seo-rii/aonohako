@@ -120,6 +120,7 @@ var profiles = map[string]Profile{
 	"VALA":          {SourceLang: "VALA", Extension: "vala", DefaultTarget: "Main", CompileKind: "vala", RunLang: "binary", TimeMultiplier: 1, TimeOffsetMs: 1000, MemoryMultiplier: 1, MemoryOffsetMB: 256},
 	"VLANG":         {SourceLang: "VLANG", Extension: "v", DefaultTarget: "Main", CompileKind: "vlang", RunLang: "binary", TimeMultiplier: 1, TimeOffsetMs: 1000, MemoryMultiplier: 1, MemoryOffsetMB: 128},
 	"ODIN":          {SourceLang: "ODIN", Extension: "odin", DefaultTarget: "Main", CompileKind: "odin", RunLang: "binary", TimeMultiplier: 1, TimeOffsetMs: 1000, MemoryMultiplier: 1, MemoryOffsetMB: 128},
+	"BLOOD":         {SourceLang: "BLOOD", Extension: "blood", DefaultTarget: "Main", CompileKind: "blood", RunLang: "binary", TimeMultiplier: 1, TimeOffsetMs: 1000, MemoryMultiplier: 1, MemoryOffsetMB: 128},
 	"C3":            {SourceLang: "C3", Extension: "c3", DefaultTarget: "Main", CompileKind: "c3", RunLang: "c3", TimeMultiplier: 1, TimeOffsetMs: 1000, MemoryMultiplier: 1, MemoryOffsetMB: 128},
 	"HARE":          {SourceLang: "HARE", Extension: "ha", DefaultTarget: "Main", CompileKind: "hare", RunLang: "binary", TimeMultiplier: 1, TimeOffsetMs: 1000, MemoryMultiplier: 1, MemoryOffsetMB: 128},
 	"VBNET":         {SourceLang: "VBNET", Extension: "vb", CompileKind: "vbnet", RunLang: "vbnet", TimeMultiplier: 2, TimeOffsetMs: 1000, MemoryMultiplier: 2, MemoryOffsetMB: 64},
