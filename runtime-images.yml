@@ -3242,7 +3242,16 @@ languages:
       script:
         - |
           pari_work="$(mktemp -d /tmp/aonohako-pari.XXXXXX)"
-          curl --retry 5 --retry-delay 2 --retry-connrefused -fsSL https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.19.1.tar.gz -o "$pari_work/source.tar.gz"
+          # MacPorts and Gentoo mirror the pinned upstream archive byte-for-byte.
+          for url in \
+            https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.19.1.tar.gz \
+            https://distfiles.macports.org/pari/pari-2.19.1.tar.gz \
+            https://distfiles.gentoo.org/distfiles/b6/pari-2.19.1.tar.gz; do
+            if curl --retry 2 --retry-delay 2 --retry-connrefused --connect-timeout 20 --max-time 180 -fsSL "$url" -o "$pari_work/source.tar.gz"; then
+              break
+            fi
+            rm -f "$pari_work/source.tar.gz"
+          done
           printf '%s  %s\n' 419553b11ff8c3ecb8e9031b7d91d7cee003a5d721e685fcb499565c96fe2943 "$pari_work/source.tar.gz" | sha256sum -c -
           mkdir "$pari_work/source"
           tar -xzf "$pari_work/source.tar.gz" -C "$pari_work/source" --strip-components=1
