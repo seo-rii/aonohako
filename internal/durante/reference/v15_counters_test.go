@@ -48,7 +48,7 @@ func checkV15Counters(in io.Reader) (int, error) {
 			"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count",
 			"row-changes", "row-keyslots", "row-updates", "row-operands", "row-compute", "row-saved", "row-tested",
 			"row-tested-pairs", "row-gather", "row-indexed", "row-indexed-baseline", "row-checked", "row-reload",
-			"row-ready-clients", "row-terminal", "row-uniform":
+			"row-ready-clients", "row-terminal", "row-uniform", "row-stride":
 			checkWorker = hasPath
 		}
 		var want, wantWorker, unsupported uint64
@@ -148,7 +148,7 @@ func TestV15CounterStream(t *testing.T) {
 		"warm-rows", "row-total", "tree-rows", "loop-rows", "final-rows", "row-holdout", "row-xor-count",
 		"row-changes", "row-keyslots", "row-updates", "row-operands", "row-compute", "row-saved", "row-tested",
 		"row-tested-pairs", "row-gather", "row-indexed", "row-indexed-baseline", "row-checked", "row-reload",
-		"row-ready-clients", "row-terminal", "row-uniform",
+		"row-ready-clients", "row-terminal", "row-uniform", "row-stride",
 	} {
 		missing := strings.Replace(line, name, prefix+"/unseen/"+name, 1)
 		projected := worker + missing[1:]

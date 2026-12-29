@@ -206,6 +206,10 @@ func TestDeviceTargetReady(t *testing.T) {
 			"797afc64dcf94501a728c18b225a7c27e7aeffb1c8c5dbe63a4fa20d0ef4297a",
 			"b6760f25ac15bcab52f2099771ba5d32b311da940afddf65cf9393fcf4eaedaf",
 		}},
+		{"depot-zone", [2]string{
+			"413855ed3012443a490f1a76e9c0e6382ec33b5ecdeee0e19c7acfc3d54653a7",
+			"39e5bf8630787746b697c5c7d569b8197834b278704ae7ca1d23135efc70fac5",
+		}},
 	}
 	first := make(map[string][]string)
 	for position, cpu := range []int{0, 2} {
