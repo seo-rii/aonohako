@@ -214,6 +214,10 @@ func TestDeviceTargetReady(t *testing.T) {
 			"bc5d0ae6ae85ae47f776fce103a984669a7bce1306b2a715f3c3c2d200081a3c",
 			"d07ddd7887c6064397f8fd821120ef49b85e71ec7afb679e97ebe381840f2365",
 		}},
+		{"stamp-queue", [2]string{
+			"c18a12a1b326b5b78596977cf35d82db6b7246fe1c673252e3f9206726029590",
+			"e93c7bcb51857da0707e4188726baadae1373ed504f1196261a1179564a970a4",
+		}},
 	}
 	first := make(map[string][]string)
 	for position, cpu := range []int{0, 2} {
@@ -236,6 +240,11 @@ func TestDeviceTargetReady(t *testing.T) {
 			}
 			first[name] = order
 		}
+	}
+	// One original schedule and ten on the target-ready server.
+	// Pin coverage separately from the list of recordings above.
+	if len(streams) != 256+2_560 {
+		t.Fatalf("expected 2,816 distinct worker responses, got %d", len(streams))
 	}
 }
 
